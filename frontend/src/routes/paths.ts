@@ -9,6 +9,9 @@ export const paths = {
   cueCard: (id: string) => `/case/${id}/cue`,
   story: "/story",
   storyCall: (level: string) => `/play/${level}?story=1`,
+  family: "/family",
+  drill: "/drill",
+  drillCall: (level: string) => `/play/${level}?drill=1`,
   /** The rehearsal, with the player's own case */
   rehearse: (id: string) => `/play/own?case=${id}`,
   howItWorks: "/how-it-works",

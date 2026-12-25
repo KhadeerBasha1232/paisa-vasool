@@ -12,6 +12,7 @@ import { readChallenge } from "@/lib/beat-link"
 import { callHistory } from "@/lib/call-history"
 import { cases, isReady, useCases } from "@/lib/cases"
 import { deviceProgress } from "@/lib/device-progress"
+import { drill } from "@/lib/drill"
 import { errorKey } from "@/lib/error-key"
 import { pendingScore } from "@/lib/pending-score"
 import { story } from "@/lib/story"
@@ -68,6 +69,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const [challenger] = useState(() => readChallenge(search))
   const [caseId] = useState(() => (level === "own" ? search.get("case") : null))
   const [inStory] = useState(() => search.has("story"))
+  const [inDrill] = useState(() => search.has("drill"))
   const savedCase = useCases().find((item) => item.id === caseId)
   const moneyCase = savedCase && isReady(savedCase) ? savedCase : null
 
@@ -77,6 +79,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const turnCount = useRef(0)
   const patience = useRef(0)
   const knownTwist = useRef(false)
+  const startedAt = useRef(0)
   // Goes up when a call starts or ends, so late answers from an old call are ignored
   const callNumber = useRef(0)
 
@@ -140,6 +143,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         fillers.current = game.fillers
         streams.current = game.streams
         game.fillers.forEach((url) => audioPlayer.preload(url))
+        startedAt.current = Date.now()
         setState(game.state)
         patience.current = game.state.patience
         const url = game.reply.audio_url
@@ -184,10 +188,11 @@ export function GameProvider({ level, children }: GameProviderProps) {
       deviceProgress.addGame(level, finished)
       callHistory.add(level, finished)
       if (inStory) story.finishCall(level, finished)
+      if (inDrill) drill.finish(finished, (Date.now() - startedAt.current) / 1000)
       if (isGuest) pendingScore.keep(gameId.current)
       else refreshAccount()
     },
-    [briefing, caseId, inStory, isGuest, level, refreshAccount]
+    [briefing, caseId, inDrill, inStory, isGuest, level, refreshAccount]
   )
 
   const sendTurn = useCallback(
@@ -344,6 +349,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       challenger,
       moneyCase,
       inStory,
+      inDrill,
       duel,
       setDuel,
       startCall,
@@ -371,6 +377,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       challenger,
       moneyCase,
       inStory,
+      inDrill,
       duel,
       startCall,
       startTalking,

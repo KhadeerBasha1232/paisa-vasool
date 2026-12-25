@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router"
 import { Toaster } from "sonner"
 
 import "./index.css"
+import "@/lib/text-size"
 import { AuthProvider } from "@/components/auth-provider"
 import { LanguageProvider } from "@/components/language-provider"
 import { router } from "@/routes/router"

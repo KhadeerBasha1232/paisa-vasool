@@ -19,7 +19,7 @@ import { UnknownCaller } from "@/pages/play/components/unknown-caller"
 import { useCallLimits } from "@/pages/play/hooks/use-call-limits"
 import { useGame } from "@/pages/play/hooks/use-game"
 import { useStartCall } from "@/pages/play/hooks/use-start-call"
-import { paths } from "@/routes/paths"
+import { useWayBack } from "@/pages/play/hooks/use-way-back"
 import type { Briefing } from "@/types/game"
 
 function Negotiation({ briefing }: { briefing: Briefing }) {
@@ -132,12 +132,8 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
 
 export default function BriefingPage() {
   const { t } = useLanguage()
-  const { briefing, inStory, moneyCase } = useGame()
-  const back = moneyCase
-    ? paths.case(moneyCase.id, "rehearse")
-    : inStory
-      ? paths.story
-      : paths.levels
+  const { briefing } = useGame()
+  const back = useWayBack()
   // Only a negotiation has a bar fixed to the bottom of the screen
   const hasBar = briefing?.kind === "negotiation"
 

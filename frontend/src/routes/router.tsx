@@ -14,6 +14,8 @@ const CaseListPage = lazy(() => import("@/pages/case/case-list-page"))
 const CasePage = lazy(() => import("@/pages/case/case-page"))
 const CueCardPage = lazy(() => import("@/pages/case/cue-card-page"))
 const StoryPage = lazy(() => import("@/pages/story/story-page"))
+const FamilyPage = lazy(() => import("@/pages/family/family-page"))
+const DrillPage = lazy(() => import("@/pages/drill/drill-page"))
 const HowItWorksPage = lazy(() => import("@/pages/how-it-works/how-it-works-page"))
 const AuthPage = lazy(() => import("@/pages/auth/auth-page"))
 const PlayLayout = lazy(() => import("@/pages/play/play-layout"))
@@ -34,6 +36,7 @@ export const router = createBrowserRouter([
       { path: paths.cases, element: <CaseListPage /> },
       { path: paths.case(":id"), element: <CasePage /> },
       { path: paths.story, element: <StoryPage /> },
+      { path: paths.family, element: <FamilyPage /> },
       { path: paths.howItWorks, element: <HowItWorksPage /> },
       { path: paths.login, element: <AuthPage mode="login" /> },
       { path: paths.signup, element: <AuthPage mode="signup" /> },
@@ -55,5 +58,6 @@ export const router = createBrowserRouter([
     ],
   },
   { path: paths.cueCard(":id"), element: <CueCardPage />, errorElement: <PageError /> },
+  { path: paths.drill, element: <DrillPage />, errorElement: <PageError /> },
   { path: "*", element: <Navigate to={paths.home} replace /> },
 ])

@@ -55,6 +55,8 @@ export interface GameContextValue {
   moneyCase: ReadyCase | null
   /** This call is a month in the story */
   inStory: boolean
+  /** This call was sent by someone in the family */
+  inDrill: boolean
   duel: Duel | null
   setDuel: (duel: Duel | null) => void
   /** Resolves to true once the call has started */

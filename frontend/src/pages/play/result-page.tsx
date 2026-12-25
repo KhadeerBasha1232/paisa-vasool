@@ -119,7 +119,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-5 pt-4 pb-16 lg:px-8 lg:pt-8">
       {won && <CoinRain />}
-      {!isScam && !duel && <IncomingCall />}
+      {!isScam && !duel && !inStory && !moneyCase && <IncomingCall />}
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="flex min-w-0 flex-col gap-7 lg:sticky lg:top-8">
@@ -255,7 +255,8 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
 }
 
 export default function ResultPage() {
-  const { briefing, level, result } = useGame()
+  const { briefing, inDrill, level, result } = useGame()
+  if (inDrill && result) return <Navigate to={paths.drill} replace />
   if (!result) return <Navigate to={paths.briefing(level)} replace />
   return briefing && <Result briefing={briefing} result={result} />
 }

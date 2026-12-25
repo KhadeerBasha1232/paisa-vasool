@@ -6,7 +6,7 @@ import { useLanguage } from "@/hooks/use-language"
 import { CallsLeft } from "@/pages/play/components/calls-left"
 import { useCallLimits } from "@/pages/play/hooks/use-call-limits"
 import { useStartCall } from "@/pages/play/hooks/use-start-call"
-import { paths } from "@/routes/paths"
+import { useWayBack } from "@/pages/play/hooks/use-way-back"
 import type { Briefing } from "@/types/game"
 
 export interface UnknownCallerProps {
@@ -19,6 +19,7 @@ export function UnknownCaller({ briefing }: UnknownCallerProps) {
   const navigate = useNavigate()
   const { connecting, start } = useStartCall()
   const limits = useCallLimits(briefing.id)
+  const back = useWayBack()
 
   const button =
     "grid size-18 short:size-14 place-items-center rounded-full text-white transition hover:brightness-110 active:scale-90 disabled:opacity-40 outline-none focus-visible:ring-4 focus-visible:ring-ring/60"
@@ -41,7 +42,7 @@ export function UnknownCaller({ briefing }: UnknownCallerProps) {
           <button
             type="button"
             aria-label={t("decline")}
-            onClick={() => void navigate(paths.levels)}
+            onClick={() => void navigate(back)}
             className={`${button} bg-destructive`}
           >
             <RiPhoneFill className="size-8 rotate-135" />
