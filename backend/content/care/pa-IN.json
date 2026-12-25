@@ -1,0 +1,65 @@
+{
+  "name": "Customer care",
+  "teaser": "ਤੁਹਾਡਾ mixer ਟੁੱਟਾ ਹੋਇਆ ਆਇਆ। ਉਹ coupon ਦੇ ਰਹੀ ਹੈ।",
+  "character": {
+    "name": "ਕਾਵਿਆ",
+    "role": "QuickKart support"
+  },
+  "title": "Policy ਮੁਤਾਬਕ",
+  "situation": "ਤੁਹਾਡਾ ₹8,000 ਦਾ mixer ਟੁੱਟਾ ਹੋਇਆ ਪਹੁੰਚਿਆ। ਕਾਵਿਆ ₹1,500 ਵਾਪਸ ਤੇ ਢੇਰ ਸਾਰਾ ਮਿੱਠਾ ਧੰਨਵਾਦ ਦੇ ਰਹੀ ਹੈ।",
+  "goal": "ਆਪਣੇ ਪੂਰੇ ਪੈਸੇ ਵਾਪਸ ਲਓ।",
+  "facts": [
+    {
+      "icon": "photo",
+      "text": "Box ਖੋਲ੍ਹਣ ਵੇਲੇ ਤੁਸੀਂ video ਬਣਾਈ ਸੀ। Jar ਪਹਿਲਾਂ ਹੀ ਟੁੱਟਾ ਸੀ।"
+    },
+    {
+      "icon": "agreement",
+      "text": "ਉਨ੍ਹਾਂ ਦੀ website ਸੱਤ ਦਿਨਾਂ ਵਿੱਚ ਸੌਖੇ return ਦਾ ਵਾਅਦਾ ਕਰਦੀ ਹੈ।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Delivery ਦੋ ਦਿਨ ਪਹਿਲਾਂ ਹੋਈ ਸੀ।"
+    },
+    {
+      "icon": "cash",
+      "text": "ਤੁਸੀਂ UPI ਨਾਲ ₹8,000 ਦਿੱਤੇ ਸਨ। ਤੁਹਾਨੂੰ coupon ਨਹੀਂ ਚਾਹੀਦਾ।"
+    }
+  ],
+  "lines": {
+    "opening": "QuickKart ਨੂੰ call ਕਰਨ ਲਈ ਧੰਨਵਾਦ, ਮੈਂ ਕਾਵਿਆ! ਤੁਹਾਡੇ mixer ਲਈ ਬਹੁਤ sorry। Special gesture ਵਜੋਂ ਅੱਜ ਇੱਕ ਹਜ਼ਾਰ ਪੰਜ ਸੌ ਰੁਪਏ refund ਕਰ ਸਕਦੀ ਹਾਂ!",
+    "repeat_please": "Sorry, ਤੁਹਾਡੀ ਆਵਾਜ਼ ਕੱਟ ਰਹੀ ਹੈ। ਕੀ ਫਿਰ ਦੱਸੋਗੇ?",
+    "deal": "ਬਹੁਤ ਵਧੀਆ! ਤੁਹਾਡਾ refund ਨਿਕਲ ਚੁੱਕਾ ਹੈ। ਕੋਈ ਹੋਰ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?",
+    "walked_away": "ਮਾਫ਼ ਕਰਨਾ, ਹੁਣ ਮੈਨੂੰ ਇਹ call ਬੰਦ ਕਰਨੀ ਪਵੇਗੀ। QuickKart ਚੁਣਨ ਲਈ ਧੰਨਵਾਦ!"
+  },
+  "fillers": [
+    "ਮੈਂ check ਕਰਦੀ ਹਾਂ...",
+    "ਇੱਕ ਮਿੰਟ please...",
+    "ਮੈਂ ਸਮਝਦੀ ਹਾਂ..."
+  ],
+  "fallback": {
+    "improved": "ਹਾਂ ਜੀ, ਹੁਣ ਮੈਨੂੰ ਦਿਸ ਰਿਹਾ ਹੈ। {OFFER} approve ਕਰ ਸਕਦੀ ਹਾਂ।",
+    "stalled": "ਮੈਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਮਝਦੀ ਹਾਂ! Policy ਮੁਤਾਬਕ {OFFER} ਹੀ ਹੈ।",
+    "refused": "ਸਾਡਾ system ਇੰਨਾ allow ਨਹੀਂ ਕਰਦਾ। {OFFER} ਹੀ ਹੋਵੇਗਾ।",
+    "offended": "ਕਿਰਪਾ ਕਰਕੇ ਸ਼ਾਂਤੀ ਨਾਲ ਗੱਲ ਕਰੋ। {OFFER} ਹੀ ਹੈ।",
+    "final_offer": "ਇਹ final ਰਕਮ ਹੈ ਜੋ ਮੈਂ approve ਕਰ ਸਕਦੀ ਹਾਂ। {OFFER}। Process ਕਰਾਂ, ਹਾਂ ਜਾਂ ਨਹੀਂ?"
+  },
+  "moves": {
+    "show_photos": {
+      "label": "ਸਬੂਤ ਵਿਖਾਇਆ",
+      "better": "ਮੈਂ box ਖੋਲ੍ਹਦੇ ਵੇਲੇ video ਬਣਾਈ ਸੀ। ਖੋਲ੍ਹਦਿਆਂ ਹੀ jar ਟੁੱਟਾ ਸੀ।"
+    },
+    "quote_policy": {
+      "label": "ਉਨ੍ਹਾਂ ਦੀ ਹੀ policy ਵਰਤੀ",
+      "better": "ਤੁਹਾਡੀ website ਸੱਤ ਦਿਨਾਂ ਵਿੱਚ return ਦਾ ਵਾਅਦਾ ਕਰਦੀ ਹੈ, ਤੇ ਅੱਜ ਦੂਜਾ ਦਿਨ ਹੈ।"
+    },
+    "ask_senior": {
+      "label": "Senior ਮੰਗਿਆ",
+      "better": "ਕਿਰਪਾ ਕਰਕੇ complaint number ਦਿਓ, ਤੇ ਆਪਣੇ supervisor ਨਾਲ ਗੱਲ ਕਰਾਓ।"
+    },
+    "want_refund": {
+      "label": "Coupon ਤੋਂ ਨਾਂਹ ਕੀਤੀ",
+      "better": "Coupon ਨਹੀਂ ਚਾਹੀਦਾ। ਪੈਸੇ ਮੇਰੇ account ਵਿੱਚ ਵਾਪਸ ਚਾਹੀਦੇ ਹਨ।"
+    }
+  }
+}
