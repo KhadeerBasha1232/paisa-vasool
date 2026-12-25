@@ -11,6 +11,7 @@ from app.config import settings
 from app.game import calendar, engine, twists
 from app.game.levels import Level
 from app.game.reply import LiveReply
+from app.game.speaking import Speech
 
 IDLE_SECONDS = 20 * 60
 # A finished call is kept briefly, only so a dropped last response can be fetched again
@@ -62,6 +63,9 @@ class Session:
     id: str = field(default_factory=lambda: secrets.token_urlsafe(16))
     history: list[tuple[str, str]] = field(default_factory=list)
     quotes: dict[str, str] = field(default_factory=dict)
+    # Turns that cost patience, as what was said and what happened
+    slips: list[tuple[str, engine.Event]] = field(default_factory=list)
+    speech: list[Speech] = field(default_factory=list)
     requests: int = 0
     # The logged-in player, if there is one
     user_id: Any = None
@@ -80,6 +84,8 @@ class Session:
         """Deletes what the player said once the game is over."""
         self.history.clear()
         self.quotes.clear()
+        self.slips.clear()
+        self.speech.clear()
         self.level = replace(self.level, topic="", case_facts={}, move_text={})
 
 

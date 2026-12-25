@@ -27,6 +27,7 @@ import { resultPicture } from "@/lib/result-picture"
 import { HINT_COST } from "@/lib/scoring"
 import { cn } from "@/lib/utils"
 import { ChallengerBanner } from "@/pages/play/components/challenger-banner"
+import { CoachReport } from "@/pages/play/components/coach-report"
 import { ComicStrip } from "@/pages/play/components/comic-strip"
 import { DuelResult } from "@/pages/play/components/duel-result"
 import { RealLifeCard } from "@/pages/play/components/real-life-card"
@@ -235,6 +236,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
         <div className="flex min-w-0 flex-col gap-8">
           {result.lesson && <ScamLesson lesson={result.lesson} signs={result.signs ?? []} />}
           <ResultMoves result={result} />
+          {!isScam && <CoachReport level={briefing.id} result={result} />}
           {/* On phones, what the player learnt comes before the sign-up box */}
           {canSave && <SavePrompt className="lg:hidden" />}
           {result.style && <StyleReport style={result.style} />}

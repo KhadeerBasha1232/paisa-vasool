@@ -7,7 +7,7 @@ import time
 from typing import Any
 
 from app.config import settings
-from app.game import content, engine, scam, style
+from app.game import content, engine, scam, speaking, style
 from app.game.reply import LiveReply
 from app.game.sessions import MAX_REQUESTS_PER_GAME, LimitReached, Session
 from app.game.text import (
@@ -54,6 +54,17 @@ _PREPARED: tuple[engine.Event, ...] = (
     "stayed",
 )
 
+# What costs patience, worst first
+_SLIPS: tuple[engine.Event, ...] = ("offended", "refused", "stalled")
+
+
+def _worst_slip(session: Session) -> dict[str, str] | None:
+    for event in _SLIPS:
+        for said, happened in session.slips:
+            if happened == event:
+                return {"quote": said, "event": event}
+    return None
+
 
 def _move_text(session: Session) -> dict[str, dict[str, str]]:
     """What each move is called and how to say it. The player's own facts come first."""
@@ -98,6 +109,8 @@ def result_view(session: Session) -> dict[str, Any]:
         "hints": state.hints,
         "hard": level.hard,
         "style": style.report(state, level),
+        "speaking": speaking.report(session.speech),
+        "slip": _worst_slip(session),
         "used": [
             {
                 "id": move,
@@ -259,7 +272,11 @@ async def hint(session: Session) -> dict[str, Any]:
 
 async def _hear(session: Session, audio: bytes | None, content_type: str, text: str) -> str:
     if audio is not None:
-        text = await client.transcribe(audio, content_type, session.language, session.level.keyterms)
+        text, words = await client.transcribe_with_times(
+            audio, content_type, session.language, session.level.keyterms
+        )
+        if speech := speaking.measure(speaking.read_words(words)):
+            session.speech.append(speech)
     text = " ".join(text.split())[:MAX_PLAYER_CHARACTERS]
     # Nobody should be able to leave an OTP or account number in the scam level
     return hide_numbers(text) if session.level.kind == "scam" else hide_long_numbers(text)
@@ -306,6 +323,8 @@ async def play_turn(
             session.state = await _apply(session, transcript)
         for move in session.state.fresh:
             session.quotes[move] = transcript
+        if session.state.event in _SLIPS and session.level.kind != "scam":
+            session.slips.append((transcript, session.state.event))
 
         moves = _move_text(session)
         response: dict[str, Any] = {

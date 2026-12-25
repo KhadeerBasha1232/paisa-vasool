@@ -1,6 +1,7 @@
 import { api } from "@/lib/api/api-client"
 import { endpoints } from "@/lib/api/endpoints"
 import type { LanguageCode } from "@/lib/languages"
+import type { SecondTry } from "@/types/game"
 import type { Bill, ScamCheck, Translation } from "@/types/tools"
 
 export interface VoiceRequest {
@@ -20,6 +21,10 @@ function form(values: Record<string, string | Blob>) {
 }
 
 export const toolsApi = {
+  /** One line said again after a call. The score doesn't change. */
+  sayAgain: ({ recording, ...line }: VoiceRequest) =>
+    api.post<SecondTry>(endpoints.sayAgain, { body: form({ audio: recording, ...line }) }),
+
   checkMessage: (message: { text: string } | { picture: Blob }) =>
     api.post<ScamCheck>(endpoints.scamCheck, { body: form({ ...message }) }),
 

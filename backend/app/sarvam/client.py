@@ -71,18 +71,27 @@ async def _post(path: str, **kwargs: Any) -> dict[str, Any]:
 async def transcribe(
     audio: bytes, content_type: str, language: str, keyterms: tuple[str, ...] = ()
 ) -> str:
+    text, _ = await transcribe_with_times(audio, content_type, language, keyterms)
+    return text
+
+
+async def transcribe_with_times(
+    audio: bytes, content_type: str, language: str, keyterms: tuple[str, ...] = ()
+) -> tuple[str, list[Any]]:
+    """Returns the text, and when each word was spoken."""
     extension = "mp4" if "mp4" in content_type else content_type.split("/")[-1]
     data: dict[str, Any] = {
         "model": settings.stt_model,
         "mode": "codemix",
         "language_code": language,
+        "timestamp_granularity": "word",
     }
     if keyterms:
         data["keyterms"] = json.dumps(keyterms)
     body = await _post(
         "/speech-to-text", files={"file": (f"turn.{extension}", audio, content_type)}, data=data
     )
-    return str(body.get("transcript") or "").strip()
+    return str(body.get("transcript") or "").strip(), body.get("words") or []
 
 
 async def chat(

@@ -32,11 +32,11 @@ def api(monkeypatch):
         return b"mp3"
 
     async def transcribe(audio, *_):
-        return audio.decode()
+        return audio.decode(), []
 
     monkeypatch.setattr(sarvam, "chat", chat)
     monkeypatch.setattr(sarvam, "speak", speak)
-    monkeypatch.setattr(sarvam, "transcribe", transcribe)
+    monkeypatch.setattr(sarvam, "transcribe_with_times", transcribe)
     monkeypatch.setattr("app.game.sessions.store._games", sessions.Counter())
     with TestClient(app) as http:
         http.calls = calls

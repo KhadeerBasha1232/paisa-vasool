@@ -9,6 +9,7 @@ import { ApiError } from "@/lib/api/api-error"
 import { gameApi, type PlayerTurn } from "@/lib/api/game-api"
 import { audioPlayer } from "@/lib/audio-player"
 import { readChallenge } from "@/lib/beat-link"
+import { callHistory } from "@/lib/call-history"
 import { cases, isReady, useCases } from "@/lib/cases"
 import { deviceProgress } from "@/lib/device-progress"
 import { errorKey } from "@/lib/error-key"
@@ -181,6 +182,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         return
       }
       deviceProgress.addGame(level, finished)
+      callHistory.add(level, finished)
       if (inStory) story.finishCall(level, finished)
       if (isGuest) pendingScore.keep(gameId.current)
       else refreshAccount()

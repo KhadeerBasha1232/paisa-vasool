@@ -7,7 +7,7 @@ from app.config import settings
 from app.game import calendar
 from app.game.sessions import GuestLimitReached, LimitReached, Player
 
-Tool = Literal["scam_check", "message", "bill", "voice", "case", "plan"]
+Tool = Literal["scam_check", "message", "bill", "voice", "case", "plan", "again"]
 
 
 class ToolLimits:

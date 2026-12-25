@@ -125,6 +125,24 @@ export interface GoodMove {
   effect: number
 }
 
+/** Worked out from word timings by plain code */
+export interface Speaking {
+  words_per_minute: number | null
+  pause_before_amount: number
+  fillers: number
+  sorries: number
+  tip: "pause" | "sorry" | "fast" | "filler" | null
+}
+
+export interface SecondTry {
+  said: string
+  worked: boolean
+  effect: number
+  reaction: string
+  /** Base64 MP3, or null for captions only */
+  audio: string | null
+}
+
 export interface GameResult {
   outcome: GameEvent
   opening: number
@@ -136,7 +154,16 @@ export interface GameResult {
   turns: number
   hints: number
   hard: boolean
-  style: { strength: Skill | null; weakness: Skill | null } | null
+  style: {
+    strength: Skill | null
+    weakness: Skill | null
+    /** Rupees won by each skill, out of what it could have won */
+    skills: Partial<Record<Skill, { won: number; possible: number }>>
+  } | null
+  /** How the player spoke. Null when everything was typed. */
+  speaking?: Speaking | null
+  /** What cost the most patience */
+  slip?: { quote: string; event: "offended" | "refused" | "stalled" } | null
   /** Only for members */
   new_badges?: BadgeId[]
   used: (GoodMove & { quote: string; better: string })[]

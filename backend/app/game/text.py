@@ -71,6 +71,10 @@ def _names_an_amount(text: str) -> bool:
     return any(char.isdigit() for char in text) or "₹" in text or _has_amount_word(text)
 
 
+def is_amount_word(word: str) -> bool:
+    return _names_an_amount(word)
+
+
 def only_uses_amounts(text: str, allowed: set[int]) -> bool:
     """Whether every number in the text is one of these. Amounts in words can't be checked."""
     return not _has_amount_word(text) and all(
