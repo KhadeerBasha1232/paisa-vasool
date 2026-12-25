@@ -4,6 +4,7 @@ import { toast } from "sonner"
 
 import { PillButton } from "@/components/pill-button"
 import { RecordButton } from "@/components/record-button"
+import { SoundWave } from "@/components/sound-wave"
 import { useLanguage } from "@/hooks/use-language"
 import { toolsApi } from "@/lib/api/tools-api"
 import { audioPlayer } from "@/lib/audio-player"
@@ -21,6 +22,7 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
   const [open, setOpen] = useState(false)
   const [permission, setPermission] = useState<{ language: string; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const [voice, setVoice] = useState<string | null>(null)
 
   useEffect(() => {
@@ -35,9 +37,19 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
     return () => controller.abort()
   }, [open, language, t])
 
-  const play = (audio: string) => {
-    audioPlayer.unlock()
-    void audioPlayer.playBase64(audio).catch(() => toast.error(t("toolFailed")))
+  // The sound must not go on after leaving the page
+  useEffect(() => () => audioPlayer.stop(), [])
+
+  const play = async (audio: string) => {
+    setPlaying(true)
+    try {
+      audioPlayer.unlock()
+      await audioPlayer.playBase64(audio)
+    } catch {
+      toast.error(t("toolFailed"))
+    } finally {
+      setPlaying(false)
+    }
   }
 
   const make = async (clip: Blob) => {
@@ -46,7 +58,7 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
       const recording = await toWav(clip)
       const { audio } = await toolsApi.hearYourself({ recording, level, move, language })
       setVoice(audio)
-      play(audio)
+      void play(audio)
     } catch (error) {
       toast.error(t(toolErrorKey(error, "ownVoiceWrong")))
     } finally {
@@ -64,13 +76,20 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
 
   return (
     <div className="flex w-full animate-rise-in flex-col items-start gap-3 rounded-lg border bg-card p-4">
-      <header>
-        <h3 className="font-semibold">{t("ownVoiceTitle")}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("ownVoiceText")}</p>
+      <header className="flex gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-saffron/10 text-[#b84a00]">
+          <RiUserVoiceLine className="size-5.5" />
+        </span>
+        <div className="min-w-0">
+          <h3 className="text-lg font-semibold">{t("ownVoiceTitle")}</h3>
+          <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
+            {t("ownVoiceText")}
+          </p>
+        </div>
       </header>
       {permission?.language === language && (
         <>
-          <blockquote className="w-full border-s-2 border-saffron ps-3 text-lg leading-relaxed">
+          <blockquote className="w-full rounded-lg bg-secondary p-4 heading text-xl leading-relaxed">
             {permission.text}
           </blockquote>
           <div className="flex flex-wrap gap-2">
@@ -80,8 +99,9 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
               className="h-10 text-sm"
             />
             {voice && !busy && (
-              <PillButton tone="light" className="h-10 text-sm" onClick={() => play(voice)}>
+              <PillButton tone="light" className="h-10 text-sm" onClick={() => void play(voice)}>
                 <RiPlayFill /> {t("ownVoicePlay")}
+                {playing && <SoundWave active className="h-4 text-saffron" />}
               </PillButton>
             )}
           </div>

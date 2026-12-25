@@ -25,9 +25,10 @@ import { PillLink } from "@/components/pill-link"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { HINT_COST, STAR_PERCENT } from "@/lib/scoring"
 import { cn } from "@/lib/utils"
+import { IntegrationFlows } from "@/pages/how-it-works/components/integration-flows"
+import { ModelList } from "@/pages/how-it-works/components/model-list"
 import { RuleFlow } from "@/pages/how-it-works/components/rule-flow"
 import { SystemMap } from "@/pages/how-it-works/components/system-map"
-import { ToolList } from "@/pages/how-it-works/components/tool-list"
 import { TurnFlow } from "@/pages/how-it-works/components/turn-flow"
 import { paths } from "@/routes/paths"
 
@@ -176,11 +177,13 @@ export default function HowItWorksPage() {
       </section>
 
       <section className={section}>
-        <header className="reveal mx-auto max-w-2xl text-center">
-          <h2 className="heading text-3xl sm:text-4xl">{t("toolsTitle")}</h2>
-          <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t("toolsText")}</p>
-        </header>
-        <ToolList />
+        <h2 className={title}>{t("modelsTitle")}</h2>
+        <ModelList />
+      </section>
+
+      <section className={section}>
+        <h2 className={title}>{t("flowsTitle")}</h2>
+        <IntegrationFlows />
         <PillLink to={paths.tools} tone="light" className="mx-auto">
           {t("navTools")} <RiArrowRightLine />
         </PillLink>

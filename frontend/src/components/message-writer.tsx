@@ -2,8 +2,10 @@ import { useState } from "react"
 import { RiAlertLine, RiFileCopyLine, RiLoader4Line, RiTranslate2 } from "@remixicon/react"
 import { toast } from "sonner"
 
+import { MessageSteps } from "@/components/message-steps"
 import { PillButton } from "@/components/pill-button"
 import { RecordButton } from "@/components/record-button"
+import { ToolCard } from "@/components/tool-card"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { useLanguage } from "@/hooks/use-language"
@@ -62,14 +64,15 @@ export function MessageWriter() {
   }
 
   return (
-    <section
+    <ToolCard
       id="message"
-      className="flex min-w-0 scroll-mt-24 flex-col items-start gap-4 rounded-xl border bg-card p-5 sm:p-6"
+      character="friend"
+      mood={text ? "happy" : "warm"}
+      title={t("writeTitle")}
+      text={t("writeText")}
+      privacy={t("writePrivacy")}
     >
-      <header>
-        <h2 className="heading text-2xl sm:text-3xl">{t("writeTitle")}</h2>
-        <p className="mt-1 leading-relaxed text-muted-foreground">{t("writeText")}</p>
-      </header>
+      {!text && <MessageSteps />}
       <RecordButton
         busyText={busy === "writing" ? t("writing") : null}
         onRecorded={(clip) => void write(clip)}
@@ -148,7 +151,6 @@ export function MessageWriter() {
           )}
         </div>
       )}
-      <p className="text-sm leading-relaxed text-muted-foreground">{t("writePrivacy")}</p>
-    </section>
+    </ToolCard>
   )
 }

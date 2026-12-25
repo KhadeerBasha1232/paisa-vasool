@@ -111,7 +111,7 @@ These tools work outside the game, for conversations that are real. The first tw
 
 | Tool | What it does | Where |
 | --- | --- | --- |
-| Is this message a scam? | Paste a message or add a screenshot, and see its warning signs and what to do next | Tools page |
+| Is this message a scam? | Paste a message, add a screenshot or try the example, and see its warning signs and what to do next | Tools page |
 | Write my message | Say what you want to tell someone and get a clear, polite message, in their language if you like | Tools page and after a call |
 | Rehearse with your real bill | Take a photo of a bill, quote or offer letter. The amount fills itself in for the "Rehearse it" level | "Rehearse it" briefing |
 | Hear yourself say it | Read one line aloud, then hear your own voice say your strongest line | After a call |

@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { RiBillLine } from "@remixicon/react"
 import { toast } from "sonner"
 
 import { PhotoButton } from "@/components/photo-button"
@@ -17,6 +18,11 @@ export interface BillPhotoProps {
 export function BillPhoto({ onRead }: BillPhotoProps) {
   const { t } = useLanguage()
   const [busy, setBusy] = useState(false)
+  const [preview, setPreview] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (preview) return () => URL.revokeObjectURL(preview)
+  }, [preview])
 
   const read = async (photo: File) => {
     setBusy(true)
@@ -26,10 +32,12 @@ export function BillPhoto({ onRead }: BillPhotoProps) {
         toast.error(t("photoFailed"))
         return
       }
+      setPreview(URL.createObjectURL(picture))
       const bill = await toolsApi.readBill(picture)
       onRead(bill)
       toast.success(t("billFound", { amount: formatRupees(bill.amount) }))
     } catch (error) {
+      setPreview(null)
       toast.error(t(toolErrorKey(error, "billNotFound")))
     } finally {
       setBusy(false)
@@ -37,13 +45,25 @@ export function BillPhoto({ onRead }: BillPhotoProps) {
   }
 
   return (
-    <div className="flex flex-col items-start gap-2 rounded-lg bg-secondary p-4">
-      <PhotoButton
-        label={busy ? t("billReading") : t("billPhoto")}
-        busy={busy}
-        onPhoto={(photo) => void read(photo)}
-        className="h-10 text-sm"
-      />
+    <div className="flex flex-col gap-3 rounded-lg border border-dashed border-primary/25 bg-secondary/40 p-4">
+      <div className="flex items-center gap-4">
+        <span className="relative grid h-20 w-15 shrink-0 place-items-center overflow-hidden rounded-lg border bg-card">
+          {preview ? (
+            <img src={preview} alt="" className="size-full object-cover" />
+          ) : (
+            <RiBillLine className="size-8 text-saffron" />
+          )}
+          {busy && (
+            <span className="absolute inset-0 animate-scan border-b-2 border-saffron bg-linear-to-b from-transparent to-saffron/30" />
+          )}
+        </span>
+        <PhotoButton
+          label={busy ? t("billReading") : t("billPhoto")}
+          busy={busy}
+          onPhoto={(photo) => void read(photo)}
+          className="h-auto min-h-11 max-w-full min-w-0 shrink py-2 text-sm whitespace-normal"
+        />
+      </div>
       <p className="text-sm leading-relaxed text-muted-foreground">{t("billPrivacy")}</p>
     </div>
   )

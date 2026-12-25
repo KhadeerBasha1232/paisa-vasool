@@ -10,7 +10,6 @@ import {
   RiShieldCheckLine,
 } from "@remixicon/react"
 
-import { CharacterAvatar } from "@/components/characters/character-avatar"
 import { DailyChallenge } from "@/components/daily-challenge"
 import { LanguagePicker } from "@/components/language-picker"
 import { LevelGrid } from "@/components/level-grid"
@@ -20,14 +19,9 @@ import { Tilt } from "@/components/tilt"
 import { useLanguage } from "@/hooks/use-language"
 import { CallPreview } from "@/pages/landing/components/call-preview"
 import { HearSample } from "@/pages/landing/components/hear-sample"
+import { TalkingFaces } from "@/pages/landing/components/talking-faces"
 import { HeroCoins } from "@/pages/landing/components/hero-coins"
 import { paths } from "@/routes/paths"
-
-const voices = [
-  { character: "gym", mood: "happy" },
-  { character: "landlord", mood: "hurt" },
-  { character: "auto", mood: "angry" },
-] as const
 
 export default function LandingPage() {
   const { t } = useLanguage()
@@ -59,15 +53,15 @@ export default function LandingPage() {
             <p className="max-w-xl text-lg leading-relaxed short:text-base short:leading-relaxed">
               {t("intro")}
             </p>
-            <div className="flex flex-col items-center gap-3 lg:items-start short:mt-2 short:gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 lg:justify-start short:mt-2 short:gap-2">
               <PillLink
                 to={paths.levels}
-                className="h-14 px-8 text-lg short:h-12 short:px-7 short:text-base"
+                className="h-13 px-5 text-base sm:h-14 sm:px-8 sm:text-lg short:h-12 short:px-7 short:text-base"
               >
                 {t("playFree")} <RiArrowRightLine />
               </PillLink>
-              <p className="text-sm">{t("noAccount")}</p>
               <HearSample />
+              <p className="basis-full text-sm">{t("noAccount")}</p>
             </div>
           </div>
           <div className="px-4 pt-8 pb-12 sm:px-0 sm:pt-14 lg:py-16 short:py-10">
@@ -121,17 +115,7 @@ export default function LandingPage() {
             <h2 className="heading text-3xl sm:text-4xl">{t("voiceTitle")}</h2>
             <p className="text-lg leading-relaxed opacity-85">{t("voiceText")}</p>
           </div>
-          <div className="flex items-center justify-center gap-3 bg-linear-to-br from-saffron to-periwinkle p-8 sm:gap-5 sm:p-12">
-            {voices.map(({ character, mood }) => (
-              <span key={character} className="group w-1/3 max-w-36 even:-translate-y-5">
-                <CharacterAvatar
-                  character={character}
-                  mood={mood}
-                  className="w-full ring-4 ring-white/60"
-                />
-              </span>
-            ))}
-          </div>
+          <TalkingFaces />
         </section>
 
         <section className="flex flex-col gap-8">

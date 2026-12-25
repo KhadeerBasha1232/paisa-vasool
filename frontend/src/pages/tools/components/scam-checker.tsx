@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { RiCloseLine, RiLoader4Line, RiSearchEyeLine } from "@remixicon/react"
+import { RiCloseLine, RiLoader4Line, RiSearchEyeLine, RiSparkling2Line } from "@remixicon/react"
 import { toast } from "sonner"
 
 import { PhotoButton } from "@/components/photo-button"
 import { PillButton } from "@/components/pill-button"
+import { ToolCard } from "@/components/tool-card"
 import { Textarea } from "@/components/ui/textarea"
 import { useLanguage } from "@/hooks/use-language"
 import { toolsApi } from "@/lib/api/tools-api"
@@ -59,14 +60,14 @@ export function ScamChecker() {
   }
 
   return (
-    <section
+    <ToolCard
       id="scam-check"
-      className="flex min-w-0 scroll-mt-24 flex-col items-start gap-4 rounded-xl border bg-card p-5 sm:p-6"
+      character="scam"
+      mood={check?.danger === "high" ? "angry" : "warm"}
+      title={t("checkTitle")}
+      text={t("checkText")}
+      privacy={t("checkPrivacy")}
     >
-      <header>
-        <h2 className="heading text-2xl sm:text-3xl">{t("checkTitle")}</h2>
-        <p className="mt-1 leading-relaxed text-muted-foreground">{t("checkText")}</p>
-      </header>
       <form onSubmit={(event) => void submit(event)} className="flex w-full flex-col gap-3">
         {screenshot ? (
           <div className="relative w-fit">
@@ -110,9 +111,17 @@ export function ScamChecker() {
             <PhotoButton label={t("addScreenshot")} onPhoto={(photo) => void add(photo)} />
           )}
         </div>
+        {!screenshot && !text && (
+          <button
+            type="button"
+            onClick={() => setText(t("exampleMessage"))}
+            className="flex w-fit items-center gap-1.5 rounded-sm py-1 font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <RiSparkling2Line className="size-5 text-saffron" /> {t("tryExample")}
+          </button>
+        )}
       </form>
       {check && <ScamResult check={check} />}
-      <p className="text-sm leading-relaxed text-muted-foreground">{t("checkPrivacy")}</p>
-    </section>
+    </ToolCard>
   )
 }

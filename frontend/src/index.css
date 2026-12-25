@@ -65,6 +65,9 @@
   --animate-fall: fall 3.2s cubic-bezier(0.3, 0.1, 0.7, 1) var(--delay, 0ms) both;
   --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
   --animate-ring: ring 1s ease-in-out infinite;
+  --animate-flow-down: flow-down 2.4s ease-in-out var(--delay, 0ms) infinite both;
+  --animate-flow-across: flow-across 2.4s ease-in-out var(--delay, 0ms) infinite both;
+  --animate-scan: scan 1.4s ease-in-out infinite alternate;
   --animate-float: float 5s ease-in-out infinite;
   --animate-talk: talk 0.9s ease-in-out infinite;
   --animate-wave: wave 0.8s ease-in-out var(--delay, 0ms) infinite alternate;
@@ -221,6 +224,35 @@
 @keyframes fill-up {
   from {
     transform: scaleX(0);
+  }
+}
+
+@keyframes flow-down {
+  from {
+    transform: translateY(-100%);
+  }
+  60%,
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes flow-across {
+  from {
+    transform: translateX(-100%);
+  }
+  60%,
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 
