@@ -1,0 +1,34 @@
+{
+  "name": "Phone repair കടക്കാരൻ",
+  "teaser": "പൊട്ടിയ screen-ന് ₹6,000? ചോദ്യം ചെയ്യൂ.",
+  "character": { "name": "Bunty", "role": "Phone repair ചെയ്യുന്നയാൾ" },
+  "title": "Screen Time",
+  "situation": "നിങ്ങളുടെ phone screen പൊട്ടി. Bunty ₹6,000 ചോദിക്കുന്നു, list നീണ്ടുകൊണ്ടേയിരിക്കുന്നു.",
+  "goal": "ന്യായമായ കുറഞ്ഞ വിലയ്ക്ക് ശരിയാക്കിക്കൂ.",
+  "facts": [
+    { "icon": "bill", "text": "Part-നും labour-നും വേറെ വേറെ എത്രയെന്ന് പറഞ്ഞിട്ടില്ല." },
+    { "icon": "app", "text": "ഇതേ screen-ന് വേറൊരു കട ₹4,000 പറഞ്ഞു." },
+    { "icon": "chat", "text": "പുതിയ screen original ആണോ എന്ന് ആരും പറഞ്ഞിട്ടില്ല." },
+    { "icon": "gift", "text": "നിങ്ങൾ ചോദിക്കാത്ത battery-യും tempered glass-ഉം കൂട്ടിച്ചേർത്തു." }
+  ],
+  "lines": {
+    "opening": "അയ്യോ കഷ്ടം! ഈ പാവം phone-നോട് ആരാ ഇത് ചെയ്തത്? Screen, battery, glass, എല്ലാം പോയി. ആറായിരം രൂപയാകും.",
+    "repeat_please": "Sorry, drill ഓടുകയായിരുന്നു. എന്താ പറഞ്ഞത്?",
+    "deal": "ശരി ശരി, done! ഒരു മണിക്കൂർ കഴിഞ്ഞ് വരൂ, പുതിയതുപോലെ തിളങ്ങും!",
+    "walked_away": "എങ്കിൽ പൊട്ടിയ phone തന്നെ വെച്ചോ! എനിക്ക് വേറെ രോഗികളുണ്ട്."
+  },
+  "fillers": ["ഉം, നോക്കൂ...", "ഒരു second...", "Technically..."],
+  "fallback": {
+    "improved": "അല്ല, phone-നെപ്പറ്റി നല്ല അറിവാണല്ലോ! ശരി, {OFFER}.",
+    "stalled": "ഇത് വളരെ സൂക്ഷ്മമായ operation ആണ്. {OFFER} ആകും.",
+    "refused": "അതിന് screen തുടച്ചുതരാം, അത്രതന്നെ! {OFFER}.",
+    "offended": "എന്റെ കടയിൽ മര്യാദയ്ക്ക് സംസാരിക്കൂ! {OFFER} ആകും.",
+    "final_offer": "ഇതാണ് അവസാന വില. {OFFER}. Phone തുറക്കട്ടെ, വേണോ വേണ്ടയോ?"
+  },
+  "moves": {
+    "ask_breakdown": { "label": "വേറെ വേറെ വില ചോദിച്ചു", "better": "Screen-ന് എത്ര, നിങ്ങളുടെ labour-ന് എത്ര?" },
+    "compare": { "label": "വില താരതമ്യം ചെയ്തു", "better": "ഇതേ screen-ന് വേറൊരു കട ₹4,000 പറഞ്ഞു." },
+    "ask_old_part": { "label": "Part-നെപ്പറ്റി ചോദിച്ചു", "better": "പുതിയ screen original ആണോ? പഴയത് എനിക്ക് തിരിച്ചുതരണം." },
+    "refuse_extras": { "label": "ആവശ്യമില്ലാത്തത് വേണ്ടെന്നു പറഞ്ഞു", "better": "Screen മാത്രം മാറ്റിയാൽ മതി. Battery-യും glass-ഉം വേണ്ട." }
+  }
+}

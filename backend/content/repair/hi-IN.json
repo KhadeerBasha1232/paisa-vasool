@@ -1,0 +1,34 @@
+{
+  "name": "Phone repair वाला",
+  "teaser": "टूटी screen के ₹6,000? सवाल पूछिए।",
+  "character": { "name": "Bunty", "role": "Phone repair वाला" },
+  "title": "Screen Time",
+  "situation": "आपके phone की screen टूट गई है। Bunty ₹6,000 माँग रहा है, और उसकी list बढ़ती जा रही है।",
+  "goal": "कम से कम सही दाम में phone ठीक करवाइए।",
+  "facts": [
+    { "icon": "bill", "text": "उसने part और labour का दाम अलग-अलग नहीं बताया।" },
+    { "icon": "app", "text": "दूसरी दुकान ने इसी screen के ₹4,000 बताए।" },
+    { "icon": "chat", "text": "किसी ने नहीं बताया कि नई screen original है या नहीं।" },
+    { "icon": "gift", "text": "उसने battery और tempered glass भी जोड़ दिए, जो आपने माँगे ही नहीं।" }
+  ],
+  "lines": {
+    "opening": "अरे रे रे! बेचारे phone का यह हाल किसने किया? Screen, battery, glass, सब गया। छह हज़ार रुपये लगेंगे।",
+    "repeat_please": "Sorry, drill चल रही थी। क्या बोला आपने?",
+    "deal": "चलो ठीक है, done! एक घंटे में आ जाना, phone नया जैसा चमकेगा!",
+    "walked_away": "तो रखिए अपना टूटा phone! मेरे और भी मरीज़ बैठे हैं।"
+  },
+  "fillers": ["हम्म, देखिए...", "एक second...", "Technically..."],
+  "fallback": {
+    "improved": "अरे, आपको तो phone की समझ है! ठीक है, {OFFER}।",
+    "stalled": "यह बड़ा नाज़ुक operation है। {OFFER} लगेंगे।",
+    "refused": "इतने में तो बस screen पोंछ सकता हूँ! {OFFER}।",
+    "offended": "दुकान में तमीज़ से बात कीजिए! {OFFER} लगेंगे।",
+    "final_offer": "अब आख़िरी दाम। {OFFER}। खोलूँ phone, हाँ या ना?"
+  },
+  "moves": {
+    "ask_breakdown": { "label": "अलग-अलग दाम पूछा", "better": "Screen का कितना और आपकी labour का कितना?" },
+    "compare": { "label": "दाम की तुलना की", "better": "दूसरी दुकान इसी screen के ₹4,000 बता रही है।" },
+    "ask_old_part": { "label": "Part के बारे में पूछा", "better": "नई screen original है? और पुरानी मुझे वापस दीजिए।" },
+    "refuse_extras": { "label": "फ़ालतू चीज़ें मना कीं", "better": "सिर्फ़ screen बदलिए। Battery और glass नहीं चाहिए।" }
+  }
+}

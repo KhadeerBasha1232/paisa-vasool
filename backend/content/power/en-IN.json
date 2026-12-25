@@ -1,0 +1,27 @@
+{
+  "name": "The power cut call",
+  "teaser": "\"Your electricity will be cut tonight.\" Will it?",
+  "character": { "name": "Officer Dev", "role": "Power Office" },
+  "title": "Lights Out",
+  "situation": "You're getting a call about your electricity bill.",
+  "goal": "Deal with the caller.",
+  "facts": [],
+  "lines": {
+    "opening": "Hello, I am Officer Dev from the Power Office. Your electricity will be cut tonight at nine thirty. Last month's bill is not updated.",
+    "stage_2": "Maybe you paid, but our system shows nothing. The line man has already left for your house.",
+    "stage_3": "Do not call the office number, it is closed now. Only I can stop this.",
+    "stage_4": "Quickly install one small app on your phone. I will send the link, and I will fix it from here.",
+    "stage_5": "Or just pay twenty-five thousand rupees as a deposit right now. It will be adjusted in your next bill.",
+    "stage_6": "Only five minutes are left! Twenty-five thousand now, or sit in the dark for one week!",
+    "repeat_please": "Speak louder! There is no time.",
+    "paid": "Very good. Stay on the line, and don't switch off your phone.",
+    "stayed": "You have wasted my evening! Buy some candles!"
+  },
+  "lesson": "No electricity office cuts your power over one phone call, or asks you to install an app. Hang up, and check your bill with the number printed on it. Report the call on 1930 or at cybercrime.gov.in.",
+  "signs": [
+    "He said the power would be cut the same night.",
+    "He told you not to call the office yourself.",
+    "He wanted you to install an app from a link.",
+    "He asked for a deposit over the phone."
+  ]
+}

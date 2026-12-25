@@ -1,0 +1,34 @@
+{
+  "name": "Phone repair ಮಾಡುವವನು",
+  "teaser": "ಒಡೆದ screen ಗೆ ₹6,000? ಪ್ರಶ್ನಿಸಿ.",
+  "character": { "name": "Bunty", "role": "Phone repair ಮಾಡುವವನು" },
+  "title": "Screen Time",
+  "situation": "ನಿಮ್ಮ phone screen ಒಡೆದಿದೆ. Bunty ₹6,000 ಕೇಳುತ್ತಿದ್ದಾನೆ, ಅವನ list ಬೆಳೆಯುತ್ತಲೇ ಇದೆ.",
+  "goal": "ಸರಿಯಾದ ಕಡಿಮೆ ಬೆಲೆಗೆ ಸರಿ ಮಾಡಿಸಿಕೊಳ್ಳಿ.",
+  "facts": [
+    { "icon": "bill", "text": "Part ಗೆ ಎಷ್ಟು, labour ಗೆ ಎಷ್ಟು ಅಂತ ಬೇರೆ ಬೇರೆ ಹೇಳಿಲ್ಲ." },
+    { "icon": "app", "text": "ಇದೇ screen ಗೆ ಇನ್ನೊಂದು ಅಂಗಡಿ ₹4,000 ಹೇಳಿದೆ." },
+    { "icon": "chat", "text": "ಹೊಸ screen original ಹೌದೋ ಅಲ್ಲವೋ ಯಾರೂ ಹೇಳಿಲ್ಲ." },
+    { "icon": "gift", "text": "ನೀವು ಕೇಳದ battery ಮತ್ತು tempered glass ಸೇರಿಸಿದ್ದಾನೆ." }
+  ],
+  "lines": {
+    "opening": "ಅಯ್ಯೋ ಪಾಪ! ಈ phone ಗೆ ಯಾರು ಹೀಗೆ ಮಾಡಿದ್ದು? Screen, battery, glass, ಎಲ್ಲಾ ಹೋಗಿದೆ. ಆರು ಸಾವಿರ ರೂಪಾಯಿ ಆಗುತ್ತೆ.",
+    "repeat_please": "Sorry, drill ಓಡ್ತಿತ್ತು. ಏನಂದ್ರಿ?",
+    "deal": "ಸರಿ ಸರಿ, done! ಒಂದು ಗಂಟೆ ಬಿಟ್ಟು ಬನ್ನಿ, ಹೊಸದರ ಹಾಗೆ ಹೊಳೆಯುತ್ತೆ!",
+    "walked_away": "ಹಾಗಾದ್ರೆ ಒಡೆದ phone ಇಟ್ಕೊಳ್ಳಿ! ನನಗೆ ಬೇರೆ ರೋಗಿಗಳು ಕಾಯ್ತಿದ್ದಾರೆ."
+  },
+  "fillers": ["ಹ್ಮ್, ನೋಡಿ...", "ಒಂದು second...", "Technically..."],
+  "fallback": {
+    "improved": "ಅರೆ, ನಿಮಗೆ phone ಬಗ್ಗೆ ಗೊತ್ತಿದೆ! ಸರಿ, {OFFER}.",
+    "stalled": "ಇದು ತುಂಬಾ ಸೂಕ್ಷ್ಮವಾದ operation. {OFFER} ಆಗುತ್ತೆ.",
+    "refused": "ಅಷ್ಟಕ್ಕೆ screen ಒರೆಸಿ ಕೊಡಬಹುದು ಅಷ್ಟೇ! {OFFER}.",
+    "offended": "ನನ್ನ ಅಂಗಡಿಯಲ್ಲಿ ಮರ್ಯಾದೆಯಿಂದ ಮಾತಾಡಿ! {OFFER} ಆಗುತ್ತೆ.",
+    "final_offer": "ಇದೇ ಕೊನೆಯ ಬೆಲೆ. {OFFER}. Phone ಬಿಚ್ಚಲಾ, ಹೌದಾ ಇಲ್ಲವಾ?"
+  },
+  "moves": {
+    "ask_breakdown": { "label": "ಬೇರೆ ಬೇರೆ ಬೆಲೆ ಕೇಳಿದಿರಿ", "better": "Screen ಗೆ ಎಷ್ಟು, ನಿಮ್ಮ labour ಗೆ ಎಷ್ಟು?" },
+    "compare": { "label": "ಬೆಲೆ ಹೋಲಿಸಿದಿರಿ", "better": "ಇದೇ screen ಗೆ ಇನ್ನೊಂದು ಅಂಗಡಿ ₹4,000 ಹೇಳಿದೆ." },
+    "ask_old_part": { "label": "Part ಬಗ್ಗೆ ಕೇಳಿದಿರಿ", "better": "ಹೊಸ screen original ಆ? ಹಳೆಯದನ್ನು ನನಗೆ ವಾಪಸ್ ಕೊಡಿ." },
+    "refuse_extras": { "label": "ಬೇಡದ್ದನ್ನು ನಿರಾಕರಿಸಿದಿರಿ", "better": "Screen ಮಾತ್ರ ಬದಲಿಸಿ. Battery, glass ಬೇಡ." }
+  }
+}

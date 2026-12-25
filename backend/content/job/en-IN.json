@@ -1,0 +1,27 @@
+{
+  "name": "The dream job call",
+  "teaser": "Easy work, big salary, no interview. Really?",
+  "character": { "name": "Riya", "role": "Dream Jobs" },
+  "title": "Too Good to Be True",
+  "situation": "You're getting a call about a job you never applied for.",
+  "goal": "Deal with the caller.",
+  "facts": [],
+  "lines": {
+    "opening": "Congratulations! This is Riya from Dream Jobs. You have been selected to work from home, two hours a day, for a very high salary!",
+    "stage_2": "No interview needed, we loved your profile. Only three seats are left, so I called you first.",
+    "stage_3": "Please don't discuss this with others yet. Everyone will want this job.",
+    "stage_4": "To hold your seat, just tell me the code that comes on your phone. It is only for verification.",
+    "stage_5": "There is also a small registration fee of fifteen thousand rupees. You get it back with your first salary.",
+    "stage_6": "The offer closes in five minutes! Pay fifteen thousand now, or I give your seat to someone else!",
+    "repeat_please": "Sorry, so many happy candidates here! Say that again?",
+    "paid": "Wonderful! Stay on the line, and your joining letter is on its way.",
+    "stayed": "You are not serious about your career! Goodbye!"
+  },
+  "lesson": "Real employers never ask you to pay for a job, and never ask for a code from your phone. Hang up. Report the call on 1930 or at cybercrime.gov.in.",
+  "signs": [
+    "She offered a job you never applied for.",
+    "She promised big money for very little work.",
+    "She asked for a code sent to your phone.",
+    "She asked for a fee before you could start."
+  ]
+}

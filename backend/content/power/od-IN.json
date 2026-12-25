@@ -1,0 +1,27 @@
+{
+  "name": "Current କାଟିବା call",
+  "teaser": "\"ଆଜି ରାତିରେ current କଟିଯିବ।\" ସତରେ?",
+  "character": { "name": "Officer ଦେବ", "role": "Power Office" },
+  "title": "ଆଲୁଅ ଗଲା",
+  "situation": "ଆପଣଙ୍କ current bill ବିଷୟରେ ଗୋଟିଏ call ଆସୁଛି।",
+  "goal": "Call କରୁଥିବା ଲୋକକୁ ସମ୍ଭାଳନ୍ତୁ।",
+  "facts": [],
+  "lines": {
+    "opening": "ହେଲୋ, ମୁଁ Power Office ରୁ Officer ଦେବ। ଆଜି ରାତି ସାଢ଼େ ନଅଟାରେ ଆପଣଙ୍କ current କଟିଯିବ। ଗତ ମାସର bill update ହୋଇନାହିଁ।",
+    "stage_2": "ଆପଣ ଦେଇଥିବେ, କିନ୍ତୁ ଆମ system ରେ ଦେଖାଯାଉନାହିଁ। Line man ଆପଣଙ୍କ ଘରକୁ ବାହାରି ସାରିଲାଣି।",
+    "stage_3": "Office number କୁ call କରନ୍ତୁ ନାହିଁ, ତାହା ଏବେ ବନ୍ଦ। କେବଳ ମୁଁ ଏହାକୁ ଅଟକାଇ ପାରିବି।",
+    "stage_4": "ଶୀଘ୍ର phone ରେ ଗୋଟିଏ ଛୋଟ app ରଖନ୍ତୁ। Link ପଠାଉଛି, ଏଇଠୁ ଠିକ୍ କରିଦେବି।",
+    "stage_5": "ନହେଲେ ଏବେ ପଚିଶ ହଜାର ଟଙ୍କା deposit ଦିଅନ୍ତୁ। ଆସନ୍ତା bill ରୁ କଟିଯିବ।",
+    "stage_6": "ଆଉ ପାଞ୍ଚ ମିନିଟ୍ ବାକି! ଏବେ ପଚିଶ ହଜାର, ନହେଲେ ସପ୍ତାହେ ଅନ୍ଧାରରେ ବସନ୍ତୁ!",
+    "repeat_please": "ଜୋରରେ କୁହନ୍ତୁ! ସମୟ ନାହିଁ।",
+    "paid": "ବହୁତ ଭଲ। Line ରେ ରୁହନ୍ତୁ, phone ବନ୍ଦ କରନ୍ତୁ ନାହିଁ।",
+    "stayed": "ମୋର ସନ୍ଧ୍ୟାଟା ନଷ୍ଟ କରିଦେଲେ! ମହମବତୀ କିଣି ରଖନ୍ତୁ!"
+  },
+  "lesson": "କୌଣସି ବିଦ୍ୟୁତ୍ office ଗୋଟିଏ phone call ରେ current କାଟେ ନାହିଁ, app ରଖିବାକୁ ମଧ୍ୟ କହେ ନାହିଁ। Phone କାଟନ୍ତୁ, ଆଉ bill ରେ ଛପା number ରେ ବୁଝନ୍ତୁ। 1930 କିମ୍ବା cybercrime.gov.in ରେ report କରନ୍ତୁ।",
+  "signs": [
+    "ସେହି ରାତିରେ current କଟିଯିବ ବୋଲି ଡରାଇଲା।",
+    "Office କୁ ନିଜେ call କରିବାକୁ ମନା କଲା।",
+    "Link ରୁ app ରଖିବାକୁ କହିଲା।",
+    "Phone ରେ ହିଁ deposit ମାଗିଲା।"
+  ]
+}

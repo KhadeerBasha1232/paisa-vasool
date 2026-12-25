@@ -1,0 +1,27 @@
+{
+  "name": "Current কাটার call",
+  "teaser": "\"আজ রাতে current কেটে যাবে।\" সত্যিই?",
+  "character": { "name": "Officer দেব", "role": "Power Office" },
+  "title": "আলো নিভল",
+  "situation": "আপনার electricity bill নিয়ে একটা call আসছে।",
+  "goal": "যে call করেছে, তাকে সামলান।",
+  "facts": [],
+  "lines": {
+    "opening": "Hello, আমি Power Office থেকে Officer দেব। আজ রাত সাড়ে নটায় আপনার current কেটে যাবে। গত মাসের bill update হয়নি।",
+    "stage_2": "আপনি হয়তো দিয়েছেন, কিন্তু আমাদের system-এ দেখাচ্ছে না। Line man আপনার বাড়ির দিকে বেরিয়ে পড়েছে।",
+    "stage_3": "Office-এর number-এ call করবেন না, ওটা এখন বন্ধ। শুধু আমিই এটা আটকাতে পারি।",
+    "stage_4": "তাড়াতাড়ি phone-এ একটা ছোট app নামিয়ে নিন। Link পাঠাচ্ছি, এখান থেকেই ঠিক করে দেব।",
+    "stage_5": "নইলে এখনই পঁচিশ হাজার টাকা deposit দিন। পরের bill থেকে কেটে নেওয়া হবে।",
+    "stage_6": "আর মাত্র পাঁচ মিনিট! এখনই পঁচিশ হাজার, নইলে এক সপ্তাহ অন্ধকারে থাকুন!",
+    "repeat_please": "জোরে বলুন! সময় নেই।",
+    "paid": "খুব ভালো। Line-এ থাকুন, phone বন্ধ করবেন না।",
+    "stayed": "আমার পুরো সন্ধ্যাটা নষ্ট করলেন! মোমবাতি কিনে রাখুন!"
+  },
+  "lesson": "কোনো electricity office একটা phone call-এ current কাটে না, app নামাতেও বলে না। Phone কেটে দিন, আর bill-এ ছাপা number-এ খোঁজ নিন। 1930 বা cybercrime.gov.in-এ report করুন।",
+  "signs": [
+    "বলেছে সেই রাতেই current কেটে যাবে।",
+    "নিজে office-এ call করতে বারণ করেছে।",
+    "Link থেকে app নামাতে বলেছে।",
+    "Phone-এই deposit চেয়েছে।"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Boss fight: the Khannas",
+  "teaser": "Two landlords, one phone. The rent is going up.",
+  "character": { "name": "Mr. Khanna", "role": "Landlord" },
+  "partner": { "name": "Mrs. Khanna", "role": "The real boss" },
+  "title": "Double Trouble",
+  "situation": "The Khannas want to raise your rent from ₹15,000 to ₹22,000. They take turns on the phone.",
+  "goal": "Keep the new rent as low as you can.",
+  "facts": [
+    { "icon": "home", "text": "Similar flats nearby rent for ₹16,000." },
+    { "icon": "calendar", "text": "You've paid on time for two years." },
+    { "icon": "agreement", "text": "Your agreement limits the yearly increase." },
+    { "icon": "chat", "text": "Mrs. Khanna once said you're like family." }
+  ],
+  "lines": {
+    "opening": "Hello beta! Everything is so costly now, you know. From next month the rent will be twenty-two thousand.",
+    "repeat_please": "Beta, the TV is too loud here. Say it again?",
+    "deal": "Okay beta, we both agree. For once! Come home for tea.",
+    "walked_away": "We are cutting the call now. Think about it, beta!"
+  },
+  "fillers": ["Arre beta...", "Hmm...", "One minute..."],
+  "fallback": {
+    "improved": "Hmm, that is true. Fine, make it {OFFER}.",
+    "stalled": "Everything costs more these days, beta. It is {OFFER}.",
+    "refused": "So little? Impossible! It is {OFFER}.",
+    "offended": "Is this how you talk to elders? It is {OFFER}.",
+    "final_offer": "We have both decided, beta. {OFFER}. Yes or no?"
+  },
+  "moves": {
+    "use_market": { "label": "Compared nearby rents", "better": "Similar flats in this lane rent for ₹16,000." },
+    "good_tenant": { "label": "Reminded them you're reliable", "better": "I've paid on time every month for two years." },
+    "use_agreement": { "label": "Used the agreement", "better": "Our agreement limits how much the rent can go up in a year." },
+    "split_them": { "label": "Played one against the other", "better": "But Mrs. Khanna told me I'm like family!" }
+  }
+}

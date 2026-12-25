@@ -1,0 +1,34 @@
+{
+  "name": "Phone repair கடைக்காரர்",
+  "teaser": "உடைந்த screen-க்கு ₹6,000? கேள்வி கேளுங்க.",
+  "character": { "name": "Bunty", "role": "Phone repair செய்பவர்" },
+  "title": "Screen Time",
+  "situation": "உங்க phone screen உடைஞ்சிருக்கு. Bunty ₹6,000 கேட்கிறார், list நீண்டுக்கிட்டே போகுது.",
+  "goal": "நியாயமான குறைந்த விலையில் சரி செய்யுங்க.",
+  "facts": [
+    { "icon": "bill", "text": "Part-க்கு எவ்வளவு, labour-க்கு எவ்வளவு என்று தனித்தனியாகச் சொல்லவில்லை." },
+    { "icon": "app", "text": "இதே screen-க்கு இன்னொரு கடை ₹4,000 சொன்னது." },
+    { "icon": "chat", "text": "புது screen original-ஆ என்று யாரும் சொல்லவில்லை." },
+    { "icon": "gift", "text": "நீங்க கேட்காத battery, tempered glass இரண்டையும் சேர்த்துவிட்டார்." }
+  ],
+  "lines": {
+    "opening": "அய்யய்யோ! பாவம் இந்த phone-ஐ யாரு இப்படி பண்ணினது? Screen, battery, glass, எல்லாம் போச்சு. ஆறாயிரம் ரூபாய் ஆகும்.",
+    "repeat_please": "Sorry, drill ஓடிட்டு இருந்துச்சு. என்ன சொன்னீங்க?",
+    "deal": "சரி சரி, done! ஒரு மணி நேரத்துல வாங்க, புதுசு மாதிரி மின்னும்!",
+    "walked_away": "அப்போ உடைஞ்ச phone-ஐயே வெச்சுக்கோங்க! எனக்கு வேற நோயாளிங்க காத்திருக்காங்க."
+  },
+  "fillers": ["ம்ம், பாருங்க...", "ஒரு second...", "Technically..."],
+  "fallback": {
+    "improved": "அட, உங்களுக்கு phone பத்தி நல்லா தெரியுதே! சரி, {OFFER}.",
+    "stalled": "இது ரொம்ப நுட்பமான operation-ங்க. {OFFER} ஆகும்.",
+    "refused": "அதுக்கு screen-ஐ துடைச்சுத் தரலாம், அவ்வளவுதான்! {OFFER}.",
+    "offended": "என் கடையில மரியாதையா பேசுங்க! {OFFER} ஆகும்.",
+    "final_offer": "இதுதான் கடைசி விலை. {OFFER}. Phone-ஐ திறக்கட்டுமா, வேண்டாமா?"
+  },
+  "moves": {
+    "ask_breakdown": { "label": "தனித்தனி விலை கேட்டீங்க", "better": "Screen-க்கு எவ்வளவு, உங்க labour-க்கு எவ்வளவு?" },
+    "compare": { "label": "விலையை ஒப்பிட்டீங்க", "better": "இதே screen-க்கு இன்னொரு கடை ₹4,000 சொன்னாங்க." },
+    "ask_old_part": { "label": "Part பத்தி கேட்டீங்க", "better": "புது screen original-ஆ? பழையதை எனக்குத் திருப்பிக் கொடுங்க." },
+    "refuse_extras": { "label": "தேவையில்லாததை மறுத்தீங்க", "better": "Screen மட்டும் மாத்துங்க. Battery, glass வேண்டாம்." }
+  }
+}

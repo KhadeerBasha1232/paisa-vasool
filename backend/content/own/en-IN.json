@@ -1,0 +1,34 @@
+{
+  "name": "Your own situation",
+  "teaser": "Rehearse a real conversation before you have it.",
+  "character": { "name": "Practice partner", "role": "Whoever you choose" },
+  "title": "Rehearse It",
+  "situation": "Choose who you're talking to and fill in two amounts. Please don't use real names or account details.",
+  "goal": "Say it aloud once, so the real one feels easier.",
+  "facts": [
+    { "icon": "bill", "text": "Mention any bill, message or photo you have." },
+    { "icon": "chart", "text": "Compare it with another price or offer." },
+    { "icon": "chat", "text": "Explain why it's fair." },
+    { "icon": "calendar", "text": "Ask for a date, or for it in writing." }
+  ],
+  "lines": {
+    "opening": "Hello? Yes, tell me. You wanted to talk about something?",
+    "repeat_please": "Sorry, I didn't catch that. Could you say it again?",
+    "deal": "Alright, that sounds fair. Let's go with that.",
+    "walked_away": "I don't think we're getting anywhere. Let's talk another day."
+  },
+  "fillers": ["Hmm...", "Let me see...", "Well..."],
+  "fallback": {
+    "improved": "Okay, that is a fair point. I can do {OFFER}.",
+    "stalled": "I understand, but for now it is {OFFER}.",
+    "refused": "That is not possible for me. It is {OFFER}.",
+    "offended": "Let's keep this polite, please. It is {OFFER}.",
+    "final_offer": "This is the last I can do. {OFFER}. Yes or no?"
+  },
+  "moves": {
+    "show_proof": { "label": "Brought proof", "better": "I have the message where we agreed on this." },
+    "compare": { "label": "Compared another offer", "better": "I've checked, and others are offering a better amount." },
+    "share_reason": { "label": "Explained why it's fair", "better": "I've always kept my side, so I think this is fair." },
+    "fix_a_plan": { "label": "Asked for a clear next step", "better": "Could you confirm that in writing today?" }
+  }
+}

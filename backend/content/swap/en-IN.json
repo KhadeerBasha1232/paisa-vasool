@@ -1,0 +1,34 @@
+{
+  "name": "Swap sides: the tenant",
+  "teaser": "This time you're the landlord. Keep what's fair.",
+  "character": { "name": "Vikram", "role": "Your tenant" },
+  "title": "The Other Chair",
+  "situation": "Vikram is moving out and wants his whole ₹50,000 deposit back.",
+  "goal": "Hold back a fair amount for what he left behind.",
+  "facts": [
+    { "icon": "bill", "text": "Two of his electricity bills are unpaid." },
+    { "icon": "photo", "text": "You have photos of the door he broke." },
+    { "icon": "agreement", "text": "The agreement asks for one month's notice. He gave none." },
+    { "icon": "cash", "text": "You can transfer the rest today." }
+  ],
+  "lines": {
+    "opening": "Hi! So I've packed everything. Just send me my full fifty thousand deposit and we're all good!",
+    "repeat_please": "Sorry, the packers are making noise. Say that again?",
+    "deal": "Okay, that's fair. Thank you! I'll leave the keys with the guard.",
+    "walked_away": "This is going nowhere. I'll talk to you some other day. Bye!"
+  },
+  "fillers": ["But see...", "Hmm...", "Come on..."],
+  "fallback": {
+    "improved": "Okay, okay, I forgot about that. Then give me {OFFER}.",
+    "stalled": "I kept this place like my own home! I want {OFFER}.",
+    "refused": "That's not fair at all! {OFFER}, please.",
+    "offended": "No need to talk like that. I want {OFFER}.",
+    "final_offer": "Let's finish this. {OFFER}, and I hand over the keys. Yes or no?"
+  },
+  "moves": {
+    "show_bill": { "label": "Brought up the bills", "better": "Two electricity bills are unpaid. I'm sending them to you now." },
+    "show_photos": { "label": "Used your photos", "better": "I have photos of the broken door. It was fine when you moved in." },
+    "use_agreement": { "label": "Used the agreement", "better": "The agreement says one month's notice, and I didn't get any." },
+    "offer_fast": { "label": "Offered a quick transfer", "better": "If we agree now, I'll transfer the rest today." }
+  }
+}

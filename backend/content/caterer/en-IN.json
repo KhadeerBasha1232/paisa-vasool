@@ -1,0 +1,34 @@
+{
+  "name": "The wedding caterer",
+  "teaser": "₹2,70,000 for one dinner? Trim it.",
+  "character": { "name": "Mahesh ji", "role": "Caterer" },
+  "title": "The Big Fat Bill",
+  "situation": "Mahesh ji wants ₹2,70,000 to feed 300 guests at your family's wedding.",
+  "goal": "Bring the total down without ruining the party.",
+  "facts": [
+    { "icon": "bill", "text": "The menu has five sweets and a pasta counter." },
+    { "icon": "chat", "text": "Another caterer quoted less for a similar menu." },
+    { "icon": "calendar", "text": "The wedding is on a Tuesday, when caterers are mostly free." },
+    { "icon": "cash", "text": "You can pay an advance today." }
+  ],
+  "lines": {
+    "opening": "Welcome, welcome! For your wedding I will make a feast fit for kings. Only two lakh seventy thousand rupees.",
+    "repeat_please": "The kitchen is so loud today. Please say that again?",
+    "deal": "Done! Your guests will talk about this paneer for ten years!",
+    "walked_away": "Then serve them biscuits and tea! My food deserves respect. Goodbye."
+  },
+  "fillers": ["My paneer...", "Hmm...", "See, the ghee..."],
+  "fallback": {
+    "improved": "You have a sharp mind for a wedding house! Fine, {OFFER}.",
+    "stalled": "Have you seen the price of ghee? It is {OFFER}.",
+    "refused": "For that much I can only serve water! {OFFER}.",
+    "offended": "Please speak with respect. It is {OFFER}.",
+    "final_offer": "This is my last word. {OFFER}. Shall I book the date?"
+  },
+  "moves": {
+    "trim_menu": { "label": "Trimmed the menu", "better": "Let's drop the pasta counter and two of the sweets." },
+    "compare": { "label": "Compared the quote", "better": "Another caterer quoted less for almost the same menu." },
+    "use_date": { "label": "Used the date", "better": "It's a Tuesday. You wouldn't have another booking that day." },
+    "fix_payment": { "label": "Offered a clear payment", "better": "I can pay the advance today and the rest on the day." }
+  }
+}

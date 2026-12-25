@@ -1,0 +1,34 @@
+{
+  "name": "The phone repair guy",
+  "teaser": "₹6,000 for a cracked screen? Question it.",
+  "character": { "name": "Bunty", "role": "Phone repairer" },
+  "title": "Screen Time",
+  "situation": "Your phone screen is cracked. Bunty wants ₹6,000, and his list keeps growing.",
+  "goal": "Get it fixed for the lowest fair price.",
+  "facts": [
+    { "icon": "bill", "text": "He hasn't said what the part and the labour cost separately." },
+    { "icon": "app", "text": "Another shop quoted ₹4,000 for the same screen." },
+    { "icon": "chat", "text": "Nobody has said whether the new screen is original." },
+    { "icon": "gift", "text": "He added a battery and tempered glass you never asked for." }
+  ],
+  "lines": {
+    "opening": "Oh no, no, no. Who did this to the poor phone? Screen, battery, glass, everything is gone. Six thousand rupees.",
+    "repeat_please": "Sorry, the drill was on. What did you say?",
+    "deal": "Okay, okay, done! Come back in one hour, it will be shining like new!",
+    "walked_away": "Then keep your cracked phone! I have other patients waiting."
+  },
+  "fillers": ["Hmm, see...", "One second...", "Technically..."],
+  "fallback": {
+    "improved": "Arre, you know phones, haan? Okay, {OFFER}.",
+    "stalled": "This is a very delicate operation. It is {OFFER}.",
+    "refused": "For that much I can only wipe the screen! {OFFER}.",
+    "offended": "Speak nicely in my shop! It is {OFFER}.",
+    "final_offer": "Last price now. {OFFER}. Shall I open it, yes or no?"
+  },
+  "moves": {
+    "ask_breakdown": { "label": "Asked for the breakdown", "better": "How much is the screen, and how much is your labour?" },
+    "compare": { "label": "Compared the price", "better": "Another shop quoted ₹4,000 for the same screen." },
+    "ask_old_part": { "label": "Asked about the part", "better": "Is the new screen original? And please give me the old one back." },
+    "refuse_extras": { "label": "Refused the extras", "better": "Only the screen, please. I don't need the battery or the glass." }
+  }
+}
