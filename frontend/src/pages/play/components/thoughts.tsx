@@ -9,7 +9,8 @@ import { formatRupees } from "@/lib/format-rupees"
 import { useGame, type PlayedTurn } from "@/pages/play/hooks/use-game"
 import type { Briefing, GameEvent, GameResult, Mood, Skill } from "@/types/game"
 
-type ThoughtKey = Skill | Exclude<GameEvent, "improved" | "repeat_please" | "pressure" | "paid" | "stayed">
+type ThoughtKey =
+  Skill | Exclude<GameEvent, "improved" | "repeat_please" | "pressure" | "paid" | "stayed">
 type ThoughtsText = Record<ThoughtKey, string[]>
 
 export interface ThoughtsProps {
@@ -35,7 +36,10 @@ export function Thoughts({ briefing, result }: ThoughtsProps) {
   const goesDown = [...result.used, ...result.missed].some((move) => move.effect < 0)
   const limit = result.opening + (goesDown ? -result.possible : result.possible)
   const counts: Partial<Record<ThoughtKey, number>> = {}
+  // After a perfect call there was no room left, so only the second deal line is true
+  const perfect = result.outcome === "deal" && result.gained === result.possible
   const pick = (key: ThoughtKey) => {
+    if (perfect && key === "deal") return texts.deal[1]
     const seen = counts[key] ?? 0
     counts[key] = seen + 1
     return texts[key][seen % texts[key].length]
@@ -85,9 +89,11 @@ export function Thoughts({ briefing, result }: ThoughtsProps) {
               </div>
             </li>
           ))}
-          <li className="rounded-xl bg-white/10 p-4 text-lg leading-relaxed">
-            {t("thoughtsReal", { amount: formatRupees(limit) })}
-          </li>
+          {!perfect && (
+            <li className="rounded-xl bg-white/10 p-4 text-lg leading-relaxed">
+              {t("thoughtsReal", { amount: formatRupees(limit) })}
+            </li>
+          )}
         </ol>
       )}
     </section>
