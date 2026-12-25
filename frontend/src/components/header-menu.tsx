@@ -9,10 +9,18 @@ import { setLargeText, useLargeText } from "@/lib/text-size"
 import { cn } from "@/lib/utils"
 import { paths } from "@/routes/paths"
 
-export interface MobileMenuProps {
+export interface HeaderLink {
+  to: string
+  text: string
+  icon: RemixiconComponentType
+  /** Already in the bar on big screens, so the menu leaves it out there */
+  main?: boolean
+}
+
+export interface HeaderMenuProps {
   id: string
   open: boolean
-  links: { to: string; text: string; icon: RemixiconComponentType }[]
+  links: HeaderLink[]
   onLogOut: () => void
 }
 
@@ -22,8 +30,11 @@ function AccountRow({ children }: { children: ReactNode }) {
   )
 }
 
-/** The part of the header that unfolds on phones and tablets: page links, then the account. */
-export function MobileMenu({ id, open, links, onLogOut }: MobileMenuProps) {
+/**
+ * Everything that isn't in the bar itself: the other pages, text size and the account.
+ * It unfolds inside the bar on phones and tablets, and hangs below its button on big screens.
+ */
+export function HeaderMenu({ id, open, links, onLogOut }: HeaderMenuProps) {
   const { t } = useLanguage()
   const { account, loading } = useAuth()
   const large = useLargeText()
@@ -32,20 +43,22 @@ export function MobileMenu({ id, open, links, onLogOut }: MobileMenuProps) {
     <div
       id={id}
       className={cn(
-        "order-last grid w-full transition-all duration-300 ease-out xl:hidden",
-        open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+        "order-last grid w-full transition-all duration-300 ease-out lg:absolute lg:end-0 lg:top-full lg:mt-2 lg:w-72 lg:rounded-xl lg:border lg:bg-white lg:px-2 lg:shadow-sm lg:transition-opacity lg:duration-150",
+        open ? "visible grid-rows-[1fr] opacity-100 lg:py-2"
+          : "invisible grid-rows-[0fr] opacity-0 lg:grid-rows-[1fr] lg:py-2"
       )}
     >
       <div className="min-h-0 overflow-hidden">
-        <nav className="flex flex-col gap-1 pt-3">
-          {links.map(({ to, text, icon: Icon }) => (
+        <nav className="flex flex-col gap-1 pt-3 lg:pt-0">
+          {links.map(({ to, text, icon: Icon, main }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
                 cn(
-                  "flex h-12 items-center gap-3 rounded-lg px-3 text-base font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10 active:bg-primary/10",
-                  isActive && "bg-primary/5"
+                  "flex h-12 items-center gap-3 rounded-lg px-3 text-base lg:h-11 font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10 active:bg-primary/10",
+                  isActive && "bg-primary/5",
+                  main && "lg:hidden"
                 )
               }
             >
@@ -57,7 +70,7 @@ export function MobileMenu({ id, open, links, onLogOut }: MobileMenuProps) {
             type="button"
             aria-pressed={large}
             onClick={() => setLargeText(!large)}
-            className="flex h-12 items-center gap-3 rounded-lg px-3 text-base font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10"
+            className="flex h-12 items-center gap-3 rounded-lg px-3 text-base lg:h-11 font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10"
           >
             <RiFontSize className="size-5 shrink-0 text-saffron" />
             <span className="flex-1 text-start">{t("largeText")}</span>

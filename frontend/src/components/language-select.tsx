@@ -1,4 +1,4 @@
-import { RiGlobalLine } from "@remixicon/react"
+import { RiArrowDownSLine, RiGlobalLine } from "@remixicon/react"
 
 import { useLanguage } from "@/hooks/use-language"
 import { isLanguage, languages } from "@/lib/languages"
@@ -7,13 +7,14 @@ import { isLanguage, languages } from "@/lib/languages"
 export function LanguageSelect() {
   const { language, setLanguage, t } = useLanguage()
   return (
-    <label className="relative flex h-9 items-center rounded-full ps-2.5 pe-1.5 transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:bg-white/60 lg:h-8">
+    <label className="relative flex h-9 items-center rounded-full px-2.5 transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:bg-white/60">
       <RiGlobalLine className="size-4 shrink-0" />
       <span className="sr-only">{t("chooseLanguage")}</span>
       <select
         value={language}
         onChange={(event) => isLanguage(event.target.value) && setLanguage(event.target.value)}
-        className="h-full max-w-28 cursor-pointer bg-transparent ps-1.5 font-names text-sm font-medium outline-none"
+        // As wide as the chosen language, not the longest one
+        className="field-sizing-content h-full max-w-28 cursor-pointer appearance-none bg-transparent ps-1.5 pe-5 font-names text-sm font-medium outline-none"
       >
         {languages.map((item) => (
           <option key={item.code} value={item.code} className="font-names">
@@ -21,6 +22,7 @@ export function LanguageSelect() {
           </option>
         ))}
       </select>
+      <RiArrowDownSLine className="pointer-events-none absolute end-2 size-4" />
     </label>
   )
 }

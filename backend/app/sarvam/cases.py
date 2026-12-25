@@ -9,7 +9,7 @@ from typing import Any, get_args
 from app.config import settings
 from app.game.calendar import today
 from app.game.custom import MAX_FACTS, Role, is_amount
-from app.game.text import hide_long_numbers, numbers_in, only_uses_amounts, trusted_amount
+from app.game.text import hide_long_numbers, numbers_in, only_uses_amounts, trusted_amount, with_commas
 from app.sarvam import client
 from app.sarvam.prompts import LANGUAGES
 
@@ -107,18 +107,23 @@ A shop, mechanic, broker or seller is "shopkeeper", an employer is "boss", someo
 "friend", and a business with customer support, a bank or a hospital is "company".
 topic: what it is about in 2 to 5 words, without names.
 their_amount: the rupees the writer would get or pay if they agreed today. If the other side keeps
-30000 of a 50000 deposit, it is 20000. If they return nothing, use 0. Null if it isn't clear.
+30000 of a 50000 deposit, it is 20000. If they return nothing, use 0. An earlier or another shop's
+price is not it. Null if it isn't clear.
 wanted_amount: what the writer wants to get or pay in the end. Null if it wasn't said.
 facts: up to {MAX_FACTS} things the writer could use in the conversation, such as proof, a promise,
-an agreement, another price or a date. One short sentence each, in the first person, with "they" for
-the other side. Leave out what the writer wants, names, phone numbers and anything they didn't say.
+an agreement, another price or a date. One short sentence each. The writer is "I" and the other side
+is "they"; keep who did and who has each thing exactly as told. Leave out what they offer or charge now, what the writer wants, names, phone numbers and anything they didn't say.
 promised_date: a date the other side promised, as YYYY-MM-DD, or null.
+Example: "The painter wants 9000 now but agreed on 7000. I saved his chat. My neighbour paid 6500. I'll
+pay 7000." gives who "shopkeeper", topic "Painting work price", their_amount 9000, wanted_amount 7000,
+facts ["They agreed on 7000 earlier.", "I have the chat where they said it.", "My neighbour paid 6500
+for the same work."], promised_date null.
 Write topic and facts in {plain_language(language)}."""
     _, answer = await asyncio.gather(
         _check(said), _ask(system, {"problem": said}, _CASE, 700)
     )
     facts = [_line(fact, 200) for fact in answer.get("facts") or []]
-    who = answer.get("who")
+    who, topic = answer.get("who"), _line(answer.get("topic"), 100)
 
     def amount(name: str) -> int | None:
         value = answer.get(name)
@@ -129,7 +134,7 @@ Write topic and facts in {plain_language(language)}."""
 
     return {
         "role": who if who in get_args(Role) else "company",
-        "topic": _line(answer.get("topic"), 100),
+        "topic": topic[:1].upper() + topic[1:],
         "offer": amount("their_amount"),
         "target": amount("wanted_amount"),
         # A fact with an amount nobody mentioned was made up
@@ -171,6 +176,7 @@ _PLAN = _object(
 
 async def plan(case: Case, language: str) -> dict[str, Any]:
     """Lines to say. Any line with an amount that isn't in the case is thrown away."""
+    less = case.target < case.offer
     system = f"""You coach someone in India for a real money conversation with their {case.role}.
 Write lines they can say aloud to the {case.role}: calm, polite and firm, in short everyday
 sentences. Speak to the {case.role} as "you". Don't show the speaker's gender if it isn't clear.
@@ -181,9 +187,11 @@ fact in an answer; ask a question instead.
 walk_away: advice to the speaker, one sentence: when to end the talk calmly, and to ask for the
 answer in writing.
 message: a chat message of 2 to 4 sentences that asks for the same thing, without names.
-Use only these facts. The only amounts you may write are the ones in the data, in digits with ₹. Never mention a law, a section, a court or an authority, and never threaten.
+The speaker wants the whole of speaker_wants_to_{"pay" if less else "get"} in the end. Ask for exactly
+that amount, never for a difference, a rest or a balance, and never say it was the price or the fee.
+Use only these facts. The only amounts you may write are the ones in the data, in
+digits with ₹. Never mention a law, a section, a court or an authority, and never threaten.
 Write everything in {plain_language(language)}."""
-    less = case.target < case.offer
     data = {
         "about": case.topic,
         "they_charge_now" if less else "they_give_now": case.offer,
@@ -191,14 +199,15 @@ Write everything in {plain_language(language)}."""
         "facts": {str(number): fact for number, fact in enumerate(case.facts, 1)},
     }
     answer = await _ask(system, data, _PLAN, 1600)
-    allowed = {case.offer, case.target, abs(case.target - case.offer)}
+    # The gap between the two isn't allowed: it was mistaken for the amount to ask for
+    allowed = {case.offer, case.target}
     allowed |= {
         int(number) for text in (case.topic, *case.facts) for number in numbers_in(text) if number
     }
 
     def safe(value: object, limit: int = MAX_LINE) -> str:
         line = _line(value, limit)
-        return line if line and only_uses_amounts(line, allowed) else ""
+        return with_commas(line) if line and only_uses_amounts(line, allowed) else ""
 
     points, used = [], set()
     for point in answer.get("points") or []:

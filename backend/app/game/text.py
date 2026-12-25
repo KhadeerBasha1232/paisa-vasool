@@ -43,6 +43,13 @@ def rupees(amount: int) -> str:
     return "₹" + ",".join([*groups, tail])
 
 
+def with_commas(text: str) -> str:
+    """Writes every rupee amount in the same way: ₹8000 becomes ₹8,000."""
+    return re.sub(
+        r"₹\s?(\d[\d,]*\d|\d)", lambda found: rupees(int(found[1].replace(",", ""))), text
+    )
+
+
 def hide_numbers(text: str) -> str:
     """Removes every number of four or more digits."""
     return re.sub(r"\d(?:[\s,.-]*\d){3,}", "•••", text)
