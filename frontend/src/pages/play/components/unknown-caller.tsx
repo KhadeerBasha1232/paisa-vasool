@@ -23,7 +23,7 @@ export function UnknownCaller({ briefing }: UnknownCallerProps) {
   const button =
     "grid size-18 short:size-14 place-items-center rounded-full text-white transition hover:brightness-110 active:scale-90 disabled:opacity-40 outline-none focus-visible:ring-4 focus-visible:ring-ring/60"
   return (
-    <section className="mx-auto flex w-full max-w-md animate-pop flex-col items-center gap-5 rounded-xl bg-[#171927] px-6 py-10 text-center text-white short:-mt-10 short:gap-3 short:py-5">
+    <section className="mx-auto flex w-full max-w-md animate-pop flex-col items-center gap-5 rounded-xl bg-[#171927] px-6 py-10 text-center text-white short:-mt-6 short:gap-3 short:py-5">
       <p className="rounded-sm bg-[#ffd166] px-3 py-1 text-sm font-semibold text-[#171927]">
         {t("practiceCall")}
       </p>

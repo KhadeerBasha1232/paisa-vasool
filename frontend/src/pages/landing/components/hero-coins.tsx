@@ -6,7 +6,7 @@ export interface HeroCoinsProps {
   className?: string
 }
 
-/** 3D rupee coins behind the hero card. The 3D code loads after the page is ready. */
+/** 3D rupee coins around the edges of the hero card. The 3D code loads after the page is ready. */
 export function HeroCoins({ className }: HeroCoinsProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [ready, setReady] = useState(false)

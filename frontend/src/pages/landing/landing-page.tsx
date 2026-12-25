@@ -40,7 +40,7 @@ export default function LandingPage() {
   return (
     <>
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 pt-6 pb-20 lg:gap-28 lg:px-8 lg:pt-0">
-        <section className="grid grid-cols-1 items-center gap-10 lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <section className="grid grid-cols-1 items-center gap-10 lg:min-h-[min(calc(100svh-4.75rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div className="flex min-w-0 animate-rise-in flex-col items-center gap-5 text-center lg:items-start lg:text-start short:gap-3">
             <Ornament className="text-white" />
             <p className="font-medium">{t("heroEyebrow")}</p>
@@ -60,11 +60,14 @@ export default function LandingPage() {
               <p className="text-sm">{t("noAccount")}</p>
             </div>
           </div>
-          <div className="relative py-14 lg:py-16 short:py-8">
-            <HeroCoins className="absolute -inset-x-5 inset-y-0 h-full w-[calc(100%+2.5rem)] lg:-inset-x-16 lg:w-[calc(100%+8rem)]" />
-            <Tilt className="relative px-4 sm:px-0">
-              <CallPreview />
-            </Tilt>
+          <div className="px-4 py-14 sm:px-0 lg:py-16 short:py-10">
+            {/* The coins measure this box, so it has to be exactly as big as the card */}
+            <div className="relative mx-auto w-full max-w-md">
+              <Tilt>
+                <CallPreview />
+              </Tilt>
+              <HeroCoins className="absolute -inset-24 size-[calc(100%+12rem)] max-w-none" />
+            </div>
           </div>
         </section>
 

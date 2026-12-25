@@ -9,39 +9,57 @@ import {
   PMREMGenerator,
   Scene,
   SRGBColorSpace,
+  TorusGeometry,
   WebGLRenderer,
 } from "three"
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
 
-/** Where each coin floats: across and up from -1 to 1, then depth and size. */
-const PLACES = [
-  [-0.86, 0.72, 0, 0.62],
-  [0.84, 0.8, -1, 0.7],
-  [0.95, 0.1, 0.5, 0.5],
-  [-0.96, -0.05, -1.5, 0.6],
-  [-0.78, -0.78, 0.4, 0.55],
-  [0.8, -0.74, -0.5, 0.72],
-  [0.12, 0.96, -2, 0.55],
-  [-0.2, -0.98, -1.5, 0.5],
-  [-0.42, 0.92, -3, 0.45],
-  [0.45, -0.95, -3, 0.45],
+interface Place {
+  /** A point on the card: 0 is its left or top edge, 1 its right or bottom edge */
+  x: number
+  y: number
+  /** Pixels from that point, and the coin's radius. All shrink when there is little space */
+  right: number
+  down: number
+  radius: number
+}
+
+/** Coins touch the card's edges but stay off its words. */
+const PLACES: Place[] = [
+  { x: 0, y: 0, right: -24, down: 6, radius: 38 },
+  { x: 0.5, y: 0, right: 0, down: -26, radius: 22 },
+  { x: 1, y: 0, right: 16, down: -6, radius: 42 },
+  { x: 1, y: 0.47, right: 38, down: 0, radius: 26 },
+  { x: 1, y: 1, right: 22, down: 14, radius: 38 },
+  { x: 0.4, y: 1, right: 0, down: 28, radius: 24 },
+  { x: 0, y: 0.8, right: -30, down: 0, radius: 32 },
 ]
+/** The room beside the card that the numbers above are made for */
+const FULL_SPACE = 72
 
 function faceTexture(turned: boolean) {
   const canvas = document.createElement("canvas")
   canvas.width = canvas.height = 256
   const pen = canvas.getContext("2d")!
-  pen.fillStyle = "#ffc845"
+  const gold = pen.createRadialGradient(96, 80, 10, 128, 128, 150)
+  gold.addColorStop(0, "#ffe79a")
+  gold.addColorStop(1, "#ffbe2e")
+  pen.fillStyle = gold
   pen.fillRect(0, 0, 256, 256)
-  pen.strokeStyle = "#b97708"
-  pen.lineWidth = 7
-  pen.beginPath()
-  pen.arc(128, 128, 104, 0, Math.PI * 2)
-  pen.stroke()
-  pen.fillStyle = "#a86a04"
-  pen.font = "700 138px sans-serif"
+  pen.fillStyle = "#c98510"
+  for (let dot = 0; dot < 36; dot++) {
+    const angle = (dot / 36) * Math.PI * 2
+    pen.beginPath()
+    pen.arc(128 + 98 * Math.cos(angle), 128 + 98 * Math.sin(angle), 3.5, 0, Math.PI * 2)
+    pen.fill()
+  }
+  pen.font = "700 150px sans-serif"
   pen.textAlign = "center"
   pen.textBaseline = "middle"
+  // A light copy below the dark one makes the sign look pressed in
+  pen.fillStyle = "#fff3c4"
+  pen.fillText("₹", 131, 139)
+  pen.fillStyle = "#94580a"
   pen.fillText("₹", 128, 136)
   const texture = new CanvasTexture(canvas)
   texture.colorSpace = SRGBColorSpace
@@ -54,7 +72,8 @@ function faceTexture(turned: boolean) {
 }
 
 /**
- * Draws gold rupee coins that drift, follow the mouse and spin when the page is clicked.
+ * Draws gold rupee coins that sway around the card, follow the mouse and flip when the page is
+ * clicked. The canvas must be centred on the card, which is its parent element.
  * Returns a function that removes everything. Throws if the browser has no WebGL.
  */
 export function startCoins(canvas: HTMLCanvasElement, still: boolean) {
@@ -62,13 +81,13 @@ export function startCoins(canvas: HTMLCanvasElement, still: boolean) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
   const scene = new Scene()
-  const camera = new PerspectiveCamera(35, 1, 0.1, 50)
-  camera.position.z = 10
+  const camera = new PerspectiveCamera(30, 1, 10, 6000)
   const room = new RoomEnvironment()
   const light = new PMREMGenerator(renderer)
   const surroundings = light.fromScene(room, 0.04)
   scene.environment = surroundings.texture
-  const sun = new DirectionalLight("#fff1d6", 2)
+  scene.environmentIntensity = 0.85
+  const sun = new DirectionalLight("#fff1d6", 1.1)
   sun.position.set(-3, 5, 6)
   scene.add(sun)
 
@@ -76,35 +95,49 @@ export function startCoins(canvas: HTMLCanvasElement, still: boolean) {
   // Turns the flat faces towards the camera, with the rupee sign upright
   shape.rotateX(Math.PI / 2).rotateZ(Math.PI / 2)
   const textures = [faceTexture(false), faceTexture(true)]
-  const metal = { metalness: 0.85, roughness: 0.28 }
+  // A raised rim, slightly thicker than the coin
+  const rim = new TorusGeometry(0.94, 0.11, 16, 72)
+  const metal = { metalness: 0.45, roughness: 0.3 }
   const materials = [
-    new MeshStandardMaterial({ ...metal, color: "#e0a020" }),
+    new MeshStandardMaterial({ ...metal, color: "#f2ab1d" }),
     ...textures.map((map) => new MeshStandardMaterial({ ...metal, map })),
   ]
 
   const all = new Group()
   scene.add(all)
-  const coins = PLACES.map(([across, up, depth, size], index) => {
+  const coins = PLACES.map((place) => {
     const mesh = new Mesh(shape, materials)
-    mesh.scale.setScalar(size)
-    mesh.rotation.set(0.25 * Math.sin(index * 2), index * 1.3, 0.3 * Math.cos(index))
+    mesh.add(new Mesh(rim, materials[0]))
     all.add(mesh)
-    return { mesh, across, up, depth, speed: 0.35 + (index % 4) * 0.12, extra: 0 }
+    return { mesh, place, turned: 0, goal: 0 }
   })
+
+  /** Faces the viewer with a slight sway, so the rupee sign can always be read. */
+  const pose = (now: number) =>
+    coins.forEach(({ mesh, turned }, index) => {
+      mesh.rotation.y = turned + 0.55 * Math.sin(now / 1500 + index * 1.4)
+      mesh.rotation.x = 0.16 * Math.sin(now / 1900 + index * 2.1)
+      mesh.rotation.z = 0.2 * Math.cos(index * 1.9)
+    })
 
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = canvas
+    const card = canvas.parentElement!
     if (!width || !height) return
     renderer.setSize(width, height, false)
     camera.aspect = width / height
+    // From this far away, one unit is one pixel
+    camera.position.z = height / 2 / Math.tan((camera.fov * Math.PI) / 360)
     camera.updateProjectionMatrix()
-    const halfHeight = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
-    // Coins shrink with a narrow screen, so they frame the card instead of covering it
-    const fit = Math.min(1, camera.aspect * 0.95)
-    coins.forEach(({ mesh, across, up, depth }, index) => {
-      mesh.position.set(across * halfHeight * camera.aspect * 0.78, up * halfHeight * 0.86, depth)
-      mesh.scale.setScalar(PLACES[index][3] * fit)
+    const { left, right } = card.getBoundingClientRect()
+    const space = Math.min(left, document.documentElement.clientWidth - right)
+    const fit = Math.min(1, Math.max(0.45, space / FULL_SPACE))
+    coins.forEach(({ mesh, place }) => {
+      mesh.position.x = (place.x - 0.5) * card.clientWidth + place.right * fit
+      mesh.position.y = (0.5 - place.y) * card.clientHeight - place.down * fit
+      mesh.scale.setScalar(place.radius * fit)
     })
+    pose(0)
     if (still) renderer.render(scene, camera)
   }
 
@@ -113,7 +146,7 @@ export function startCoins(canvas: HTMLCanvasElement, still: boolean) {
     mouse.x = (event.clientX / window.innerWidth) * 2 - 1
     mouse.y = (event.clientY / window.innerHeight) * 2 - 1
   }
-  const flip = () => coins.forEach((coin) => (coin.extra = 9))
+  const flip = () => coins.forEach((coin) => (coin.goal += Math.PI * 2))
 
   let frame = 0
   let last = 0
@@ -122,14 +155,10 @@ export function startCoins(canvas: HTMLCanvasElement, still: boolean) {
     frame = requestAnimationFrame(draw)
     const step = Math.min(0.05, (now - last) / 1000)
     last = now
-    coins.forEach((coin, index) => {
-      coin.mesh.rotation.y += (coin.speed + coin.extra) * step
-      coin.extra *= 1 - Math.min(1, step * 2.2)
-      coin.mesh.position.z = coin.depth + Math.sin(now / 1400 + index * 1.7) * 0.35
-    })
-    all.rotation.y += (mouse.x * 0.16 - all.rotation.y) * step * 3
-    all.rotation.x += (mouse.y * 0.1 - all.rotation.x) * step * 3
-    all.position.y = Math.sin(now / 1800) * 0.08
+    for (const coin of coins) coin.turned += (coin.goal - coin.turned) * step * 3
+    pose(now)
+    all.position.x += (mouse.x * 5 - all.position.x) * step * 3
+    all.position.y += (Math.sin(now / 1800) * 4 - mouse.y * 5 - all.position.y) * step * 3
     renderer.render(scene, camera)
   }
   const play = () => {
@@ -162,6 +191,7 @@ export function startCoins(canvas: HTMLCanvasElement, still: boolean) {
     window.removeEventListener("pointermove", follow)
     window.removeEventListener("pointerdown", flip)
     shape.dispose()
+    rim.dispose()
     textures.forEach((texture) => texture.dispose())
     materials.forEach((material) => material.dispose())
     surroundings.dispose()
