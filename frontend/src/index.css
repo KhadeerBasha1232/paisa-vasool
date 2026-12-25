@@ -20,6 +20,9 @@
   initial-value: 0;
 }
 
+/* Laptops with a low window, for example when Windows scales the screen to 150% */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 48rem));
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

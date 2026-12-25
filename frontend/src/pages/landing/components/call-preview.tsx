@@ -76,16 +76,16 @@ export function CallPreview() {
   return (
     <figure className="mx-auto w-full max-w-md overflow-hidden rounded-xl border bg-card text-start shadow-sm">
       <div
-        className="relative flex h-48 items-end justify-between gap-2 overflow-hidden ps-5 sm:h-52 sm:ps-6"
+        className="relative flex h-48 items-end justify-between gap-2 overflow-hidden ps-5 sm:h-52 sm:ps-6 short:h-36"
         style={{ background: looks[scene.character].background }}
       >
         <div className="relative z-10 min-w-0 flex-1 self-center text-primary">
           <p className="truncate font-semibold">{t(scene.name)}</p>
-          <p className="mt-2 text-sm opacity-75">{t("offer")}</p>
+          <p className="mt-2 text-sm opacity-75 short:mt-0">{t("offer")}</p>
           <RollingOffer key={index} from={scene.from} to={improved ? scene.to : scene.from} />
           <p
             className={cn(
-              "mt-2 w-fit rounded-sm bg-gain px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white transition duration-500",
+              "mt-2 w-fit rounded-sm bg-gain px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white transition duration-500 short:mt-1",
               !improved && "translate-y-2 scale-75 opacity-0"
             )}
           >
@@ -101,12 +101,12 @@ export function CallPreview() {
             character={scene.character}
             mood={improved ? scene.mood : "annoyed"}
             bare
-            className="size-36 translate-y-2 sm:size-48"
+            className="size-36 translate-y-2 sm:size-48 short:size-32"
           />
         </div>
       </div>
 
-      <div className="grid gap-3 p-4 leading-relaxed sm:p-5">
+      <div className="grid gap-3 p-4 leading-relaxed sm:p-5 short:p-4 short:text-[0.95rem] short:leading-normal">
         {/* Every scene shares one cell, so the card keeps its height when the scene changes */}
         <div className="grid">
           {scenes.map((item, place) => {
@@ -143,7 +143,7 @@ export function CallPreview() {
           })}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t pt-4">
+        <div className="flex items-center justify-between gap-3 border-t pt-4 short:pt-3">
           <div
             className={cn(
               "flex items-center gap-2.5 transition-colors duration-300",

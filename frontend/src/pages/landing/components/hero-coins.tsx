@@ -14,6 +14,8 @@ export function HeroCoins({ className }: HeroCoinsProps) {
   useEffect(() => {
     let stop: (() => void) | undefined
     let left = false
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
+    if (saveData) return
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     import("@/pages/landing/lib/coin-scene")
       .then(({ startCoins }) => {

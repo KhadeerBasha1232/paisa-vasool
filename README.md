@@ -52,7 +52,7 @@ Percentage = amount gained ÷ possible gain × 100.
 | Percentage | Stars | Title |
 | --- | --- | --- |
 | 90 to 100 | 3 | Paisa Vasool! |
-| 60 to 89 | 2 | Pakka Negotiator |
+| 60 to 89 | 2 | Sharp Negotiator |
 | 25 to 59 | 1 | Learning the Game |
 | Below 25 | 0 | Too Nice |
 

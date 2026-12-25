@@ -10,7 +10,7 @@ export interface RollingOfferProps {
 export function RollingOffer({ from, to }: RollingOfferProps) {
   const shown = useCountUp(to, from)
   return (
-    <p className="heading text-3xl whitespace-nowrap tabular-nums sm:text-[2.6rem]">
+    <p className="heading text-3xl whitespace-nowrap tabular-nums sm:text-[2.6rem] short:text-4xl">
       {formatRupees(shown)}
     </p>
   )

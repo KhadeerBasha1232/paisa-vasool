@@ -19,6 +19,12 @@ import { CallPreview } from "@/pages/landing/components/call-preview"
 import { HeroCoins } from "@/pages/landing/components/hero-coins"
 import { paths } from "@/routes/paths"
 
+const voices = [
+  { character: "gym", mood: "happy" },
+  { character: "landlord", mood: "hurt" },
+  { character: "auto", mood: "angry" },
+] as const
+
 export default function LandingPage() {
   const { t } = useLanguage()
   const steps = [
@@ -33,23 +39,28 @@ export default function LandingPage() {
 
   return (
     <>
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 pt-6 pb-20 lg:gap-28 lg:px-8 lg:pt-12">
-        <section className="grid grid-cols-1 items-center gap-10 lg:min-h-[32rem] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-          <div className="flex min-w-0 animate-rise-in flex-col items-center gap-5 text-center lg:items-start lg:text-start">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 pt-6 pb-20 lg:gap-28 lg:px-8 lg:pt-0">
+        <section className="grid grid-cols-1 items-center gap-10 lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div className="flex min-w-0 animate-rise-in flex-col items-center gap-5 text-center lg:items-start lg:text-start short:gap-3">
             <Ornament className="text-white" />
             <p className="font-medium">{t("heroEyebrow")}</p>
-            <h1 className="heading text-4xl leading-[1.15] sm:text-5xl lg:text-6xl">
+            <h1 className="heading text-4xl leading-[1.15] sm:text-5xl lg:text-[clamp(2rem,6.8svh,3.75rem)]">
               {t("tagline")}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed">{t("intro")}</p>
-            <div className="flex flex-col items-center gap-3 lg:items-start">
-              <PillLink to={paths.levels} className="h-14 px-8 text-lg">
+            <p className="max-w-xl text-lg leading-relaxed short:text-base short:leading-relaxed">
+              {t("intro")}
+            </p>
+            <div className="flex flex-col items-center gap-3 lg:items-start short:mt-2 short:gap-2">
+              <PillLink
+                to={paths.levels}
+                className="h-14 px-8 text-lg short:h-12 short:px-7 short:text-base"
+              >
                 {t("playFree")} <RiArrowRightLine />
               </PillLink>
               <p className="text-sm">{t("noAccount")}</p>
             </div>
           </div>
-          <div className="relative py-14 lg:py-24">
+          <div className="relative py-14 lg:py-16 short:py-8">
             <HeroCoins className="absolute -inset-x-5 inset-y-0 h-full w-[calc(100%+2.5rem)] lg:-inset-x-16 lg:w-[calc(100%+8rem)]" />
             <Tilt className="relative px-4 sm:px-0">
               <CallPreview />
@@ -88,10 +99,10 @@ export default function LandingPage() {
             <p className="text-lg leading-relaxed opacity-85">{t("voiceText")}</p>
           </div>
           <div className="flex items-center justify-center gap-3 bg-linear-to-br from-saffron to-periwinkle p-8 sm:gap-5 sm:p-12">
-            {(["warm", "hurt", "angry"] as const).map((mood) => (
-              <span key={mood} className="group w-1/3 max-w-36 even:-translate-y-5">
+            {voices.map(({ character, mood }) => (
+              <span key={character} className="group w-1/3 max-w-36 even:-translate-y-5">
                 <CharacterAvatar
-                  character="landlord"
+                  character={character}
                   mood={mood}
                   className="w-full ring-4 ring-white/60"
                 />
@@ -103,7 +114,7 @@ export default function LandingPage() {
         <section className="flex flex-col gap-8">
           <header className="reveal mx-auto max-w-2xl text-center">
             <h2 className="heading text-3xl sm:text-4xl">{t("boardPromo")}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-lg leading-relaxed text-balance text-muted-foreground">
               {t("boardPromoText")}
             </p>
           </header>

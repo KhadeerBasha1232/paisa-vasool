@@ -1,6 +1,7 @@
 import { lazy } from "react"
 import { createBrowserRouter, Navigate } from "react-router"
 
+import { PageError } from "@/components/page-error"
 import SiteLayout from "@/layouts/site-layout"
 import { paths } from "@/routes/paths"
 
@@ -16,6 +17,7 @@ const ResultPage = lazy(() => import("@/pages/play/result-page"))
 export const router = createBrowserRouter([
   {
     element: <SiteLayout />,
+    errorElement: <PageError />,
     children: [
       { path: paths.home, element: <LandingPage /> },
       { path: paths.levels, element: <LevelsPage /> },
@@ -27,6 +29,7 @@ export const router = createBrowserRouter([
   {
     // One game stays alive across its briefing, call and result
     element: <PlayLayout />,
+    errorElement: <PageError />,
     children: [
       {
         element: <SiteLayout />,

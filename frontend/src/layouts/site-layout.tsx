@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import { Outlet, ScrollRestoration, useLocation } from "react-router"
 
 import { SiteHeader } from "@/components/site-header"
@@ -11,7 +12,9 @@ export default function SiteLayout() {
       <SiteHeader />
       {/* A new key on each page replays the entrance */}
       <div key={pathname} className="flex flex-1 animate-page flex-col">
-        <Outlet />
+        <Suspense>
+          <Outlet />
+        </Suspense>
       </div>
       <ScrollRestoration />
     </div>
