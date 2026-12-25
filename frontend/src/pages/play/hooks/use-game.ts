@@ -1,6 +1,7 @@
 import { createContext, use } from "react"
 
 import type { Challenger } from "@/lib/beat-link"
+import type { ReadyCase } from "@/lib/cases"
 import type {
   Briefing,
   GameResult,
@@ -50,6 +51,8 @@ export interface GameContextValue {
   askHint: () => void
   /** The friend whose link opened this level */
   challenger: Challenger | null
+  /** The player's own case that this rehearsal is for */
+  moneyCase: ReadyCase | null
   duel: Duel | null
   setDuel: (duel: Duel | null) => void
   /** Resolves to true once the call has started */

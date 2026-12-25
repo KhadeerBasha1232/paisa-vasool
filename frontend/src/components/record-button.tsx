@@ -10,17 +10,19 @@ export interface RecordButtonProps {
   /** Shown instead of the button's text while the clip is being used */
   busyText: string | null
   onRecorded: (clip: Blob) => void
+  type?: "button"
   className?: string
 }
 
 /** Tap to speak, tap again to stop. */
-export function RecordButton({ busyText, onRecorded, className }: RecordButtonProps) {
+export function RecordButton({ busyText, onRecorded, type, className }: RecordButtonProps) {
   const { t } = useLanguage()
   const { recording, toggle } = useVoiceNote(onRecorded)
   const Icon = busyText ? RiLoader4Line : recording ? RiStopFill : RiMicFill
   return (
     <PillButton
       tone={recording ? "danger" : "dark"}
+      type={type}
       disabled={busyText !== null}
       onClick={toggle}
       className={className}

@@ -1,0 +1,73 @@
+import { useId, useState, type FormEvent, type ReactNode } from "react"
+import { RiArrowRightLine, RiLoader4Line } from "@remixicon/react"
+
+import { PillButton } from "@/components/pill-button"
+import { RecordButton } from "@/components/record-button"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+
+export interface SpeakOrTypeProps {
+  label: string
+  placeholder: string
+  submitText: string
+  /** Shown while an answer is on its way. Null when nothing is happening. */
+  busyText: string | null
+  maxLength?: number
+  /** Lets the player continue without words, for example with only a photo */
+  allowEmpty?: boolean
+  onSend: (words: string | Blob) => void
+  /** Extra ways to fill this in, shown between the text and the buttons */
+  children?: ReactNode
+}
+
+/** A question that can be answered by voice or by typing. */
+export function SpeakOrType({
+  label,
+  placeholder,
+  submitText,
+  busyText,
+  maxLength = 1500,
+  allowEmpty = false,
+  onSend,
+  children,
+}: SpeakOrTypeProps) {
+  const id = useId()
+  const [text, setText] = useState("")
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    onSend(text.trim())
+  }
+
+  return (
+    <form onSubmit={submit} className="flex w-full flex-col gap-3">
+      <Label htmlFor={id} className="leading-relaxed">
+        {label}
+      </Label>
+      <Textarea
+        id={id}
+        value={text}
+        maxLength={maxLength}
+        placeholder={placeholder}
+        onChange={(event) => setText(event.target.value)}
+        className="min-h-28 text-base leading-relaxed"
+      />
+      {children}
+      <div className="flex flex-wrap gap-3">
+        {!text && <RecordButton type="button" busyText={busyText} onRecorded={onSend} />}
+        {(text || allowEmpty) && (
+          <PillButton type="submit" disabled={busyText !== null || (!text.trim() && !allowEmpty)}>
+            {busyText ? (
+              <>
+                <RiLoader4Line className="animate-spin" /> {busyText}
+              </>
+            ) : (
+              <>
+                {submitText} <RiArrowRightLine />
+              </>
+            )}
+          </PillButton>
+        )}
+      </div>
+    </form>
+  )
+}

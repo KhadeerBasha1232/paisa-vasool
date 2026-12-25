@@ -8,6 +8,7 @@ import { useLanguage } from "@/hooks/use-language"
 import { useProgress } from "@/hooks/use-progress"
 import { hardModeOpen } from "@/lib/scoring"
 import { cn } from "@/lib/utils"
+import { CaseBriefing } from "@/pages/play/components/case-briefing"
 import { CallsLeft } from "@/pages/play/components/calls-left"
 import { ChallengerBanner } from "@/pages/play/components/challenger-banner"
 import { DuelSetup } from "@/pages/play/components/duel-setup"
@@ -23,7 +24,7 @@ import type { Briefing } from "@/types/game"
 
 function Negotiation({ briefing }: { briefing: Briefing }) {
   const { t } = useLanguage()
-  const { duel, setDuel, challenger } = useGame()
+  const { duel, setDuel, challenger, moneyCase } = useGame()
   const { connecting, start } = useStartCall()
   const limits = useCallLimits(briefing.id)
   const { best } = useProgress()
@@ -53,8 +54,12 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
               {person.name} · {person.role}
             </p>
           ))}
-          <h1 className="mt-1 heading text-4xl lg:text-5xl short:text-4xl">{briefing.title}</h1>
-          <p className="text-lg leading-relaxed short:text-base">{briefing.situation}</p>
+          <h1 className="mt-1 heading text-4xl lg:text-5xl short:text-4xl">
+            {moneyCase?.topic || briefing.title}
+          </h1>
+          <p className="text-lg leading-relaxed short:text-base">
+            {moneyCase ? t("rehearseText") : briefing.situation}
+          </p>
         </header>
 
         {/* Stays in reach at the bottom of a phone screen */}
@@ -84,7 +89,15 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
           <h2 className="text-sm opacity-80">{t("yourGoal")}</h2>
           <p className="mt-1 text-xl leading-snug">{briefing.goal}</p>
         </section>
-        {isOwn && (
+        {moneyCase && (
+          <CaseBriefing
+            item={moneyCase}
+            busy={connecting}
+            noCallsLeft={limits?.calls_left === 0}
+            onStart={(own) => void start({ own })}
+          />
+        )}
+        {isOwn && !moneyCase && (
           <OwnSituationForm
             busy={connecting}
             noCallsLeft={limits?.calls_left === 0}
@@ -92,10 +105,12 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
           />
         )}
         {isOwn && limits && <CallsLeft limits={limits} />}
-        <section className="flex flex-col gap-3">
-          <h2 className="font-semibold">{t("useThese")}</h2>
-          <FactList facts={briefing.facts} />
-        </section>
+        {!moneyCase && (
+          <section className="flex flex-col gap-3">
+            <h2 className="font-semibold">{t("useThese")}</h2>
+            <FactList facts={briefing.facts} />
+          </section>
+        )}
         {!isOwn && (
           <section className="flex flex-col gap-3">
             <HardModeSwitch on={hard} open={hardModeOpen(best[briefing.id])} onChange={setHard} />
@@ -117,7 +132,7 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
 
 export default function BriefingPage() {
   const { t } = useLanguage()
-  const { briefing } = useGame()
+  const { briefing, moneyCase } = useGame()
   // Only a negotiation has a bar fixed to the bottom of the screen
   const hasBar = briefing?.kind === "negotiation"
 
@@ -129,7 +144,7 @@ export default function BriefingPage() {
       )}
     >
       <Link
-        to={paths.levels}
+        to={moneyCase ? paths.case(moneyCase.id, "rehearse") : paths.levels}
         className="group flex w-fit items-center gap-1 py-2 font-medium transition-transform active:scale-95"
       >
         <RiArrowLeftLine className="size-5 transition-transform group-hover:-translate-x-1" />{" "}

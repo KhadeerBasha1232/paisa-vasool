@@ -80,6 +80,7 @@ class Session:
         """Deletes what the player said once the game is over."""
         self.history.clear()
         self.quotes.clear()
+        self.level = replace(self.level, topic="", case_facts={}, move_text={})
 
 
 class SessionStore:

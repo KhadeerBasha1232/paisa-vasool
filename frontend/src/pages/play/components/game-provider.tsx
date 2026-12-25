@@ -9,6 +9,7 @@ import { ApiError } from "@/lib/api/api-error"
 import { gameApi, type PlayerTurn } from "@/lib/api/game-api"
 import { audioPlayer } from "@/lib/audio-player"
 import { readChallenge } from "@/lib/beat-link"
+import { cases, isReady, useCases } from "@/lib/cases"
 import { deviceProgress } from "@/lib/device-progress"
 import { errorKey } from "@/lib/error-key"
 import { pendingScore } from "@/lib/pending-score"
@@ -63,6 +64,9 @@ export function GameProvider({ level, children }: GameProviderProps) {
   // Read once, because the address changes when the call starts
   const [search] = useSearchParams()
   const [challenger] = useState(() => readChallenge(search))
+  const [caseId] = useState(() => (level === "own" ? search.get("case") : null))
+  const savedCase = useCases().find((item) => item.id === caseId)
+  const moneyCase = savedCase && isReady(savedCase) ? savedCase : null
 
   const gameId = useRef("")
   const fillers = useRef<string[]>([])
@@ -170,12 +174,15 @@ export function GameProvider({ level, children }: GameProviderProps) {
           : current
       )
       // Rehearsals use the player's own amounts, so they don't count as savings or scores
-      if (briefing?.kind === "own") return
+      if (briefing?.kind === "own") {
+        if (caseId) cases.update(caseId, { rehearsed: finished.percent })
+        return
+      }
       deviceProgress.addGame(level, finished)
       if (isGuest) pendingScore.keep(gameId.current)
       else refreshAccount()
     },
-    [briefing, isGuest, level, refreshAccount]
+    [briefing, caseId, isGuest, level, refreshAccount]
   )
 
   const sendTurn = useCallback(
@@ -330,6 +337,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       askingHint: asking,
       askHint: () => void askHint(),
       challenger,
+      moneyCase,
       duel,
       setDuel,
       startCall,
@@ -355,6 +363,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       asking,
       askHint,
       challenger,
+      moneyCase,
       duel,
       startCall,
       startTalking,

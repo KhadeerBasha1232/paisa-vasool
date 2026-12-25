@@ -24,7 +24,7 @@ Language = Literal[
 MAX_MESSAGE = 2000
 
 
-async def _count(tool: Tool, player: Player) -> None:
+async def count_use(tool: Tool, player: Player) -> None:
     try:
         tool_limits.count(tool, player)
     except GuestLimitReached as error:
@@ -34,7 +34,7 @@ async def _count(tool: Tool, player: Player) -> None:
     await usage.record_tool(tool, player)
 
 
-def _failed(error: SarvamError) -> HTTPException:
+def tool_failed(error: SarvamError) -> HTTPException:
     return HTTPException(424, "This didn't work right now. Please try again.")
 
 
@@ -49,14 +49,14 @@ async def check_message(
     screenshot = await read_picture(picture) if picture else None
     if not message and not screenshot:
         raise HTTPException(422, "Please add a message or a screenshot.")
-    await _count("scam_check", player)
+    await count_use("scam_check", player)
     try:
         if screenshot:
             chances = await scam_check.read_screenshot(screenshot)
         else:
             chances = await scam_check.read_message(message)
     except SarvamError as error:
-        raise _failed(error) from error
+        raise tool_failed(error) from error
     signs = scam_signs.found(chances)
     danger = scam_signs.danger(signs)
     return {"danger": danger, "signs": [] if danger == "none" else signs}
@@ -69,11 +69,11 @@ async def write_message(
     audio: Annotated[UploadFile, File()],
 ) -> dict[str, str]:
     data, content_type = await read_audio(audio)
-    await _count("message", player)
+    await count_use("message", player)
     try:
         text = await messages.write(data, content_type, language)
     except SarvamError as error:
-        raise _failed(error) from error
+        raise tool_failed(error) from error
     if not text:
         raise HTTPException(422, "We couldn't hear that. Please try again.")
     return {"text": text}
@@ -89,13 +89,13 @@ class Translation(BaseModel):
 async def translate_message(body: Translation, player: CurrentPlayer) -> dict[str, Any]:
     if body.source == body.target:
         raise HTTPException(422, "Please choose another language.")
-    await _count("message", player)
+    await count_use("message", player)
     try:
         text, same_numbers = await messages.translate(
             body.text, source=body.source, target=body.target
         )
     except SarvamError as error:
-        raise _failed(error) from error
+        raise tool_failed(error) from error
     return {"text": text, "same_numbers": same_numbers}
 
 
@@ -104,12 +104,12 @@ async def read_bill(
     player: CurrentPlayer, picture: Annotated[UploadFile, File()]
 ) -> dict[str, Any]:
     data = await read_picture(picture)
-    await _count("bill", player)
+    await count_use("bill", player)
     try:
         bill = await bills.read(data)
     except SarvamError as error:
         if error.status != 422:
-            raise _failed(error) from error
+            raise tool_failed(error) from error
         bill = None
     if bill is None:
         raise HTTPException(422, "We couldn't find a total in that photo.")
@@ -147,11 +147,11 @@ async def hear_yourself(
     data, content_type = await read_audio(audio)
     if content_type != "audio/wav":
         raise HTTPException(415, "This recording format isn't supported.")
-    await _count("voice", player)
+    await count_use("voice", player)
     try:
         spoken = await own_voice.speak(data, line, language=language)
     except own_voice.NotTheLine as error:
         raise HTTPException(422, "Please read the line exactly as it is written.") from error
     except SarvamError as error:
-        raise _failed(error) from error
+        raise tool_failed(error) from error
     return {"audio": base64.b64encode(spoken).decode()}

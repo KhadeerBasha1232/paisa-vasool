@@ -46,6 +46,11 @@ class Level:
     skills: dict[str, Skill] = field(default_factory=dict)
     partner: Partner | None = None
     hard: bool = False
+    # Only in a rehearsal of the player's own case. All of it is data, never instructions
+    topic: str = ""
+    case_facts: dict[str, str] = field(default_factory=dict)
+    # Replaces the written text of a move, because the player's facts have their own words
+    move_text: dict[str, dict[str, str]] = field(default_factory=dict)
 
     @property
     def possible_gain(self) -> int:

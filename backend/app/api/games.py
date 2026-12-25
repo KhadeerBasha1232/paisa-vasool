@@ -48,10 +48,18 @@ MIN_JUDGE_CODE = 12
 SAMPLE_LEVEL = "auto"
 
 
+class OwnFact(BaseModel):
+    text: str = Field(min_length=1, max_length=200)
+    line: str = Field(default="", max_length=300)
+
+
 class OwnSituation(BaseModel):
     role: custom.Role
     offer: int
     target: int
+    # From My Case: what it is about, and the facts that become the good moves
+    topic: str = Field(default="", max_length=100)
+    facts: list[OwnFact] = Field(default_factory=list, max_length=custom.MAX_FACTS)
 
 
 class NewGame(BaseModel):
@@ -68,9 +76,11 @@ def _level(body: NewGame) -> Level:
         if body.own is None:
             raise HTTPException(422, "Please fill in both amounts.")
         try:
-            return custom.build(body.own.role, body.own.offer, body.own.target)
+            own = custom.build(body.own.role, body.own.offer, body.own.target)
         except custom.BadAmounts as error:
             raise HTTPException(422, "Please choose two different amounts.") from error
+        facts = [custom.CaseFact(fact.text, fact.line) for fact in body.own.facts]
+        return custom.with_facts(own, body.own.topic, facts)
     return harder(level) if body.hard and level.kind == "negotiation" else level
 
 

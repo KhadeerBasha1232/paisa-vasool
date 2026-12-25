@@ -20,6 +20,7 @@ import { TextTurnForm } from "@/pages/play/components/text-turn-form"
 import { VoiceOrb } from "@/pages/play/components/voice-orb"
 import { useGame, type Phase } from "@/pages/play/hooks/use-game"
 import { paths } from "@/routes/paths"
+import type { Fact } from "@/types/game"
 
 const phaseText: Record<Phase, TextKey> = {
   idle: "connecting",
@@ -47,6 +48,8 @@ export default function CallPage() {
   if (game.result) return <Navigate to={paths.result(level)} replace />
   if (!state || phase === "idle") return <Navigate to={paths.briefing(level)} replace />
 
+  const facts: Fact[] =
+    game.moneyCase?.facts.map((text) => ({ icon: "chat", text })) ?? briefing?.facts ?? []
   const isFinalOffer = state.status === "final_offer"
   const canTalk =
     state.status === "active" && ["your_turn", "speaking", "recording"].includes(phase)
@@ -121,10 +124,10 @@ export default function CallPage() {
           className="min-h-0 flex-1"
         />
 
-        {briefing && briefing.facts.length > 0 && (
+        {facts.length > 0 && (
           <FactChips
             label={t("facts")}
-            facts={briefing.facts}
+            facts={facts}
             // A small screen has no room for both, and the hint is what they asked for
             className={game.hint ? "max-lg:hidden" : undefined}
           />

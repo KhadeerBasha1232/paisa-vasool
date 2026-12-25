@@ -1,9 +1,9 @@
 import { RiChatQuoteLine, RiFileCopyLine } from "@remixicon/react"
 import { toast } from "sonner"
 
+import { OwnVoice } from "@/components/own-voice"
 import { PillButton } from "@/components/pill-button"
 import { useLanguage } from "@/hooks/use-language"
-import { OwnVoice } from "@/pages/play/components/own-voice"
 import type { GameResult } from "@/types/game"
 
 export interface RealLifeCardProps {
@@ -48,7 +48,8 @@ export function RealLifeCard({ level, result }: RealLifeCardProps) {
       <PillButton tone="light" className="h-10 text-sm" onClick={() => void copy()}>
         <RiFileCopyLine /> {t("copyLines")}
       </PillButton>
-      <OwnVoice level={level} move={moves[0].id} />
+      {/* Only our own written lines may be spoken in a cloned voice */}
+      <OwnVoice level={level} move={moves[0].id.startsWith("fact_") ? "show_proof" : moves[0].id} />
     </section>
   )
 }

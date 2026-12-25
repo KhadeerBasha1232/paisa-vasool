@@ -55,6 +55,12 @@ _PREPARED: tuple[engine.Event, ...] = (
 )
 
 
+def _move_text(session: Session) -> dict[str, dict[str, str]]:
+    """What each move is called and how to say it. The player's own facts come first."""
+    written = content.load(session.level.id, session.language).get("moves", {})
+    return {**written, **session.level.move_text}
+
+
 def state_view(session: Session) -> dict[str, Any]:
     state = session.state
     return {
@@ -78,7 +84,7 @@ def result_view(session: Session) -> dict[str, Any]:
     level, state = session.level, session.state
     if level.kind == "scam":
         return _scam_result(session)
-    moves = content.load(level.id, session.language)["moves"]
+    moves = _move_text(session)
     score = engine.percent(state, level)
     return {
         "outcome": state.event,
@@ -248,8 +254,7 @@ async def hint(session: Session) -> dict[str, Any]:
         if session.level.kind == "scam":
             raise engine.InvalidAction("There are no hints on this call.")
         session.state, move = engine.use_hint(session.state, session.level)
-        moves = content.load(session.level.id, session.language)["moves"]
-        return {"text": moves[move]["better"], "state": state_view(session)}
+        return {"text": _move_text(session)[move]["better"], "state": state_view(session)}
 
 
 async def _hear(session: Session, audio: bytes | None, content_type: str, text: str) -> str:
@@ -302,7 +307,7 @@ async def play_turn(
         for move in session.state.fresh:
             session.quotes[move] = transcript
 
-        moves = content.load(session.level.id, session.language).get("moves", {})
+        moves = _move_text(session)
         response: dict[str, Any] = {
             "transcript": transcript,
             "state": state_view(session),

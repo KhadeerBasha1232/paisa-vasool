@@ -1,0 +1,44 @@
+import type { OwnRole } from "@/types/game"
+
+/** What the server understood from the player's words. Anything unclear is null. */
+export interface CaseDraft {
+  role: OwnRole
+  topic: string
+  offer: number | null
+  target: number | null
+  facts: string[]
+  /** YYYY-MM-DD */
+  date: string | null
+}
+
+/** Lines to say. An empty line means the page uses its own written one. */
+export interface CasePlan {
+  opening: string
+  /** `fact` is the place in the case's list of facts */
+  points: { fact: number; line: string }[]
+  excuses: { they_say: string; you_say: string }[]
+  walk_away: string
+  message: string
+}
+
+/** A real money problem, kept only on this device */
+export interface MoneyCase extends CaseDraft {
+  id: string
+  created: number
+  plan: CasePlan | null
+  /** The furthest the player would go */
+  limit: number | null
+  /** Best guess at how ready they are: the last rehearsal's percentage */
+  rehearsed: number | null
+  /** What they agreed on in the end */
+  final: number | null
+}
+
+export interface PlanRequest {
+  language: string
+  role: OwnRole
+  topic: string
+  offer: number
+  target: number
+  facts: string[]
+}

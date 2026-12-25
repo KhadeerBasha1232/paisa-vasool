@@ -62,11 +62,34 @@ def numbers_in(text: str) -> list[str]:
     return sorted(re.sub(r"\D", "", number) for number in re.findall(r"\d(?:,?\d)*", plain))
 
 
-def _names_an_amount(text: str) -> bool:
-    if any(char.isdigit() for char in text) or "₹" in text:
-        return True
+def _has_amount_word(text: str) -> bool:
     words = re.split(r"[\s,.!?…।:;\"'()-]+", unicodedata.normalize("NFD", text.lower()))
     return any(word in _AMOUNT_WORDS or word.endswith(_THOUSAND_ENDINGS) for word in words)
+
+
+def _names_an_amount(text: str) -> bool:
+    return any(char.isdigit() for char in text) or "₹" in text or _has_amount_word(text)
+
+
+def only_uses_amounts(text: str, allowed: set[int]) -> bool:
+    """Whether every number in the text is one of these. Amounts in words can't be checked."""
+    return not _has_amount_word(text) and all(
+        int(number) in allowed for number in numbers_in(text) if number
+    )
+
+
+def trusted_amount(amount: object, said: str) -> int | None:
+    """An amount the model read from what was said, or None if it may have been made up."""
+    if isinstance(amount, bool) or not isinstance(amount, int | float) or amount <= 0:
+        return None
+    whole = round(amount)
+    # "50 thousand" and "50k" can't be compared digit by digit, and the player checks them next
+    numbers = [int(number) for number in numbers_in(said) if number]
+    # "Keeping 30,000 of my 50,000" means 20,000 comes back
+    if any(abs(first - second) == whole for first in numbers for second in numbers):
+        return whole
+    in_words = _has_amount_word(said) or re.search(r"\dk\b", said.lower())
+    return whole if whole in numbers or in_words else None
 
 
 def sounds_final(text: str) -> bool:

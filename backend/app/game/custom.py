@@ -1,9 +1,10 @@
 """Builds a rehearsal call from the player's own amounts."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import Literal
 
-from app.game.levels import OWN, Level
+from app.game.levels import OWN, Level, Move
+from app.game.text import hide_long_numbers
 
 Role = Literal["landlord", "shopkeeper", "boss", "company", "friend"]
 
@@ -26,29 +27,82 @@ _PERSONAS: dict[Role, str] = {
 }
 
 
+MAX_FACTS = 5
+# A real fact is worth more than a general argument
+_FACT_WEIGHT = 3_000
+# With few facts of their own, players can also win with these
+_GENERAL_MOVES = ("fix_a_plan", "share_reason", "compare")
+
+
+def is_amount(amount: int) -> bool:
+    """Zero is real too: a landlord may return nothing, and a wrong charge should go away."""
+    return amount == 0 or MIN_AMOUNT <= amount <= MAX_AMOUNT
+
+
 class BadAmounts(ValueError):
     """The two amounts can't make a game."""
 
 
-def _split(gap: int) -> list[int]:
+@dataclass(frozen=True)
+class CaseFact:
+    """Something true about the player's case, and how they could say it."""
+
+    text: str
+    line: str = ""
+
+
+def _split(gap: int, weights: list[int]) -> list[int]:
     """Shares the gap over the moves in round amounts that add up exactly."""
+    # Small gaps are shared in single rupees, so no move is ever worth nothing
     unit = 10 ** max(0, len(str(abs(gap))) - 2)
-    base = abs(OWN.best - OWN.opening)
-    parts = [round(gap * move.effect / base / unit) * unit for move in OWN.moves.values()]
+    parts = [round(gap * weight / sum(weights) / unit) * unit for weight in weights]
     parts[0] += gap - sum(parts)
     return parts
 
 
+def with_facts(level: Level, topic: str, facts: list[CaseFact]) -> Level:
+    """Turns the player's own facts into the good moves of the rehearsal."""
+    if not facts:
+        return replace(level, topic=hide_long_numbers(topic))
+    names = [f"fact_{number}" for number in range(1, len(facts[:MAX_FACTS]) + 1)]
+    clean = [
+        CaseFact(hide_long_numbers(fact.text), hide_long_numbers(fact.line)) for fact in facts
+    ]
+    own = {
+        name: Move(_FACT_WEIGHT, f"brings up {name} from case_facts, in any wording", ())
+        for name in names
+    }
+    # One fact alone would make a one-word game
+    general = _GENERAL_MOVES[: max(1, 4 - len(names))]
+    moves = {**own, **{name: OWN.moves[name] for name in general}}
+    effects = _split(level.best - level.opening, [move.effect for move in moves.values()])
+    return replace(
+        level,
+        topic=hide_long_numbers(topic),
+        moves={
+            name: replace(move, effect=effect)
+            for (name, move), effect in zip(moves.items(), effects, strict=True)
+        },
+        skills={name: OWN.skills.get(name, "proof") for name in moves},
+        case_facts={name: fact.text for name, fact in zip(names, clean, strict=False)},
+        move_text={
+            name: {"label": fact.text, "better": fact.line or fact.text}
+            for name, fact in zip(names, clean, strict=False)
+        },
+    )
+
+
 def build(role: Role, offer: int, target: int) -> Level:
     """`offer` is what they say now, and `target` is what the player hopes for."""
-    if not all(MIN_AMOUNT <= amount <= MAX_AMOUNT for amount in (offer, target)):
+    if not all(is_amount(amount) for amount in (offer, target)):
         raise BadAmounts
     if abs(target - offer) < MIN_GAP:
         raise BadAmounts
+    effects = _split(target - offer, [move.effect for move in OWN.moves.values()])
     direction = "a higher amount" if target > offer else "a lower amount"
     moves = {
         name: replace(move, effect=effect)
-        for (name, move), effect in zip(OWN.moves.items(), _split(target - offer), strict=True)
+        for (name, move), effect in zip(OWN.moves.items(), effects, strict=True)
     }
     return replace(
         OWN,

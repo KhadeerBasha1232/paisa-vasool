@@ -69,6 +69,9 @@ export interface OwnSituation {
   role: OwnRole
   offer: number
   target: number
+  /** From My Case: what it's about, and the facts that become the good moves */
+  topic?: string
+  facts?: { text: string; line: string }[]
 }
 
 export interface Briefing {

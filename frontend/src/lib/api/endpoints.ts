@@ -24,5 +24,7 @@ export const endpoints = {
   bill: "/tools/bill",
   voice: "/tools/voice",
   permissionLine: (language: string) => `/tools/voice?language=${encodeURIComponent(language)}`,
+  caseUnderstand: "/cases/understand",
+  casePlan: "/cases/plan",
   claim: (gameId: string) => `/games/${gameId}/claim`,
 } as const

@@ -1,5 +1,11 @@
 import { useRef, type CSSProperties } from "react"
-import { RiRefreshLine, RiShareLine, RiStarFill, RiTrophyLine } from "@remixicon/react"
+import {
+  RiArrowRightLine,
+  RiRefreshLine,
+  RiShareLine,
+  RiStarFill,
+  RiTrophyLine,
+} from "@remixicon/react"
 import { Link, Navigate, useNavigate } from "react-router"
 import { toast } from "sonner"
 
@@ -11,6 +17,7 @@ import { IncomingCall } from "@/components/incoming-call"
 import { LevelGrid } from "@/components/level-grid"
 import { MessageWriter } from "@/components/message-writer"
 import { PillButton } from "@/components/pill-button"
+import { PillLink } from "@/components/pill-link"
 import { useAuth } from "@/hooks/use-auth"
 import { useCountUp } from "@/hooks/use-count-up"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
@@ -56,7 +63,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   const { t } = useLanguage()
   const navigate = useNavigate()
   const { account, loading } = useAuth()
-  const { challenger, duel, messages, setDuel } = useGame()
+  const { challenger, duel, messages, moneyCase, setDuel } = useGame()
   const isScam = briefing.kind === "scam"
   const isDeal = result.outcome === "deal"
   const gained = useCountUp(result.gained, 0)
@@ -185,9 +192,21 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
             </section>
           )}
 
+          {moneyCase && (
+            <PillLink to={paths.case(moneyCase.id, "do")} className="h-13 text-lg">
+              {t("backToCase")} <RiArrowRightLine />
+            </PillLink>
+          )}
           <div className="flex flex-wrap gap-3 *:grow">
             {!duel && (
-              <PillButton onClick={() => void navigate(paths.briefing(briefing.id))}>
+              <PillButton
+                tone={moneyCase ? "light" : "dark"}
+                onClick={() =>
+                  void navigate(
+                    moneyCase ? paths.rehearse(moneyCase.id) : paths.briefing(briefing.id)
+                  )
+                }
+              >
                 <RiRefreshLine /> {t("playAgain")}
               </PillButton>
             )}

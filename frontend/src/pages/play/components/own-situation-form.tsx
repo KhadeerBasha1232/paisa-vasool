@@ -2,12 +2,12 @@ import { useState } from "react"
 import type { FormEvent } from "react"
 import { RiPhoneFill } from "@remixicon/react"
 
+import { BillPhoto } from "@/components/bill-photo"
 import { PillButton } from "@/components/pill-button"
+import { RolePicker } from "@/components/role-picker"
 import { RupeeInput } from "@/components/rupee-input"
 import { Label } from "@/components/ui/label"
-import { useLanguage, type TextKey } from "@/hooks/use-language"
-import { cn } from "@/lib/utils"
-import { BillPhoto } from "@/pages/play/components/bill-photo"
+import { useLanguage } from "@/hooks/use-language"
 import type { OwnRole, OwnSituation } from "@/types/game"
 
 export interface OwnSituationFormProps {
@@ -16,13 +16,6 @@ export interface OwnSituationFormProps {
   onStart: (own: OwnSituation) => void
 }
 
-const roles: Record<OwnRole, TextKey> = {
-  landlord: "roleLandlord",
-  shopkeeper: "roleShopkeeper",
-  boss: "roleBoss",
-  company: "roleCompany",
-  friend: "roleFriend",
-}
 const MIN_AMOUNT = 10
 const MAX_AMOUNT = 100_000_000
 const MIN_GAP = 4
@@ -55,32 +48,7 @@ export function OwnSituationForm({ busy, noCallsLeft, onStart }: OwnSituationFor
           if (bill.role) setRole(bill.role)
         }}
       />
-      <fieldset>
-        <legend className="text-sm font-medium">{t("ownWho")}</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {(Object.keys(roles) as OwnRole[]).map((name) => (
-            <label
-              key={name}
-              className={cn(
-                "cursor-pointer rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                role === name
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "hover:bg-secondary"
-              )}
-            >
-              <input
-                type="radio"
-                name="role"
-                value={name}
-                checked={role === name}
-                onChange={() => setRole(name)}
-                className="sr-only"
-              />
-              {t(roles[name])}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <RolePicker role={role} onChange={setRole} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="own-offer">{t("ownOffer")}</Label>

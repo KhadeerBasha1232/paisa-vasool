@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import db, usage
-from app.api import auth, games, health, leaderboard, tools
+from app.api import auth, cases, games, health, leaderboard, tools
 from app.config import FRONTEND_DIST
 from app.game.content import AUDIO_DIR
 from app.sarvam import client
@@ -25,6 +25,7 @@ app = FastAPI(title="Paisa Vasool", lifespan=lifespan)
 app.include_router(health.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(games.router, prefix="/api")
+app.include_router(cases.router, prefix="/api")
 app.include_router(leaderboard.router, prefix="/api")
 app.include_router(tools.router, prefix="/api")
 app.mount("/api/audio", StaticFiles(directory=AUDIO_DIR, check_dir=False), name="audio")
