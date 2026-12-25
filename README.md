@@ -4,6 +4,8 @@
 
 Paisa Vasool is a voice game in Indian languages. You talk to a character, such as a landlord who won't return your deposit, and he talks back. Your score is the rupees you saved.
 
+**Play it: [paisa-vasool-sarvam.vercel.app](https://paisa-vasool-sarvam.vercel.app)**. The first visit can take up to a minute while the free server wakes up.
+
 Built for the Sarvam Year-End Hackathon 2026, in the Save More Money track.
 
 > **Status:** all six levels are playable in 11 languages. Every language except English and Hindi is marked beta until a fluent speaker has checked it.
@@ -101,7 +103,7 @@ flowchart TD
 | Bulbul v4 Pro | Speaks live replies with emotion, and fixed lines such as openings |
 | Bulbul v4 Flash | Takes over a live reply when Pro is slow or unavailable |
 
-Fixed lines are recorded once, the first time a player needs them, and then reused, so they cost credits only once.
+Fixed lines are recorded once, the first time a player needs them, and then reused, so they cost credits only once. A new recording is made only while someone is playing that level and language.
 
 ### Tech stack
 
@@ -228,5 +230,5 @@ If you get a real scam call in India, hang up and report it on the cybercrime he
 - [x] Six levels, including a surprise scam call
 - [x] All 11 languages
 - [x] Accounts, daily limits, daily challenge and leaderboard
+- [x] Public link, share pictures and phone install
 - [ ] Fluent speakers check the nine beta languages
-- [ ] Rupee wallet
