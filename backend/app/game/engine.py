@@ -22,6 +22,12 @@ Event = Literal[
     "paid",
     "stayed",
 ]
+# Surprises in the middle of a call. They change patience and time, never the money
+Twist = Literal["good_mood", "in_a_hurry", "soft_spot"]
+
+MAX_HINTS = 2
+# Taken off the final percentage for each hint
+HINT_COST = 10
 
 
 @dataclass(frozen=True)
@@ -47,6 +53,13 @@ class State:
     status: Status = "active"
     event: Event = "opening"
     fresh: tuple[str, ...] = field(default=())
+    # The turn that brings the final offer. A surprise can bring it closer
+    turn_limit: int = 10
+    # The surprise that happened in this turn, if any
+    twist: Twist | None = None
+    # The next turn without a new point costs no patience
+    shielded: bool = False
+    hints: int = 0
 
     @property
     def over(self) -> bool:
@@ -58,7 +71,7 @@ class InvalidAction(Exception):
 
 
 def start(level: Level) -> State:
-    return State(offer=level.opening, patience=level.patience)
+    return State(offer=level.opening, patience=level.patience, turn_limit=level.max_turns)
 
 
 def _is_impossible(amount: float | None, level: Level) -> bool:
@@ -71,7 +84,7 @@ def apply_turn(state: State, level: Level, label: Label) -> State:
     if state.status != "active":
         raise InvalidAction("The conversation is over.")
     if label.unclear:
-        return replace(state, event="repeat_please", fresh=())
+        return replace(state, event="repeat_please", fresh=(), twist=None)
 
     fresh: tuple[str, ...] = ()
     if not label.abusive:
@@ -87,6 +100,7 @@ def apply_turn(state: State, level: Level, label: Label) -> State:
         offer=state.offer + sum(level.moves[move].effect for move in fresh),
         used=state.used + fresh,
         fresh=fresh,
+        twist=None,
     )
 
     if label.abusive:
@@ -98,13 +112,35 @@ def apply_turn(state: State, level: Level, label: Label) -> State:
         after = replace(after, event="improved")
     else:
         event: Event = "refused" if _is_impossible(label.asked_amount, level) else "stalled"
-        after = replace(after, patience=after.patience - 1, event=event)
+        cost = 0 if state.shielded else 1
+        after = replace(after, patience=after.patience - cost, event=event, shielded=False)
 
     if after.patience <= 0:
         return replace(after, patience=0, status="no_deal", event="walked_away")
-    if after.turn >= level.max_turns:
+    if after.turn >= after.turn_limit:
         return replace(after, status="final_offer", event="final_offer")
     return after
+
+
+def apply_twist(state: State, level: Level, twist: Twist) -> State:
+    if state.status != "active":
+        return state
+    if twist == "good_mood":
+        return replace(state, twist=twist, patience=min(level.patience, state.patience + 1))
+    if twist == "in_a_hurry":
+        # Always leaves a few turns, so nobody is caught out
+        limit = max(state.turn + 3, state.turn_limit - 2)
+        return replace(state, twist=twist, turn_limit=min(state.turn_limit, limit))
+    return replace(state, twist=twist, shielded=True)
+
+
+def use_hint(state: State, level: Level) -> tuple[State, str]:
+    """Returns the most valuable move that is still open. Each hint lowers the score."""
+    left = [move for move in level.moves if move not in state.used]
+    if state.status != "active" or not left or state.hints >= MAX_HINTS:
+        raise InvalidAction("There are no hints left.")
+    best = max(left, key=lambda move: abs(level.moves[move].effect))
+    return replace(state, hints=state.hints + 1), best
 
 
 def accept(state: State) -> State:
@@ -124,7 +160,8 @@ def gained(state: State, level: Level) -> int:
 
 
 def percent(state: State, level: Level) -> int:
-    return round(100 * gained(state, level) / level.possible_gain)
+    score = round(100 * gained(state, level) / level.possible_gain)
+    return max(0, score - HINT_COST * state.hints)
 
 
 def stars(score: int) -> int:

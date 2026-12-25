@@ -30,6 +30,8 @@ class Settings:
     tts_prepared_model: str = field(
         default_factory=lambda: _env("TTS_PREPARED_MODEL", "bulbul:v4-pro")
     )
+    # Plays live replies while they are still being made. Off until it is tried on the real API
+    stream_voice: bool = field(default_factory=lambda: _env("STREAM_VOICE", "off") == "on")
     mongodb_uri: str = field(default_factory=lambda: _env("MONGODB_URI"), repr=False)
     mongodb_name: str = field(default_factory=lambda: _env("MONGODB_NAME", "paisa_vasool"))
     # Daily limits that protect the credits once the link is public

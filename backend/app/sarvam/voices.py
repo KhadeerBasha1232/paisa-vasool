@@ -1,6 +1,7 @@
 """Which voice plays each character, and how each mood sounds."""
 
 import asyncio
+from collections.abc import AsyncIterator
 from typing import Literal
 
 from app.config import settings
@@ -87,8 +88,17 @@ VOICES: dict[str, dict[str, str]] = {
     "friend": _FRIEND,
     "gym": _SELLER,
     "hr": _MANAGER,
+    "repair": _DRIVER,
+    "caterer": _ELDER,
+    "swap": _FRIEND,
+    "boss": _ELDER,
+    "boss_partner": _MANAGER,
+    "own": _MANAGER,
     "scam": _THREATENING,
+    "power": _THREATENING,
+    "job": _SELLER,
 }
+SCAM_CALLERS = ("scam", "power", "job")
 
 # How to perform the lines that never change. Fillers and anything else are "annoyed"
 _LINE_MOODS: dict[str, Mood] = {"opening": "warm", "deal": "happy", "walked_away": "angry"}
@@ -110,8 +120,8 @@ _PERFORMANCE: dict[Mood, str] = {
     "happy": "<happy>[LAUGH] ",
 }
 
-# Pro usually answers in about a second. Past this, Flash takes over so the call keeps moving
-PRO_TIMEOUT_SECONDS = 2.5
+# Pro usually answers in about a second. Past this, Flash starts too, and the first one ready plays
+FLASH_STARTS_AFTER_SECONDS = 1.6
 # A recording is kept for good, so it is worth waiting longer for the better voice
 RECORDING_TIMEOUT_SECONDS = 12
 
@@ -121,38 +131,99 @@ _flash_only = {
 }
 
 
-async def speak(
-    text: str, *, level_id: str, language: str, mood: Mood, pro_timeout: float = PRO_TIMEOUT_SECONDS
-) -> bytes:
-    """Speaks a line: expressive if possible, quick if not."""
-    speaker = VOICES[level_id][language]
-    if speaker not in _flash_only:
-        try:
-            async with asyncio.timeout(pro_timeout):
-                return await client.speak(
-                    _PERFORMANCE[mood] + text,
-                    language=language,
-                    speaker=speaker,
-                    model=settings.tts_prepared_model,
-                )
-        except client.SarvamError as error:
-            if error.refused:
-                _flash_only.add(speaker)
-        except TimeoutError:
-            pass
+# Models that turned down a streaming request, so it isn't tried on every turn
+_no_stream: set[str] = set()
+
+
+async def _speak_pro(text: str, language: str, speaker: str, mood: Mood) -> bytes:
+    try:
+        return await client.speak(
+            _PERFORMANCE[mood] + text,
+            language=language,
+            speaker=speaker,
+            model=settings.tts_prepared_model,
+        )
+    except client.SarvamError as error:
+        if error.refused:
+            _flash_only.add(speaker)
+        raise
+
+
+async def _speak_flash(text: str, language: str, speaker: str) -> bytes:
     return await client.speak(
         text, language=language, speaker=speaker, model=settings.tts_live_model
     )
 
 
+async def speak(
+    text: str,
+    *,
+    voice: str,
+    language: str,
+    mood: Mood,
+    flash_after: float = FLASH_STARTS_AFTER_SECONDS,
+) -> bytes:
+    """Speaks a line: expressive if possible, quick if not."""
+    speaker = VOICES[voice][language]
+    if speaker in _flash_only:
+        return await _speak_flash(text, language, speaker)
+
+    pro = asyncio.create_task(_speak_pro(text, language, speaker, mood))
+    running = {pro}
+    try:
+        await asyncio.wait(running, timeout=flash_after)
+        if pro.done() and pro.exception() is None:
+            return pro.result()
+        flash = asyncio.create_task(_speak_flash(text, language, speaker))
+        running = {flash} if pro.done() else {pro, flash}
+        while running:
+            done, running = await asyncio.wait(running, return_when=asyncio.FIRST_COMPLETED)
+            # If both arrive together, the expressive one wins
+            for task in sorted(done, key=lambda task: task is not pro):
+                if task.exception() is None:
+                    return task.result()
+        raise client.SarvamError("No voice could speak the line")
+    finally:
+        for task in running:
+            task.cancel()
+
+
+async def stream(text: str, *, voice: str, language: str, mood: Mood) -> AsyncIterator[bytes]:
+    """Speaks a line piece by piece. Raises SarvamError if it can't start quickly."""
+    speaker = VOICES[voice][language]
+    is_flash = speaker in _flash_only
+    model = settings.tts_live_model if is_flash else settings.tts_prepared_model
+    if model in _no_stream:
+        raise client.SarvamError("This model doesn't stream")
+    pieces = client.stream_speech(
+        text if is_flash else _PERFORMANCE[mood] + text,
+        language=language,
+        speaker=speaker,
+        model=model,
+    )
+    try:
+        async with asyncio.timeout(FLASH_STARTS_AFTER_SECONDS):
+            first = await anext(pieces)
+    except client.SarvamError as error:
+        if error.refused:
+            _no_stream.add(model)
+        raise
+    except (TimeoutError, StopAsyncIteration) as error:
+        raise client.SarvamError("The voice was too slow to start") from error
+    yield first
+    async for piece in pieces:
+        yield piece
+
+
 async def record(text: str, *, level_id: str, language: str, key: str) -> bytes:
     """Speaks a line that never changes, to be stored and reused."""
-    moods = _SCAM_MOODS if level_id == "scam" else _LINE_MOODS
-    default: Mood = "angry" if level_id == "scam" else "annoyed"
+    is_scam = level_id in SCAM_CALLERS
+    moods = _SCAM_MOODS if is_scam else _LINE_MOODS
+    default: Mood = "angry" if is_scam else "annoyed"
     return await speak(
         text,
-        level_id=level_id,
+        voice=level_id,
         language=language,
         mood=moods.get(key, default),
-        pro_timeout=RECORDING_TIMEOUT_SECONDS,
+        flash_after=RECORDING_TIMEOUT_SECONDS,
     )

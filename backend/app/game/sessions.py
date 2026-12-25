@@ -8,8 +8,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.config import settings
-from app.game import calendar, engine
+from app.game import calendar, engine, twists
 from app.game.levels import Level
+from app.game.reply import LiveReply
 
 IDLE_SECONDS = 20 * 60
 # A finished call is kept briefly, only so a dropped last response can be fetched again
@@ -61,7 +62,9 @@ class Session:
     score: dict[str, Any] | None = None
     last_turn_id: str = ""
     last_response: dict | None = None
-    reply: asyncio.Task | None = None
+    reply: LiveReply | None = None
+    # The surprise this call gets, and the turn that brings it
+    twist: tuple[engine.Twist, int] | None = None
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     touched: float = field(default_factory=time.monotonic)
 
@@ -130,7 +133,9 @@ class SessionStore:
     def create(self, level: Level, language: str, opening: str, player: Player) -> Session:
         self._drop_idle()
         self._count_game(player)
-        session = Session(level, language, engine.start(level), last_line=opening)
+        session = Session(
+            level, language, engine.start(level), last_line=opening, twist=twists.plan(level)
+        )
         self._sessions[session.id] = session
         return session
 

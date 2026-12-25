@@ -10,7 +10,7 @@ from typing import Any
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
-from app.accounts import leaderboard
+from app.accounts import badges, leaderboard
 from app.accounts.passwords import hash_password, verify_password
 from app.db import database
 from app.game import calendar
@@ -56,6 +56,7 @@ def public_view(user: dict[str, Any]) -> dict[str, Any]:
         "best_percent": user.get("best_percent", {}),
         "points": user.get("points", 0),
         "streak": leaderboard.current_streak(user, calendar.today()),
+        "badges": user.get("badges", []),
     }
 
 
@@ -124,33 +125,44 @@ async def user_for_token(token: str) -> dict[str, Any] | None:
 
 
 async def save_game(
-    user_id: Any, level_id: str, language: str, result: dict[str, Any], turns: int
-) -> None:
-    """Adds a finished game to the player's totals. The transcript is never saved."""
+    user_id: Any, level_id: str, language: str, result: dict[str, Any]
+) -> list[str]:
+    """Adds a finished game to the player's totals and returns any new badges.
+
+    The transcript is never saved.
+    """
+    kind = LEVELS[level_id].kind
+    if kind == "own":
+        # The player chose these amounts, so they can't count towards any score
+        return []
     db = database()
     day = calendar.today()
     # Money protected from the scammer isn't money saved, so it stays out of the total
-    saved = 0 if LEVELS[level_id].kind == "scam" else result["gained"]
+    saved = 0 if kind == "scam" else result["gained"]
     user = await db.users.find_one_and_update(
         {"_id": user_id},
         {
             "$inc": {"games_played": 1, "total_saved": saved},
             "$max": {f"best_percent.{level_id}": result["percent"]},
+            "$addToSet": {"languages": language},
         },
         return_document=ReturnDocument.AFTER,
     )
     if user is None:
-        return
+        return []
+    user["streak"] = leaderboard.next_streak(user.get("streak", 0), user.get("last_day"), day)
+    new_badges = sorted(
+        badges.earned(user, {**result, "level": level_id}) - set(user.get("badges", ()))
+    )
     await db.users.update_one(
         {"_id": user_id},
         {
             "$set": {
                 "points": leaderboard.points(user["best_percent"]),
-                "streak": leaderboard.next_streak(
-                    user.get("streak", 0), user.get("last_day"), day
-                ),
+                "streak": user["streak"],
                 "last_day": day.isoformat(),
-            }
+            },
+            "$addToSet": {"badges": {"$each": new_badges}},
         },
     )
     await db.games.insert_one(
@@ -159,11 +171,9 @@ async def save_game(
             "username": user["username"],
             "level": level_id,
             "language": language,
-            "gained": result["gained"],
-            "percent": result["percent"],
-            "stars": result["stars"],
-            "turns": turns,
+            **{key: result[key] for key in ("gained", "percent", "stars", "turns", "hard")},
             "day": day.isoformat(),
             "played_at": datetime.now(UTC),
         }
     )
+    return new_badges

@@ -1,7 +1,9 @@
 import asyncio
 import base64
+import json
 import logging
 import secrets
+from collections.abc import AsyncIterator
 from typing import Annotated, Any, Literal
 
 from fastapi import (
@@ -11,10 +13,12 @@ from fastapi import (
     File,
     Form,
     HTTPException,
+    Query,
     Request,
     Response,
     UploadFile,
 )
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from pymongo.errors import PyMongoError
 
@@ -23,8 +27,9 @@ from app.api.auth import CurrentUser
 from app import recordings, usage
 from app.config import settings
 from app.db import DatabaseUnavailable
-from app.game import content, engine, service
-from app.game.levels import LEVELS
+from app.game import calendar, content, custom, engine, service
+from app.game.levels import LEVELS, Level, harder
+from app.game.reply import LiveReply
 from app.game.sessions import GuestLimitReached, LimitReached, Player, Session, store
 from app.sarvam.client import SarvamError
 
@@ -40,9 +45,34 @@ AUDIO_TYPES = {"audio/webm", "video/webm", "audio/mp4", "video/mp4", "audio/ogg"
 GUEST_COOKIE = "paisa_vasool_guest"
 
 
+# The home page plays this character's first line to visitors who haven't started a call
+SAMPLE_LEVEL = "auto"
+
+
+class OwnSituation(BaseModel):
+    role: custom.Role
+    offer: int
+    target: int
+
+
 class NewGame(BaseModel):
     level: str
     language: str
+    hard: bool = False
+    # Only for the rehearsal level
+    own: OwnSituation | None = None
+
+
+def _level(body: NewGame) -> Level:
+    level = LEVELS[body.level]
+    if level.kind == "own":
+        if body.own is None:
+            raise HTTPException(422, "Please fill in both amounts.")
+        try:
+            return custom.build(body.own.role, body.own.offer, body.own.target)
+        except custom.BadAmounts as error:
+            raise HTTPException(422, "Please choose two different amounts.") from error
+    return harder(level) if body.hard and level.kind == "negotiation" else level
 
 
 class Finish(BaseModel):
@@ -93,19 +123,18 @@ CurrentPlayer = Annotated[Player, Depends(current_player)]
 
 async def _save(session: Session, response: dict[str, Any]) -> dict[str, Any]:
     """Adds a finished game to the player's account, once. Guests aren't saved."""
-    if response["result"] and session.score is None:
-        keep = ("gained", "percent", "stars")
-        session.score = {key: response["result"][key] for key in keep}
+    result = response["result"]
+    if result and session.score is None:
+        keep = ("gained", "percent", "stars", "turns", "hard")
+        session.score = {key: result[key] for key in keep}
     if session.score and session.user_id and not session.saved:
         session.saved = True
         try:
-            await accounts.save_game(
-                session.user_id,
-                session.level.id,
-                session.language,
-                session.score,
-                session.state.turn,
+            new_badges = await accounts.save_game(
+                session.user_id, session.level.id, session.language, session.score
             )
+            if result:
+                result["new_badges"] = new_badges
         except (DatabaseUnavailable, PyMongoError):
             session.saved = False
             logger.warning("A finished game couldn't be saved")
@@ -115,11 +144,28 @@ async def _save(session: Session, response: dict[str, Any]) -> dict[str, Any]:
 @router.get("/levels")
 def levels(language: str) -> list[dict[str, Any]]:
     """Every level that is written in this language, in playing order."""
+    featured = calendar.scam_of_the_week(calendar.today())
     return [
-        {**content.card(level.id, language), "kind": level.kind}
+        {
+            **content.card(level.id, language),
+            "kind": level.kind,
+            "stake": level.possible_gain,
+            "is_duo": level.partner is not None,
+            "featured": level.id == featured,
+        }
         for level in LEVELS.values()
         if language in content.available().get(level.id, ())
     ]
+
+
+@router.get("/sample")
+def sample(language: str) -> dict[str, str]:
+    """One spoken line for the home page. It is recorded once per language, then reused."""
+    text = _text(SAMPLE_LEVEL, language)
+    return {
+        "text": text["lines"]["opening"],
+        "audio_url": content.audio_url(SAMPLE_LEVEL, language, "opening"),
+    }
 
 
 @router.get("/levels/{level_id}")
@@ -130,7 +176,9 @@ def briefing(level_id: str, language: str) -> dict[str, Any]:
         "id": level.id,
         "kind": level.kind,
         "opening": level.opening,
+        "possible": level.possible_gain,
         "max_patience": level.patience,
+        "partner": text.get("partner"),
         **{key: text[key] for key in ("name", "character", "title", "situation", "goal", "facts")},
     }
 
@@ -148,7 +196,8 @@ async def line(level_id: str, language: str, key: str) -> Response:
     _text(level_id, language)
     try:
         # Without this, anyone could spend credits by asking for every line in every language
-        may_record = store.is_being_played(level_id, language)
+        is_sample = level_id == SAMPLE_LEVEL and key == "opening"
+        may_record = is_sample or store.is_being_played(level_id, language)
         audio = await recordings.get(level_id, language, key, may_record=may_record)
     except KeyError as error:
         raise HTTPException(404, "There is no such line.") from error
@@ -166,7 +215,7 @@ async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) ->
         player = player.for_scam_calls()
     opening = text["lines"]["opening"]
     try:
-        session = store.create(LEVELS[body.level], body.language, opening, player)
+        session = store.create(_level(body), body.language, opening, player)
     except GuestLimitReached as error:
         raise HTTPException(403, str(error)) from error
     except LimitReached as error:
@@ -179,8 +228,10 @@ async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) ->
         "reply": {
             "text": opening,
             "audio_url": content.audio_url(body.level, body.language, "opening"),
+            "speaker": "main",
         },
         "fillers": service.fillers(session),
+        "streams": settings.stream_voice,
     }
 
 
@@ -212,21 +263,59 @@ async def play_turn(
         raise HTTPException(424, "The line is bad right now. Please say that again.") from error
 
 
-@router.get("/games/{game_id}/reply")
-async def live_reply(session: CurrentSession) -> dict[str, Any]:
-    """Waits for the reply that the last turn started."""
-    if session.reply is None:
+async def _reply(session: Session, turn_id: str) -> LiveReply:
+    reply = await service.reply_to(session, turn_id)
+    if reply is None:
         raise HTTPException(409, "There is no reply to wait for.")
-    # Shielded so a dropped connection doesn't cancel the reply for the retry
-    task = session.reply
+    return reply
+
+
+@router.get("/games/{game_id}/reply")
+async def live_reply(
+    session: CurrentSession, turn: Annotated[str, Query(max_length=64)] = ""
+) -> dict[str, Any]:
+    """Waits for the reply to a turn. It can be asked for while the turn is still being sent."""
+    reply = await _reply(session, turn)
     try:
-        reply = await asyncio.shield(task)
+        await reply.wait()
     except asyncio.CancelledError:
-        if not task.cancelled():
+        if not (reply.task and reply.task.cancelled()):
             raise
         # The player ended the call before the reply was ready
         raise HTTPException(409, "The conversation is over.") from None
-    return {"text": reply["text"], "audio": base64.b64encode(reply["audio"]).decode() or None}
+    return {
+        "text": reply.text,
+        "speaker": reply.speaker,
+        "audio": base64.b64encode(reply.audio).decode() or None,
+    }
+
+
+@router.get("/games/{game_id}/reply/stream")
+async def streamed_reply(
+    session: CurrentSession, turn: Annotated[str, Query(max_length=64)] = ""
+) -> StreamingResponse:
+    """The same reply as lines of JSON: the caption, then the voice as it is made."""
+    reply = await _reply(session, turn)
+
+    async def lines() -> AsyncIterator[str]:
+        async for part in reply.follow():
+            sound = {
+                key: base64.b64encode(value).decode() if isinstance(value, bytes) else value
+                for key, value in part.items()
+            }
+            yield json.dumps(sound, ensure_ascii=False) + "\n"
+
+    headers = {"Cache-Control": "no-store", "X-Accel-Buffering": "no"}
+    return StreamingResponse(lines(), media_type="application/x-ndjson", headers=headers)
+
+
+@router.post("/games/{game_id}/hint")
+async def hint(session: CurrentSession) -> dict[str, Any]:
+    """Suggests a line to say. Each hint lowers the final percentage."""
+    try:
+        return await service.hint(session)
+    except engine.InvalidAction as error:
+        raise HTTPException(409, str(error)) from error
 
 
 @router.post("/games/{game_id}/finish")

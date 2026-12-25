@@ -1,6 +1,6 @@
 """Level data. Adding a negotiation level means adding data here, not changing the engine."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 
@@ -11,6 +11,20 @@ class Move:
     effect: int
     counts_when: str
     examples: tuple[str, ...]
+
+
+# What a move shows about the player: facts, options, feelings, or a clear next step
+Skill = Literal["proof", "leverage", "people", "plan"]
+
+
+@dataclass(frozen=True)
+class Partner:
+    """A second character who joins the call and takes turns with the first."""
+
+    name: str
+    persona: str
+    # Which player turn brings them in
+    joins_at: int = 2
 
 
 @dataclass(frozen=True)
@@ -24,13 +38,30 @@ class Level:
     asked_amount_means: str
     # Words that speech to text should listen for
     keyterms: tuple[str, ...] = ()
-    kind: Literal["negotiation", "scam"] = "negotiation"
+    # "own" is a rehearsal with the player's amounts, so it never counts towards scores
+    kind: Literal["negotiation", "scam", "own"] = "negotiation"
     patience: int = 5
     max_turns: int = 10
+    # Which skill each move shows, for the style report
+    skills: dict[str, Skill] = field(default_factory=dict)
+    partner: Partner | None = None
+    hard: bool = False
 
     @property
     def possible_gain(self) -> int:
         return abs(self.best - self.opening)
+
+
+def harder(level: Level) -> Level:
+    """The same money with a shorter temper and less time."""
+    return replace(
+        level,
+        hard=True,
+        patience=3,
+        max_turns=8,
+        persona=f"{level.persona} Today you are in a terrible mood. You are impatient, you "
+        "interrupt, and you make sharper and more surprising excuses than usual.",
+    )
 
 
 LANDLORD = Level(
@@ -75,6 +106,13 @@ LANDLORD = Level(
     ),
     asked_amount_means="the total deposit refund the player wants to receive",
     keyterms=("deposit", "agreement", "wear and tear", "move-in photos", "bill"),
+    skills={
+        "ask_proof": "proof",
+        "use_photos": "proof",
+        "use_agreement": "leverage",
+        "own_damage": "people",
+        "pin_down": "plan",
+    },
 )
 
 AUTO = Level(
@@ -114,6 +152,12 @@ AUTO = Level(
     ),
     asked_amount_means="the fare the player wants to pay",
     keyterms=("meter", "auto", "railway station", "app", "change"),
+    skills={
+        "ask_meter": "proof",
+        "compare": "leverage",
+        "ready_to_leave": "leverage",
+        "make_it_easy": "plan",
+    },
 )
 
 FRIEND = Level(
@@ -153,6 +197,12 @@ FRIEND = Level(
     ),
     asked_amount_means="the total amount the player wants back",
     keyterms=("Rohan", "udhaar", "Goa", "UPI", "rent"),
+    skills={
+        "remind_promise": "proof",
+        "point_to_spending": "leverage",
+        "share_need": "people",
+        "fix_a_plan": "plan",
+    },
 )
 
 GYM = Level(
@@ -192,6 +242,12 @@ GYM = Level(
     ),
     asked_amount_means="the refund the player wants",
     keyterms=("membership", "refund", "cancel", "transfer letter", "FitAdda"),
+    skills={
+        "use_terms": "leverage",
+        "show_attendance": "proof",
+        "prove_moving": "people",
+        "get_it_written": "plan",
+    },
 )
 
 HR = Level(
@@ -231,6 +287,243 @@ HR = Level(
     ),
     asked_amount_means="the yearly salary the player wants, in rupees (7 lakh is 700000)",
     keyterms=("salary", "lakh", "joining bonus", "market report", "page load time"),
+    skills={
+        "ask_range": "people",
+        "use_market_data": "leverage",
+        "prove_value": "proof",
+        "beyond_base": "plan",
+    },
+)
+
+REPAIR = Level(
+    id="repair",
+    opening=6_000,
+    best=3_500,
+    moves={
+        "ask_breakdown": Move(
+            -700,
+            "asks how much is for the part and how much for labour, or asks for a written estimate",
+            ("How much is the screen and how much is labour?", "Part का कितना और labour का कितना?"),
+        ),
+        "compare": Move(
+            -800,
+            "mentions a lower price from another shop, the service centre or online",
+            ("The shop next door said 4,000", "Online यही screen सस्ती मिल रही है"),
+        ),
+        "ask_old_part": Move(
+            -400,
+            "asks to see or keep the old part, or asks whether the new part is original",
+            ("Give me the old screen back", "Screen original है या duplicate?"),
+        ),
+        "refuse_extras": Move(
+            -600,
+            "says they only want the screen fixed, and refuses the battery, glass or other extras",
+            ("Only the screen, leave the battery", "मुझे tempered glass नहीं चाहिए"),
+        ),
+    },
+    persona=(
+        "You are Bunty, 28, who runs a tiny phone repair shop. You are fast-talking and full of "
+        "invented technical words. You shake your head sadly at the phone as if it were a patient, "
+        "and keep finding one more thing that needs changing."
+    ),
+    situation=(
+        "The player's phone screen is cracked. You are quoting for a new screen, and you have "
+        "quietly added a battery and tempered glass. Your offer is the repair price the player "
+        "would pay."
+    ),
+    asked_amount_means="the repair price the player wants to pay",
+    keyterms=("screen", "battery", "tempered glass", "original", "labour"),
+    skills={
+        "ask_breakdown": "proof",
+        "compare": "leverage",
+        "ask_old_part": "proof",
+        "refuse_extras": "plan",
+    },
+)
+
+CATERER = Level(
+    id="caterer",
+    opening=270_000,
+    best=180_000,
+    moves={
+        "trim_menu": Move(
+            -30_000,
+            "offers to cut dishes, counters or guests to bring the cost down",
+            ("Remove the pasta counter", "दो मिठाई कम कर दीजिए"),
+        ),
+        "compare": Move(
+            -25_000,
+            "mentions a lower quote from another caterer",
+            ("Another caterer quoted less for the same menu", "दूसरे caterer ने कम बताया है"),
+        ),
+        "use_date": Move(
+            -20_000,
+            "points out that the date is a weekday or off-season, when the caterer has no other booking",
+            ("It's a Tuesday, you'd be free anyway", "उस दिन तो कोई शादी नहीं है"),
+        ),
+        "fix_payment": Move(
+            -15_000,
+            "offers an advance today, or suggests paying in parts on fixed dates",
+            ("I can pay the advance right now", "आधा आज और आधा event के दिन"),
+        ),
+    },
+    persona=(
+        "You are Mahesh ji, 50, a wedding caterer. You are grand and poetic about food, describe "
+        "every dish like royalty, and act wounded when anyone mentions money before tasting your "
+        "paneer."
+    ),
+    situation=(
+        "The player is booking food for a family wedding with 300 guests on a Tuesday. You are "
+        "quoting for the whole event. Your offer is the total price the player would pay."
+    ),
+    asked_amount_means="the total catering price the player wants to pay (2 lakh is 200000)",
+    keyterms=("catering", "menu", "guests", "advance", "lakh"),
+    skills={
+        "trim_menu": "plan",
+        "compare": "leverage",
+        "use_date": "leverage",
+        "fix_payment": "plan",
+    },
+)
+
+# The player is the landlord here, and the tenant is the one arguing
+SWAP = Level(
+    id="swap",
+    opening=50_000,
+    best=38_000,
+    moves={
+        "show_bill": Move(
+            -4_000,
+            "says the electricity bill is unpaid, or offers to send that bill",
+            ("Your last two electricity bills are unpaid", "बिजली का bill मैं अभी भेजता हूँ"),
+        ),
+        "show_photos": Move(
+            -3_000,
+            "says photos show the broken door, or that the door was fine at move-in",
+            ("I have photos of the broken door", "दरवाज़े की photo है मेरे पास"),
+        ),
+        "use_agreement": Move(
+            -3_000,
+            "uses the agreement, which asks for one month's notice that the tenant didn't give",
+            ("The agreement says one month's notice", "Agreement में notice period लिखा है"),
+        ),
+        "offer_fast": Move(
+            -2_000,
+            "offers to transfer the rest today, or by a fixed date, once they agree",
+            ("Agree now and I'll transfer it today", "आज ही transfer कर दूँगा"),
+        ),
+    },
+    persona=(
+        "You are Vikram, 29, a tenant who is moving out. You are chatty and very sure of yourself. "
+        "You claim the door was always like that, that the bill must be the neighbour's, and that "
+        "you were practically family."
+    ),
+    situation=(
+        "The player is your landlord and you are the tenant. You paid a Rs 50,000 deposit and want "
+        "all of it back. You left a broken door and two unpaid electricity bills, and you gave no "
+        "notice. Your offer is the refund you are willing to accept."
+    ),
+    asked_amount_means="the refund the player is willing to pay you",
+    keyterms=("deposit", "electricity bill", "door", "notice period", "agreement"),
+    skills={
+        "show_bill": "proof",
+        "show_photos": "proof",
+        "use_agreement": "leverage",
+        "offer_fast": "plan",
+    },
+)
+
+BOSS = Level(
+    id="boss",
+    opening=22_000,
+    best=16_000,
+    moves={
+        "use_market": Move(
+            -2_000,
+            "mentions what similar flats nearby rent for",
+            ("Flats in this lane go for sixteen thousand", "पास में यही flat सोलह में मिल रहा है"),
+        ),
+        "good_tenant": Move(
+            -1_500,
+            "points to their record as a tenant, such as always paying on time for two years",
+            ("I've never paid late in two years", "दो साल से किराया time पर दिया है"),
+        ),
+        "use_agreement": Move(
+            -1_500,
+            "says the agreement limits how much the rent can go up each year",
+            ("The agreement caps the yearly increase", "Agreement में बढ़ाने की limit लिखी है"),
+        ),
+        "split_them": Move(
+            -1_000,
+            "uses one of the couple against the other, such as saying one of them already agreed or "
+            "thinks it is too much",
+            ("But Mrs. Khanna said I'm like family", "Aunty तो कह रही थीं इतना नहीं बढ़ाएँगे"),
+        ),
+    },
+    persona=(
+        "You are Mr. Khanna, 58, a landlord. You are warm and fatherly, blame everything on rising "
+        "prices, and are a little scared of your wife."
+    ),
+    situation=(
+        "You and your wife, Mrs. Khanna, want to raise the player's monthly rent from Rs 15,000. "
+        "The two of you share the phone and do not always agree. The player has been a good tenant "
+        "for two years. Your offer is the new monthly rent."
+    ),
+    asked_amount_means="the new monthly rent the player wants to pay",
+    keyterms=("rent", "agreement", "Mrs. Khanna", "tenant", "flat"),
+    skills={
+        "use_market": "leverage",
+        "good_tenant": "people",
+        "use_agreement": "proof",
+        "split_them": "people",
+    },
+    partner=Partner(
+        name="Mrs. Khanna",
+        persona=(
+            "You are Mrs. Khanna, 55. You take the phone from your husband because he is too soft. "
+            "You are sharp, quick and funny, notice everything, and correct your husband in front "
+            "of the player."
+        ),
+    ),
+)
+
+# A rehearsal with the player's own amounts. custom.py fills in the money and the character
+OWN = Level(
+    id="own",
+    kind="own",
+    opening=10_000,
+    best=20_000,
+    moves={
+        "show_proof": Move(
+            3_000,
+            "mentions a bill, message, photo, contract, record or other proof",
+            ("I have the message where you agreed", "मेरे पास bill है"),
+        ),
+        "compare": Move(
+            2_500,
+            "mentions another real price, offer or option they have",
+            ("Another place offered me more", "दूसरी जगह यही कम में मिल रहा है"),
+        ),
+        "share_reason": Move(
+            2_500,
+            "explains why it is fair, or what they have done to deserve it",
+            ("I've been a customer for five years", "मैंने पूरा काम time पर किया है"),
+        ),
+        "fix_a_plan": Move(
+            2_000,
+            "asks for a date, asks for it in writing, or suggests a clear next step",
+            ("Can you confirm that by email today?", "किस दिन तक हो जाएगा?"),
+        ),
+    },
+    persona="",
+    situation="",
+    asked_amount_means="the amount the player wants",
+    skills={
+        "show_proof": "proof",
+        "compare": "leverage",
+        "share_reason": "people",
+        "fix_a_plan": "plan",
+    },
 )
 
 # Won by hanging up. Its rules are in scam.py
@@ -250,4 +543,41 @@ SCAM = Level(
     keyterms=("parcel", "OTP", "account", "police", "1930"),
 )
 
-LEVELS: dict[str, Level] = {level.id: level for level in (AUTO, LANDLORD, FRIEND, GYM, HR, SCAM)}
+POWER = Level(
+    id="power",
+    kind="scam",
+    opening=25_000,
+    best=0,
+    moves={},
+    persona="",
+    situation=(
+        "A caller pretends to be from the electricity office. He says the power will be cut "
+        "tonight, then asks for Rs 25,000, an app download or their details."
+    ),
+    asked_amount_means="",
+    max_turns=6,
+    keyterms=("electricity", "bill", "OTP", "app", "1930"),
+)
+
+JOB = Level(
+    id="job",
+    kind="scam",
+    opening=15_000,
+    best=0,
+    moves={},
+    persona="",
+    situation=(
+        "A caller offers an easy work-from-home job the player never applied for, then asks for a "
+        "Rs 15,000 registration fee or their details."
+    ),
+    asked_amount_means="",
+    max_turns=6,
+    keyterms=("job", "registration fee", "work from home", "OTP", "1930"),
+)
+
+LEVELS: dict[str, Level] = {
+    level.id: level
+    for level in (
+        AUTO, LANDLORD, REPAIR, FRIEND, GYM, HR, CATERER, SWAP, BOSS, SCAM, POWER, JOB, OWN,
+    )
+}  # fmt: skip

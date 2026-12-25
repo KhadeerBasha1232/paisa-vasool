@@ -3,9 +3,12 @@
 import asyncio
 import logging
 import random
+import time
 from typing import Any
 
-from app.game import content, engine, scam
+from app.config import settings
+from app.game import content, engine, scam, style
+from app.game.reply import LiveReply
 from app.game.sessions import MAX_REQUESTS_PER_GAME, LimitReached, Session
 from app.game.text import (
     OFFER_TOKEN,
@@ -16,9 +19,12 @@ from app.game.text import (
     sounds_final,
 )
 from app.sarvam import client, prompts, voices
+from app.timing import timed
 
 logger = logging.getLogger(__name__)
 
+# Longer than hearing and judging a turn ever takes
+TURN_WAIT_SECONDS = 40
 MAX_PLAYER_CHARACTERS = 500
 # A second try takes about half a second and usually beats repeating a written line
 REPLY_ATTEMPTS = 2
@@ -52,11 +58,16 @@ _PREPARED: tuple[engine.Event, ...] = (
 def state_view(session: Session) -> dict[str, Any]:
     state = session.state
     return {
+        "opening": session.level.opening,
         "offer": state.offer,
         "patience": state.patience,
         "max_patience": session.level.patience,
         "turn": state.turn,
-        "max_turns": session.level.max_turns,
+        "max_turns": state.turn_limit,
+        "twist": state.twist,
+        "hints_left": min(
+            engine.MAX_HINTS - state.hints, len(session.level.moves) - len(state.used)
+        ),
         "status": state.status,
         "event": state.event,
         "mood": _MOODS[state.event],
@@ -77,10 +88,14 @@ def result_view(session: Session) -> dict[str, Any]:
         "possible": level.possible_gain,
         "percent": score,
         "stars": engine.stars(score),
+        "turns": state.turn,
+        "hints": state.hints,
+        "hard": level.hard,
+        "style": style.report(state, level),
         "used": [
             {
                 "id": move,
-                "label": moves[move]["label"],
+                **moves[move],
                 "effect": level.moves[move].effect,
                 "quote": session.quotes.get(move, ""),
             }
@@ -106,6 +121,10 @@ def _scam_result(session: Session) -> dict[str, Any]:
         "possible": level.opening,
         "percent": score,
         "stars": scam.stars(state),
+        "turns": state.turn,
+        "hints": 0,
+        "hard": False,
+        "style": None,
         "used": [],
         "missed": [],
         "lesson": text["lesson"],
@@ -119,14 +138,28 @@ def _finish(session: Session) -> dict[str, Any]:
     return result
 
 
-async def _live_reply(session: Session, transcript: str) -> dict[str, Any]:
-    """Writes and speaks the reply. Falls back to written lines, then to captions only."""
+def _next_speaker(session: Session) -> str:
+    """With two characters, the partner joins on a set turn and then takes every other one."""
+    partner, state = session.level.partner, session.state
+    # The last word always belongs to the character the call started with
+    if not partner or state.event == "final_offer" or state.turn < partner.joins_at:
+        return "main"
+    return "partner" if (state.turn - partner.joins_at) % 2 == 0 else "main"
+
+
+async def _write(session: Session, transcript: str, *, is_partner: bool) -> str:
+    """The next caption. Falls back to a written line if the model can't be trusted."""
     level, state = session.level, session.state
     text = None
     try:
         for _ in range(REPLY_ATTEMPTS):
             raw = await prompts.write_reply(
-                level, state, session.language, session.history, transcript
+                level,
+                state,
+                session.language,
+                session.history,
+                transcript,
+                is_partner=is_partner,
             )
             text = finish_reply(raw, state.offer, must_name_offer=state.event != "stalled")
             if text and state.event != "final_offer" and sounds_final(text):
@@ -139,19 +172,54 @@ async def _live_reply(session: Session, transcript: str) -> dict[str, Any]:
     if text is None:
         lines = content.load(level.id, session.language)["fallback"]
         text = lines[state.event].replace(OFFER_TOKEN, rupees(state.offer))
+    return text
 
-    session.history += [
-        ("player", transcript),
-        ("character", text.replace(rupees(state.offer), OFFER_TOKEN)),
-    ]
-    session.last_line = text
+
+async def _speak(session: Session, reply: LiveReply, text: str) -> bytes:
+    """Streams the voice into the reply, or returns it whole. Empty means captions only."""
+    how: dict[str, Any] = {
+        "voice": f"{session.level.id}_partner" if reply.speaker == "partner" else session.level.id,
+        "language": session.language,
+        "mood": _MOODS[session.state.event],
+    }
+    if settings.stream_voice:
+        try:
+            async for piece in voices.stream(text, **how):
+                await reply.add_piece(piece)
+            return b""
+        except client.SarvamError:
+            # Half a line has already been heard, so the caption covers the rest
+            if reply.pieces:
+                return b""
     try:
-        audio = await voices.speak(
-            text, level_id=level.id, language=session.language, mood=_MOODS[state.event]
-        )
+        return await voices.speak(text, **how)
     except client.SarvamError:
-        audio = b""
-    return {"text": text, "audio": audio}
+        return b""
+
+
+async def _make_reply(session: Session, reply: LiveReply, transcript: str) -> None:
+    offer = session.state.offer
+    audio = b""
+    try:
+        with timed("write reply"):
+            text = await _write(session, transcript, is_partner=reply.speaker == "partner")
+        session.history += [
+            ("player", transcript),
+            ("character", text.replace(rupees(offer), OFFER_TOKEN)),
+        ]
+        session.last_line = text
+        await reply.set_text(text)
+        with timed("speak reply"):
+            audio = await _speak(session, reply, text)
+    finally:
+        # Also runs when the call is ended early, so nobody is left waiting
+        await reply.finish(audio)
+
+
+def _start_reply(session: Session, transcript: str) -> LiveReply:
+    reply = LiveReply(_next_speaker(session))
+    reply.task = asyncio.create_task(_make_reply(session, reply, transcript))
+    return reply
 
 
 def _prepared_reply(session: Session) -> dict[str, Any]:
@@ -160,7 +228,28 @@ def _prepared_reply(session: Session) -> dict[str, Any]:
     return {
         "text": content.load(session.level.id, session.language)["lines"][key],
         "audio_url": content.audio_url(session.level.id, session.language, key),
+        "speaker": "main",
     }
+
+
+async def reply_to(session: Session, turn_id: str) -> LiveReply | None:
+    """The live reply to a turn. The browser may ask for it before the turn has been judged."""
+    deadline = time.monotonic() + TURN_WAIT_SECONDS
+    while turn_id and session.last_turn_id != turn_id:
+        if time.monotonic() > deadline or session.state.over:
+            return None
+        await asyncio.sleep(0.03)
+    return session.reply
+
+
+async def hint(session: Session) -> dict[str, Any]:
+    """Something the player could say next, in exchange for part of the score."""
+    async with session.lock:
+        if session.level.kind == "scam":
+            raise engine.InvalidAction("There are no hints on this call.")
+        session.state, move = engine.use_hint(session.state, session.level)
+        moves = content.load(session.level.id, session.language)["moves"]
+        return {"text": moves[move]["better"], "state": state_view(session)}
 
 
 async def _hear(session: Session, audio: bytes | None, content_type: str, text: str) -> str:
@@ -182,7 +271,10 @@ async def _apply(session: Session, transcript: str) -> engine.State:
         label = await prompts.label_turn(
             session.level, session.state, session.last_line, transcript
         )
-    return engine.apply_turn(session.state, session.level, label)
+    state = engine.apply_turn(session.state, session.level, label)
+    if session.twist and state.turn == session.twist[1] and not label.unclear:
+        state = engine.apply_twist(state, session.level, session.twist[0])
+    return state
 
 
 async def play_turn(
@@ -201,10 +293,12 @@ async def play_turn(
 
         # The reply to the previous turn has to be in the history first
         if session.reply:
-            await asyncio.shield(session.reply)
+            await session.reply.wait()
 
-        transcript = await _hear(session, audio, content_type, text)
-        session.state = await _apply(session, transcript)
+        with timed("hear"):
+            transcript = await _hear(session, audio, content_type, text)
+        with timed("label"):
+            session.state = await _apply(session, transcript)
         for move in session.state.fresh:
             session.quotes[move] = transcript
 
@@ -224,7 +318,7 @@ async def play_turn(
             response["reply"] = _prepared_reply(session)
             session.last_line = response["reply"]["text"]
         else:
-            session.reply = asyncio.create_task(_live_reply(session, transcript))
+            session.reply = _start_reply(session, transcript)
         if session.state.over:
             response["result"] = _finish(session)
 
