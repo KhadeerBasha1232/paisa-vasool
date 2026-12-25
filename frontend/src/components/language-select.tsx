@@ -7,7 +7,7 @@ import { isLanguage, languages } from "@/lib/languages"
 export function LanguageSelect() {
   const { language, setLanguage, t } = useLanguage()
   return (
-    <label className="relative flex h-9 items-center rounded-full ps-2.5 pe-1.5 transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:bg-white/60 md:h-8">
+    <label className="relative flex h-9 items-center rounded-full ps-2.5 pe-1.5 transition-colors focus-within:ring-3 focus-within:ring-ring/50 hover:bg-white/60 lg:h-8">
       <RiGlobalLine className="size-4 shrink-0" />
       <span className="sr-only">{t("chooseLanguage")}</span>
       <select

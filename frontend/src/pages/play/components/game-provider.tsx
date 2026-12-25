@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { ReactNode } from "react"
-import { useNavigate } from "react-router"
+import { useNavigate, useSearchParams } from "react-router"
 import { toast } from "sonner"
 
 import { useAuth } from "@/hooks/use-auth"
@@ -8,22 +8,30 @@ import { useLanguage } from "@/hooks/use-language"
 import { ApiError, getErrorMessage } from "@/lib/api/api-error"
 import { gameApi, type PlayerTurn } from "@/lib/api/game-api"
 import { audioPlayer } from "@/lib/audio-player"
+import { readChallenge } from "@/lib/beat-link"
+import { deviceProgress } from "@/lib/device-progress"
 import { pendingScore } from "@/lib/pending-score"
 import { voiceRecorder } from "@/lib/voice-recorder"
 import { useBriefing } from "@/pages/play/hooks/use-briefing"
 import {
   GameContext,
+  type CallOptions,
+  type Duel,
   type GameContextValue,
   type Message,
   type Phase,
 } from "@/pages/play/hooks/use-game"
+import { fetchReply } from "@/pages/play/lib/live-reply"
 import { paths } from "@/routes/paths"
-import type { GameResult, GameState, GoodMove } from "@/types/game"
+import type { GameResult, GameState, GoodMove, Speaker } from "@/types/game"
 
 export interface GameProviderProps {
   level: string
   children: ReactNode
 }
+
+/** A quick reply doesn't need a "Hmm..." in front of it */
+const FILLER_AFTER_MS = 450
 
 function newTurnId() {
   const bytes = crypto.getRandomValues(new Uint8Array(12))
@@ -48,11 +56,19 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const [result, setResult] = useState<GameResult | null>(null)
   const [failedTurn, setFailedTurn] = useState<PlayerTurn | null>(null)
   const [micReady, setMicReady] = useState(false)
+  const [hint, setHint] = useState<string | null>(null)
+  const [asking, setAsking] = useState(false)
+  const [duel, setDuel] = useState<Duel | null>(null)
+  // Read once, because the address changes when the call starts
+  const [search] = useSearchParams()
+  const [challenger] = useState(() => readChallenge(search))
 
   const gameId = useRef("")
   const fillers = useRef<string[]>([])
+  const streams = useRef(false)
   const turnCount = useRef(0)
   const patience = useRef(0)
+  const knownTwist = useRef(false)
   // Goes up when a call starts or ends, so late answers from an old call are ignored
   const callNumber = useRef(0)
 
@@ -65,72 +81,81 @@ export function GameProvider({ level, children }: GameProviderProps) {
   useEffect(() => leaveCall, [leaveCall])
 
   /** Shows and speaks one line. Without sound, the caption stays up long enough to read. */
-  const say = useCallback(async (text: string, play: (() => Promise<void>) | null) => {
-    setMessages((current) => [...current, { from: "character", text }])
-    setPhase("speaking")
-    try {
-      if (!play) throw new Error("No sound")
-      await play()
-    } catch {
-      await readingTime(text)
-    }
-  }, [])
+  const say = useCallback(
+    async (text: string, play: (() => Promise<void>) | null, speaker: Speaker = "main") => {
+      setMessages((current) => [...current, { from: speaker, text }])
+      setPhase("speaking")
+      try {
+        if (!play) throw new Error("No sound")
+        await play()
+      } catch {
+        await readingTime(text)
+      }
+    },
+    []
+  )
 
   const giveTurn = useCallback(() => {
     // The player may already have started talking over the character
     setPhase((current) => (current === "speaking" ? "your_turn" : current))
   }, [])
 
-  const startCall = useCallback(async () => {
-    audioPlayer.unlock()
-    const call = ++callNumber.current
-    setPhase("connecting")
-    setResult(null)
-    setFailedTurn(null)
-    setMessages([])
-    setGoodMoves([])
-    turnCount.current = 0
-    try {
-      await voiceRecorder.open()
-      setMicReady(true)
-    } catch {
-      if (call !== callNumber.current) return false
-      setMicReady(false)
-      toast.info(t("micBlocked"))
-    }
-    // The player left while the browser was asking for the microphone
-    if (call !== callNumber.current) {
-      voiceRecorder.close()
-      return false
-    }
-    try {
-      const game = await gameApi.start(level, language)
-      if (call !== callNumber.current) return false
-      gameId.current = game.id
-      fillers.current = game.fillers
-      game.fillers.forEach((url) => audioPlayer.preload(url))
-      setState(game.state)
-      patience.current = game.state.patience
-      const url = game.reply.audio_url
-      void say(game.reply.text, url ? () => audioPlayer.playUrl(url) : null).then(() => {
-        if (call === callNumber.current) giveTurn()
-      })
-      return true
-    } catch (error) {
-      if (call !== callNumber.current) return false
-      const outOfGuestCalls = error instanceof ApiError && error.status === 403
-      if (outOfGuestCalls) {
-        toast.info(t("guestLimit"), {
-          action: { label: t("signup"), onClick: () => void navigate(paths.signup) },
-        })
-      } else {
-        toast.error(getErrorMessage(error))
+  const startCall = useCallback(
+    async ({ hard, own }: CallOptions = {}) => {
+      audioPlayer.unlock()
+      const call = ++callNumber.current
+      setPhase("connecting")
+      setResult(null)
+      setFailedTurn(null)
+      setMessages([])
+      setGoodMoves([])
+      setHint(null)
+      turnCount.current = 0
+      knownTwist.current = false
+      try {
+        await voiceRecorder.open()
+        setMicReady(true)
+      } catch {
+        if (call !== callNumber.current) return false
+        setMicReady(false)
+        toast.info(t("micBlocked"))
       }
-      voiceRecorder.close()
-      setPhase("idle")
-      return false
-    }
-  }, [giveTurn, language, level, navigate, say, t])
+      // The player left while the browser was asking for the microphone
+      if (call !== callNumber.current) {
+        voiceRecorder.close()
+        return false
+      }
+      try {
+        const game = await gameApi.start({ level, language, hard, own })
+        if (call !== callNumber.current) return false
+        gameId.current = game.id
+        fillers.current = game.fillers
+        streams.current = game.streams
+        game.fillers.forEach((url) => audioPlayer.preload(url))
+        setState(game.state)
+        patience.current = game.state.patience
+        const url = game.reply.audio_url
+        void say(game.reply.text, url ? () => audioPlayer.playUrl(url) : null).then(() => {
+          if (call === callNumber.current) giveTurn()
+        })
+        return true
+      } catch (error) {
+        if (call !== callNumber.current) return false
+        const outOfGuestCalls = error instanceof ApiError && error.status === 403
+        if (outOfGuestCalls) {
+          toast.info(t("guestLimit"), {
+            action: { label: t("signup"), onClick: () => void navigate(paths.signup) },
+          })
+        } else {
+          toast.error(getErrorMessage(error))
+        }
+        voiceRecorder.close()
+        setPhase("idle")
+        return false
+      }
+    },
+    [giveTurn, language, level, navigate, say, t]
+  )
 
   const showResult = useCallback(
     (finished: GameResult) => {
@@ -138,10 +163,18 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setPhase("ended")
       voiceRecorder.close()
       if (finished.stars >= 2) audioPlayer.coins()
+      setDuel((current) =>
+        current && current.results.length < 2
+          ? { ...current, results: [...current.results, finished] }
+          : current
+      )
+      // Rehearsals use the player's own amounts, so they don't count as savings or scores
+      if (briefing?.kind === "own") return
+      deviceProgress.addGame(level, finished)
       if (isGuest) pendingScore.keep(gameId.current)
       else refreshAccount()
     },
-    [isGuest, refreshAccount]
+    [briefing, isGuest, level, refreshAccount]
   )
 
   const sendTurn = useCallback(
@@ -152,18 +185,32 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setFailedTurn(null)
       setGoodMoves([])
 
-      // "Hmm..." on every other turn covers the wait without becoming a habit
+      // "Hmm..." on every other turn covers a slow reply without becoming a habit
       const count = turnCount.current++
       const filler = count % 2 === 0 ? fillers.current[(count / 2) % fillers.current.length] : null
-      const fillerDone = filler ? audioPlayer.playUrl(filler).catch(() => {}) : Promise.resolve()
+      let fillerDone: Promise<void> = Promise.resolve()
+      const fillerTimer = setTimeout(() => {
+        if (filler && isCurrent()) fillerDone = audioPlayer.playUrl(filler).catch(() => {})
+      }, FILLER_AFTER_MS)
+
+      // Asked for together with the turn, so the answer comes back without a second round trip
+      const waiting = new AbortController()
+      const askForReply = () => fetchReply(gameId.current, turn.id, streams.current, waiting.signal)
+      const early = askForReply().catch(() => null)
 
       try {
         const response = await gameApi.playTurn(gameId.current, turn)
         if (!isCurrent()) return
         const heard = response.transcript
         if (heard) setMessages((current) => [...current, { from: "player", text: heard }])
+        const { twist } = response.state
+        if (twist && !knownTwist.current) {
+          knownTwist.current = true
+          setMessages((current) => [...current, { from: "twist", twist }])
+        }
         setState(response.state)
         setGoodMoves(response.good_moves)
+        setHint(null)
         if (response.good_moves.length) {
           audioPlayer.chime()
           navigator.vibrate?.([40, 40, 80])
@@ -174,19 +221,19 @@ export function GameProvider({ level, children }: GameProviderProps) {
         patience.current = response.state.patience
 
         if (response.reply) {
+          waiting.abort()
+          clearTimeout(fillerTimer)
           const { text, audio_url: url } = response.reply
           await fillerDone
           if (!isCurrent()) return
           await say(text, url ? () => audioPlayer.playUrl(url) : null)
         } else {
-          const reply = await gameApi.reply(gameId.current).catch(() =>
-            // The turn has already counted, so only the reply is asked for again
-            gameApi.reply(gameId.current)
-          )
+          // The turn has already counted, so after a dropped connection only the reply is asked for
+          const reply = (await early) ?? (await askForReply())
+          clearTimeout(fillerTimer)
           await fillerDone
           if (!isCurrent()) return
-          const audio = reply.audio
-          await say(reply.text, audio ? () => audioPlayer.playBase64(audio) : null)
+          await say(reply.text, reply.play, reply.speaker)
         }
         if (!isCurrent()) return
 
@@ -200,6 +247,9 @@ export function GameProvider({ level, children }: GameProviderProps) {
         toast.error(getErrorMessage(error))
         setFailedTurn(turn)
         setPhase("your_turn")
+      } finally {
+        clearTimeout(fillerTimer)
+        waiting.abort()
       }
     },
     [giveTurn, say, showResult]
@@ -249,6 +299,21 @@ export function GameProvider({ level, children }: GameProviderProps) {
     [say, showResult]
   )
 
+  const askHint = useCallback(async () => {
+    const call = callNumber.current
+    setAsking(true)
+    try {
+      const answer = await gameApi.hint(gameId.current)
+      if (call !== callNumber.current) return
+      setHint(answer.text)
+      setState((current) => current && { ...current, hints_left: answer.state.hints_left })
+    } catch (error) {
+      if (call === callNumber.current) toast.error(getErrorMessage(error))
+    } finally {
+      setAsking(false)
+    }
+  }, [])
+
   const value = useMemo<GameContextValue>(
     () => ({
       level,
@@ -260,6 +325,12 @@ export function GameProvider({ level, children }: GameProviderProps) {
       result,
       canRetry: failedTurn !== null,
       micReady,
+      hint,
+      askingHint: asking,
+      askHint: () => void askHint(),
+      challenger,
+      duel,
+      setDuel,
       startCall,
       startTalking,
       stopTalking: () => void stopTalking(),
@@ -279,6 +350,11 @@ export function GameProvider({ level, children }: GameProviderProps) {
       result,
       failedTurn,
       micReady,
+      hint,
+      asking,
+      askHint,
+      challenger,
+      duel,
       startCall,
       startTalking,
       stopTalking,

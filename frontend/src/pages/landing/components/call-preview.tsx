@@ -2,13 +2,13 @@ import { useEffect, useState, type CSSProperties } from "react"
 import { RiMicFill, RiVolumeUpFill } from "@remixicon/react"
 
 import { CharacterAvatar } from "@/components/characters/character-avatar"
-import { looks } from "@/components/characters/looks"
+import { backgrounds } from "@/components/characters/looks"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatRupees } from "@/lib/format-rupees"
 import { cn } from "@/lib/utils"
-import { RollingOffer } from "@/pages/landing/components/rolling-offer"
-import { SoundWave } from "@/pages/landing/components/sound-wave"
-import { TypingDots } from "@/pages/landing/components/typing-dots"
+import { RollingOffer } from "@/components/rolling-offer"
+import { SoundWave } from "@/components/sound-wave"
+import { TypingDots } from "@/components/typing-dots"
 import type { Mood } from "@/types/game"
 
 interface Scene {
@@ -77,7 +77,7 @@ export function CallPreview() {
     <figure className="mx-auto w-full max-w-md overflow-hidden rounded-xl border bg-card text-start shadow-sm">
       <div
         className="relative flex h-48 items-end justify-between gap-2 overflow-hidden ps-5 sm:h-52 sm:ps-6 short:h-36"
-        style={{ background: looks[scene.character].background }}
+        style={{ background: backgrounds[scene.character] }}
       >
         <div className="relative z-10 min-w-0 flex-1 self-center text-primary">
           <p className="font-semibold whitespace-nowrap">{t(scene.name)}</p>
@@ -101,6 +101,7 @@ export function CallPreview() {
             character={scene.character}
             mood={improved ? scene.mood : "annoyed"}
             bare
+            alive
             className="size-36 translate-y-2 max-[22rem]:size-26 sm:size-48 short:size-32"
           />
         </div>
@@ -136,7 +137,9 @@ export function CallPreview() {
                   >
                     {t(item.reply, { amount: formatRupees(item.to) })}
                   </p>
-                  {current && step === 1 && <TypingDots />}
+                  {current && step === 1 && (
+                    <TypingDots className="absolute start-0 top-0 bg-secondary" />
+                  )}
                 </div>
               </div>
             )

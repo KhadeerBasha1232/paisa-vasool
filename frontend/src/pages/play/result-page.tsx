@@ -3,20 +3,29 @@ import { RiRefreshLine, RiShareLine, RiStarFill, RiTrophyLine } from "@remixicon
 import { Link, Navigate, useNavigate } from "react-router"
 import { toast } from "sonner"
 
+import { BadgeShelf } from "@/components/badge-shelf"
 import { CharacterAvatar } from "@/components/characters/character-avatar"
+import { portraitUrl } from "@/components/characters/looks"
 import { CoinRain } from "@/components/coin-rain"
 import { IncomingCall } from "@/components/incoming-call"
 import { LevelGrid } from "@/components/level-grid"
 import { PillButton } from "@/components/pill-button"
-import { PillLink } from "@/components/pill-link"
 import { useAuth } from "@/hooks/use-auth"
 import { useCountUp } from "@/hooks/use-count-up"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
+import { beatLink } from "@/lib/beat-link"
 import { formatRupees } from "@/lib/format-rupees"
 import { resultPicture } from "@/lib/result-picture"
+import { HINT_COST } from "@/lib/scoring"
 import { cn } from "@/lib/utils"
+import { ChallengerBanner } from "@/pages/play/components/challenger-banner"
+import { ComicStrip } from "@/pages/play/components/comic-strip"
+import { DuelResult } from "@/pages/play/components/duel-result"
+import { RealLifeCard } from "@/pages/play/components/real-life-card"
 import { ResultMoves } from "@/pages/play/components/result-moves"
+import { SavePrompt } from "@/pages/play/components/save-prompt"
 import { ScamLesson } from "@/pages/play/components/scam-lesson"
+import { StyleReport } from "@/pages/play/components/style-report"
 import { useGame } from "@/pages/play/hooks/use-game"
 import { paths } from "@/routes/paths"
 import type { Briefing, GameResult } from "@/types/game"
@@ -46,6 +55,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   const { t } = useLanguage()
   const navigate = useNavigate()
   const { account, loading } = useAuth()
+  const { challenger, duel, messages, setDuel } = useGame()
   const isScam = briefing.kind === "scam"
   const isDeal = result.outcome === "deal"
   const gained = useCountUp(result.gained, 0)
@@ -54,7 +64,9 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   // The scammer is cross when you win, and the others are happy with any deal
   const mood = isScam ? (result.outcome === "paid" ? "happy" : "angry") : isDeal ? "happy" : "angry"
 
-  const header = useRef<HTMLElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const isOwn = briefing.kind === "own"
+  const canSave = !account && !loading && !isOwn && result.percent > 0
   const title = t(isScam ? scamTitles[result.stars] : isDeal ? titles[result.stars] : "titleNone")
 
   const share = async () => {
@@ -65,16 +77,21 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
           percent: result.percent,
           name: briefing.character.name,
         })
-    const url = window.location.origin
+    // A friend who opens this lands on the same level with this score to beat
+    const url =
+      isOwn || result.percent < 1
+        ? window.location.origin
+        : beatLink(briefing.id, result.percent, account?.username)
     try {
       if (navigator.share) {
         const picture =
-          header.current &&
-          (await resultPicture(header.current, {
+          heading.current &&
+          (await resultPicture(heading.current, {
             title,
             amount: formatRupees(result.gained),
             summary,
             stars: result.stars,
+            portrait: portraitUrl(briefing.id, mood),
           }).catch(() => null))
         // Many computers can share text but not pictures
         const files = picture ? [picture] : []
@@ -93,15 +110,16 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-5 pt-4 pb-16 lg:px-8 lg:pt-8">
       {won && <CoinRain />}
-      {!isScam && <IncomingCall />}
+      {!isScam && !duel && <IncomingCall />}
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="flex min-w-0 flex-col gap-7 lg:sticky lg:top-8">
-          <header ref={header} className="group flex flex-col items-center gap-3 text-center">
+          <header className="group flex flex-col items-center gap-3 text-center">
             <CharacterAvatar
               character={briefing.id}
               mood={mood}
-              className="size-36 animate-pop ring-4 ring-white/70"
+              alive
+              className="size-44 animate-pop ring-4 ring-white/70"
             />
             <div className="flex gap-1" role="img" aria-label={`${result.stars} / 3`}>
               {[1, 2, 3].map((star) => (
@@ -120,7 +138,9 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
                 />
               ))}
             </div>
-            <h1 className="heading text-4xl">{title}</h1>
+            <h1 ref={heading} className="heading text-4xl">
+              {title}
+            </h1>
             <p className="heading text-6xl tabular-nums" aria-label={formatRupees(result.gained)}>
               {formatRupees(gained)}
             </p>
@@ -131,18 +151,51 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
                 {t("ofPossible", { percent: result.percent })}
               </p>
             )}
+            {(result.hard || result.hints > 0) && (
+              <p className="flex gap-2 text-sm font-medium">
+                {result.hard && (
+                  <span className="rounded-sm bg-[#ffe3da] px-2 py-0.5 text-[#a52d0b]">
+                    {t("hardMode")}
+                  </span>
+                )}
+                {result.hints > 0 && (
+                  <span className="rounded-sm bg-secondary px-2 py-0.5">
+                    {t("hintsUsed", { count: result.hints, percent: result.hints * HINT_COST })}
+                  </span>
+                )}
+              </p>
+            )}
           </header>
 
+          {challenger && <ChallengerBanner challenger={challenger} percent={result.percent} />}
+          {duel && (
+            <DuelResult
+              duel={duel}
+              onNext={() => {
+                if (duel.results.length === 2) setDuel({ ...duel, results: [] })
+                void navigate(paths.briefing(briefing.id))
+              }}
+            />
+          )}
+          {result.new_badges && result.new_badges.length > 0 && (
+            <section className="flex flex-col gap-3">
+              <h2 className="font-semibold">{t("newBadge")}</h2>
+              <BadgeShelf earned={result.new_badges} onlyEarned />
+            </section>
+          )}
+
           <div className="flex flex-wrap gap-3 *:grow">
-            <PillButton onClick={() => void navigate(paths.briefing(briefing.id))}>
-              <RiRefreshLine /> {t("playAgain")}
-            </PillButton>
+            {!duel && (
+              <PillButton onClick={() => void navigate(paths.briefing(briefing.id))}>
+                <RiRefreshLine /> {t("playAgain")}
+              </PillButton>
+            )}
             <PillButton tone="light" onClick={() => void share()}>
               <RiShareLine /> {t("share")}
             </PillButton>
           </div>
 
-          {account ? (
+          {account && !isOwn && (
             <Link
               to={paths.leaderboard}
               className="group mx-auto flex items-center gap-2 font-medium underline-offset-4 hover:underline"
@@ -150,22 +203,18 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
               <RiTrophyLine className="size-5 transition-transform group-hover:-rotate-12" />
               {t("points", { count: account.points })} · {t("viewBoard")}
             </Link>
-          ) : (
-            !loading &&
-            result.percent > 0 && (
-              <div className="flex flex-col items-center gap-3 rounded-xl border bg-card p-5 text-center">
-                <p className="font-medium">{t("savePrompt")}</p>
-                <PillLink to={paths.signup} className="h-11">
-                  {t("signup")}
-                </PillLink>
-              </div>
-            )
           )}
+          {canSave && <SavePrompt className="hidden lg:flex" />}
         </div>
 
         <div className="flex min-w-0 flex-col gap-8">
           {result.lesson && <ScamLesson lesson={result.lesson} signs={result.signs ?? []} />}
           <ResultMoves result={result} />
+          {/* On phones, what the player learnt comes before the sign-up box */}
+          {canSave && <SavePrompt className="lg:hidden" />}
+          {result.style && <StyleReport style={result.style} />}
+          {!isScam && <RealLifeCard result={result} />}
+          {!isScam && <ComicStrip level={briefing.id} result={result} messages={messages} />}
         </div>
       </div>
 

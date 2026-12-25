@@ -12,7 +12,10 @@ export const endpoints = {
   limits: (level: string) => `/limits?level=${encodeURIComponent(level)}`,
   games: "/games",
   turns: (gameId: string) => `/games/${gameId}/turns`,
-  reply: (gameId: string) => `/games/${gameId}/reply`,
+  reply: (gameId: string, turnId: string) => `/games/${gameId}/reply?turn=${turnId}`,
+  replyStream: (gameId: string, turnId: string) => `/games/${gameId}/reply/stream?turn=${turnId}`,
+  hint: (gameId: string) => `/games/${gameId}/hint`,
+  sample: (language: string) => `/sample?language=${encodeURIComponent(language)}`,
   finish: (gameId: string) => `/games/${gameId}/finish`,
   claim: (gameId: string) => `/games/${gameId}/claim`,
 } as const

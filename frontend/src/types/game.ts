@@ -1,3 +1,5 @@
+import type { BadgeId } from "@/types/account"
+
 export type Mood = "warm" | "hurt" | "annoyed" | "angry" | "happy"
 
 export type GameEvent =
@@ -15,7 +17,14 @@ export type GameEvent =
   | "paid"
   | "stayed"
 
+/** Something that changes the call halfway through */
+export type Twist = "good_mood" | "in_a_hurry" | "soft_spot"
+
+/** "partner" is the second character in the boss fight */
+export type Speaker = "main" | "partner"
+
 export interface GameState {
+  opening: number
   offer: number
   patience: number
   max_patience: number
@@ -24,6 +33,8 @@ export interface GameState {
   status: "active" | "final_offer" | "deal" | "no_deal"
   event: GameEvent
   mood: Mood
+  twist: Twist | null
+  hints_left: number
 }
 
 export interface Fact {
@@ -31,23 +42,44 @@ export interface Fact {
   text: string
 }
 
-/** A scam is won by hanging up instead of arguing. */
-export type LevelKind = "negotiation" | "scam"
+/** A scam is won by hanging up instead of arguing. "own" is a rehearsal with the player's amounts. */
+export type LevelKind = "negotiation" | "scam" | "own"
 
 export interface LevelCard {
   id: string
   kind: LevelKind
   name: string
   teaser: string
+  /** Rupees that can be won, or lost to the scammer */
+  stake: number
+  is_duo: boolean
+  /** This week's scam */
+  featured: boolean
+}
+
+export interface Person {
+  name: string
+  role: string
+}
+
+export type OwnRole = "landlord" | "shopkeeper" | "boss" | "company" | "friend"
+
+/** The player's own situation: what they are offered, and what they hope for */
+export interface OwnSituation {
+  role: OwnRole
+  offer: number
+  target: number
 }
 
 export interface Briefing {
   id: string
   kind: LevelKind
   opening: number
+  possible: number
   max_patience: number
   name: string
-  character: { name: string; role: string }
+  character: Person
+  partner: Person | null
   title: string
   situation: string
   goal: string
@@ -58,13 +90,31 @@ export interface Briefing {
 export interface PreparedReply {
   text: string
   audio_url: string | null
+  speaker?: Speaker
 }
 
 /** A line made during the call, with the audio as base64 MP3. */
 export interface LiveReply {
   text: string
   audio: string | null
+  speaker: Speaker
 }
+
+/** One line of a streamed reply: the caption first, then its sound as base64 */
+export interface LiveReplyPart {
+  text?: string
+  speaker?: Speaker
+  sound?: string
+  mp3?: string
+}
+
+export interface Hint {
+  text: string
+  state: GameState
+}
+
+/** The four ways to win an argument */
+export type Skill = "proof" | "leverage" | "people" | "plan"
 
 export interface GoodMove {
   id: string
@@ -80,7 +130,13 @@ export interface GameResult {
   possible: number
   percent: number
   stars: number
-  used: (GoodMove & { quote: string })[]
+  turns: number
+  hints: number
+  hard: boolean
+  style: { strength: Skill | null; weakness: Skill | null } | null
+  /** Only for members */
+  new_badges?: BadgeId[]
+  used: (GoodMove & { quote: string; better: string })[]
   missed: (GoodMove & { better: string })[]
   /** Only in the scam level */
   lesson?: string
@@ -92,6 +148,8 @@ export interface StartedGame {
   state: GameState
   reply: PreparedReply
   fillers: string[]
+  /** Whether replies can be heard while they are still being made */
+  streams: boolean
 }
 
 export interface TurnResponse {

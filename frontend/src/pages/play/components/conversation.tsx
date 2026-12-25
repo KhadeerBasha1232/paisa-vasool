@@ -1,12 +1,18 @@
 import { useEffect, useRef } from "react"
 
+import { TypingDots } from "@/components/typing-dots"
 import { cn } from "@/lib/utils"
+import { TwistBanner } from "@/pages/play/components/twist-banner"
 import type { Message } from "@/pages/play/hooks/use-game"
 
 export interface ConversationProps {
   messages: Message[]
   characterName: string
+  /** The second character in the boss fight */
+  partnerName?: string
   playerName: string
+  /** Shows dots while a reply is on its way */
+  thinking: boolean
   className?: string
 }
 
@@ -14,14 +20,16 @@ export interface ConversationProps {
 export function Conversation({
   messages,
   characterName,
+  partnerName,
   playerName,
+  thinking,
   className,
 }: ConversationProps) {
   const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" })
-  }, [messages])
+  }, [messages, thinking])
 
   // Keeps the newest line in view when a phone keyboard or the facts list takes up space
   useEffect(() => {
@@ -45,7 +53,9 @@ export function Conversation({
     >
       <div className="mt-auto" />
       {messages.map((message, index) => {
+        if (message.from === "twist") return <TwistBanner key={index} twist={message.twist} />
         const isPlayer = message.from === "player"
+        const name = message.from === "partner" ? partnerName : characterName
         return (
           <p
             key={index}
@@ -56,11 +66,20 @@ export function Conversation({
                 : "me-auto rounded-es-sm border bg-card"
             )}
           >
-            <span className="sr-only">{isPlayer ? playerName : characterName}: </span>
+            {/* With two people on the call, everyone needs to see who said it */}
+            <span
+              className={
+                partnerName && !isPlayer ? "block text-sm font-semibold text-[#b84a00]" : "sr-only"
+              }
+            >
+              {isPlayer ? playerName : name}
+              {partnerName && !isPlayer ? "" : ": "}
+            </span>
             {message.text}
           </p>
         )
       })}
+      {thinking && <TypingDots className="animate-rise-in border bg-card" />}
     </div>
   )
 }

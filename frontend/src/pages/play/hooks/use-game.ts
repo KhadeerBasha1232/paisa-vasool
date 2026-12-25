@@ -1,13 +1,27 @@
 import { createContext, use } from "react"
 
-import type { Briefing, GameResult, GameState, GoodMove } from "@/types/game"
+import type { Challenger } from "@/lib/beat-link"
+import type { Briefing, GameResult, GameState, GoodMove, OwnSituation, Speaker, Twist } from "@/types/game"
 
 export type Phase =
   "idle" | "connecting" | "speaking" | "your_turn" | "recording" | "thinking" | "ended"
 
-export interface Message {
-  from: "character" | "player"
-  text: string
+export type Message =
+  | { from: Speaker | "player"; text: string }
+  /** Something that changed the call, shown between the lines */
+  | { from: "twist"; twist: Twist }
+
+export interface CallOptions {
+  hard?: boolean
+  /** Only for the rehearsal level */
+  own?: OwnSituation
+}
+
+/** Two people playing the same level one after the other on one phone */
+export interface Duel {
+  names: [string, string]
+  /** Filled in as each of them finishes */
+  results: GameResult[]
 }
 
 export interface GameContextValue {
@@ -22,8 +36,16 @@ export interface GameContextValue {
   /** A turn that didn't get through and can be sent again */
   canRetry: boolean
   micReady: boolean
+  /** A line the player could say next, until their next turn */
+  hint: string | null
+  askingHint: boolean
+  askHint: () => void
+  /** The friend whose link opened this level */
+  challenger: Challenger | null
+  duel: Duel | null
+  setDuel: (duel: Duel | null) => void
   /** Resolves to true once the call has started */
-  startCall: () => Promise<boolean>
+  startCall: (options?: CallOptions) => Promise<boolean>
   startTalking: () => void
   stopTalking: () => void
   sendText: (text: string) => void

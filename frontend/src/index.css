@@ -68,6 +68,9 @@
   --animate-float: float 5s ease-in-out infinite;
   --animate-talk: talk 0.9s ease-in-out infinite;
   --animate-wave: wave 0.8s ease-in-out var(--delay, 0ms) infinite alternate;
+  --animate-blink: blink 4.6s linear infinite;
+  --animate-breathe: breathe 4.2s ease-in-out infinite;
+  --animate-sweat: sweat 2.8s ease-in var(--delay, 0ms) infinite backwards;
   --animate-fill: fill-up var(--duration, 5s) linear both;
 }
 
@@ -227,30 +230,49 @@
   }
 }
 
+/* The closed-eyes picture shows for a moment */
 @keyframes blink {
   0%,
-  94%,
+  95.4%,
+  98.6%,
   100% {
-    transform: scaleY(1);
+    opacity: 0;
   }
-  97% {
-    transform: scaleY(0.1);
+  96%,
+  98% {
+    opacity: 1;
   }
 }
 
-.character-eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 4.6s infinite;
+@keyframes breathe {
+  50% {
+    transform: scale(1.012, 1.018);
+  }
 }
 
-.character-head {
-  transform-origin: 100px 160px;
-  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+@keyframes sweat {
+  0% {
+    opacity: 0;
+    transform: translateY(-20%) scale(0.4);
+  }
+  20%,
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(230%) scale(0.9, 1.1);
+  }
 }
 
-.group:hover .character-head {
-  transform: rotate(-4deg) translateY(-2px);
+.character-pose {
+  transform-origin: 50% 100%;
+  transition: rotate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.group:hover .character-pose {
+  rotate: -3deg;
 }
 
 @keyframes shake {
@@ -280,6 +302,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

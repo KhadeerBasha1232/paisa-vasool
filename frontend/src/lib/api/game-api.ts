@@ -5,7 +5,11 @@ import type {
   Briefing,
   FinishResponse,
   LevelCard,
+  Hint,
   LiveReply,
+  LiveReplyPart,
+  OwnSituation,
+  PreparedReply,
   StartedGame,
   TurnResponse,
 } from "@/types/game"
@@ -17,6 +21,13 @@ export interface PlayerTurn {
   text?: string
 }
 
+export interface NewGame {
+  level: string
+  language: string
+  hard?: boolean
+  own?: OwnSituation
+}
+
 export const gameApi = {
   levels: (language: string, signal?: AbortSignal) =>
     api.get<LevelCard[]>(endpoints.levels(language), { signal }),
@@ -25,8 +36,10 @@ export const gameApi = {
   briefing: (level: string, language: string, signal?: AbortSignal) =>
     api.get<Briefing>(endpoints.briefing(level, language), { signal }),
 
-  start: (level: string, language: string) =>
-    api.post<StartedGame>(endpoints.games, { body: { level, language } }),
+  /** The home page's sample line. Its sound is recorded once per language. */
+  sample: (language: string) => api.get<PreparedReply>(endpoints.sample(language)),
+
+  start: (body: NewGame) => api.post<StartedGame>(endpoints.games, { body }),
 
   playTurn: (gameId: string, turn: PlayerTurn) => {
     const form = new FormData()
@@ -36,7 +49,14 @@ export const gameApi = {
     return api.post<TurnResponse>(endpoints.turns(gameId), { body: form })
   },
 
-  reply: (gameId: string) => api.get<LiveReply>(endpoints.reply(gameId)),
+  /** Can be asked for while the turn is still being sent, which saves a round trip */
+  reply: (gameId: string, turnId: string, signal?: AbortSignal) =>
+    api.get<LiveReply>(endpoints.reply(gameId, turnId), { signal }),
+  /** The same reply, with the voice arriving while it is made */
+  replyStream: (gameId: string, turnId: string, signal?: AbortSignal) =>
+    api.lines<LiveReplyPart>(endpoints.replyStream(gameId, turnId), { signal }),
+
+  hint: (gameId: string) => api.post<Hint>(endpoints.hint(gameId)),
 
   finish: (gameId: string, action: "accept" | "hang_up") =>
     api.post<FinishResponse>(endpoints.finish(gameId), { body: { action } }),

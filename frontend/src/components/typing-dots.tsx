@@ -1,8 +1,14 @@
+import { cn } from "@/lib/utils"
+
+export interface TypingDotsProps {
+  className?: string
+}
+
 /** Shows that the character is thinking. */
-export function TypingDots() {
+export function TypingDots({ className }: TypingDotsProps) {
   return (
     <span
-      className="absolute start-0 top-0 flex gap-1.5 rounded-xl rounded-es-sm bg-secondary px-4 py-4"
+      className={cn("flex w-fit gap-1.5 rounded-xl rounded-es-sm px-4 py-4", className)}
       aria-hidden="true"
     >
       {[0, 150, 300].map((delay) => (

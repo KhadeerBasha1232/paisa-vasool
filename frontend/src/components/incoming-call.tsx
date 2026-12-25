@@ -11,13 +11,13 @@ import { paths } from "@/routes/paths"
 const SEEN_KEY = "paisa-vasool-unknown-call"
 const DELAY_MS = 7000
 
-/** Once per visit, an unknown number rings after a game. It leads to the scam level. */
+/** Once per visit, an unknown number rings after a game. It leads to the scam of the week. */
 export function IncomingCall() {
   const { t } = useLanguage()
   const navigate = useNavigate()
   const levels = useLevels()
   const [ringing, setRinging] = useState(false)
-  const scam = Array.isArray(levels) && levels.find((level) => level.kind === "scam")
+  const scam = Array.isArray(levels) && levels.find((level) => level.featured)
 
   useEffect(() => {
     if (sessionStorage.getItem(SEEN_KEY)) return

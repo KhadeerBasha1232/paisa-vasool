@@ -16,6 +16,7 @@ import { PillLink } from "@/components/pill-link"
 import { Tilt } from "@/components/tilt"
 import { useLanguage } from "@/hooks/use-language"
 import { CallPreview } from "@/pages/landing/components/call-preview"
+import { HearSample } from "@/pages/landing/components/hear-sample"
 import { HeroCoins } from "@/pages/landing/components/hero-coins"
 import { paths } from "@/routes/paths"
 
@@ -40,7 +41,7 @@ export default function LandingPage() {
   return (
     <>
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 pt-6 pb-20 lg:gap-28 lg:px-8 lg:pt-0">
-        <section className="grid grid-cols-1 items-center gap-10 lg:min-h-[min(calc(100svh-3.875rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <section className="grid grid-cols-1 items-center gap-4 lg:min-h-[min(calc(100svh-3.875rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div className="flex min-w-0 animate-rise-in flex-col items-center gap-5 text-center lg:items-start lg:text-start short:gap-3">
             <Ornament className="text-white" />
             <p className="font-medium">{t("heroEyebrow")}</p>
@@ -58,9 +59,10 @@ export default function LandingPage() {
                 {t("playFree")} <RiArrowRightLine />
               </PillLink>
               <p className="text-sm">{t("noAccount")}</p>
+              <HearSample />
             </div>
           </div>
-          <div className="px-4 py-14 sm:px-0 lg:py-16 short:py-10">
+          <div className="px-4 pt-8 pb-12 sm:px-0 sm:pt-14 lg:py-16 short:py-10">
             {/* The coins measure this box, so it has to be exactly as big as the card */}
             <div className="relative mx-auto w-full max-w-md">
               <Tilt>
@@ -73,7 +75,10 @@ export default function LandingPage() {
 
         <section className="flex flex-col gap-8">
           <h2 className="text-center heading text-3xl sm:text-4xl">{t("levelsTitle")}</h2>
-          <LevelGrid />
+          <LevelGrid limit={6} />
+          <PillLink to={paths.levels} tone="light" className="mx-auto">
+            {t("allLevels")} <RiArrowRightLine />
+          </PillLink>
         </section>
 
         <section className="flex flex-col gap-10">
@@ -94,6 +99,9 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
+          <PillLink to={paths.howItWorks} tone="light" className="mx-auto">
+            {t("howPageTitle")} <RiArrowRightLine />
+          </PillLink>
         </section>
 
         <section className="reveal grid grid-cols-1 overflow-hidden rounded-xl bg-primary text-primary-foreground lg:grid-cols-2">

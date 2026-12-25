@@ -20,8 +20,10 @@ export function ResultMoves({ result }: ResultMovesProps) {
   const groups = [
     {
       title: t("whatWorked"),
-      moves: result.used.map(({ quote, ...move }) => ({
-        ...move,
+      moves: result.used.map(({ id, label, effect, quote }) => ({
+        id,
+        label,
+        effect,
         note: quote && `“${quote}”`,
       })),
       worked: true,

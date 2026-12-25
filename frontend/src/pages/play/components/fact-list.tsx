@@ -1,26 +1,7 @@
 import type { CSSProperties } from "react"
-import {
-  RiBarChart2Line,
-  RiBillLine,
-  RiCalendarLine,
-  RiChat3Line,
-  RiDropLine,
-  RiFileTextLine,
-  RiGiftLine,
-  RiHome4Line,
-  RiImageLine,
-  RiLightbulbLine,
-  RiMailLine,
-  RiMailSendLine,
-  RiMapPinLine,
-  RiMoneyRupeeCircleLine,
-  RiSmartphoneLine,
-  RiSpeedUpLine,
-  RiTaxiLine,
-  type RemixiconComponentType,
-} from "@remixicon/react"
 
 import { cn } from "@/lib/utils"
+import { factIcon } from "@/pages/play/lib/fact-icons"
 import type { Fact } from "@/types/game"
 
 export interface FactListProps {
@@ -28,30 +9,11 @@ export interface FactListProps {
   className?: string
 }
 
-const icons: Record<string, RemixiconComponentType> = {
-  agreement: RiFileTextLine,
-  photo: RiImageLine,
-  tap: RiDropLine,
-  bill: RiBillLine,
-  route: RiMapPinLine,
-  app: RiSmartphoneLine,
-  auto: RiTaxiLine,
-  cash: RiMoneyRupeeCircleLine,
-  chat: RiChat3Line,
-  home: RiHome4Line,
-  calendar: RiCalendarLine,
-  letter: RiMailSendLine,
-  mail: RiMailLine,
-  chart: RiBarChart2Line,
-  speed: RiSpeedUpLine,
-  gift: RiGiftLine,
-}
-
 export function FactList({ facts, className }: FactListProps) {
   return (
     <ul className={cn("grid grid-cols-1 gap-3 short:gap-2", className)}>
       {facts.map((fact, index) => {
-        const Icon = icons[fact.icon] ?? RiLightbulbLine
+        const Icon = factIcon(fact.icon)
         return (
           <li
             key={fact.icon}

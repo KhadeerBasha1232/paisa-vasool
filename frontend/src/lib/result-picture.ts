@@ -1,3 +1,5 @@
+import { loadImage, toPngFile } from "@/lib/canvas"
+
 const WIDTH = 1080
 const HEIGHT = 1350
 
@@ -5,35 +7,24 @@ export interface ResultPictureText {
   title: string
   amount: string
   summary: string
+  /** Address of the character picture */
+  portrait: string
   /** From 0 to 3 */
   stars: number
 }
 
-function loadImage(url: string) {
-  return new Promise<HTMLImageElement>((resolve, reject) => {
-    const image = new Image()
-    image.onload = () => resolve(image)
-    image.onerror = () => reject(new Error("The portrait couldn't be drawn"))
-    image.src = url
-  })
-}
-
-/** Turns the portrait on the page into an image that a canvas can draw. */
-async function drawPortrait(context: CanvasRenderingContext2D, svg: SVGSVGElement, y: number) {
+/** The character in a circle, near the top. */
+async function drawPortrait(context: CanvasRenderingContext2D, url: string, y: number) {
   const size = 440
-  const copy = svg.cloneNode(true) as SVGSVGElement
-  copy.setAttribute("xmlns", "http://www.w3.org/2000/svg")
-  copy.setAttribute("width", String(size))
-  copy.setAttribute("height", String(size))
-  copy.removeAttribute("class")
-  const source = new XMLSerializer().serializeToString(copy)
-  const image = await loadImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`)
+  const image = await loadImage(url)
   const left = (WIDTH - size) / 2
 
   context.save()
   context.beginPath()
   context.arc(WIDTH / 2, y + size / 2, size / 2, 0, Math.PI * 2)
   context.clip()
+  context.fillStyle = "#ffdfba"
+  context.fillRect(left, y, size, size)
   context.drawImage(image, left, y, size, size)
   context.restore()
   context.beginPath()
@@ -70,15 +61,13 @@ interface LineFont {
   family: string
 }
 
-/** Draws a finished result as a picture for sharing. `header` holds the portrait and heading. */
-export async function resultPicture(header: HTMLElement, text: ResultPictureText): Promise<File> {
-  const svg = header.querySelector("svg")
-  const heading = header.querySelector("h1")
+/** Draws a finished result as a picture for sharing. The page heading lends it its font. */
+export async function resultPicture(heading: HTMLElement, text: ResultPictureText): Promise<File> {
   const canvas = document.createElement("canvas")
   canvas.width = WIDTH
   canvas.height = HEIGHT
   const context = canvas.getContext("2d")
-  if (!svg || !heading || !context) throw new Error("Nothing to draw")
+  if (!context) throw new Error("Nothing to draw")
 
   context.fillStyle = "#ffffff"
   context.fillRect(0, 0, WIDTH, HEIGHT)
@@ -90,7 +79,7 @@ export async function resultPicture(header: HTMLElement, text: ResultPictureText
   context.fillStyle = glow
   context.fillRect(0, 0, WIDTH, HEIGHT)
 
-  await drawPortrait(context, svg, 130)
+  await drawPortrait(context, text.portrait, 130)
   for (let star = 0; star < 3; star++) {
     context.fillStyle = star < text.stars ? "#e59a0c" : "rgba(30, 32, 51, 0.15)"
     drawStar(context, WIDTH / 2 + (star - 1) * 120, 665, 50)
@@ -106,7 +95,5 @@ export async function resultPicture(header: HTMLElement, text: ResultPictureText
   drawLine(context, "Paisa Vasool", 1230, { size: 50, weight: 400, family: headingFamily })
   drawLine(context, window.location.host, 1285, { size: 32, weight: 500, family: bodyFamily })
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"))
-  if (!blob) throw new Error("The picture couldn't be made")
-  return new File([blob], "paisa-vasool.png", { type: "image/png" })
+  return toPngFile(canvas, "paisa-vasool.png")
 }

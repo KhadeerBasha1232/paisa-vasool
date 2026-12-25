@@ -48,6 +48,9 @@ export function ScoreTable({ scores, me }: ScoreTableProps) {
                     {score.username === me && ` (${t("you")})`}
                   </span>
                   <span className="text-sm text-muted-foreground tabular-nums">{score.value}</span>
+                  {score.detail && (
+                    <span className="text-xs text-muted-foreground">{score.detail}</span>
+                  )}
                 </>
               )}
               <span
@@ -73,15 +76,15 @@ export function ScoreTable({ scores, me }: ScoreTableProps) {
               )}
             >
               <span className="w-6 shrink-0 text-muted-foreground tabular-nums">{index + 4}</span>
-              <span className="min-w-0 flex-1 truncate">
-                {score.username}
-                {score.username === me && ` (${t("you")})`}
-              </span>
-              {score.detail && (
-                <span className="hidden text-sm text-muted-foreground sm:inline">
-                  {score.detail}
+              <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <span className="truncate">
+                  {score.username}
+                  {score.username === me && ` (${t("you")})`}
                 </span>
-              )}
+                {score.detail && (
+                  <span className="text-sm font-normal text-muted-foreground">{score.detail}</span>
+                )}
+              </span>
               <span className="font-semibold tabular-nums">{score.value}</span>
             </li>
           ))}

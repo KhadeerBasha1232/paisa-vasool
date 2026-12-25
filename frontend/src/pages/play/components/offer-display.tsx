@@ -8,10 +8,20 @@ export interface OfferDisplayProps {
   offer: number
   goodMoves: GoodMove[]
   goodMoveLabel: string
+  /** Where the call began */
+  opening: number
+  openingLabel: string
 }
 
 /** The current offer, which rolls up while the good move floats above it. */
-export function OfferDisplay({ label, offer, goodMoves, goodMoveLabel }: OfferDisplayProps) {
+export function OfferDisplay({
+  label,
+  offer,
+  goodMoves,
+  goodMoveLabel,
+  opening,
+  openingLabel,
+}: OfferDisplayProps) {
   const shown = useCountUp(offer)
   const total = goodMoves.reduce((sum, move) => sum + move.effect, 0)
 
@@ -27,6 +37,14 @@ export function OfferDisplay({ label, offer, goodMoves, goodMoveLabel }: OfferDi
         aria-label={formatRupees(offer)}
       >
         {formatRupees(shown)}
+      </p>
+      <p
+        className={cn(
+          "mt-0.5 text-sm text-muted-foreground tabular-nums transition-opacity duration-500",
+          offer === opening && "opacity-0"
+        )}
+      >
+        {openingLabel}
       </p>
       {total !== 0 && (
         <p

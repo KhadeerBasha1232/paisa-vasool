@@ -2,6 +2,7 @@ import { DailyChallenge } from "@/components/daily-challenge"
 import { LanguagePicker } from "@/components/language-picker"
 import { LevelGrid } from "@/components/level-grid"
 import { PlayerSummary } from "@/components/player-summary"
+import { OwnSituationCard } from "@/components/own-situation-card"
 import { useAuth } from "@/hooks/use-auth"
 import { useLanguage } from "@/hooks/use-language"
 
@@ -18,6 +19,7 @@ export default function LevelsPage() {
       {account && <PlayerSummary account={account} />}
       <DailyChallenge />
       <LevelGrid />
+      <OwnSituationCard />
     </main>
   )
 }

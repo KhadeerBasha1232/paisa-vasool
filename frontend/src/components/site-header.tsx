@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react"
 import {
   RiCloseLine,
   RiLogoutBoxRLine,
+  RiLightbulbLine,
   RiMenuLine,
   RiPhoneLine,
+  RiSafe2Line,
   RiTrophyLine,
 } from "@remixicon/react"
 import { Link, NavLink, useLocation } from "react-router"
@@ -33,6 +35,8 @@ export function SiteHeader() {
   const links = [
     { to: paths.levels, text: t("navLevels"), icon: RiPhoneLine },
     { to: paths.leaderboard, text: t("navBoard"), icon: RiTrophyLine },
+    { to: paths.progress, text: t("navProgress"), icon: RiSafe2Line },
+    { to: paths.howItWorks, text: t("navHow"), icon: RiLightbulbLine },
   ]
 
   useEffect(() => {
@@ -60,13 +64,13 @@ export function SiteHeader() {
 
   return (
     // The outer height stays the same, so the open menu covers the page instead of pushing it down
-    <header className="pointer-events-none sticky top-3 z-40 mx-auto mt-3 h-[3.375rem] w-full max-w-6xl px-3 md:h-[3.125rem] lg:px-8">
+    <header className="pointer-events-none sticky top-3 z-40 mx-auto mt-3 h-[3.375rem] w-full max-w-6xl px-3 lg:h-[3.125rem] lg:px-8">
       <div
         ref={bar}
         className={cn(
           "pointer-events-auto flex flex-wrap items-center gap-x-2 rounded-xl border border-white/60 py-2 ps-3 pe-2 text-sm shadow-xs inset-shadow-2xs inset-shadow-white/80 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 sm:ps-4",
           scrolled ? "bg-white/75" : "bg-white/30",
-          open && "max-md:bg-white/95"
+          open && "max-lg:bg-white/95"
         )}
       >
         <Link
@@ -76,7 +80,7 @@ export function SiteHeader() {
           Paisa Vasool
         </Link>
 
-        <nav className="ms-6 hidden items-center gap-5 font-medium md:flex">
+        <nav className="ms-6 hidden items-center gap-5 font-medium lg:flex">
           {links.map(({ to, text }) => (
             <NavLink
               key={to}
@@ -95,7 +99,7 @@ export function SiteHeader() {
 
         <div className="ms-auto flex items-center gap-1 sm:gap-2">
           <LanguageSelect />
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             {account ? (
               <>
                 <Link
@@ -140,7 +144,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpenedOn(open ? null : visit)}
-            className="grid size-9 shrink-0 place-items-center rounded-full transition outline-none hover:bg-white/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 md:hidden"
+            className="grid size-9 shrink-0 place-items-center rounded-full transition outline-none hover:bg-white/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 lg:hidden"
           >
             {open ? <RiCloseLine className="size-6" /> : <RiMenuLine className="size-6" />}
           </button>

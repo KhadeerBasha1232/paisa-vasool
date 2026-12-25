@@ -1,3 +1,16 @@
+/** A piece of a voice that is still being made: raw sound, or a whole MP3 when that failed. */
+export interface VoicePiece {
+  sound?: string
+  mp3?: string
+}
+
+// What the server streams: 16-bit mono
+const STREAM_RATE = 24_000
+
+function fromBase64(data: string) {
+  return Uint8Array.from(atob(data), (char) => char.charCodeAt(0))
+}
+
 /** Plays the character's voice and reports how loud it is, so the face can move with it. */
 class AudioPlayer {
   private context: AudioContext | null = null
@@ -28,8 +41,67 @@ class AudioPlayer {
   }
 
   async playBase64(data: string) {
-    const bytes = Uint8Array.from(atob(data), (char) => char.charCodeAt(0))
-    await this.playBuffer(await this.requireContext().decodeAudioData(bytes.buffer))
+    const { buffer } = fromBase64(data)
+    await this.playBuffer(await this.requireContext().decodeAudioData(buffer))
+  }
+
+  /** Plays a voice while the rest of it is still arriving. Rejects if there is no sound at all. */
+  async playPieces(pieces: AsyncIterable<VoicePiece>) {
+    this.stop()
+    const context = this.requireContext()
+    const playing = new Set<AudioBufferSourceNode>()
+    let stopped = false
+    let release = () => {}
+    const whenStopped = new Promise<void>((resolve) => (release = resolve))
+    const stop = () => {
+      stopped = true
+      playing.forEach((source) => source.stop())
+      if (this.stopCurrent === stop) this.stopCurrent = null
+      release()
+    }
+    this.stopCurrent = stop
+
+    let nextStart = 0
+    let last: Promise<void> | null = null
+    const add = (samples: Int16Array) => {
+      const buffer = context.createBuffer(1, samples.length, STREAM_RATE)
+      buffer.getChannelData(0).set(Float32Array.from(samples, (sample) => sample / 32768))
+      const source = context.createBufferSource()
+      source.buffer = buffer
+      source.connect(this.analyser!)
+      // A short lead, so a slow network doesn't leave gaps between the first pieces
+      nextStart = Math.max(nextStart, context.currentTime + 0.08)
+      source.start(nextStart)
+      nextStart += buffer.duration
+      playing.add(source)
+      last = new Promise((resolve) => {
+        source.onended = () => {
+          playing.delete(source)
+          resolve()
+        }
+      })
+    }
+
+    const playAll = async () => {
+      let spare = new Uint8Array(0)
+      for await (const { sound, mp3 } of pieces) {
+        if (stopped) return
+        if (mp3) return this.playBase64(mp3)
+        if (!sound) continue
+        // A piece can end halfway through a sample
+        const fresh = fromBase64(sound)
+        const bytes = new Uint8Array(spare.length + fresh.length)
+        bytes.set(spare)
+        bytes.set(fresh, spare.length)
+        const whole = bytes.length - (bytes.length % 2)
+        spare = bytes.slice(whole)
+        if (whole) add(new Int16Array(bytes.buffer, 0, whole / 2))
+      }
+      if (!last) throw new Error("No sound")
+      await last
+      if (this.stopCurrent === stop) this.stopCurrent = null
+    }
+    await Promise.race([whenStopped, playAll()])
   }
 
   /** A short rising chime for a good move. */
@@ -90,7 +162,8 @@ class AudioPlayer {
     return this.context
   }
 
-  private load(url: string) {
+  /** Fetches a sound so it can start at once later. */
+  load(url: string) {
     let buffer = this.cache.get(url)
     if (!buffer) {
       buffer = fetch(url)

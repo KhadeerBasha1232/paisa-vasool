@@ -2,6 +2,8 @@ export const paths = {
   home: "/",
   levels: "/levels",
   leaderboard: "/leaderboard",
+  progress: "/jar",
+  howItWorks: "/how-it-works",
   login: "/login",
   signup: "/signup",
   briefing: (level: string) => `/play/${level}`,

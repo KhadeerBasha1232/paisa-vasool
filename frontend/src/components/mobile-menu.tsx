@@ -21,7 +21,7 @@ function AccountRow({ children }: { children: ReactNode }) {
   )
 }
 
-/** The part of the header that unfolds on phones: page links, then the account. */
+/** The part of the header that unfolds on phones and tablets: page links, then the account. */
 export function MobileMenu({ id, open, links, onLogOut }: MobileMenuProps) {
   const { t } = useLanguage()
   const { account, loading } = useAuth()
@@ -30,7 +30,7 @@ export function MobileMenu({ id, open, links, onLogOut }: MobileMenuProps) {
     <div
       id={id}
       className={cn(
-        "order-last grid w-full transition-all duration-300 ease-out md:hidden",
+        "order-last grid w-full transition-all duration-300 ease-out lg:hidden",
         open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
       )}
     >

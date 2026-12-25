@@ -1,6 +1,8 @@
 // Sarvam accepts clips of up to 30 seconds
 const MAX_RECORDING_MS = 28_000
 const MIN_RECORDING_MS = 350
+// Plenty for speech, and a quarter of the size, so a turn uploads sooner
+const BITS_PER_SECOND = 32_000
 const FORMATS = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"]
 
 /** Records one turn at a time. The microphone stays open for the whole call. */
@@ -14,7 +16,7 @@ class VoiceRecorder {
   async open() {
     if (this.stream?.active) return
     this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true },
+      audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
     })
   }
 
@@ -26,7 +28,10 @@ class VoiceRecorder {
   start(onLimit: () => void) {
     if (!this.stream || this.recorder) return
     const mimeType = FORMATS.find((type) => MediaRecorder.isTypeSupported(type))
-    const recorder = new MediaRecorder(this.stream, { mimeType })
+    const recorder = new MediaRecorder(this.stream, {
+      mimeType,
+      audioBitsPerSecond: BITS_PER_SECOND,
+    })
     this.chunks = []
     recorder.ondataavailable = (event) => this.chunks.push(event.data)
     recorder.start()

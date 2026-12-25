@@ -1,3 +1,14 @@
+export type BadgeId =
+  | "first_deal"
+  | "quick_talker"
+  | "top_deal"
+  | "tough_cookie"
+  | "boss_beater"
+  | "scam_proof"
+  | "many_tongues"
+  | "regular"
+  | "champion"
+
 export interface Account {
   username: string
   total_saved: number
@@ -7,4 +18,5 @@ export interface Account {
   points: number
   /** Days played in a row */
   streak: number
+  badges: BadgeId[]
 }

@@ -1,13 +1,18 @@
-import { useState } from "react"
-import { RiKeyboardLine, RiMicLine, RiPhoneFill, RiRefreshLine } from "@remixicon/react"
+import { useEffect, useState } from "react"
+import { RiKeyboardLine, RiMicLine, RiRefreshLine } from "@remixicon/react"
 import { Navigate } from "react-router"
 
-import { CharacterAvatar } from "@/components/characters/character-avatar"
+import { preloadPortraits } from "@/components/characters/looks"
 import { PillButton } from "@/components/pill-button"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
+import { formatRupees } from "@/lib/format-rupees"
+import { CallStage } from "@/pages/play/components/call-stage"
 import { CallTimer } from "@/pages/play/components/call-timer"
 import { Conversation } from "@/pages/play/components/conversation"
-import { FactList } from "@/pages/play/components/fact-list"
+import { FactChips } from "@/pages/play/components/fact-chips"
+import { HangUpButton } from "@/pages/play/components/hang-up-button"
+import { HintButton } from "@/pages/play/components/hint-button"
+import { HintLine } from "@/pages/play/components/hint-line"
 import { OfferDisplay } from "@/pages/play/components/offer-display"
 import { PatienceBar } from "@/pages/play/components/patience-bar"
 import { TalkButton } from "@/pages/play/components/talk-button"
@@ -32,6 +37,12 @@ export default function CallPage() {
   const [typing, setTyping] = useState(!game.micReady)
   const { briefing, level, phase, state } = game
   const isScam = briefing?.kind === "scam"
+  const partner = briefing?.partner
+
+  useEffect(() => {
+    preloadPortraits(level)
+    if (partner) preloadPortraits("partner")
+  }, [level, partner])
 
   if (game.result) return <Navigate to={paths.result(level)} replace />
   if (!state || phase === "idle") return <Navigate to={paths.briefing(level)} replace />
@@ -39,6 +50,11 @@ export default function CallPage() {
   const isFinalOffer = state.status === "final_offer"
   const canTalk =
     state.status === "active" && ["your_turn", "speaking", "recording"].includes(phase)
+  const lastLine = game.messages.findLast(
+    (message) => message.from !== "player" && message.from !== "twist"
+  )
+  const speaker = lastLine?.from === "partner" ? "partner" : "main"
+  const speakerName = speaker === "partner" ? partner?.name : briefing?.character.name
   const canFinish = phase === "your_turn" || phase === "speaking"
 
   return (
@@ -50,16 +66,18 @@ export default function CallPage() {
               {t("practiceCall")}
             </p>
           ) : (
-            <PatienceBar label={t("patience")} value={state.patience} max={state.max_patience} />
+            <PatienceBar
+              label={t("patience")}
+              value={state.patience}
+              max={state.max_patience}
+              note={t("turnsLeft", { count: Math.max(0, state.max_turns - state.turn) })}
+            />
           )}
-          <PillButton
-            tone="danger"
-            className="h-10 px-4 text-sm"
+          <HangUpButton
             disabled={!canFinish}
-            onClick={() => game.finish("hang_up")}
-          >
-            <RiPhoneFill className="size-4 rotate-135" /> {t("hangUp")}
-          </PillButton>
+            confirm={!isScam}
+            onHangUp={() => game.finish("hang_up")}
+          />
         </header>
 
         <VoiceOrb
@@ -67,11 +85,17 @@ export default function CallPage() {
           listening={phase === "recording"}
           className="mt-4 size-32 lg:mt-0 lg:size-72 [@media(max-height:680px)]:size-20"
         >
-          <CharacterAvatar character={level} mood={state.mood} className="size-full" />
+          <CallStage
+            level={level}
+            state={state}
+            possible={briefing?.possible ?? 0}
+            speaker={speaker}
+            isDuo={Boolean(partner)}
+          />
         </VoiceOrb>
 
         <p className="mt-2 text-center text-sm font-medium lg:mt-4 lg:text-base" role="status">
-          {briefing && `${briefing.character.name} · `}
+          {speakerName && `${speakerName} · `}
           {t(phaseText[phase])} · <CallTimer />
         </p>
 
@@ -81,6 +105,8 @@ export default function CallPage() {
             offer={state.offer}
             goodMoves={game.goodMoves}
             goodMoveLabel={t("goodMove")}
+            opening={state.opening}
+            openingLabel={t("startedAt", { amount: formatRupees(state.opening) })}
           />
         )}
       </section>
@@ -89,15 +115,19 @@ export default function CallPage() {
         <Conversation
           messages={game.messages}
           characterName={briefing?.character.name ?? ""}
+          partnerName={partner?.name}
           playerName={t("you")}
+          thinking={phase === "thinking" && !game.result}
           className="min-h-0 flex-1"
         />
 
         {briefing && briefing.facts.length > 0 && (
-          <details className="shrink-0 rounded-lg border bg-card px-4 py-3">
-            <summary className="cursor-pointer font-medium">{t("facts")}</summary>
-            <FactList facts={briefing.facts} className="mt-3 max-h-52 overflow-y-auto text-sm" />
-          </details>
+          <FactChips
+            label={t("facts")}
+            facts={briefing.facts}
+            // A small screen has no room for both, and the hint is what they asked for
+            className={game.hint ? "max-lg:hidden" : undefined}
+          />
         )}
 
         <footer className="flex w-full shrink-0 flex-col items-center gap-3">
@@ -118,6 +148,7 @@ export default function CallPage() {
             </div>
           ) : (
             <>
+              {game.hint && <HintLine hint={game.hint} />}
               {typing ? (
                 <TextTurnForm
                   placeholder={t("typeHere")}
@@ -134,20 +165,25 @@ export default function CallPage() {
                   onStop={game.stopTalking}
                 />
               )}
-              {game.micReady && (
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 py-1 text-sm text-muted-foreground transition hover:text-foreground active:scale-95"
-                  onClick={() => setTyping(!typing)}
-                >
-                  {typing ? (
-                    <RiMicLine className="size-4" />
-                  ) : (
-                    <RiKeyboardLine className="size-4" />
-                  )}
-                  {typing ? t("speakInstead") : t("typeInstead")}
-                </button>
-              )}
+              <div className="flex flex-wrap items-center justify-center gap-x-6">
+                {!isScam && !game.hint && state.hints_left > 0 && (
+                  <HintButton disabled={!canFinish || game.askingHint} onAsk={game.askHint} />
+                )}
+                {game.micReady && (
+                  <button
+                    type="button"
+                    className="flex items-center gap-1.5 py-1 text-sm text-muted-foreground transition hover:text-foreground active:scale-95"
+                    onClick={() => setTyping(!typing)}
+                  >
+                    {typing ? (
+                      <RiMicLine className="size-4" />
+                    ) : (
+                      <RiKeyboardLine className="size-4" />
+                    )}
+                    {typing ? t("speakInstead") : t("typeInstead")}
+                  </button>
+                )}
+              </div>
             </>
           )}
         </footer>

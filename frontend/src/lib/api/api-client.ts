@@ -25,11 +25,12 @@ async function readErrorMessage(response: Response): Promise<string> {
   return `Request failed (${response.status}).`
 }
 
-async function request<T>(
+/** Sends a request and returns the answer once it has started to arrive. */
+async function send(
   method: "GET" | "POST" | "DELETE",
   path: string,
   { body, signal }: RequestOptions = {}
-): Promise<T> {
+): Promise<Response> {
   // The browser sets the content type for FormData (audio uploads) itself
   const isFormData = body instanceof FormData
   const headers: Record<string, string> = { Accept: "application/json" }
@@ -54,8 +55,35 @@ async function request<T>(
   if (!response.ok) {
     throw new ApiError(await readErrorMessage(response), response.status)
   }
+  return response
+}
+
+async function request<T>(
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  options?: RequestOptions
+): Promise<T> {
+  const response = await send(method, path, options)
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
+}
+
+/** Reads an answer that arrives as one JSON object per line. */
+async function* lines<T>(path: string, options?: RequestOptions): AsyncGenerator<T> {
+  const response = await send("GET", path, options)
+  const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader()
+  let rest = ""
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      const parts = (rest + value).split("\n")
+      rest = parts.pop() ?? ""
+      for (const part of parts) if (part) yield JSON.parse(part) as T
+    }
+  } finally {
+    void reader.cancel().catch(() => {})
+  }
 }
 
 /** Waits between tries. The free server sleeps when nobody plays and takes up to a minute to wake. */
@@ -78,6 +106,7 @@ async function get<T>(path: string, options: RequestOptions = {}): Promise<T> {
 
 export const api = {
   get,
+  lines,
   post: <T>(path: string, options?: RequestOptions) => request<T>("POST", path, options),
   delete: <T>(path: string, options?: RequestOptions) => request<T>("DELETE", path, options),
 }
