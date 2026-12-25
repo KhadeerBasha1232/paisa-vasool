@@ -1,0 +1,65 @@
+{
+  "name": "Customer care",
+  "teaser": "നിങ്ങളുടെ mixer പൊട്ടിയാണ് വന്നത്. അവർ coupon തരുന്നു.",
+  "character": {
+    "name": "കാവ്യ",
+    "role": "QuickKart support"
+  },
+  "title": "Policy പ്രകാരം",
+  "situation": "നിങ്ങളുടെ ₹8,000 mixer പൊട്ടിയാണ് വന്നത്. കാവ്യ ₹1,500 തിരികെയും ധാരാളം സന്തോഷനന്ദിയും തരുന്നു.",
+  "goal": "മുഴുവൻ പണവും തിരികെ നേടൂ.",
+  "facts": [
+    {
+      "icon": "photo",
+      "text": "Box തുറക്കുന്നത് നിങ്ങൾ video എടുത്തു. Jar അപ്പോഴേ പൊട്ടിയിരുന്നു."
+    },
+    {
+      "icon": "agreement",
+      "text": "ഏഴു ദിവസത്തിനകം എളുപ്പത്തിൽ return എന്ന് അവരുടെ website പറയുന്നു."
+    },
+    {
+      "icon": "calendar",
+      "text": "രണ്ടു ദിവസം മുമ്പാണ് delivery ആയത്."
+    },
+    {
+      "icon": "cash",
+      "text": "UPI വഴി ₹8,000 കൊടുത്തു. നിങ്ങൾക്ക് coupon വേണ്ട."
+    }
+  ],
+  "lines": {
+    "opening": "QuickKart-ൽ വിളിച്ചതിന് നന്ദി, ഞാൻ കാവ്യ! നിങ്ങളുടെ mixer-ന്റെ കാര്യത്തിൽ വളരെ sorry. Special gesture ആയി ഇന്ന് ആയിരത്തി അഞ്ഞൂറ് രൂപ refund ചെയ്യാം!",
+    "repeat_please": "Sorry, നിങ്ങളുടെ ശബ്ദം മുറിയുന്നു. ഒന്നുകൂടി പറയാമോ?",
+    "deal": "വളരെ സന്തോഷം! നിങ്ങളുടെ refund പുറപ്പെട്ടു. വേറെ എന്തെങ്കിലും സഹായം വേണോ?",
+    "walked_away": "ക്ഷമിക്കണം, ഇനി ഈ call അവസാനിപ്പിക്കണം. QuickKart തിരഞ്ഞെടുത്തതിന് നന്ദി!"
+  },
+  "fillers": [
+    "ഞാൻ check ചെയ്യാം...",
+    "ഒരു മിനിറ്റ് please...",
+    "എനിക്ക് മനസ്സിലാകും..."
+  ],
+  "fallback": {
+    "improved": "അതെ, ഇപ്പോൾ കാണുന്നുണ്ട്. {OFFER} approve ചെയ്യാം.",
+    "stalled": "എനിക്ക് നന്നായി മനസ്സിലാകും! Policy പ്രകാരം {OFFER} ആണ്.",
+    "refused": "ഞങ്ങളുടെ system അത്രയും allow ചെയ്യില്ല. {OFFER} ആണ്.",
+    "offended": "ദയവായി മര്യാദയോടെ സംസാരിക്കൂ. {OFFER} ആണ്.",
+    "final_offer": "എനിക്ക് approve ചെയ്യാവുന്ന final തുക ഇതാണ്. {OFFER}. Process ചെയ്യട്ടെ, വേണോ വേണ്ടയോ?"
+  },
+  "moves": {
+    "show_photos": {
+      "label": "തെളിവ് കാണിച്ചു",
+      "better": "Box തുറക്കുന്നത് ഞാൻ video എടുത്തു. തുറന്നപ്പോഴേ jar പൊട്ടിയിരുന്നു."
+    },
+    "quote_policy": {
+      "label": "അവരുടെ policy തന്നെ ഉപയോഗിച്ചു",
+      "better": "ഏഴു ദിവസത്തിനകം return എന്ന് നിങ്ങളുടെ website പറയുന്നു, ഇത് രണ്ടാം ദിവസമാണ്."
+    },
+    "ask_senior": {
+      "label": "Senior-നെ ചോദിച്ചു",
+      "better": "ദയവായി complaint number തരൂ, supervisor-ലേക്ക് connect ചെയ്യൂ."
+    },
+    "want_refund": {
+      "label": "Coupon വേണ്ടെന്നു പറഞ്ഞു",
+      "better": "Coupon വേണ്ട. പണം എന്റെ account-ൽ തിരികെ വേണം."
+    }
+  }
+}
