@@ -1,0 +1,65 @@
+/* Only the letters in the language names, so the menu doesn't download nine full fonts.
+   Cut from Noto Sans (SIL Open Font License) with pyftsubset. Redo them if a name changes. */
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./devanagari.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./telugu.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0C00-0C7F;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./bengali.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0980-09FF;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./gujarati.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0A80-0AFF;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./kannada.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0C80-0CFF;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./malayalam.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0D00-0D7F;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./oriya.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0B00-0B7F;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./gurmukhi.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0A00-0A7F;
+}
+
+@font-face {
+  font-family: "Language Names";
+  src: url("./tamil.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0B80-0BFF;
+}

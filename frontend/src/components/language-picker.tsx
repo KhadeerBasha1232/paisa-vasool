@@ -19,7 +19,7 @@ export function LanguagePicker() {
             aria-pressed={language === item.code}
             onClick={() => setLanguage(item.code)}
             className={cn(
-              "rounded-full border bg-card px-3.5 py-2 whitespace-nowrap transition outline-none hover:-translate-y-0.5 hover:border-primary/40 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 sm:px-4 lg:px-3",
+              "rounded-full border bg-card px-3.5 py-2 font-names whitespace-nowrap transition outline-none hover:-translate-y-0.5 hover:border-primary/40 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 sm:px-4 lg:px-3",
               language === item.code && "border-primary bg-primary text-primary-foreground"
             )}
           >

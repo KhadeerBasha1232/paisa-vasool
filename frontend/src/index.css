@@ -12,6 +12,7 @@
 @import "@fontsource-variable/noto-sans-malayalam";
 @import "@fontsource-variable/noto-sans-oriya";
 @import "@fontsource-variable/noto-sans-tamil";
+@import "./assets/language-names/language-names.css";
 
 /* How far a character's mouth is open. Registered so that it can be animated. */
 @property --voice {
@@ -27,6 +28,7 @@
 
 @theme inline {
   --font-sans: "Figtree Variable", var(--font-indic), sans-serif;
+  --font-names: "Figtree Variable", "Language Names", sans-serif;
   --font-heading: "Fraunces Variable", var(--font-indic), serif;
   --color-ring: var(--ring);
   --color-input: var(--input);

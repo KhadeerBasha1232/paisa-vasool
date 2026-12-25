@@ -13,10 +13,10 @@ export function LanguageSelect() {
       <select
         value={language}
         onChange={(event) => isLanguage(event.target.value) && setLanguage(event.target.value)}
-        className="h-full max-w-20 cursor-pointer bg-transparent text-[0.8rem] font-medium outline-none sm:max-w-28 sm:ps-2 sm:text-sm"
+        className="h-full max-w-20 cursor-pointer bg-transparent font-names text-[0.8rem] font-medium outline-none sm:max-w-28 sm:ps-2 sm:text-sm"
       >
         {languages.map((item) => (
-          <option key={item.code} value={item.code}>
+          <option key={item.code} value={item.code} className="font-names">
             {item.name}
           </option>
         ))}
