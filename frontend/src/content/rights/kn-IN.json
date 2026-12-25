@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Restaurant bill ನಲ್ಲಿ service charge",
+    "answer": "ಅದು ನಿಮ್ಮ ಇಷ್ಟ. Restaurant ಅದನ್ನು ತಾನಾಗಿ ಸೇರಿಸುವಂತಿಲ್ಲ, ಬೇರೆ ಹೆಸರಿನಲ್ಲಿ ಅಡಗಿಸುವಂತಿಲ್ಲ, ಕೊಡದಿದ್ದಕ್ಕೆ ಒಳಗೆ ಬಿಡದಿರುವಂತಿಲ್ಲ. Delhi High Court March 2025 ರಲ್ಲಿ ಈ ನಿಯಮಗಳನ್ನು ಎತ್ತಿಹಿಡಿಯಿತು.",
+    "say": "ದಯವಿಟ್ಟು bill ನಿಂದ service charge ತೆಗೆಯಿರಿ. ನಾನು ಅದನ್ನು ಕೊಡಲು ಬಯಸುವುದಿಲ್ಲ.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"ಹಣ ಪಡೆಯಲು scan ಮಾಡಿ\"",
+    "answer": "ಹಣ ಪಡೆಯಲು ಎಂದಿಗೂ scan ಅಥವಾ PIN ಬೇಕಿಲ್ಲ. App ನಿಮ್ಮ UPI PIN ಕೇಳಿದರೆ, ನೀವು ಹಣ ಕಳುಹಿಸುತ್ತಿದ್ದೀರಿ.",
+    "say": "ಹಣ ಪಡೆಯಲು PIN ಬೇಕಿಲ್ಲ. ನಾನು call ಇಡುತ್ತಿದ್ದೇನೆ.",
+    "where": "ಹಣ ಹೋಗಿದ್ದರೆ ತಕ್ಷಣ 1930 ಗೆ call ಮಾಡಿ"
+  },
+  "arrest": {
+    "title": "Video call ನಲ್ಲಿ \"digital arrest\"",
+    "answer": "ಯಾವ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯೂ phone ಅಥವಾ video call ನಲ್ಲಿ ತನಿಖೆ ಮಾಡುವುದಿಲ್ಲ. Line ನಲ್ಲೇ ಇದ್ದು ಹಣ ಕೊಡಿ ಎನ್ನುವವನು ಅಪರಾಧಿ.",
+    "say": "ನಾನೇ police station ಗೆ ಬಂದು ಮಾತಾಡುತ್ತೇನೆ. ನಮಸ್ಕಾರ.",
+    "where": "1930 ಗೆ call, ಅಥವಾ cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "Online scam ನಲ್ಲಿ ಹಣ ಹೋಯಿತು",
+    "answer": "ತಕ್ಷಣ ದೂರು ಕೊಡಿ. Cybercrime helpline 1930 ಮತ್ತು cybercrime.gov.in ಎರಡೂ ದೂರು ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ. ನಂತರ bank ಗೆ ಹೇಳಿ, ಪ್ರತಿ message, screenshot ಇಟ್ಟುಕೊಳ್ಳಿ.",
+    "say": "ಈಗಷ್ಟೇ ಆದ ವಂಚನೆ ಬಗ್ಗೆ ದೂರು ಕೊಡಬೇಕು. Transaction ವಿವರ ಇಲ್ಲಿದೆ.",
+    "where": "1930 ಗೆ call, ಅಥವಾ cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "ಅಂಗಡಿ ಅಥವಾ company ಸರಿಪಡಿಸುತ್ತಿಲ್ಲ",
+    "answer": "National Consumer Helpline ನಲ್ಲಿ ಉಚಿತವಾಗಿ ದೂರು ದಾಖಲಿಸಬಹುದು. ಅವರು ದೂರನ್ನು ಮುಂದಕ್ಕೆ ಕಳುಹಿಸುತ್ತಾರೆ, ನೀವು track ಮಾಡಬಹುದು. Bill, messages ಇಟ್ಟುಕೊಳ್ಳಿ.",
+    "say": "ಮೊದಲು ನಿಮ್ಮ ಜೊತೆಯೇ ಇದನ್ನು ಮುಗಿಸಲು ಬಯಸುತ್ತೇನೆ. ಇಲ್ಲದಿದ್ದರೆ consumer helpline ನಲ್ಲಿ ದಾಖಲಿಸುತ್ತೇನೆ.",
+    "where": "1915 ಗೆ call, 8 am ನಿಂದ 8 pm, ಅಥವಾ consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "Online shop ಉತ್ತರಿಸುತ್ತಿಲ್ಲ",
+    "answer": "E-commerce platforms 48 ಗಂಟೆಯೊಳಗೆ ದೂರು ಸಿಕ್ಕಿದ್ದನ್ನು ತಿಳಿಸಬೇಕು, ಸಿಕ್ಕ ಒಂದು ತಿಂಗಳೊಳಗೆ ಪರಿಹರಿಸಬೇಕು.",
+    "say": "ದಯವಿಟ್ಟು complaint number ಕೊಡಿ. ನಿಮ್ಮ ಉತ್ತರಕ್ಕೆ 48 ಗಂಟೆ ಎಣಿಸುತ್ತಿದ್ದೇನೆ.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan ವಸೂಲಿ calls",
+    "answer": "RBI ನಿಯಮದಂತೆ ಬಾಕಿ loan ಗಾಗಿ recovery agents 8 am ಗೆ ಮೊದಲು ಅಥವಾ 7 pm ನಂತರ call ಮಾಡುವಂತಿಲ್ಲ. ಬೆದರಿಕೆ, ಬೈಗುಳ, ಕುಟುಂಬ ಅಥವಾ ಗೆಳೆಯರಿಗೆ ತೊಂದರೆ ಕೊಡುವುದೂ ನಿಷಿದ್ಧ. Agents ಗೆ loan ಕೊಟ್ಟವರೇ ಹೊಣೆ.",
+    "say": "ದಯವಿಟ್ಟು 8 am ನಿಂದ 7 pm ನಡುವೆ ಮಾತ್ರ call ಮಾಡಿ, ನಿಮ್ಮ ಹೆಸರು, agency ಹೇಳಿ.",
+    "where": "ಮೊದಲು loan ಕೊಟ್ಟವರು, ನಂತರ cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "ನನಗೆ ತಿಳಿಯದೆ account ನಿಂದ ಹಣ ಹೋಯಿತು",
+    "answer": "ತಪ್ಪು ನಿಮ್ಮದೂ bank ದೂ ಅಲ್ಲದಿದ್ದರೆ, bank message ಬಂದ 3 working days ಒಳಗೆ ತಿಳಿಸಿದರೆ, ನಿಮಗೆ ನಷ್ಟವಿಲ್ಲ. PIN ಅಥವಾ OTP ಹಂಚಿಕೊಂಡಿದ್ದರೆ, ತಿಳಿಸುವವರೆಗಿನ ನಷ್ಟ ನಿಮ್ಮದಾಗಬಹುದು.",
+    "say": "ಈ transaction ನನ್ನದಲ್ಲ. ದಯವಿಟ್ಟು block ಮಾಡಿ complaint number ಕೊಡಿ.",
+    "where": "ತಕ್ಷಣ ನಿಮ್ಮ bank helpline, ಮತ್ತು 1930"
+  },
+  "loan_fee": {
+    "title": "ಮೊದಲು ಹಣ ಕೇಳುವ loan",
+    "answer": "Banks, NBFCs ತಮ್ಮ processing fee ಯನ್ನು loan ಮೊತ್ತದಿಂದಲೇ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ. Loan ಗಾಗಿ ಮುಂಚಿತವಾಗಿ fee ಎಂದಿಗೂ ಕೊಡಬೇಡಿ ಎಂಬುದು RBI ಸಲಹೆ.",
+    "say": "ನಿಜವಾಗಿ loan ಕೊಡುವವರು ಮೊದಲು ಹಣ ಕೇಳುವುದಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ call ಮಾಡಬೇಡಿ.",
+    "where": "1930 ಗೆ call, ಅಥವಾ cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "Bank ನನ್ನ ದೂರು ಪರಿಹರಿಸುತ್ತಿಲ್ಲ",
+    "answer": "ಮೊದಲು bank ಗೆ ದೂರು ಕೊಡಿ. 30 ದಿನದಲ್ಲಿ ಉತ್ತರ ಬರದಿದ್ದರೆ, ಅಥವಾ ತೃಪ್ತಿ ಇಲ್ಲದಿದ್ದರೆ, RBI Ombudsman ಗೆ ದೂರು ಕೊಡಬಹುದು. ಮುಂದಿನ 90 ದಿನದೊಳಗೆ ಮಾಡಿ.",
+    "say": "ದಯವಿಟ್ಟು ಇದನ್ನು complaint ಆಗಿ ದಾಖಲಿಸಿ number ಕಳುಹಿಸಿ.",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "ತಡವಾಗಿ ಬರುವ ಸಂಬಳ",
+    "answer": "ತಿಂಗಳ ವೇತನ ಮುಂದಿನ ತಿಂಗಳ 7 ದಿನದೊಳಗೆ ಸಿಗಬೇಕು. ಕೆಲಸ ಬಿಟ್ಟಾಗ ವೇತನ 2 working days ಒಳಗೆ ಸಿಗಬೇಕು. Wage slip ಕೂಡ ಕೊಡಬೇಕು.",
+    "say": "ನನ್ನ ಸಂಬಳ 7 ನೇ ತಾರೀಖಿನೊಳಗೆ ಬರಬೇಕಿತ್ತು. ಯಾವ ದಿನಾಂಕದಂದು ಕೊಡುತ್ತೀರಿ?",
+    "where": "ನಿಮ್ಮ ಹತ್ತಿರದ labour office"
+  },
+  "deposit": {
+    "title": "ಎಷ್ಟು deposit ಸರಿ?",
+    "answer": "ಇಡೀ ಭಾರತಕ್ಕೆ ಒಂದೇ ಮಿತಿ ಇಲ್ಲ. ಕೇಂದ್ರದ ಮಾದರಿ ಕಾನೂನು ಮನೆಗಳಿಗೆ ಹೆಚ್ಚೆಂದರೆ ಎರಡು ತಿಂಗಳ ಬಾಡಿಗೆ ಸೂಚಿಸುತ್ತದೆ, ಆದರೆ ರಾಜ್ಯ ಅಂಥ ಕಾನೂನು ಮಾಡಿದಲ್ಲಿ ಮಾತ್ರ ಅನ್ವಯ. ನಿಮ್ಮ ಲಿಖಿತ agreement ನಲ್ಲಿ ಏನಿದೆ ಎಂಬುದೇ ಮುಖ್ಯ.",
+    "say": "Deposit ಬಗ್ಗೆ agreement ನಲ್ಲಿ ಇರುವಂತೆಯೇ ಹೋಗೋಣ.",
+    "where": "ನಿಮ್ಮ ರಾಜ್ಯದ rent authority ಕೇಳಿ"
+  },
+  "spam": {
+    "title": "ಅನುಮಾನದ calls, messages",
+    "answer": "ಮೋಸ ಮಾಡಲು ನೋಡುವ call, SMS, WhatsApp message ಅನ್ನು ಸರ್ಕಾರದ Chakshu page ನಲ್ಲಿ 30 ದಿನದೊಳಗೆ report ಮಾಡಬಹುದು. ಹಣ ಹೋಗಿದ್ದರೆ ಬದಲಿಗೆ 1930 ಗೆ call ಮಾಡಿ.",
+    "say": "ನಾನು calls ನಲ್ಲಿ ವಿವರ ಹೇಳುವುದಿಲ್ಲ. ನಮಸ್ಕಾರ.",
+    "where": "sancharsaathi.gov.in"
+  }
+}

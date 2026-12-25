@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Restaurant ના bill માં service charge",
+    "answer": "તે આપવો તમારી મરજી છે. Restaurant તે આપોઆપ ઉમેરી ન શકે, બીજા નામે છુપાવી ન શકે, અને ન આપો તો અંદર આવતાં રોકી ન શકે. Delhi High Court એ March 2025 માં આ નિયમો માન્ય રાખ્યા.",
+    "say": "મહેરબાની કરીને bill માંથી service charge કાઢી નાખો. મારે તે આપવો નથી.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"પૈસા મેળવવા scan કરો\"",
+    "answer": "પૈસા મેળવવા ક્યારેય scan કે PIN ની જરૂર નથી. App તમારો UPI PIN માગે, તો તમે પૈસા મોકલી રહ્યા છો.",
+    "say": "પૈસા મેળવવા PIN ન જોઈએ. હું call મૂકું છું.",
+    "where": "પૈસા ગયા હોય તો તરત 1930 પર call કરો"
+  },
+  "arrest": {
+    "title": "Video call પર \"digital arrest\"",
+    "answer": "કોઈ સરકારી સંસ્થા phone કે video call પર તપાસ કરતી નથી. Line પર રહો અને પૈસા આપો કહેનાર ગુનેગાર છે.",
+    "say": "હું જાતે police station જઈને વાત કરીશ. નમસ્તે.",
+    "where": "1930 પર call, અથવા cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "Online scam માં મારા પૈસા ગયા",
+    "answer": "તરત ફરિયાદ કરો. Cybercrime helpline 1930 અને cybercrime.gov.in, બંને ફરિયાદ લે છે. પછી bank ને કહો, અને દરેક message અને screenshot સાચવી રાખો.",
+    "say": "મારે હમણાં જ થયેલી છેતરપિંડીની ફરિયાદ કરવી છે. આ રહી transaction ની વિગતો.",
+    "where": "1930 પર call, અથવા cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "દુકાન કે company સુધારતી નથી",
+    "answer": "National Consumer Helpline પર મફતમાં ફરિયાદ નોંધાવી શકાય છે. તેઓ ફરિયાદ આગળ મોકલે છે અને તમે તેને track કરી શકો છો. Bill અને messages સાચવી રાખો.",
+    "say": "મારે પહેલાં તમારી સાથે જ આ પતાવવું છે. નહીં તો consumer helpline પર ફરિયાદ નોંધાવીશ.",
+    "where": "1915 પર call, 8 am થી 8 pm, અથવા consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "Online shop જવાબ આપતી નથી",
+    "answer": "E-commerce platforms એ 48 કલાકમાં ફરિયાદ મળ્યાની જાણ કરવાની હોય છે, અને મળ્યાના એક મહિનામાં તેનો ઉકેલ લાવવાનો હોય છે.",
+    "say": "મહેરબાની કરીને complaint number આપો. તમારા જવાબ માટે હું 48 કલાક ગણું છું.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan વસૂલીના calls",
+    "answer": "RBI ના નિયમો મુજબ બાકી loan માટે recovery agents 8 am પહેલાં કે 7 pm પછી call ન કરી શકે. ધમકી, ગાળો અને પરિવાર કે મિત્રોને હેરાન કરવાની પણ મનાઈ છે. Agents માટે loan આપનાર જવાબદાર છે.",
+    "say": "મહેરબાની કરીને 8 am થી 7 pm વચ્ચે જ call કરો, અને તમારું નામ અને agency કહો.",
+    "where": "પહેલાં loan આપનાર, પછી cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "મારી જાણ વગર account માંથી પૈસા ગયા",
+    "answer": "ભૂલ તમારી કે bank ની ન હોય, અને bank નો message મળ્યાના 3 working days માં તમે જણાવો, તો તમારું કોઈ નુકસાન નથી. PIN કે OTP આપ્યો હોય, તો જણાવો ત્યાં સુધીનું નુકસાન તમારું હોઈ શકે.",
+    "say": "આ transaction મારું નથી. મહેરબાની કરીને block કરો અને complaint number આપો.",
+    "where": "તરત bank ની helpline, અને 1930"
+  },
+  "loan_fee": {
+    "title": "પહેલાં પૈસા માગતી loan",
+    "answer": "Banks અને NBFCs તેમની processing fee loan ની રકમમાંથી કાપે છે. RBI ની સલાહ છે કે loan માટે પહેલેથી fee ક્યારેય ન આપો.",
+    "say": "સાચા loan આપનારા પહેલાં પૈસા માગતા નથી. મહેરબાની કરીને ફરી call ન કરો.",
+    "where": "1930 પર call, અથવા cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "Bank મારી ફરિયાદ ઉકેલતી નથી",
+    "answer": "પહેલાં bank ને ફરિયાદ કરો. 30 દિવસમાં જવાબ ન આવે, અથવા સંતોષ ન થાય, તો RBI Ombudsman ને ફરિયાદ કરી શકો. તે પછીના 90 દિવસમાં કરો.",
+    "say": "મહેરબાની કરીને આને complaint તરીકે નોંધો અને મને number મોકલો.",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "મોડો આવતો પગાર",
+    "answer": "મહિનાનું વેતન પછીના મહિનાના 7 દિવસમાં મળવું જોઈએ. નોકરી છોડો ત્યારે વેતન 2 working days માં મળવું જોઈએ. Wage slip પણ આપવી પડે છે.",
+    "say": "મારો પગાર 7 તારીખ સુધીમાં આવવાનો હતો. કઈ તારીખે મળશે?",
+    "where": "તમારી નજીકની labour office"
+  },
+  "deposit": {
+    "title": "કેટલું deposit યોગ્ય છે?",
+    "answer": "આખા ભારત માટે એક મર્યાદા નથી. કેન્દ્રનો નમૂનારૂપ કાયદો ઘરો માટે વધુમાં વધુ બે મહિનાનું ભાડું સૂચવે છે, પણ રાજ્યે તેવો કાયદો કર્યો હોય ત્યાં જ તે લાગુ પડે છે. તમારા લેખિત agreement માં શું છે તે સૌથી મહત્ત્વનું છે.",
+    "say": "Deposit વિશે agreement માં જે લખ્યું છે તે પ્રમાણે ચાલીએ.",
+    "where": "તમારા રાજ્યની rent authority ને પૂછો"
+  },
+  "spam": {
+    "title": "શંકાસ્પદ calls અને messages",
+    "answer": "છેતરવાનો પ્રયત્ન કરતો call, SMS કે WhatsApp message સરકારના Chakshu page પર 30 દિવસમાં report કરી શકાય છે. પૈસા ગયા હોય તો તેના બદલે 1930 પર call કરો.",
+    "say": "હું call પર વિગતો આપતો/આપતી નથી. નમસ્તે.",
+    "where": "sancharsaathi.gov.in"
+  }
+}
