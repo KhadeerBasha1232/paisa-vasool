@@ -1,0 +1,65 @@
+{
+  "name": "Customer care",
+  "teaser": "ଆପଣଙ୍କ mixer ଭାଙ୍ଗି ଆସିଲା। ସେ coupon ଦେଉଛନ୍ତି।",
+  "character": {
+    "name": "କାବ୍ୟା",
+    "role": "QuickKart support"
+  },
+  "title": "Policy ଅନୁସାରେ",
+  "situation": "ଆପଣଙ୍କ ₹8,000 ର mixer ଭାଙ୍ଗି ଆସିଲା। କାବ୍ୟା ₹1,500 ଫେରସ୍ତ ଆଉ ବହୁତ ମିଠା ଧନ୍ୟବାଦ ଦେଉଛନ୍ତି।",
+  "goal": "ଆପଣଙ୍କ ପୂରା ଟଙ୍କା ଫେରସ୍ତ ନିଅନ୍ତୁ।",
+  "facts": [
+    {
+      "icon": "photo",
+      "text": "Box ଖୋଲିବା ବେଳେ ଆପଣ video କରିଥିଲେ। Jar ଆଗରୁ ଫାଟିଥିଲା।"
+    },
+    {
+      "icon": "agreement",
+      "text": "ସେମାନଙ୍କ website ସାତ ଦିନ ଭିତରେ ସହଜ return ର କଥା ଦିଏ।"
+    },
+    {
+      "icon": "calendar",
+      "text": "ଦୁଇ ଦିନ ତଳେ delivery ହେଲା।"
+    },
+    {
+      "icon": "cash",
+      "text": "ଆପଣ UPI ରେ ₹8,000 ଦେଇଥିଲେ। ଆପଣଙ୍କୁ coupon ଦରକାର ନାହିଁ।"
+    }
+  ],
+  "lines": {
+    "opening": "QuickKart କୁ call କରିଥିବାରୁ ଧନ୍ୟବାଦ, ମୁଁ କାବ୍ୟା! ଆପଣଙ୍କ mixer ପାଇଁ ବହୁତ sorry। Special gesture ଭାବେ ଆଜି ଏକ ହଜାର ପାଞ୍ଚ ଶହ ଟଙ୍କା refund କରିପାରିବି!",
+    "repeat_please": "Sorry, ଆପଣଙ୍କ ସ୍ୱର କଟୁଛି। ଆଉଥରେ କହିବେ କି?",
+    "deal": "ବହୁତ ଭଲ! ଆପଣଙ୍କ refund ବାହାରିଗଲା। ଆଉ କିଛି ସାହାଯ୍ୟ ଦରକାର କି?",
+    "walked_away": "କ୍ଷମା କରନ୍ତୁ, ଏବେ ମୋତେ ଏହି call ଶେଷ କରିବାକୁ ପଡ଼ିବ। QuickKart ବାଛିଥିବାରୁ ଧନ୍ୟବାଦ!"
+  },
+  "fillers": [
+    "ମୁଁ check କରୁଛି...",
+    "ଗୋଟେ ମିନିଟ please...",
+    "ମୁଁ ବୁଝୁଛି..."
+  ],
+  "fallback": {
+    "improved": "ହଁ, ଏବେ ମୋତେ ଦେଖାଯାଉଛି। {OFFER} approve କରିପାରିବି।",
+    "stalled": "ମୁଁ ପୂରା ବୁଝୁଛି! Policy ଅନୁସାରେ {OFFER} ହିଁ।",
+    "refused": "ଆମ system ଏତେ allow କରେ ନାହିଁ। {OFFER} ହିଁ ହେବ।",
+    "offended": "ଦୟାକରି ଶାନ୍ତିରେ କଥା ହୁଅନ୍ତୁ। {OFFER} ହିଁ।",
+    "final_offer": "ମୁଁ approve କରିପାରୁଥିବା final ଟଙ୍କା ଏହା। {OFFER}। Process କରିବି, ହଁ କି ନା?"
+  },
+  "moves": {
+    "show_photos": {
+      "label": "ପ୍ରମାଣ ଦେଖାଇଲେ",
+      "better": "ମୁଁ box ଖୋଲିବା ବେଳେ video କରିଛି। ଖୋଲିବା ବେଳେ ହିଁ jar ଫାଟିଥିଲା।"
+    },
+    "quote_policy": {
+      "label": "ସେମାନଙ୍କ policy ହିଁ ବ୍ୟବହାର କଲେ",
+      "better": "ଆପଣଙ୍କ website ସାତ ଦିନ ଭିତରେ return ର କଥା ଦିଏ, ଆଉ ଆଜି ଦ୍ୱିତୀୟ ଦିନ।"
+    },
+    "ask_senior": {
+      "label": "Senior ଙ୍କୁ ମାଗିଲେ",
+      "better": "ଦୟାକରି complaint number ଦିଅନ୍ତୁ, ଆଉ supervisor ଙ୍କ ସହ କଥା କରାନ୍ତୁ।"
+    },
+    "want_refund": {
+      "label": "Coupon କୁ ମନା କଲେ",
+      "better": "Coupon ଦରକାର ନାହିଁ। ଟଙ୍କା ମୋ account କୁ ଫେରସ୍ତ ଦରକାର।"
+    }
+  }
+}

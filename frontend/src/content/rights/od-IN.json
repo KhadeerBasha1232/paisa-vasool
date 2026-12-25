@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Restaurant bill ରେ service charge",
+    "answer": "ଏହା ଦେବା ଆପଣଙ୍କ ଇଚ୍ଛା। Restaurant ଏହାକୁ ଆପେ ଯୋଡ଼ିପାରିବ ନାହିଁ, ଅନ୍ୟ ନାମରେ ଲୁଚାଇପାରିବ ନାହିଁ, ଆଉ ନ ଦେଲେ ଭିତରକୁ ଆସିବାରେ ବାଧା ଦେଇପାରିବ ନାହିଁ। Delhi High Court March 2025 ରେ ଏହି ନିୟମ ବଜାୟ ରଖିଲା।",
+    "say": "ଦୟାକରି bill ରୁ service charge ହଟାନ୍ତୁ। ମୁଁ ଏହା ଦେବାକୁ ଚାହେଁ ନାହିଁ।",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"ଟଙ୍କା ପାଇବାକୁ scan କରନ୍ତୁ\"",
+    "answer": "ଟଙ୍କା ପାଇବାକୁ କେବେ scan କିମ୍ବା PIN ଦରକାର ନାହିଁ। App ଆପଣଙ୍କ UPI PIN ମାଗିଲେ, ଆପଣ ଟଙ୍କା ପଠାଉଛନ୍ତି।",
+    "say": "ଟଙ୍କା ପାଇବାକୁ PIN ଦରକାର ନାହିଁ। ମୁଁ call କାଟୁଛି।",
+    "where": "ଟଙ୍କା ଚାଲିଯାଇଥିଲେ ତୁରନ୍ତ 1930 ରେ call କରନ୍ତୁ"
+  },
+  "arrest": {
+    "title": "Video call ରେ \"digital arrest\"",
+    "answer": "କୌଣସି ସରକାରୀ ସଂସ୍ଥା phone କିମ୍ବା video call ରେ ତଦନ୍ତ କରେ ନାହିଁ। Line ରେ ରହି ଟଙ୍କା ଦିଅ କହୁଥିବା ଲୋକ ଅପରାଧୀ।",
+    "say": "ମୁଁ ନିଜେ police station ଯାଇ କଥା ହେବି। ନମସ୍କାର।",
+    "where": "1930 ରେ call, କିମ୍ବା cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "Online scam ରେ ମୋ ଟଙ୍କା ଗଲା",
+    "answer": "ତୁରନ୍ତ ଅଭିଯୋଗ କରନ୍ତୁ। Cybercrime helpline 1930 ଓ cybercrime.gov.in, ଉଭୟ ଅଭିଯୋଗ ନିଅନ୍ତି। ତାପରେ bank କୁ କୁହନ୍ତୁ, ଆଉ ସବୁ message ଓ screenshot ରଖନ୍ତୁ।",
+    "say": "ଏବେ ହୋଇଥିବା ଠକେଇର ଅଭିଯୋଗ କରିବାକୁ ଚାହେଁ। ଏଇ transaction ର ବିବରଣୀ।",
+    "where": "1930 ରେ call, କିମ୍ବା cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "ଦୋକାନ କିମ୍ବା company ଠିକ୍ କରୁନାହିଁ",
+    "answer": "National Consumer Helpline ରେ ମାଗଣାରେ ଅଭିଯୋଗ କରିହୁଏ। ସେମାନେ ଅଭିଯୋଗ ଆଗକୁ ପଠାନ୍ତି ଆଉ ଆପଣ track କରିପାରିବେ। Bill ଓ messages ରଖନ୍ତୁ।",
+    "say": "ମୁଁ ଆଗ ଆପଣଙ୍କ ସହ ହିଁ ଏହା ସମାଧାନ କରିବାକୁ ଚାହେଁ। ନହେଲେ consumer helpline ରେ ଅଭିଯୋଗ କରିବି।",
+    "where": "1915 ରେ call, 8 am ରୁ 8 pm, କିମ୍ବା consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "Online shop ଉତ୍ତର ଦେଉନାହିଁ",
+    "answer": "E-commerce platforms କୁ 48 ଘଣ୍ଟା ଭିତରେ ଅଭିଯୋଗ ମିଳିଲା ବୋଲି ଜଣାଇବାକୁ ହୁଏ, ଆଉ ମିଳିବାର ଗୋଟେ ମାସ ଭିତରେ ସମାଧାନ କରିବାକୁ ହୁଏ।",
+    "say": "ଦୟାକରି complaint number ଦିଅନ୍ତୁ। ଆପଣଙ୍କ ଉତ୍ତର ପାଇଁ ମୁଁ 48 ଘଣ୍ଟା ଗଣୁଛି।",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan ଆଦାୟ calls",
+    "answer": "RBI ନିୟମ ଅନୁସାରେ ବକେୟା loan ପାଇଁ recovery agents 8 am ପୂର୍ବରୁ କିମ୍ବା 7 pm ପରେ call କରିପାରିବେ ନାହିଁ। ଧମକ, ଗାଳି ଆଉ ପରିବାର କିମ୍ବା ସାଙ୍ଗଙ୍କୁ ହଇରାଣ କରିବା ବି ମନା। Agents ପାଇଁ loan ଦେଇଥିବା ସଂସ୍ଥା ଦାୟୀ।",
+    "say": "ଦୟାକରି 8 am ରୁ 7 pm ମଧ୍ୟରେ ହିଁ call କରନ୍ତୁ, ଆଉ ନିଜ ନାମ ଓ agency କୁହନ୍ତୁ।",
+    "where": "ଆଗ loan ଦେଇଥିବା ସଂସ୍ଥା, ପରେ cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "ମୋ ଅଜାଣତରେ account ରୁ ଟଙ୍କା ଗଲା",
+    "answer": "ଭୁଲ ଆପଣଙ୍କ କିମ୍ବା bank ର ନ ହେଲେ, ଆଉ bank ର message ମିଳିବାର 3 working days ଭିତରେ ଜଣାଇଲେ, ଆପଣଙ୍କ କୌଣସି କ୍ଷତି ନାହିଁ। PIN କିମ୍ବା OTP ଦେଇଥିଲେ, ଜଣାଇବା ପର୍ଯ୍ୟନ୍ତ କ୍ଷତି ଆପଣଙ୍କର ହୋଇପାରେ।",
+    "say": "ଏହି transaction ମୋର ନୁହେଁ। ଦୟାକରି block କରନ୍ତୁ ଓ complaint number ଦିଅନ୍ତୁ।",
+    "where": "ତୁରନ୍ତ bank ର helpline, ଆଉ 1930"
+  },
+  "loan_fee": {
+    "title": "ଆଗ ଟଙ୍କା ମାଗୁଥିବା loan",
+    "answer": "Banks ଓ NBFCs ନିଜ processing fee loan ଟଙ୍କାରୁ ହିଁ କାଟନ୍ତି। Loan ପାଇଁ ଆଗରୁ fee କେବେ ଦିଅନ୍ତୁ ନାହିଁ, ଏହା RBI ର ପରାମର୍ଶ।",
+    "say": "ପ୍ରକୃତ loan ଦେଉଥିବା ଲୋକ ଆଗ ଟଙ୍କା ମାଗନ୍ତି ନାହିଁ। ଦୟାକରି ଆଉ call କରନ୍ତୁ ନାହିଁ।",
+    "where": "1930 ରେ call, କିମ୍ବା cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "Bank ମୋ ଅଭିଯୋଗ ସମାଧାନ କରୁନାହିଁ",
+    "answer": "ଆଗ bank ରେ ଅଭିଯୋଗ କରନ୍ତୁ। 30 ଦିନରେ ଉତ୍ତର ନ ଆସିଲେ, କିମ୍ବା ସନ୍ତୁଷ୍ଟ ନ ହେଲେ, RBI Ombudsman ଙ୍କୁ ଅଭିଯୋଗ କରିପାରିବେ। ପରବର୍ତ୍ତୀ 90 ଦିନ ଭିତରେ କରନ୍ତୁ।",
+    "say": "ଦୟାକରି ଏହାକୁ complaint ଭାବେ ନିଅନ୍ତୁ ଆଉ ମୋତେ number ପଠାନ୍ତୁ।",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "ବିଳମ୍ବରେ ଆସୁଥିବା ଦରମା",
+    "answer": "ମାସିକ ମଜୁରି ପରବର୍ତ୍ତୀ ମାସର 7 ଦିନ ଭିତରେ ମିଳିବା କଥା। ଚାକିରି ଛାଡ଼ିଲେ ମଜୁରି 2 working days ଭିତରେ ମିଳିବା କଥା। Wage slip ମଧ୍ୟ ଦେବାକୁ ହୁଏ।",
+    "say": "ମୋ ଦରମା 7 ତାରିଖ ସୁଦ୍ଧା ଆସିବାର ଥିଲା। କେଉଁ ତାରିଖରେ ମିଳିବ?",
+    "where": "ଆପଣଙ୍କ ପାଖ labour office"
+  },
+  "deposit": {
+    "title": "କେତେ deposit ଠିକ୍?",
+    "answer": "ସାରା ଭାରତ ପାଇଁ ଗୋଟିଏ ସୀମା ନାହିଁ। କେନ୍ଦ୍ରର ନମୁନା ଆଇନ ଘର ପାଇଁ ସର୍ବାଧିକ ଦୁଇ ମାସର ଭଡ଼ା ପ୍ରସ୍ତାବ ଦିଏ, କିନ୍ତୁ ରାଜ୍ୟ ସେପରି ଆଇନ କରିଥିଲେ ହିଁ ଏହା ଲାଗୁ ହୁଏ। ଆପଣଙ୍କ ଲିଖିତ agreement ରେ କଣ ଅଛି ତାହା ସବୁଠାରୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ।",
+    "say": "Deposit ବିଷୟରେ agreement ରେ ଯାହା ଅଛି ସେଇ ଅନୁସାରେ ଚାଲିବା।",
+    "where": "ଆପଣଙ୍କ ରାଜ୍ୟର rent authority କୁ ପଚାରନ୍ତୁ"
+  },
+  "spam": {
+    "title": "ସନ୍ଦେହଜନକ calls ଓ messages",
+    "answer": "ଠକିବାକୁ ଚେଷ୍ଟା କରୁଥିବା call, SMS କିମ୍ବା WhatsApp message କୁ ସରକାରଙ୍କ Chakshu page ରେ 30 ଦିନ ଭିତରେ report କରିପାରିବେ। ଟଙ୍କା ଚାଲିଯାଇଥିଲେ ତା ବଦଳରେ 1930 ରେ call କରନ୍ତୁ।",
+    "say": "ମୁଁ call ରେ ବିବରଣୀ ଦିଏ ନାହିଁ। ନମସ୍କାର।",
+    "where": "sancharsaathi.gov.in"
+  }
+}

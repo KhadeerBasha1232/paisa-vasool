@@ -1,0 +1,65 @@
+{
+  "name": "Broker",
+  "teaser": "କବାଟ ଖୋଲିବା ପାଇଁ ଦୁଇ ମାସର ଭଡ଼ା?",
+  "character": {
+    "name": "ପିଣ୍ଟୁ",
+    "role": "Flat broker"
+  },
+  "title": "ଚାବିବାଲା",
+  "situation": "ଆପଣଙ୍କୁ ମାସକୁ ₹12,000 ର flat ଭଲ ଲାଗିଲା। ପିଣ୍ଟୁ ଥରେ ଦେଖାଇ ₹24,000 fee ମାଗୁଛି।",
+  "goal": "ତାର fee କମାନ୍ତୁ।",
+  "facts": [
+    {
+      "icon": "app",
+      "text": "ଏହି flat ଆପଣ ନିଜେ app ରେ ଖୋଜିଥିଲେ।"
+    },
+    {
+      "icon": "chart",
+      "text": "ଏହି ଅଞ୍ଚଳରେ ଅନ୍ୟ brokers ଅଧା ମାସର ଭଡ଼ା ନିଅନ୍ତି।"
+    },
+    {
+      "icon": "chat",
+      "text": "ସେ flat ଥରେ ହିଁ ଦେଖାଇଲା, ଦଶ ମିନିଟ।"
+    },
+    {
+      "icon": "agreement",
+      "text": "Agreement ଏପର୍ଯ୍ୟନ୍ତ sign ହୋଇନାହିଁ, ଚାବି ବି ଆପଣଙ୍କ ପାଖରେ ନାହିଁ।"
+    }
+  ],
+  "lines": {
+    "opening": "Boss, ଏଇଟା flat ନୁହେଁ, ରାଜମହଲ! ଦଶ ଜଣ ଅପେକ୍ଷାରେ। ଖାଲି ଚବିଶ ହଜାର ଦିଅନ୍ତୁ, ଦୁଇ ମାସର ଭଡ଼ା, ଆଉ flat ଆପଣଙ୍କର।",
+    "repeat_please": "ଗୋଟେ ମିନିଟ, ଅନ୍ୟ phone ବାଜୁଛି। କଣ କହିଲେ?",
+    "deal": "ଆଚ୍ଛା, done! ଗୃହପ୍ରବେଶରେ ମିଠା ଖୁଆଇବେ, ହଁ?",
+    "walked_away": "ଛାଡ଼ନ୍ତୁ! ପରବର୍ତ୍ତୀ party ସିଡ଼ିରେ ଆସିଗଲେଣି। Bye!"
+  },
+  "fillers": [
+    "ହଁ, ହଁ...",
+    "ଦେଖନ୍ତୁ boss...",
+    "ଗୋଟେ ସେକେଣ୍ଡ..."
+  ],
+  "fallback": {
+    "improved": "ଆରେ, ଆପଣଙ୍କୁ ତ market ଜଣା! ଠିକ୍ ଅଛି, {OFFER}।",
+    "stalled": "Boss, ଆପଣଙ୍କ ପାଇଁ କେତେ ଦୌଡ଼ିଲି। {OFFER} ଲାଗିବ।",
+    "refused": "ସେତିକିରେ ତ ମୁଁ gate ବି ଖୋଲିବି ନାହିଁ! {OFFER}।",
+    "offended": "ସମ୍ମାନର ସହ କଥା ହୁଅନ୍ତୁ boss। {OFFER} ହିଁ।",
+    "final_offer": "ଶେଷ କଥା boss। {OFFER}। ଚାବି ନେବେ କି ନା?"
+  },
+  "moves": {
+    "ask_work": {
+      "label": "Fee କାହିଁକି ପଚାରିଲେ",
+      "better": "ଏହି fee ଠିକ୍ କେଉଁ କାମ ପାଇଁ?"
+    },
+    "found_it_myself": {
+      "label": "Flat କିଏ ଖୋଜିଲା କହିଲେ",
+      "better": "ଏହି flat ମୁଁ ନିଜେ app ରେ ଖୋଜିଛି। ଆପଣ ଖାଲି କବାଟ ଖୋଲିଲେ।"
+    },
+    "usual_fee": {
+      "label": "ସାଧାରଣ fee କହିଲେ",
+      "better": "ଏଠାର ଅନ୍ୟ brokers ଅଧା ମାସର ଭଡ଼ା ନିଅନ୍ତି।"
+    },
+    "pay_after": {
+      "label": "ଶେଷରେ ଦେବା କଥା କହିଲେ",
+      "better": "Agreement sign ହେବା ପରେ ଦେବି, ଆଉ receipt ବି ଦରକାର।"
+    }
+  }
+}
