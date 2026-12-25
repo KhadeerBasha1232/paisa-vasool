@@ -138,5 +138,6 @@
   "claimed": "ଆପଣଙ୍କ score board ରେ ଆସିଗଲା!",
   "boardPromo": "ପ୍ରତିଦିନ ନୂଆ challenge",
   "boardPromoText": "ସମସ୍ତଙ୍କ ସାମ୍ନାରେ ସେଇ ଜଣେ। ତାଙ୍କୁ ହରାନ୍ତୁ, board ରେ ନିଜ ନାଁ ଦେଖନ୍ତୁ।",
-  "loadFailed": "ଏହା load ହେଲାନି। ଆଉଥରେ ଚେଷ୍ଟା କରନ୍ତୁ।"
+  "loadFailed": "ଏହା load ହେଲାନି। ଆଉଥରେ ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "wakingUp": "Server ଉଠୁଛି। ଏଥିରେ ଗୋଟେ ମିନିଟ ଯାଏ ଲାଗିପାରେ।"
 }

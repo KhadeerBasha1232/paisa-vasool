@@ -138,5 +138,6 @@
   "claimed": "Your score is on the board!",
   "boardPromo": "A new challenge every day",
   "boardPromoText": "Everyone faces the same person. Your name goes on the board when you beat them.",
-  "loadFailed": "This couldn't be loaded. Please try again."
+  "loadFailed": "This couldn't be loaded. Please try again.",
+  "wakingUp": "Waking the server up. This can take up to a minute."
 }

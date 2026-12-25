@@ -58,8 +58,26 @@ async function request<T>(
   return (await response.json()) as T
 }
 
+/** Waits between tries. The free server sleeps when nobody plays and takes up to a minute to wake. */
+const RETRY_DELAYS_MS = [2000, 4000, 8000, 12000, 16000]
+
+/** Loading a page is safe to repeat, so it is tried again while the server can't be reached. */
+async function get<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  for (const delay of RETRY_DELAYS_MS) {
+    try {
+      return await request<T>("GET", path, options)
+    } catch (error) {
+      const unreachable = error instanceof ApiError && error.status === SERVER_UNREACHABLE_STATUS
+      if (!unreachable) throw error
+    }
+    await new Promise((resolve) => setTimeout(resolve, delay))
+    options.signal?.throwIfAborted()
+  }
+  return request<T>("GET", path, options)
+}
+
 export const api = {
-  get: <T>(path: string, options?: RequestOptions) => request<T>("GET", path, options),
+  get,
   post: <T>(path: string, options?: RequestOptions) => request<T>("POST", path, options),
   delete: <T>(path: string, options?: RequestOptions) => request<T>("DELETE", path, options),
 }

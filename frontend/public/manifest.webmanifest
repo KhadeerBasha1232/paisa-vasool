@@ -1,0 +1,27 @@
+{
+  "name": "Paisa Vasool",
+  "short_name": "Paisa Vasool",
+  "description": "Practise the money conversations you avoid, before they cost you.",
+  "start_url": "/levels",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff7a1a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
