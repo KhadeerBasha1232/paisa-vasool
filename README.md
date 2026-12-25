@@ -210,7 +210,7 @@ The backend runs on Render and the frontend on Vercel. Vercel passes `/api` call
 | Start | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` | Not needed |
 | Environment variables | `SARVAM_API_KEY`, `MONGODB_URI`, `PYTHON_VERSION` and `FORWARDED_ALLOW_IPS=*` | None |
 
-If the backend address changes, update it in `frontend/vercel.json`. Active calls and daily limits are kept in memory, so they reset whenever the backend restarts.
+If the backend address changes, update it in `frontend/vercel.json`. Active calls are kept in memory, so a restart ends them. Daily call counts are saved in MongoDB and survive a restart.
 
 ## Privacy and safety
 

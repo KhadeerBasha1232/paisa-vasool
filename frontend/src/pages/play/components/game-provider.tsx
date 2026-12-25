@@ -94,8 +94,14 @@ export function GameProvider({ level, children }: GameProviderProps) {
       await voiceRecorder.open()
       setMicReady(true)
     } catch {
+      if (call !== callNumber.current) return false
       setMicReady(false)
       toast.info(t("micBlocked"))
+    }
+    // The player left while the browser was asking for the microphone
+    if (call !== callNumber.current) {
+      voiceRecorder.close()
+      return false
     }
     try {
       const game = await gameApi.start(level, language)
@@ -111,6 +117,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       })
       return true
     } catch (error) {
+      if (call !== callNumber.current) return false
       const outOfGuestCalls = error instanceof ApiError && error.status === 403
       if (outOfGuestCalls) {
         toast.info(t("guestLimit"), {
@@ -234,6 +241,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         }
         showResult(response.result)
       } catch (error) {
+        if (call !== callNumber.current) return
         toast.error(getErrorMessage(error))
         setPhase("your_turn")
       }

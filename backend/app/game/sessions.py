@@ -83,6 +83,15 @@ class SessionStore:
             self._day = today
             self._games.clear()
 
+    def restore_counts(self, day: str, counts: dict[str, int]) -> None:
+        """Brings back the counts saved before a restart."""
+        self._day = day
+        self._games = Counter(counts)
+
+    def shared_keys(self, player: Player) -> tuple[str, str]:
+        """The counters that one call adds to, apart from the address."""
+        return player.key, _EVERYONE
+
     def calls_left(self, player: Player) -> int:
         self._start_day()
         limits = [
@@ -100,7 +109,7 @@ class SessionStore:
             if player.member:
                 raise LimitReached("You've used all your calls for today. Come back tomorrow!")
             raise GuestLimitReached("You've used today's free calls. Sign up to play more.")
-        self._games.update([player.key, _EVERYONE])
+        self._games.update(self.shared_keys(player))
         if not player.member:
             self._games[player.address] += 1
 

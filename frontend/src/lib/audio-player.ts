@@ -19,7 +19,7 @@ class AudioPlayer {
   }
 
   preload(url: string) {
-    void this.load(url).catch(() => this.cache.delete(url))
+    void this.load(url).catch(() => {})
   }
 
   /** Resolves when the sound ends or is stopped. Rejects if it can't be played. */
@@ -100,6 +100,8 @@ class AudioPlayer {
         })
         .then((data) => this.requireContext().decodeAudioData(data))
       this.cache.set(url, buffer)
+      // A failed sound is asked for again next time
+      buffer.catch(() => this.cache.delete(url))
     }
     return buffer
   }

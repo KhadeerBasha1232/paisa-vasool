@@ -19,19 +19,19 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
   const limits = useCallLimits(briefing.id)
 
   return (
-    <div className="mt-2 grid grid-cols-1 gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-16">
-      <div className="flex min-w-0 flex-col gap-6">
-        <header className="group flex flex-col items-center gap-3 text-center lg:items-start lg:text-start">
+    <div className="mt-2 grid grid-cols-1 gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-16 short:mt-1">
+      <div className="flex min-w-0 flex-col gap-6 short:gap-4">
+        <header className="group flex flex-col items-center gap-3 text-center lg:items-start lg:text-start short:gap-2">
           <CharacterAvatar
             character={briefing.id}
             mood="warm"
-            className="size-36 animate-pop ring-4 ring-white/70 lg:size-48"
+            className="size-36 animate-pop ring-4 ring-white/70 lg:size-48 short:size-28"
           />
           <p className="font-medium">
             {briefing.character.name} · {briefing.character.role}
           </p>
-          <h1 className="heading text-4xl lg:text-5xl">{briefing.title}</h1>
-          <p className="text-lg leading-relaxed">{briefing.situation}</p>
+          <h1 className="heading text-4xl lg:text-5xl short:text-4xl">{briefing.title}</h1>
+          <p className="text-lg leading-relaxed short:text-base">{briefing.situation}</p>
         </header>
 
         {/* Stays in reach at the bottom of a phone screen */}
@@ -53,8 +53,8 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
         </div>
       </div>
 
-      <div className="flex min-w-0 animate-rise-in flex-col gap-6">
-        <section className="relative isolate overflow-hidden rounded-xl bg-primary p-6 text-primary-foreground">
+      <div className="flex min-w-0 animate-rise-in flex-col gap-6 short:gap-4">
+        <section className="relative isolate overflow-hidden rounded-xl bg-primary p-6 text-primary-foreground short:p-4">
           <div className="absolute -end-12 -top-16 -z-10 size-48 rounded-full bg-linear-to-br from-saffron to-periwinkle opacity-50 blur-3xl" />
           <h2 className="text-sm opacity-80">{t("yourGoal")}</h2>
           <p className="mt-1 text-xl leading-snug">{briefing.goal}</p>
@@ -75,7 +75,7 @@ export default function BriefingPage() {
 
   return (
     <main
-      className={`mx-auto w-full max-w-6xl flex-1 px-5 pt-2 lg:px-8 lg:pt-6 lg:pb-16 ${isScam ? "pb-16" : "pb-48"}`}
+      className={`mx-auto w-full max-w-6xl flex-1 px-5 pt-2 lg:px-8 lg:pt-6 lg:pb-16 short:pt-0 short:pb-6 ${isScam ? "pb-16" : "pb-48"}`}
     >
       <Link
         to={paths.levels}

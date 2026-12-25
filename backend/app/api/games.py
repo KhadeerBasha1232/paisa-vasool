@@ -20,7 +20,7 @@ from pymongo.errors import PyMongoError
 
 from app.accounts import service as accounts
 from app.api.auth import CurrentUser
-from app import recordings
+from app import recordings, usage
 from app.config import settings
 from app.db import DatabaseUnavailable
 from app.game import content, engine, service
@@ -172,6 +172,7 @@ async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) ->
     except LimitReached as error:
         raise HTTPException(429, str(error)) from error
     session.user_id = user["_id"] if user else None
+    await usage.record(player)
     return {
         "id": session.id,
         "state": service.state_view(session),
@@ -217,7 +218,14 @@ async def live_reply(session: CurrentSession) -> dict[str, Any]:
     if session.reply is None:
         raise HTTPException(409, "There is no reply to wait for.")
     # Shielded so a dropped connection doesn't cancel the reply for the retry
-    reply = await asyncio.shield(session.reply)
+    task = session.reply
+    try:
+        reply = await asyncio.shield(task)
+    except asyncio.CancelledError:
+        if not task.cancelled():
+            raise
+        # The player ended the call before the reply was ready
+        raise HTTPException(409, "The conversation is over.") from None
     return {"text": reply["text"], "audio": base64.b64encode(reply["audio"]).decode() or None}
 
 

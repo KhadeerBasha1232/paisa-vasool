@@ -21,20 +21,20 @@ export function UnknownCaller({ briefing }: UnknownCallerProps) {
   const limits = useCallLimits(briefing.id)
 
   const button =
-    "grid size-18 place-items-center rounded-full text-white transition hover:brightness-110 active:scale-90 disabled:opacity-40 outline-none focus-visible:ring-4 focus-visible:ring-ring/60"
+    "grid size-18 short:size-14 place-items-center rounded-full text-white transition hover:brightness-110 active:scale-90 disabled:opacity-40 outline-none focus-visible:ring-4 focus-visible:ring-ring/60"
   return (
-    <section className="mx-auto flex w-full max-w-md animate-pop flex-col items-center gap-5 rounded-xl bg-[#171927] px-6 py-10 text-center text-white">
+    <section className="mx-auto flex w-full max-w-md animate-pop flex-col items-center gap-5 rounded-xl bg-[#171927] px-6 py-10 text-center text-white short:-mt-10 short:gap-3 short:py-5">
       <p className="rounded-sm bg-[#ffd166] px-3 py-1 text-sm font-semibold text-[#171927]">
         {t("practiceCall")}
       </p>
       <div className="relative">
         <span className="absolute inset-0 animate-ping rounded-full bg-white/10" />
-        <UnknownAvatar className="relative size-36" />
+        <UnknownAvatar className="relative size-36 short:size-24" />
       </div>
       <div>
         <p className="text-sm opacity-75">{connecting ? t("connecting") : t("incomingCall")}</p>
-        <h1 className="mt-1 heading text-4xl">{briefing.name}</h1>
-        <p className="mt-3 leading-relaxed opacity-85">{briefing.situation}</p>
+        <h1 className="mt-1 heading text-4xl short:text-3xl">{briefing.name}</h1>
+        <p className="mt-3 leading-relaxed opacity-85 short:mt-1">{briefing.situation}</p>
       </div>
       <div className="mt-2 flex gap-16">
         <div className="flex flex-col items-center gap-2 text-sm">

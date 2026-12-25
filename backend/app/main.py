@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app import db
+from app import db, usage
 from app.api import auth, games, health, leaderboard
 from app.config import FRONTEND_DIST
 from app.game.content import AUDIO_DIR
@@ -14,6 +14,7 @@ from app.sarvam import client
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     await db.connect()
+    await usage.restore()
     yield
     await db.close()
     await client.close()
