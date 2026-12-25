@@ -5,6 +5,7 @@ import { BeforeAfter } from "@/components/before-after"
 import { Ornament } from "@/components/ornament"
 import { PillLink } from "@/components/pill-link"
 import { PlayerSummary } from "@/components/player-summary"
+import { SharedTotal } from "@/components/shared-total"
 import { SkillMap } from "@/components/skill-map"
 import { useAuth } from "@/hooks/use-auth"
 import { useLanguage } from "@/hooks/use-language"
@@ -40,6 +41,7 @@ export default function ProgressPage() {
         )
       )}
 
+      <SharedTotal />
       <BeforeAfter />
       <SkillMap />
       <PaisaStoryBanner />

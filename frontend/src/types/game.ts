@@ -72,7 +72,12 @@ export interface OwnSituation {
   /** From My Case: what it's about, and the facts that become the good moves */
   topic?: string
   facts?: { text: string; line: string }[]
+  /** From a challenge that a friend made */
+  temper?: Temper
+  excuses?: string[]
 }
+
+export type Temper = "cheerful" | "grumpy" | "dramatic"
 
 export interface Briefing {
   id: string

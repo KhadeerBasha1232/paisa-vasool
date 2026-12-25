@@ -28,10 +28,11 @@ from app.api.uploads import read_audio
 from app import recordings, usage
 from app.config import settings
 from app.db import DatabaseUnavailable
-from app.game import calendar, content, custom, engine, service
+from app.game import calendar, content, custom, engine, rooms, service
 from app.game.levels import LEVELS, Level, harder
 from app.game.reply import LiveReply
 from app.game.sessions import GuestLimitReached, LimitReached, Player, Session, store
+from app.sarvam import moderation
 from app.sarvam.client import SarvamError
 
 logger = logging.getLogger(__name__)
@@ -62,6 +63,11 @@ class OwnSituation(BaseModel):
     # From My Case: what it is about, and the facts that become the good moves
     topic: str = Field(default="", max_length=100)
     facts: list[OwnFact] = Field(default_factory=list, max_length=custom.MAX_FACTS)
+    # From a challenge that a friend made
+    temper: custom.Temper | None = None
+    excuses: list[Annotated[str, Field(max_length=120)]] = Field(
+        default_factory=list, max_length=custom.MAX_EXCUSES
+    )
 
 
 class NewGame(BaseModel):
@@ -70,6 +76,9 @@ class NewGame(BaseModel):
     hard: bool = False
     # How the last call with this character went, kept on the player's device
     met: Literal["won", "lost"] | None = None
+    # Only in a party room
+    room: str = Field(default="", max_length=12)
+    room_player: str = Field(default="", max_length=64)
     # Only for the rehearsal level
     own: OwnSituation | None = None
 
@@ -83,6 +92,10 @@ def _level(body: NewGame) -> Level:
             own = custom.build(body.own.role, body.own.offer, body.own.target)
         except custom.BadAmounts as error:
             raise HTTPException(422, "Please choose two different amounts.") from error
+        if body.own.temper:
+            return custom.with_character(
+                own, body.own.topic, body.own.temper, body.own.excuses
+            )
         facts = [custom.CaseFact(fact.text, fact.line) for fact in body.own.facts]
         return custom.with_facts(own, body.own.topic, facts)
     return harder(level) if body.hard and level.kind == "negotiation" else level
@@ -259,21 +272,52 @@ async def line(level_id: str, language: str, key: str) -> Response:
     return Response(audio, media_type="audio/mpeg", headers=headers)
 
 
+def _room_guest(body: NewGame) -> rooms.Guest | None:
+    """The player's place in a party room. One call each, and only while the round runs."""
+    if not body.room:
+        return None
+    room = rooms.store.get(body.room)
+    guest = room.guests.get(body.room_player) if room else None
+    if not room or not guest or guest.session or room.stage != "playing":
+        raise HTTPException(409, "This room isn't playing right now.")
+    if (body.level, body.language, body.hard) != (room.level, room.language, False):
+        raise HTTPException(422, "This call doesn't match the room.")
+    return guest
+
+
+async def _check_challenge(own: OwnSituation) -> None:
+    try:
+        allowed = await moderation.is_challenge_allowed(own.topic, own.excuses)
+    except SarvamError as error:
+        raise HTTPException(424, "This challenge can't be checked right now.") from error
+    if not allowed:
+        raise HTTPException(422, "This challenge has words that aren't allowed here.")
+
+
 @router.post("/games", status_code=201)
 async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) -> dict[str, Any]:
     text = _text(body.level, body.language)
     if LEVELS[body.level].kind == "scam":
         player = player.for_scam_calls()
     opening = text["lines"]["opening"]
+    guest = _room_guest(body)
+    level = _level(body)
+    if body.own and body.own.temper:
+        await _check_challenge(body.own)
     try:
-        session = store.create(_level(body), body.language, opening, player)
+        session = store.create(
+            level, body.language, opening, player, in_room=guest is not None
+        )
     except GuestLimitReached as error:
         raise HTTPException(403, str(error)) from error
     except LimitReached as error:
         raise HTTPException(429, str(error)) from error
     session.user_id = user["_id"] if user else None
     session.met = body.met
-    await usage.record(player)
+    if guest:
+        guest.session = session
+    else:
+        await usage.record(player)
     return {
         "id": session.id,
         "state": service.state_view(session),

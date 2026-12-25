@@ -14,6 +14,7 @@ import { ChallengerBanner } from "@/pages/play/components/challenger-banner"
 import { DuelSetup } from "@/pages/play/components/duel-setup"
 import { FactList } from "@/pages/play/components/fact-list"
 import { HardModeSwitch } from "@/pages/play/components/hard-mode-switch"
+import { MadeBriefing } from "@/pages/play/components/made-briefing"
 import { OwnSituationForm } from "@/pages/play/components/own-situation-form"
 import { UnknownCaller } from "@/pages/play/components/unknown-caller"
 import { useCallLimits } from "@/pages/play/hooks/use-call-limits"
@@ -24,7 +25,7 @@ import type { Briefing } from "@/types/game"
 
 function Negotiation({ briefing }: { briefing: Briefing }) {
   const { t } = useLanguage()
-  const { duel, setDuel, challenger, moneyCase } = useGame()
+  const { duel, setDuel, challenger, made, moneyCase, room } = useGame()
   const { connecting, start } = useStartCall()
   const limits = useCallLimits(briefing.id)
   const { best } = useProgress()
@@ -55,10 +56,10 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
             </p>
           ))}
           <h1 className="mt-1 heading text-4xl lg:text-5xl short:text-4xl">
-            {moneyCase?.topic || briefing.title}
+            {moneyCase?.topic || made?.topic || briefing.title}
           </h1>
           <p className="text-lg leading-relaxed short:text-base">
-            {moneyCase ? t("rehearseText") : briefing.situation}
+            {moneyCase ? t("rehearseText") : made ? t("makeFor") : briefing.situation}
           </p>
         </header>
 
@@ -68,13 +69,13 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
             <div className="mx-auto flex max-w-xl flex-col gap-1.5 lg:mx-0 lg:max-w-md lg:gap-2">
               <PillButton
                 className="h-12 w-full text-lg lg:h-14"
-                disabled={connecting || limits?.calls_left === 0}
+                disabled={connecting || (!room && limits?.calls_left === 0)}
                 onClick={() => void start({ hard })}
               >
                 <RiPhoneFill className={connecting ? "animate-ring" : undefined} />
                 {connecting ? t("connecting") : t("startCall")}
               </PillButton>
-              {limits && <CallsLeft limits={limits} className="text-center lg:text-start" />}
+              {limits && !room && <CallsLeft limits={limits} className="text-center lg:text-start" />}
               <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
                 {t("privacy")}
               </p>
@@ -97,7 +98,15 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
             onStart={(own) => void start({ own })}
           />
         )}
-        {isOwn && !moneyCase && (
+        {made && (
+          <MadeBriefing
+            challenge={made}
+            busy={connecting}
+            noCallsLeft={limits?.calls_left === 0}
+            onStart={(own) => void start({ own })}
+          />
+        )}
+        {isOwn && !moneyCase && !made && (
           <OwnSituationForm
             busy={connecting}
             noCallsLeft={limits?.calls_left === 0}
@@ -105,13 +114,13 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
           />
         )}
         {isOwn && limits && <CallsLeft limits={limits} />}
-        {!moneyCase && (
+        {!moneyCase && !made && (
           <section className="flex flex-col gap-3">
             <h2 className="font-semibold">{t("useThese")}</h2>
             <FactList facts={briefing.facts} />
           </section>
         )}
-        {!isOwn && (
+        {!isOwn && !room && (
           <section className="flex flex-col gap-3">
             <HardModeSwitch on={hard} open={hardModeOpen(best[briefing.id])} onChange={setHard} />
             <DuelSetup duel={duel} onChange={setDuel} />

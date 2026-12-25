@@ -2,6 +2,8 @@ import { createContext, use } from "react"
 
 import type { Challenger } from "@/lib/beat-link"
 import type { ReadyCase } from "@/lib/cases"
+import type { MadeChallenge } from "@/lib/made-challenge"
+import type { RoomSeat } from "@/lib/room-seat"
 import type {
   Briefing,
   GameEvent,
@@ -63,6 +65,10 @@ export interface GameContextValue {
   challenger: Challenger | null
   /** The player's own case that this rehearsal is for */
   moneyCase: ReadyCase | null
+  /** A character that a friend made */
+  made: MadeChallenge | null
+  /** The party room this call belongs to */
+  room: RoomSeat | null
   /** This call is a month in the story */
   inStory: boolean
   /** This call was sent by someone in the family */

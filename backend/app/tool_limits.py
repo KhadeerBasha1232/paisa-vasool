@@ -20,6 +20,8 @@ Tool = Literal[
     "excuse",
     "ask",
     "quick",
+    "room",
+    "together",
 ]
 
 

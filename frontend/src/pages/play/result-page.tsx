@@ -65,7 +65,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   const { t } = useLanguage()
   const navigate = useNavigate()
   const { account, loading } = useAuth()
-  const { challenger, duel, inStory, messages, moneyCase, setDuel } = useGame()
+  const { challenger, duel, inStory, made, messages, moneyCase, room, setDuel } = useGame()
   const isScam = briefing.kind === "scam"
   const isDeal = result.outcome === "deal"
   const gained = useCountUp(result.gained, 0)
@@ -120,7 +120,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-5 pt-4 pb-16 lg:px-8 lg:pt-8">
       {won && <CoinRain />}
-      {!isScam && !duel && !inStory && !moneyCase && <IncomingCall />}
+      {!isScam && !duel && !inStory && !moneyCase && !room && <IncomingCall />}
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="flex min-w-0 flex-col gap-7 lg:sticky lg:top-8">
@@ -194,6 +194,11 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
             </section>
           )}
 
+          {room && (
+            <PillLink to={paths.partyRoom(room.code)} className="h-13 text-lg">
+              {t("partySee")} <RiArrowRightLine />
+            </PillLink>
+          )}
           {inStory && (
             <PillLink to={paths.story} className="h-13 text-lg">
               {t("storyContinue")} <RiArrowRightLine />
@@ -205,12 +210,16 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
             </PillLink>
           )}
           <div className="flex flex-wrap gap-3 *:grow">
-            {!duel && (
+            {!duel && !room && (
               <PillButton
                 tone={moneyCase || inStory ? "light" : "dark"}
                 onClick={() =>
                   void navigate(
-                    moneyCase ? paths.rehearse(moneyCase.id) : paths.briefing(briefing.id)
+                    moneyCase
+                      ? paths.rehearse(moneyCase.id)
+                      : made
+                        ? paths.madeCall
+                        : paths.briefing(briefing.id)
                   )
                 }
               >

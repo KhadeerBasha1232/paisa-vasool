@@ -14,7 +14,9 @@ import { cases, isReady, useCases } from "@/lib/cases"
 import { deviceProgress } from "@/lib/device-progress"
 import { drill } from "@/lib/drill"
 import { errorKey } from "@/lib/error-key"
+import { madeChallenge } from "@/lib/made-challenge"
 import { pendingScore } from "@/lib/pending-score"
+import { roomSeat } from "@/lib/room-seat"
 import { story } from "@/lib/story"
 import { voiceRecorder } from "@/lib/voice-recorder"
 import { useBriefing } from "@/pages/play/hooks/use-briefing"
@@ -70,6 +72,8 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const [search] = useSearchParams()
   const [challenger] = useState(() => readChallenge(search))
   const [caseId] = useState(() => (level === "own" ? search.get("case") : null))
+  const [made] = useState(() => (search.has("made") ? madeChallenge.get() : null))
+  const [room] = useState(() => (search.has("room") ? roomSeat.get() : null))
   const [inStory] = useState(() => search.has("story"))
   const [inDrill] = useState(() => search.has("drill"))
   const savedCase = useCases().find((item) => item.id === caseId)
@@ -142,10 +146,13 @@ export function GameProvider({ level, children }: GameProviderProps) {
       try {
         const game = await gameApi.start({
           level,
-          language,
+          // Everyone in a room plays in the same language
+          language: room?.language ?? language,
           hard,
           own,
           met: callHistory.lastMeeting(level),
+          room: room?.code,
+          room_player: room?.player,
         })
         if (call !== callNumber.current) return false
         gameId.current = game.id
@@ -168,14 +175,15 @@ export function GameProvider({ level, children }: GameProviderProps) {
             action: { label: t("signup"), onClick: () => void navigate(paths.signup) },
           })
         } else {
-          toast.error(t(errorKey(error)))
+          const refused = made && error instanceof ApiError && error.status === 422
+          toast.error(t(refused ? "makeNotAllowed" : errorKey(error)))
         }
         voiceRecorder.close()
         setPhase("idle")
         return false
       }
     },
-    [giveTurn, language, level, navigate, say, t]
+    [giveTurn, language, level, made, navigate, room, say, t]
   )
 
   const showResult = useCallback(
@@ -362,6 +370,8 @@ export function GameProvider({ level, children }: GameProviderProps) {
       askHint: () => void askHint(),
       challenger,
       moneyCase,
+      made,
+      room,
       inStory,
       inDrill,
       duel,
@@ -391,6 +401,8 @@ export function GameProvider({ level, children }: GameProviderProps) {
       askHint,
       challenger,
       moneyCase,
+      made,
+      room,
       inStory,
       inDrill,
       duel,

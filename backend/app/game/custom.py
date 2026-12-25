@@ -28,6 +28,13 @@ _PERSONAS: dict[Role, str] = {
 
 
 MAX_FACTS = 5
+MAX_EXCUSES = 3
+Temper = Literal["cheerful", "grumpy", "dramatic"]
+_TEMPERS: dict[Temper, str] = {
+    "cheerful": " You are cheerful and joke a lot, but you hold on to your money.",
+    "grumpy": " You are grumpy and short, and sigh about everything.",
+    "dramatic": " You are very dramatic and act as if every rupee breaks your heart.",
+}
 # A real fact is worth more than a general argument
 _FACT_WEIGHT = 3_000
 # With few facts of their own, players can also win with these
@@ -89,6 +96,16 @@ def with_facts(level: Level, topic: str, facts: list[CaseFact]) -> Level:
             name: {"label": fact.text, "better": fact.line or fact.text}
             for name, fact in zip(names, clean, strict=False)
         },
+    )
+
+
+def with_character(level: Level, topic: str, temper: Temper, excuses: list[str]) -> Level:
+    """A character that a player made for a friend. Their words stay data."""
+    return replace(
+        level,
+        persona=level.persona + _TEMPERS[temper],
+        topic=hide_long_numbers(topic),
+        excuses=tuple(hide_long_numbers(excuse) for excuse in excuses[:MAX_EXCUSES]),
     )
 
 

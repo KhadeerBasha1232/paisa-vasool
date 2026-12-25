@@ -88,7 +88,7 @@ class Session:
         self.quotes.clear()
         self.slips.clear()
         self.speech.clear()
-        self.level = replace(self.level, topic="", case_facts={}, move_text={})
+        self.level = replace(self.level, topic="", excuses=(), case_facts={}, move_text={})
 
 
 class SessionStore:
@@ -155,12 +155,19 @@ class SessionStore:
             if session.reply:
                 session.reply.cancel()
 
-    def create(self, level: Level, language: str, opening: str, player: Player) -> Session:
+    def create(
+        self, level: Level, language: str, opening: str, player: Player, *, in_room: bool = False
+    ) -> Session:
         self._drop_idle()
-        self._count_game(player)
+        # A room was counted when it was opened, and has at most eight calls
+        if not in_room:
+            self._count_game(player)
         session = Session(
-            level, language, engine.start(level), last_line=opening, twist=twists.plan(level)
+            level, language, engine.start(level), last_line=opening
         )
+        # Surprises would make a room unfair
+        if not in_room:
+            session.twist = twists.plan(level)
         self._sessions[session.id] = session
         return session
 

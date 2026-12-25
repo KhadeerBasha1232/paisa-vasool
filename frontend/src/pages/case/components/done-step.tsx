@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react"
 import { RiSafe2Line } from "@remixicon/react"
 
+import { AddToTotal } from "@/components/add-to-total"
 import { CoinRain } from "@/components/coin-rain"
 import { PillButton } from "@/components/pill-button"
 import { PillLink } from "@/components/pill-link"
@@ -56,6 +57,7 @@ export function DoneStep({ item }: { item: ReadyCase }) {
           <p className="text-lg leading-relaxed">
             {kept > 0 ? t("doneSaved", { amount: formatRupees(kept) }) : t("doneNothing")}
           </p>
+          {kept > 0 && <AddToTotal key={kept} amount={kept} />}
           <PillLink to={paths.progress} tone="light">
             <RiSafe2Line /> {t("jarTitle")}
           </PillLink>

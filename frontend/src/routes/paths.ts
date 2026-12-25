@@ -26,6 +26,12 @@ export const paths = {
   quick: "/quick",
   habit: "/31-days",
   paisaStory: "/paisa-story",
+  party: "/party",
+  partyRoom: (code: string) => `/party/${code}`,
+  partyJoin: (code = "") => `/join${code ? `?code=${code}` : ""}`,
+  partyCall: (level: string) => `/play/${level}?room=1`,
+  make: "/make",
+  madeCall: "/play/own?made=1",
   /** The rehearsal, with the player's own case */
   rehearse: (id: string) => `/play/own?case=${id}`,
   howItWorks: "/how-it-works",

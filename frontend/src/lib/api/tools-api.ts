@@ -76,6 +76,9 @@ export const toolsApi = {
       body: form({ ...words(answer), key, language }),
     }),
 
+  sharedTotal: () => api.get<{ rupees: number; entries: number } | null>(endpoints.together),
+  addToTotal: (amount: number) => api.post<void>(endpoints.together, { body: { amount } }),
+
   /** The line to read aloud before a voice can be used */
   permissionLine: (language: LanguageCode, signal?: AbortSignal) =>
     api.get<{ text: string }>(endpoints.permissionLine(language), { signal }),

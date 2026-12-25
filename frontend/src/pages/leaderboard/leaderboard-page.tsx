@@ -5,6 +5,7 @@ import { Ornament } from "@/components/ornament"
 import { PillLink } from "@/components/pill-link"
 import { PlayerSummary } from "@/components/player-summary"
 import { useAuth } from "@/hooks/use-auth"
+import { TogetherCards } from "@/components/together-cards"
 import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 import { ScoreTable, type Score } from "@/pages/leaderboard/components/score-table"
@@ -91,6 +92,7 @@ export default function LeaderboardPage() {
         </div>
       )}
       <DailyChallenge />
+      <TogetherCards />
     </main>
   )
 }

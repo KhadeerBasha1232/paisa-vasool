@@ -6,6 +6,7 @@ import { OwnSituationCard } from "@/components/own-situation-card"
 import { PlayerSummary } from "@/components/player-summary"
 import { ShortGames } from "@/components/short-games"
 import { StoryCard } from "@/components/story-card"
+import { TogetherCards } from "@/components/together-cards"
 import { useAuth } from "@/hooks/use-auth"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
@@ -58,6 +59,7 @@ export default function LevelsPage() {
         </div>
         <LevelGrid only={filter.only} />
       </section>
+      <TogetherCards />
       <OwnSituationCard />
     </main>
   )

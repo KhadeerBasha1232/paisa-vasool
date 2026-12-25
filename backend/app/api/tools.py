@@ -6,10 +6,12 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
+from pymongo.errors import PyMongoError
 
-from app import usage
+from app import together, usage
 from app.api.games import CurrentPlayer
 from app.api.uploads import read_audio, read_picture
+from app.db import DatabaseUnavailable
 from app.game import bill_check, content, scam_signs
 from app.game.sessions import GuestLimitReached, LimitReached, Player
 from app.game.text import hide_long_numbers
@@ -152,6 +154,25 @@ async def read_offer(
     if offer is None:
         raise HTTPException(422, "We couldn't find the pay in that photo.")
     return asdict(offer)
+
+
+class Saving(BaseModel):
+    amount: int = Field(ge=together.MIN_AMOUNT, le=together.MAX_AMOUNT)
+
+
+@router.post("/together", status_code=204)
+async def add_to_total(body: Saving, player: CurrentPlayer) -> None:
+    """Adds real savings to the shared total, only when the player chooses to."""
+    await count_use("together", player)
+    try:
+        await together.add(body.amount)
+    except (DatabaseUnavailable, PyMongoError) as error:
+        raise HTTPException(424, "This couldn't be added right now.") from error
+
+
+@router.get("/together")
+async def shared_total() -> dict[str, int] | None:
+    return await together.total()
 
 
 @router.get("/voice")

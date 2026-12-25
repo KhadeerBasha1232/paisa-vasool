@@ -27,6 +27,9 @@ export interface NewGame {
   hard?: boolean
   own?: OwnSituation
   /** How the last call with this character went */
+  /** Only in a party room */
+  room?: string
+  room_player?: string
   met?: "won" | "lost" | null
 }
 

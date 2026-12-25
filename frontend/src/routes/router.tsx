@@ -29,6 +29,10 @@ const DrillPage = lazy(() => import("@/pages/drill/drill-page"))
 const QuickPage = lazy(() => import("@/pages/quick/quick-page"))
 const HabitPage = lazy(() => import("@/pages/habit/habit-page"))
 const PaisaStoryPage = lazy(() => import("@/pages/paisa-story/paisa-story-page"))
+const PartyPage = lazy(() => import("@/pages/party/party-page"))
+const PartyRoomPage = lazy(() => import("@/pages/party/party-room-page"))
+const JoinPage = lazy(() => import("@/pages/party/join-page"))
+const MakePage = lazy(() => import("@/pages/make/make-page"))
 const HowItWorksPage = lazy(() => import("@/pages/how-it-works/how-it-works-page"))
 const AuthPage = lazy(() => import("@/pages/auth/auth-page"))
 const PlayLayout = lazy(() => import("@/pages/play/play-layout"))
@@ -64,6 +68,10 @@ export const router = createBrowserRouter([
       { path: paths.quick, element: <QuickPage /> },
       { path: paths.habit, element: <HabitPage /> },
       { path: paths.paisaStory, element: <PaisaStoryPage /> },
+      { path: paths.party, element: <PartyPage /> },
+      { path: paths.partyRoom(":code"), element: <PartyRoomPage /> },
+      { path: paths.partyJoin(), element: <JoinPage /> },
+      { path: paths.make, element: <MakePage /> },
       { path: paths.howItWorks, element: <HowItWorksPage /> },
       { path: paths.login, element: <AuthPage mode="login" /> },
       { path: paths.signup, element: <AuthPage mode="signup" /> },
