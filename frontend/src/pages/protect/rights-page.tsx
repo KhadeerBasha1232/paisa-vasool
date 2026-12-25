@@ -9,6 +9,7 @@ import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { useContent } from "@/hooks/use-content"
 import { useLanguage } from "@/hooks/use-language"
+import { useSaidWords } from "@/hooks/use-said-words"
 import { toolsApi } from "@/lib/api/tools-api"
 import { isRightsCard, rightsCards, type RightsCardId, type RightsCardText } from "@/lib/rights"
 import { toolErrorKey } from "@/lib/tool-error"
@@ -16,6 +17,7 @@ import { toolErrorKey } from "@/lib/tool-error"
 /** Written answers with official sources. The model only finds the right card. */
 export default function RightsPage() {
   const { t, language } = useLanguage()
+  const words = useSaidWords()
   const texts = useContent<Record<RightsCardId, RightsCardText>>("rights")
   const linked = decodeURIComponent(useLocation().hash.slice(1))
   const [found, setFound] = useState<RightsCardId[] | null>(null)
@@ -50,6 +52,7 @@ export default function RightsPage() {
         <SpeakOrType
           label={t("rightsAsk")}
           placeholder={t("rightsPlaceholder")}
+          initial={words}
           submitText={t("rightsFind")}
           busyText={busy ? t("rightsFinding") : null}
           maxLength={600}

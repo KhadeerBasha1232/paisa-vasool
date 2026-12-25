@@ -29,7 +29,18 @@ function bestLine({ used }: GameResult) {
   ).quote
 }
 
+/** A result good or bad enough for the character to remember */
+const WELL_DONE = 60
+const POOR = 25
+
 export const callHistory = {
+  /** What the character remembers. Scammers and rehearsals remember nothing. */
+  lastMeeting: (level: string) => {
+    const last = store.get().findLast((call) => call.level === level)
+    if (!last || !Object.keys(last.skills).length) return null
+    if (last.percent >= WELL_DONE) return "won"
+    return last.percent < POOR ? "lost" : null
+  },
   /** Oldest first */
   get: store.get,
   add: (level: string, result: GameResult) => {

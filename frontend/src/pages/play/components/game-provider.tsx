@@ -25,6 +25,7 @@ import {
   type GameContextValue,
   type Message,
   type Phase,
+  type PlayedTurn,
 } from "@/pages/play/hooks/use-game"
 import { fetchReply } from "@/pages/play/lib/live-reply"
 import { paths } from "@/routes/paths"
@@ -58,6 +59,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const [state, setState] = useState<GameState | null>(null)
   const [messages, setMessages] = useState<Message[]>([])
   const [goodMoves, setGoodMoves] = useState<GoodMove[]>([])
+  const [turns, setTurns] = useState<PlayedTurn[]>([])
   const [result, setResult] = useState<GameResult | null>(null)
   const [failedTurn, setFailedTurn] = useState<PlayerTurn | null>(null)
   const [micReady, setMicReady] = useState(false)
@@ -120,6 +122,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setFailedTurn(null)
       setMessages([])
       setGoodMoves([])
+      setTurns([])
       setHint(null)
       turnCount.current = 0
       knownTwist.current = false
@@ -137,7 +140,13 @@ export function GameProvider({ level, children }: GameProviderProps) {
         return false
       }
       try {
-        const game = await gameApi.start({ level, language, hard, own })
+        const game = await gameApi.start({
+          level,
+          language,
+          hard,
+          own,
+          met: callHistory.lastMeeting(level),
+        })
         if (call !== callNumber.current) return false
         gameId.current = game.id
         fillers.current = game.fillers
@@ -221,7 +230,11 @@ export function GameProvider({ level, children }: GameProviderProps) {
         if (!isCurrent()) return
         const heard = response.transcript
         if (heard) setMessages((current) => [...current, { from: "player", text: heard }])
-        const { twist } = response.state
+        const { event, twist } = response.state
+        if (event !== "repeat_please") {
+          const skill = response.good_moves[0]?.skill ?? null
+          setTurns((current) => [...current, { said: heard, event, skill }])
+        }
         if (twist && !knownTwist.current) {
           knownTwist.current = true
           setMessages((current) => [...current, { from: "twist", twist }])
@@ -334,6 +347,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
 
   const value = useMemo<GameContextValue>(
     () => ({
+      turns,
       level,
       briefing,
       phase,
@@ -362,6 +376,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       finish: (action) => void finish(action),
     }),
     [
+      turns,
       level,
       briefing,
       phase,

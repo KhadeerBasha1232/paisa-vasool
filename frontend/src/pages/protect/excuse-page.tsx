@@ -8,6 +8,7 @@ import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { useCopy } from "@/hooks/use-copy"
 import { useLanguage } from "@/hooks/use-language"
+import { useSaidWords } from "@/hooks/use-said-words"
 import { toolsApi } from "@/lib/api/tools-api"
 import { toolErrorKey } from "@/lib/tool-error"
 import type { ExcuseAnswer } from "@/types/tools"
@@ -15,6 +16,7 @@ import type { ExcuseAnswer } from "@/types/tools"
 /** Turns an excuse into one calm answer and one question. */
 export default function ExcusePage() {
   const { t, language } = useLanguage()
+  const words = useSaidWords()
   const copy = useCopy()
   const [answer, setAnswer] = useState<ExcuseAnswer | null>(null)
   const [busy, setBusy] = useState(false)
@@ -43,6 +45,7 @@ export default function ExcusePage() {
         <SpeakOrType
           label={t("excuseAsk")}
           placeholder={t("excusePlaceholder")}
+          initial={words}
           submitText={t("excuseGo")}
           busyText={busy ? t("excuseBusy") : null}
           maxLength={600}

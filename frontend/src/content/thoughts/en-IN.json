@@ -1,0 +1,50 @@
+{
+  "opening": [
+    "Let me start high. They never argue anyway.",
+    "First number, best number. Let's see if they just say yes."
+  ],
+  "proof": [
+    "Oh no. They kept proof. I was sure they hadn't.",
+    "A bill? Why does everyone keep bills these days!"
+  ],
+  "leverage": [
+    "They checked other options. If they leave, I get nothing.",
+    "So they know the real price. I'd better move, and fast."
+  ],
+  "people": [
+    "Now I feel bad. My own family would say the same.",
+    "Hmm, they're nice about it. It's harder to say no."
+  ],
+  "plan": [
+    "A date? In writing? Now I can't delay it.",
+    "They want it fixed today. My usual trick won't work."
+  ],
+  "stalled": [
+    "Phew. No new point. I'll just say the same thing again.",
+    "They're only pleading. I can wait."
+  ],
+  "refused": [
+    "Ha! That's too much even for a good day. Let me act shocked.",
+    "That number isn't serious, so I don't have to be either."
+  ],
+  "offended": [
+    "Rude! Now I don't want to help at all.",
+    "If they shout, I win. I can just end this."
+  ],
+  "final_offer": [
+    "I'm tired. If they push once more, I'm in trouble.",
+    "Let me say final and hope they believe it."
+  ],
+  "deal": [
+    "They took it. I still had some room left, but they'll never know.",
+    "Done. That was closer than I wanted."
+  ],
+  "walked_away": [
+    "Enough for today. I never even had to move.",
+    "They ran out of points before I ran out of patience."
+  ],
+  "hung_up": [
+    "They left? I was just about to improve it.",
+    "Gone! I hope they don't call back with proof."
+  ]
+}

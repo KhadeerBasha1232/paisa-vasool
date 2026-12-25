@@ -8,6 +8,7 @@ import { Ornament } from "@/components/ornament"
 import { SpeakOrType } from "@/components/speak-or-type"
 import { ToolCard } from "@/components/tool-card"
 import { useLanguage } from "@/hooks/use-language"
+import { useSaidWords } from "@/hooks/use-said-words"
 import { ApiError } from "@/lib/api/api-error"
 import { caseApi } from "@/lib/api/case-api"
 import { cases, emptyDraft, isReady, useCases } from "@/lib/cases"
@@ -19,6 +20,7 @@ import type { Bill } from "@/types/tools"
 /** Where a real money problem starts: tell it once, or go back to an earlier one. */
 export default function CaseListPage() {
   const { t, language } = useLanguage()
+  const words = useSaidWords()
   const navigate = useNavigate()
   const saved = useCases()
   const [bill, setBill] = useState<Bill | null>(null)
@@ -65,6 +67,7 @@ export default function CaseListPage() {
         <SpeakOrType
           label={t("caseNew")}
           placeholder={t("caseTellPlaceholder")}
+          initial={words}
           submitText={t("caseTellButton")}
           busyText={busy ? t("caseReading") : null}
           allowEmpty={bill !== null}

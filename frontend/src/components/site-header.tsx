@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from "react"
 import {
+  RiBriefcase4Line,
   RiCloseLine,
   RiLogoutBoxRLine,
   RiLightbulbLine,
   RiMenuLine,
+  RiMicFill,
   RiPhoneLine,
   RiSafe2Line,
-  RiToolsLine,
+  RiShieldCheckLine,
   RiTrophyLine,
 } from "@remixicon/react"
 import { Link, NavLink, useLocation } from "react-router"
 import { toast } from "sonner"
 
+import { AskPaisa } from "@/components/ask-paisa"
 import { LanguageSelect } from "@/components/language-select"
 import { MobileMenu } from "@/components/mobile-menu"
 import { PillLink } from "@/components/pill-link"
@@ -34,10 +37,11 @@ export function SiteHeader() {
   const bar = useRef<HTMLDivElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const links = [
-    { to: paths.levels, text: t("navLevels"), icon: RiPhoneLine },
-    { to: paths.leaderboard, text: t("navBoard"), icon: RiTrophyLine },
+    { to: paths.levels, text: t("navPractise"), icon: RiPhoneLine },
+    { to: paths.cases, text: t("navCase"), icon: RiBriefcase4Line },
+    { to: paths.protect, text: t("navProtect"), icon: RiShieldCheckLine },
     { to: paths.progress, text: t("navProgress"), icon: RiSafe2Line },
-    { to: paths.protect, text: t("navTools"), icon: RiToolsLine },
+    { to: paths.leaderboard, text: t("navBoard"), icon: RiTrophyLine },
     { to: paths.howItWorks, text: t("navHow"), icon: RiLightbulbLine },
   ]
 
@@ -82,7 +86,7 @@ export function SiteHeader() {
           Paisa Vasool
         </Link>
 
-        <nav className="ms-6 hidden items-center gap-5 font-medium xl:flex">
+        <nav className="ms-5 hidden items-center gap-4 font-medium xl:flex">
           {links.map(({ to, text }) => (
             <NavLink
               key={to}
@@ -100,6 +104,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="ms-auto flex items-center gap-1 sm:gap-2">
+          <AskPaisa
+            trigger={
+              <button
+                type="button"
+                className="hidden h-8 items-center gap-1.5 rounded-full bg-saffron/90 px-3 font-medium whitespace-nowrap text-primary transition outline-none hover:brightness-105 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 md:flex"
+              >
+                <RiMicFill className="size-4" /> {t("askTitle")}
+              </button>
+            }
+          />
           <LanguageSelect />
           <div className="hidden items-center gap-2 xl:flex">
             {account ? (

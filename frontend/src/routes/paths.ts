@@ -23,6 +23,9 @@ export const paths = {
   family: "/family",
   drill: "/drill",
   drillCall: (level: string) => `/play/${level}?drill=1`,
+  quick: "/quick",
+  habit: "/31-days",
+  paisaStory: "/paisa-story",
   /** The rehearsal, with the player's own case */
   rehearse: (id: string) => `/play/own?case=${id}`,
   howItWorks: "/how-it-works",

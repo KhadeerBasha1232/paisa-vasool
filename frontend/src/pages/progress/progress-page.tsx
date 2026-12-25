@@ -1,14 +1,17 @@
 import { RiArrowRightLine } from "@remixicon/react"
 
 import { BadgeShelf } from "@/components/badge-shelf"
+import { BeforeAfter } from "@/components/before-after"
 import { Ornament } from "@/components/ornament"
 import { PillLink } from "@/components/pill-link"
 import { PlayerSummary } from "@/components/player-summary"
+import { SkillMap } from "@/components/skill-map"
 import { useAuth } from "@/hooks/use-auth"
 import { useLanguage } from "@/hooks/use-language"
 import { useProgress } from "@/hooks/use-progress"
 import { formatRupees } from "@/lib/format-rupees"
 import { MoneyJar } from "@/pages/progress/components/money-jar"
+import { PaisaStoryBanner } from "@/pages/progress/components/paisa-story-banner"
 import { paths } from "@/routes/paths"
 
 /** The money jar, the badges and everything won so far. */
@@ -36,6 +39,10 @@ export default function ProgressPage() {
           </p>
         )
       )}
+
+      <BeforeAfter />
+      <SkillMap />
+      <PaisaStoryBanner />
 
       <section className="flex flex-col gap-5">
         <h2 className="heading text-3xl">{t("badgesTitle")}</h2>

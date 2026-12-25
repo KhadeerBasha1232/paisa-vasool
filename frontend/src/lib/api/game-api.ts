@@ -26,6 +26,8 @@ export interface NewGame {
   language: string
   hard?: boolean
   own?: OwnSituation
+  /** How the last call with this character went */
+  met?: "won" | "lost" | null
 }
 
 export const gameApi = {

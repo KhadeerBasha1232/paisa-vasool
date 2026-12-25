@@ -4,10 +4,12 @@ import type { Challenger } from "@/lib/beat-link"
 import type { ReadyCase } from "@/lib/cases"
 import type {
   Briefing,
+  GameEvent,
   GameResult,
   GameState,
   GoodMove,
   OwnSituation,
+  Skill,
   Speaker,
   Twist,
 } from "@/types/game"
@@ -33,7 +35,15 @@ export interface Duel {
   results: GameResult[]
 }
 
+/** One of the player's turns, for replaying the call afterwards */
+export interface PlayedTurn {
+  said: string
+  event: GameEvent
+  skill: Skill | null
+}
+
 export interface GameContextValue {
+  turns: PlayedTurn[]
   level: string
   /** The level's text in the current language, or null while it loads */
   briefing: Briefing | null

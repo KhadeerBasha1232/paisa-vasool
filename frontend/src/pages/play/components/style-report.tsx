@@ -1,17 +1,11 @@
 import { RiSeedlingLine, RiTrophyLine } from "@remixicon/react"
 
-import { useLanguage, type TextKey } from "@/hooks/use-language"
-import type { GameResult, Skill } from "@/types/game"
+import { useLanguage } from "@/hooks/use-language"
+import { skills } from "@/lib/skills"
+import type { GameResult } from "@/types/game"
 
 export interface StyleReportProps {
   style: NonNullable<GameResult["style"]>
-}
-
-const skills: Record<Skill, { name: TextKey; tip: TextKey }> = {
-  proof: { name: "skillProof", tip: "tipProof" },
-  leverage: { name: "skillLeverage", tip: "tipLeverage" },
-  people: { name: "skillPeople", tip: "tipPeople" },
-  plan: { name: "skillPlan", tip: "tipPlan" },
 }
 
 /** What the player is good at, and the one habit to work on next. */

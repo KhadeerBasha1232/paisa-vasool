@@ -123,6 +123,7 @@ export interface GoodMove {
   id: string
   label: string
   effect: number
+  skill?: Skill
 }
 
 /** Worked out from word timings by plain code */

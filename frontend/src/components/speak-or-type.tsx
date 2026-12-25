@@ -13,6 +13,8 @@ export interface SpeakOrTypeProps {
   /** Shown while an answer is on its way. Null when nothing is happening. */
   busyText: string | null
   maxLength?: number
+  /** Words that were already said somewhere else, such as to Ask Paisa */
+  initial?: string
   /** Lets the player continue without words, for example with only a photo */
   allowEmpty?: boolean
   onSend: (words: string | Blob) => void
@@ -27,12 +29,13 @@ export function SpeakOrType({
   submitText,
   busyText,
   maxLength = 1500,
+  initial = "",
   allowEmpty = false,
   onSend,
   children,
 }: SpeakOrTypeProps) {
   const id = useId()
-  const [text, setText] = useState("")
+  const [text, setText] = useState(initial)
   const submit = (event: FormEvent) => {
     event.preventDefault()
     onSend(text.trim())

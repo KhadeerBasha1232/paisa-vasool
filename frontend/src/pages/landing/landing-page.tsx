@@ -10,11 +10,15 @@ import {
   RiShieldCheckLine,
 } from "@remixicon/react"
 
+import { CharacterAvatar } from "@/components/characters/character-avatar"
 import { DailyChallenge } from "@/components/daily-challenge"
 import { LanguagePicker } from "@/components/language-picker"
 import { LevelGrid } from "@/components/level-grid"
 import { Ornament } from "@/components/ornament"
+import { OwnSituationCard } from "@/components/own-situation-card"
 import { PillLink } from "@/components/pill-link"
+import { ShortGames } from "@/components/short-games"
+import { StoryCard } from "@/components/story-card"
 import { Tilt } from "@/components/tilt"
 import { useLanguage } from "@/hooks/use-language"
 import { CallPreview } from "@/pages/landing/components/call-preview"
@@ -31,9 +35,10 @@ export default function LandingPage() {
     { icon: RiMoneyRupeeCircleLine, title: t("how3Title"), text: t("how3Text") },
   ]
   const tools = [
-    { icon: RiSearchEyeLine, title: t("checkTitle") },
-    { icon: RiChatVoiceLine, title: t("writeTitle") },
-    { icon: RiBillLine, title: t("billTitle") },
+    { icon: RiSearchEyeLine, title: t("tileScam") },
+    { icon: RiBillLine, title: t("tileBill") },
+    { icon: RiScales3Line, title: t("tileRights") },
+    { icon: RiChatVoiceLine, title: t("tileExcuse") },
   ]
   const promises = [
     { icon: RiScales3Line, title: t("fairTitle"), text: t("fairText") },
@@ -48,17 +53,24 @@ export default function LandingPage() {
             <Ornament className="text-white" />
             <p className="font-medium">{t("heroEyebrow")}</p>
             <h1 className="heading text-4xl leading-[1.15] sm:text-5xl lg:text-[clamp(2rem,6.8svh,3.75rem)]">
-              {t("tagline")}
+              {t("homeTitle")}
             </h1>
             <p className="max-w-xl text-lg leading-relaxed short:text-base short:leading-relaxed">
-              {t("intro")}
+              {t("homeText")}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 lg:justify-start short:mt-2 short:gap-2">
               <PillLink
-                to={paths.levels}
-                className="h-13 px-5 text-base sm:h-14 sm:px-8 sm:text-lg short:h-12 short:px-7 short:text-base"
+                to={paths.cases}
+                className="h-13 px-5 text-base sm:h-14 sm:px-7 sm:text-lg short:h-12 short:text-base"
               >
-                {t("playFree")} <RiArrowRightLine />
+                {t("homeProblem")} <RiArrowRightLine />
+              </PillLink>
+              <PillLink
+                to={paths.levels}
+                tone="light"
+                className="h-13 px-5 text-base sm:h-14 sm:px-7 sm:text-lg short:h-12 short:text-base"
+              >
+                {t("homePlay")}
               </PillLink>
               <HearSample />
               <p className="basis-full text-sm">{t("noAccount")}</p>
@@ -73,6 +85,13 @@ export default function LandingPage() {
               <HeroCoins className="absolute -inset-24 size-[calc(100%+12rem)] max-w-none" />
             </div>
           </div>
+        </section>
+
+        <section className="flex flex-col gap-5">
+          <StoryCard />
+          <h2 className="mt-3 font-semibold">{t("homeToday")}</h2>
+          <DailyChallenge />
+          <ShortGames />
         </section>
 
         <section className="flex flex-col gap-8">
@@ -118,19 +137,27 @@ export default function LandingPage() {
           <TalkingFaces />
         </section>
 
-        <section className="flex flex-col gap-8">
-          <header className="reveal mx-auto max-w-2xl text-center">
-            <h2 className="heading text-3xl sm:text-4xl">{t("boardPromo")}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-balance text-muted-foreground">
-              {t("boardPromoText")}
-            </p>
-          </header>
-          <DailyChallenge />
+        <OwnSituationCard />
+
+        <section className="reveal grid grid-cols-1 items-center gap-6 overflow-hidden rounded-xl border bg-card sm:grid-cols-[1fr_auto]">
+          <div className="flex min-w-0 flex-col items-start gap-3 p-6 sm:p-10">
+            <h2 className="heading text-3xl sm:text-4xl">{t("homeProtectTitle")}</h2>
+            <p className="max-w-xl text-lg leading-relaxed">{t("homeProtectText")}</p>
+            <PillLink to={paths.family} className="mt-1">
+              {t("homeProtectButton")} <RiArrowRightLine />
+            </PillLink>
+          </div>
+          <CharacterAvatar
+            character="partner"
+            mood="happy"
+            bare
+            className="size-44 self-end justify-self-center sm:me-8 sm:size-60"
+          />
         </section>
 
         <section className="reveal flex flex-col items-start gap-6 rounded-xl border bg-card p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <h2 className="heading text-3xl sm:text-4xl">{t("toolsTitle")}</h2>
+            <h2 className="heading text-3xl sm:text-4xl">{t("protectTitle")}</h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-lg">
               {tools.map(({ icon: Icon, title }) => (
                 <li key={title} className="flex gap-3">
@@ -140,7 +167,7 @@ export default function LandingPage() {
             </ul>
           </div>
           <PillLink to={paths.protect} className="shrink-0">
-            {t("navTools")} <RiArrowRightLine />
+            {t("navProtect")} <RiArrowRightLine />
           </PillLink>
         </section>
 

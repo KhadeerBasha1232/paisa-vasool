@@ -26,6 +26,9 @@ const CueCardPage = lazy(() => import("@/pages/case/cue-card-page"))
 const StoryPage = lazy(() => import("@/pages/story/story-page"))
 const FamilyPage = lazy(() => import("@/pages/family/family-page"))
 const DrillPage = lazy(() => import("@/pages/drill/drill-page"))
+const QuickPage = lazy(() => import("@/pages/quick/quick-page"))
+const HabitPage = lazy(() => import("@/pages/habit/habit-page"))
+const PaisaStoryPage = lazy(() => import("@/pages/paisa-story/paisa-story-page"))
 const HowItWorksPage = lazy(() => import("@/pages/how-it-works/how-it-works-page"))
 const AuthPage = lazy(() => import("@/pages/auth/auth-page"))
 const PlayLayout = lazy(() => import("@/pages/play/play-layout"))
@@ -58,6 +61,9 @@ export const router = createBrowserRouter([
       { path: paths.case(":id"), element: <CasePage /> },
       { path: paths.story, element: <StoryPage /> },
       { path: paths.family, element: <FamilyPage /> },
+      { path: paths.quick, element: <QuickPage /> },
+      { path: paths.habit, element: <HabitPage /> },
+      { path: paths.paisaStory, element: <PaisaStoryPage /> },
       { path: paths.howItWorks, element: <HowItWorksPage /> },
       { path: paths.login, element: <AuthPage mode="login" /> },
       { path: paths.signup, element: <AuthPage mode="signup" /> },
