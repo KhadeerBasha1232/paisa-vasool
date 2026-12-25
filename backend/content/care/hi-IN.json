@@ -1,0 +1,65 @@
+{
+  "name": "Customer care",
+  "teaser": "आपका mixer टूटा हुआ आया। वह coupon दे रही है।",
+  "character": {
+    "name": "काव्या",
+    "role": "QuickKart support"
+  },
+  "title": "Policy के हिसाब से",
+  "situation": "आपका ₹8,000 का mixer टूटा हुआ पहुँचा। काव्या ₹1,500 और ढेर सारा धन्यवाद दे रही है।",
+  "goal": "अपने पूरे पैसे वापस लीजिए।",
+  "facts": [
+    {
+      "icon": "photo",
+      "text": "आपने box खोलने का video बनाया था। Jar पहले से टूटा था।"
+    },
+    {
+      "icon": "agreement",
+      "text": "उनकी website सात दिन में आसान return का वादा करती है।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Delivery दो दिन पहले हुई थी।"
+    },
+    {
+      "icon": "cash",
+      "text": "आपने UPI से ₹8,000 दिए थे। आपको coupon नहीं चाहिए।"
+    }
+  ],
+  "lines": {
+    "opening": "QuickKart में call करने के लिए धन्यवाद, मैं काव्या! आपके mixer के लिए बहुत sorry। Special gesture के तौर पर आज एक हज़ार पाँच सौ रुपये refund कर सकती हूँ!",
+    "repeat_please": "Sorry, आपकी आवाज़ कट रही है। क्या आप फिर से बोलेंगे?",
+    "deal": "बहुत बढ़िया! आपका refund निकल चुका है। और कोई मदद चाहिए?",
+    "walked_away": "माफ़ कीजिए, अब मुझे यह call बंद करनी होगी। QuickKart चुनने के लिए धन्यवाद!"
+  },
+  "fillers": [
+    "मैं check करती हूँ...",
+    "एक मिनट please...",
+    "मैं समझती हूँ..."
+  ],
+  "fallback": {
+    "improved": "हाँ, अब मुझे दिख रहा है। {OFFER} approve कर सकती हूँ।",
+    "stalled": "मैं पूरी तरह समझती हूँ! Policy के हिसाब से {OFFER} ही है।",
+    "refused": "हमारा system इतना allow नहीं करता। {OFFER} ही हो पाएगा।",
+    "offended": "कृपया शांति से बात कीजिए। {OFFER} ही है।",
+    "final_offer": "यह final रकम है जो मैं approve कर सकती हूँ। {OFFER}। Process कर दूँ, हाँ या नहीं?"
+  },
+  "moves": {
+    "show_photos": {
+      "label": "सबूत दिखाया",
+      "better": "मैंने box खोलते समय video बनाया था। Jar तभी टूटा था।"
+    },
+    "quote_policy": {
+      "label": "उन्हीं की policy बताई",
+      "better": "आपकी website सात दिन में return का वादा करती है, और आज दूसरा दिन है।"
+    },
+    "ask_senior": {
+      "label": "Senior से बात माँगी",
+      "better": "कृपया complaint number दीजिए, और अपने supervisor से बात कराइए।"
+    },
+    "want_refund": {
+      "label": "Coupon से मना किया",
+      "better": "Coupon नहीं चाहिए। पैसे मेरे account में वापस चाहिए।"
+    }
+  }
+}

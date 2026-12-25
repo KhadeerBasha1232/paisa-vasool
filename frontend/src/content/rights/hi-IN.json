@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Restaurant के bill में service charge",
+    "answer": "यह देना आपकी मर्ज़ी है। Restaurant इसे अपने आप नहीं जोड़ सकता, दूसरे नाम से नहीं छिपा सकता, और न देने पर अंदर आने से नहीं रोक सकता। Delhi High Court ने March 2025 में इन नियमों को सही ठहराया।",
+    "say": "कृपया bill से service charge हटा दीजिए। मैं यह नहीं देना चाहता/चाहती।",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"पैसे पाने के लिए scan कीजिए\"",
+    "answer": "पैसे पाने के लिए कभी scan या PIN नहीं लगता। App आपका UPI PIN माँगे, तो पैसे आपके account से जा रहे हैं।",
+    "say": "पैसे पाने के लिए PIN नहीं लगता। मैं phone रख रहा/रही हूँ।",
+    "where": "पैसे जा चुके हों तो तुरंत 1930 पर call कीजिए"
+  },
+  "arrest": {
+    "title": "Video call पर \"digital arrest\"",
+    "answer": "कोई सरकारी agency phone या video call पर जाँच नहीं करती। जो कहे कि line पर रहो और पैसे दो, वह ठग है।",
+    "say": "मैं ख़ुद police station जाकर बात करूँगा/करूँगी। नमस्ते।",
+    "where": "1930 पर call, या cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "Online scam में मेरे पैसे चले गए",
+    "answer": "तुरंत शिकायत कीजिए। Cybercrime helpline 1930 और cybercrime.gov.in, दोनों पर शिकायत होती है। फिर bank को बताइए, और हर message व screenshot सँभालकर रखिए।",
+    "say": "मुझे अभी हुई ठगी की शिकायत करनी है। ये रहीं transaction की details।",
+    "where": "1930 पर call, या cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "दुकान या company बात नहीं सुन रही",
+    "answer": "National Consumer Helpline पर मुफ़्त में शिकायत दर्ज हो सकती है। वे शिकायत आगे भेजते हैं और आप उसे track कर सकते हैं। Bill और messages सँभालकर रखिए।",
+    "say": "मैं पहले आपसे ही बात सुलझाना चाहता/चाहती हूँ। नहीं तो consumer helpline पर शिकायत दर्ज होगी।",
+    "where": "1915 पर call, 8 am से 8 pm, या consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "Online shop जवाब नहीं दे रही",
+    "answer": "E-commerce platforms को 48 घंटे में शिकायत मिलने की पुष्टि करनी होती है, और मिलने के एक महीने के अंदर उसे सुलझाना होता है।",
+    "say": "कृपया complaint number दीजिए। मैं आपके जवाब के लिए 48 घंटे गिन रहा/रही हूँ।",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan वसूली की calls",
+    "answer": "RBI के नियमों में recovery agents बकाया loan के लिए 8 am से पहले या 7 pm के बाद call नहीं कर सकते। धमकी, गाली और परिवार या दोस्तों को परेशान करना भी मना है। अपने agents के लिए loan देने वाला ज़िम्मेदार है।",
+    "say": "कृपया 8 am से 7 pm के बीच ही call कीजिए, और अपना नाम व agency बताइए।",
+    "where": "पहले loan देने वाला, फिर cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "बिना पूछे account से पैसे निकल गए",
+    "answer": "ग़लती न आपकी हो न bank की, और bank का message मिलने के 3 working days में आप बता दें, तो आपका कोई नुकसान नहीं। आपने PIN या OTP बताया था, तो शिकायत करने तक का नुकसान आपका हो सकता है।",
+    "say": "यह transaction मेरा नहीं है। कृपया इसे block कीजिए और complaint number दीजिए।",
+    "where": "तुरंत bank की helpline, और 1930"
+  },
+  "loan_fee": {
+    "title": "Loan से पहले पैसे माँगना",
+    "answer": "Banks और NBFCs अपनी processing fee loan की रकम में से काटते हैं। RBI की सलाह है कि loan के लिए पहले से कोई fee कभी मत दीजिए।",
+    "say": "असली loan देने वाले पहले पैसे नहीं माँगते। दोबारा call मत कीजिए।",
+    "where": "1930 पर call, या cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "Bank मेरी शिकायत नहीं सुलझा रहा",
+    "answer": "पहले bank में शिकायत कीजिए। 30 दिन में जवाब न मिले, या जवाब से संतुष्ट न हों, तो RBI Ombudsman से शिकायत कर सकते हैं। यह अगले 90 दिन के अंदर कीजिए।",
+    "say": "कृपया इसे complaint के रूप में दर्ज कीजिए और number भेजिए।",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "देर से आने वाली salary",
+    "answer": "महीने की मज़दूरी अगले महीने के 7 दिन के अंदर मिलनी चाहिए। नौकरी छोड़ने पर बक़ाया 2 working days में मिलना चाहिए। Wage slip देना भी ज़रूरी है।",
+    "say": "मेरी salary 7 तारीख़ तक आनी थी। किस तारीख़ को मिलेगी?",
+    "where": "आपका नज़दीकी labour office"
+  },
+  "deposit": {
+    "title": "कितना deposit सही है?",
+    "answer": "पूरे भारत के लिए एक हद नहीं है। केंद्र का model क़ानून घरों के लिए ज़्यादा से ज़्यादा दो महीने का किराया सुझाता है, पर वह वहीं चलता है जहाँ राज्य ने वैसा क़ानून बनाया हो। सबसे अहम वह है जो आपके लिखित agreement में है।",
+    "say": "Deposit के बारे में जो agreement में लिखा है, उसी से चलते हैं।",
+    "where": "अपने राज्य की rent authority से पूछिए"
+  },
+  "spam": {
+    "title": "शक वाली calls और messages",
+    "answer": "जो call, SMS या WhatsApp message ठगने की कोशिश करे, उसे सरकार के Chakshu page पर 30 दिन के अंदर report कर सकते हैं। पैसे जा चुके हों तो 1930 पर call कीजिए।",
+    "say": "मैं call पर details नहीं बताता/बताती। नमस्ते।",
+    "where": "sancharsaathi.gov.in"
+  }
+}

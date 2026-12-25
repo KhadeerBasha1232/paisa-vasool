@@ -1,0 +1,65 @@
+{
+  "name": "Customer care",
+  "teaser": "तुमचा mixer फुटका आला. ती coupon देते आहे.",
+  "character": {
+    "name": "काव्या",
+    "role": "QuickKart support"
+  },
+  "title": "Policy प्रमाणे",
+  "situation": "तुमचा ₹8,000 चा mixer फुटका आला. काव्या ₹1,500 परत आणि भरपूर गोड धन्यवाद देते आहे.",
+  "goal": "तुमचे पूर्ण पैसे परत मिळवा.",
+  "facts": [
+    {
+      "icon": "photo",
+      "text": "Box उघडताना तुम्ही video काढला होता. Jar आधीच फुटलेला होता."
+    },
+    {
+      "icon": "agreement",
+      "text": "त्यांची website सात दिवसांत सोप्या return चं वचन देते."
+    },
+    {
+      "icon": "calendar",
+      "text": "Delivery दोन दिवसांपूर्वी झाली."
+    },
+    {
+      "icon": "cash",
+      "text": "तुम्ही UPI ने ₹8,000 दिले. तुम्हाला coupon नको आहे."
+    }
+  ],
+  "lines": {
+    "opening": "QuickKart ला call केल्याबद्दल धन्यवाद, मी काव्या! तुमच्या mixer बद्दल खूप sorry. Special gesture म्हणून आज एक हजार पाचशे रुपये refund करू शकते!",
+    "repeat_please": "Sorry, तुमचा आवाज तुटतोय. पुन्हा सांगाल का?",
+    "deal": "खूप छान! तुमचा refund निघाला आहे. आणखी काही मदत हवी आहे?",
+    "walked_away": "माफ करा, आता मला हा call बंद करावा लागेल. QuickKart निवडल्याबद्दल धन्यवाद!"
+  },
+  "fillers": [
+    "मी check करते...",
+    "एक मिनिट please...",
+    "मी समजू शकते..."
+  ],
+  "fallback": {
+    "improved": "हो, आता दिसतंय मला. {OFFER} approve करू शकते.",
+    "stalled": "मी अगदी समजू शकते! Policy प्रमाणे {OFFER} च आहे.",
+    "refused": "आमची system तेवढं allow करत नाही. {OFFER} च होईल.",
+    "offended": "कृपया शांतपणे बोला. {OFFER} च आहे.",
+    "final_offer": "मी approve करू शकते अशी ही final रक्कम आहे. {OFFER}. Process करू, हो की नाही?"
+  },
+  "moves": {
+    "show_photos": {
+      "label": "पुरावा दाखवला",
+      "better": "Box उघडताना मी video काढला. Jar तेव्हाच फुटलेला होता."
+    },
+    "quote_policy": {
+      "label": "त्यांचीच policy सांगितली",
+      "better": "तुमची website सात दिवसांत return चं वचन देते, आणि आज दुसरा दिवस आहे."
+    },
+    "ask_senior": {
+      "label": "Senior ला मागितलं",
+      "better": "कृपया complaint number द्या, आणि तुमच्या supervisor शी बोलणं करून द्या."
+    },
+    "want_refund": {
+      "label": "Coupon नाकारला",
+      "better": "Coupon नको. पैसे माझ्या account मध्ये परत हवेत."
+    }
+  }
+}

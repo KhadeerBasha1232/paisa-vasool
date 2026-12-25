@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Restaurant च्या bill मधला service charge",
+    "answer": "तो ऐच्छिक आहे. Restaurant तो आपोआप जोडू शकत नाही, दुसऱ्या नावाखाली लपवू शकत नाही, किंवा तो न दिल्यास प्रवेश नाकारू शकत नाही. Delhi High Court ने March 2025 मध्ये हे नियम कायम ठेवले.",
+    "say": "कृपया bill मधून service charge काढा. मला तो द्यायचा नाही.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"पैसे मिळवण्यासाठी scan करा\"",
+    "answer": "पैसे मिळवण्यासाठी कधीच scan किंवा PIN लागत नाही. App तुमचा UPI PIN मागत असेल, तर तुम्ही पैसे पाठवत आहात.",
+    "say": "पैसे मिळवायला PIN लागत नाही. मी phone ठेवत आहे.",
+    "where": "पैसे गेले असतील तर लगेच 1930 वर call करा"
+  },
+  "arrest": {
+    "title": "Video call वरची \"digital arrest\"",
+    "answer": "कोणतीही सरकारी संस्था phone किंवा video call वर चौकशी करत नाही. Line वर राहा आणि पैसे द्या म्हणणारा गुन्हेगार असतो.",
+    "say": "मी स्वतः police station ला जाऊन बोलेन. नमस्कार.",
+    "where": "1930 वर call करा, किंवा cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "Online scam मध्ये माझे पैसे गेले",
+    "answer": "लगेच तक्रार करा. Cybercrime helpline 1930 आणि cybercrime.gov.in, दोन्हीकडे तक्रार करता येते. मग bank ला सांगा, आणि प्रत्येक message व screenshot जपून ठेवा.",
+    "say": "आत्ताच झालेल्या फसवणुकीची तक्रार करायची आहे. हे transaction चे details.",
+    "where": "1930 वर call करा, किंवा cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "दुकान किंवा company दुरुस्त करत नाही",
+    "answer": "National Consumer Helpline वर मोफत तक्रार नोंदवता येते. ते तक्रार पुढे पाठवतात आणि तुम्ही ती track करू शकता. Bill आणि messages जपून ठेवा.",
+    "say": "मला आधी तुमच्याशीच बोलून हे मिटवायचं आहे. नाहीतर consumer helpline वर तक्रार नोंदवावी लागेल.",
+    "where": "1915 वर call, 8 am ते 8 pm, किंवा consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "Online shop उत्तर देत नाही",
+    "answer": "E-commerce platforms ना 48 तासांत तक्रार मिळाल्याचं कळवावं लागतं, आणि मिळाल्यापासून एका महिन्यात ती सोडवावी लागते.",
+    "say": "कृपया complaint number द्या. तुमच्या उत्तरासाठी मी 48 तास मोजत आहे.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan वसुलीचे calls",
+    "answer": "RBI च्या नियमांनुसार थकीत loan साठी recovery agents 8 am आधी किंवा 7 pm नंतर call करू शकत नाहीत. धमक्या, शिवीगाळ आणि कुटुंब किंवा मित्रांना त्रास देणंही मना आहे. Agents साठी loan देणारा जबाबदार असतो.",
+    "say": "कृपया 8 am ते 7 pm मध्येच call करा, आणि तुमचं नाव व agency सांगा.",
+    "where": "आधी loan देणारा, मग cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "माझ्या नकळत account मधून पैसे गेले",
+    "answer": "चूक तुमची किंवा bank ची नसेल, आणि bank चा message मिळाल्यापासून 3 working days मध्ये तुम्ही कळवलंत, तर तुमचं काहीच नुकसान नाही. PIN किंवा OTP सांगितला असेल, तर तक्रार करेपर्यंतचं नुकसान तुमचं असू शकतं.",
+    "say": "हा transaction माझा नाही. कृपया block करा आणि complaint number द्या.",
+    "where": "लगेच bank ची helpline, आणि 1930"
+  },
+  "loan_fee": {
+    "title": "Loan आधी पैसे मागतात",
+    "answer": "Banks आणि NBFCs त्यांची processing fee loan च्या रकमेतून कापतात. Loan साठी आधी कधीही fee देऊ नका, असा RBI चा सल्ला आहे.",
+    "say": "खरे loan देणारे आधी पैसे मागत नाहीत. कृपया पुन्हा call करू नका.",
+    "where": "1930 वर call करा, किंवा cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "Bank माझी तक्रार सोडवत नाही",
+    "answer": "आधी bank कडे तक्रार करा. 30 दिवसांत उत्तर आलं नाही, किंवा समाधान झालं नाही, तर RBI Ombudsman कडे तक्रार करता येते. ती पुढच्या 90 दिवसांत करा.",
+    "say": "कृपया ही complaint म्हणून नोंदवा आणि मला number पाठवा.",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "उशिरा येणारा पगार",
+    "answer": "महिन्याचं वेतन पुढच्या महिन्याच्या 7 दिवसांत मिळायला हवं. नोकरी सोडल्यावर वेतन 2 working days मध्ये मिळायला हवं. Wage slip देणंही बंधनकारक आहे.",
+    "say": "माझा पगार 7 तारखेपर्यंत यायला हवा होता. तो कोणत्या तारखेला मिळेल?",
+    "where": "तुमचं जवळचं labour office"
+  },
+  "deposit": {
+    "title": "किती deposit योग्य आहे?",
+    "answer": "संपूर्ण भारतासाठी एकच मर्यादा नाही. केंद्राचा नमुना कायदा घरांसाठी जास्तीत जास्त दोन महिन्यांचं भाडं सुचवतो, पण राज्याने तसा कायदा केला असेल तिथेच तो लागू होतो. तुमच्या लेखी agreement मध्ये काय आहे ते सगळ्यात महत्त्वाचं.",
+    "say": "Deposit बद्दल agreement मध्ये जे लिहिलं आहे त्याप्रमाणे करू.",
+    "where": "तुमच्या राज्याच्या rent authority कडे विचारा"
+  },
+  "spam": {
+    "title": "संशयास्पद calls आणि messages",
+    "answer": "फसवू पाहणारा call, SMS किंवा WhatsApp message सरकारच्या Chakshu page वर 30 दिवसांत report करता येतो. पैसे गेले असतील तर त्याऐवजी 1930 वर call करा.",
+    "say": "मी call वर details सांगत नाही. नमस्कार.",
+    "where": "sancharsaathi.gov.in"
+  }
+}

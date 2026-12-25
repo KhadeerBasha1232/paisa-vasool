@@ -1,0 +1,65 @@
+{
+  "name": "Broker",
+  "teaser": "दरवाज़ा खोलने के दो महीने का किराया?",
+  "character": {
+    "name": "पिंटू",
+    "role": "Flat broker"
+  },
+  "title": "चाबी वाला",
+  "situation": "आपको ₹12,000 महीने का flat पसंद आया। पिंटू ने एक बार दिखाया, और ₹24,000 fee माँग रहा है।",
+  "goal": "उसकी fee कम कराइए।",
+  "facts": [
+    {
+      "icon": "app",
+      "text": "यह flat आपने ख़ुद app पर ढूँढा था।"
+    },
+    {
+      "icon": "chart",
+      "text": "इस इलाक़े के दूसरे brokers आधे महीने का किराया लेते हैं।"
+    },
+    {
+      "icon": "chat",
+      "text": "उसने flat एक ही बार दिखाया, दस मिनट के लिए।"
+    },
+    {
+      "icon": "agreement",
+      "text": "Agreement अभी sign नहीं हुआ, और चाबी भी आपके पास नहीं है।"
+    }
+  ],
+  "lines": {
+    "opening": "Boss, यह flat नहीं, महल है! दस लोग line में हैं। बस चौबीस हज़ार दे दीजिए, दो महीने का किराया, और flat आपका।",
+    "repeat_please": "एक सेकंड, दूसरा phone बज रहा है। क्या बोले आप?",
+    "deal": "चलो, done! गृहप्रवेश में मिठाई खिलाना, हाँ?",
+    "walked_away": "रहने दीजिए! अगली party सीढ़ियों पर है। Bye!"
+  },
+  "fillers": [
+    "हाँ, हाँ...",
+    "देखिए boss...",
+    "एक सेकंड..."
+  ],
+  "fallback": {
+    "improved": "अरे, आपको तो market पता है! ठीक है, {OFFER}।",
+    "stalled": "Boss, आपके लिए कितना भागा हूँ। {OFFER} ही लगेगा।",
+    "refused": "इतने में तो मैं gate भी न खोलूँ! {OFFER}।",
+    "offended": "इज़्ज़त से बात कीजिए boss। {OFFER} ही है।",
+    "final_offer": "आख़िरी बात boss। {OFFER}। चाबी लेंगे या नहीं?"
+  },
+  "moves": {
+    "ask_work": {
+      "label": "पूछा कि fee किस काम की है",
+      "better": "यह fee आख़िर किस काम की है?"
+    },
+    "found_it_myself": {
+      "label": "बताया कि flat किसने ढूँढा",
+      "better": "Flat तो मैंने app पर ख़ुद ढूँढा था। आपने बस दरवाज़ा खोला।"
+    },
+    "usual_fee": {
+      "label": "आम fee बताई",
+      "better": "यहाँ के दूसरे brokers आधे महीने का किराया लेते हैं।"
+    },
+    "pay_after": {
+      "label": "बाद में देने की बात की",
+      "better": "Agreement sign होने के बाद दूँगा/दूँगी, और receipt भी चाहिए।"
+    }
+  }
+}
