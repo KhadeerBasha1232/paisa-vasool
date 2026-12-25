@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { RiLoader4Line, RiStopFill, RiVolumeUpFill } from "@remixicon/react"
 import { toast } from "sonner"
 
-import { PillButton } from "@/components/pill-button"
 import { useLanguage } from "@/hooks/use-language"
 import { errorKey } from "@/lib/error-key"
 import { gameApi } from "@/lib/api/game-api"
@@ -43,17 +42,17 @@ export function HearSample() {
     state === "loading" ? RiLoader4Line : state === "playing" ? RiStopFill : RiVolumeUpFill
   return (
     <>
-      <PillButton
-        tone="light"
+      <button
+        type="button"
         disabled={state === "loading"}
         onClick={() => void play()}
-        className="h-auto min-h-13 max-w-full px-4 py-2 text-base whitespace-normal sm:min-h-14 sm:px-7 sm:text-lg short:min-h-12 short:px-6 short:text-base"
+        className="flex items-center gap-1.5 rounded-sm py-1.5 font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <Icon className={cn(state === "loading" && "animate-spin")} />
+        <Icon className={cn("size-4.5 text-saffron", state === "loading" && "animate-spin")} />
         {t("hearSample", { name: t("demoAutoName") })}
-      </PillButton>
+      </button>
       {caption && (
-        <p className="order-last max-w-sm basis-full animate-rise-in text-sm" role="status">
+        <p className="order-last max-w-sm basis-full animate-rise-in" role="status">
           “{caption}”
         </p>
       )}

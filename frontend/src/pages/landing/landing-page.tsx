@@ -27,6 +27,9 @@ import { TalkingFaces } from "@/pages/landing/components/talking-faces"
 import { HeroCoins } from "@/pages/landing/components/hero-coins"
 import { paths } from "@/routes/paths"
 
+/** Long labels in some languages wrap inside the button instead of stretching the row */
+const heroButton = "h-auto min-h-12 px-6 py-2 text-center whitespace-normal"
+
 export default function LandingPage() {
   const { t } = useLanguage()
   const steps = [
@@ -58,22 +61,18 @@ export default function LandingPage() {
             <p className="max-w-xl text-lg leading-relaxed short:text-base short:leading-relaxed">
               {t("homeText")}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 lg:justify-start short:mt-2 short:gap-2">
-              <PillLink
-                to={paths.cases}
-                className="h-13 px-5 text-base sm:h-14 sm:px-7 sm:text-lg short:h-12 short:text-base"
-              >
+            <div className="mt-1 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+              <PillLink to={paths.cases} className={heroButton}>
                 {t("homeProblem")} <RiArrowRightLine />
               </PillLink>
-              <PillLink
-                to={paths.levels}
-                tone="light"
-                className="h-13 px-5 text-base sm:h-14 sm:px-7 sm:text-lg short:h-12 short:text-base"
-              >
+              <PillLink to={paths.levels} tone="light" className={heroButton}>
                 {t("homePlay")}
               </PillLink>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm lg:justify-start">
               <HearSample />
-              <p className="basis-full text-sm">{t("noAccount")}</p>
+              <span aria-hidden="true" className="size-1 rounded-full bg-primary/30" />
+              <p className="text-muted-foreground">{t("noAccount")}</p>
             </div>
           </div>
           <div className="px-4 pt-8 pb-12 sm:px-0 sm:pt-14 lg:py-16 short:py-10">
