@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea"
 
 export interface SpeakOrTypeProps {
   label: string
+  /** For when a heading right above already says it */
+  hideLabel?: boolean
   placeholder: string
   submitText: string
   /** Shown while an answer is on its way. Null when nothing is happening. */
@@ -25,6 +27,7 @@ export interface SpeakOrTypeProps {
 /** A question that can be answered by voice or by typing. */
 export function SpeakOrType({
   label,
+  hideLabel = false,
   placeholder,
   submitText,
   busyText,
@@ -43,7 +46,7 @@ export function SpeakOrType({
 
   return (
     <form onSubmit={submit} className="flex w-full flex-col gap-3">
-      <Label htmlFor={id} className="leading-relaxed">
+      <Label htmlFor={id} className={hideLabel ? "sr-only" : "leading-relaxed"}>
         {label}
       </Label>
       <Textarea

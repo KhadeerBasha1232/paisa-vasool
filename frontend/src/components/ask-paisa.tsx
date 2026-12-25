@@ -75,6 +75,7 @@ export function AskPaisa({ trigger }: AskPaisaProps) {
         <DialogDescription className="text-base leading-relaxed">{t("askText")}</DialogDescription>
         <SpeakOrType
           label={t("askTitle")}
+          hideLabel
           placeholder={t("askPlaceholder")}
           submitText={t("askGo")}
           busyText={busy ? t("askBusy") : null}

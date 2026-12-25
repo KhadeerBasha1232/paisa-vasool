@@ -10,6 +10,7 @@ export interface MonthListProps {
 }
 
 function signed(amount: number) {
+  if (amount === 0) return formatRupees(0)
   return `${amount < 0 ? "−" : "+"}${formatRupees(Math.abs(amount))}`
 }
 
@@ -44,7 +45,7 @@ export function MonthList({ log, text }: MonthListProps) {
                     money + (entry.raise ?? 0) > 0 && "text-gain"
                   )}
                 >
-                  {entry.raise !== undefined
+                  {entry.raise
                     ? t("storyRaise", { amount: formatRupees(entry.raise) })
                     : signed(money)}
                 </span>

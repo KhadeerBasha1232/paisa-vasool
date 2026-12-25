@@ -4,9 +4,12 @@ export function formatRupees(amount: number): string {
   return `₹${formatter.format(amount)}`
 }
 
-const exact = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 })
+const paise = new Intl.NumberFormat("en-IN", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
 
 /** Keeps the paise, for checking a bill line by line. */
 export function formatExact(amount: number): string {
-  return `₹${exact.format(amount)}`
+  return Number.isInteger(amount) ? formatRupees(amount) : `₹${paise.format(amount)}`
 }
