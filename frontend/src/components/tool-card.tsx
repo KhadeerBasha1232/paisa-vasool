@@ -13,11 +13,14 @@ export interface ToolCardProps {
   text: string
   /** What happens to anything the player adds. Left out when nothing is sent anywhere. */
   privacy?: string
+  /** Set where the page already has a main heading */
+  under?: boolean
   children: ReactNode
 }
 
 /** A real-life tool, introduced by one of the characters. */
-export function ToolCard({ id, character, mood, title, text, privacy, children }: ToolCardProps) {
+export function ToolCard({ id, character, mood, title, text, privacy, under, children }: ToolCardProps) {
+  const Heading = under ? "h2" : "h1"
   return (
     <section
       id={id}
@@ -28,7 +31,7 @@ export function ToolCard({ id, character, mood, title, text, privacy, children }
         style={{ background: backgrounds[character] }}
       >
         <div className="min-w-0 flex-1 self-center py-5">
-          <h2 className="heading text-2xl leading-tight break-words sm:text-3xl">{title}</h2>
+          <Heading className="heading text-2xl leading-tight break-words sm:text-3xl">{title}</Heading>
           <p className="mt-1.5 leading-relaxed">{text}</p>
         </div>
         <CharacterAvatar

@@ -70,6 +70,8 @@ _CASE = _object(
     {
         "who": {"type": "string", "enum": list(get_args(Role))},
         "topic": {"type": "string"},
+        "whole_amount": {"type": ["number", "null"]},
+        "kept_amount": {"type": ["number", "null"]},
         "their_amount": {"type": ["number", "null"]},
         "wanted_amount": {"type": ["number", "null"]},
         "facts": {"type": "array", "items": {"type": "string"}, "maxItems": MAX_FACTS},
@@ -106,8 +108,10 @@ who: the kind of person they must talk to. "landlord" is for a rented home, its 
 A shop, mechanic, broker or seller is "shopkeeper", an employer is "boss", someone they know is
 "friend", and a business with customer support, a bank or a hospital is "company".
 topic: what it is about in 2 to 5 words, without names.
-their_amount: the rupees the writer would get or pay if they agreed today. If the other side keeps
-30000 of a 50000 deposit, it is 20000. If they return nothing, use 0. An earlier or another shop's
+whole_amount and kept_amount: only when the other side holds the writer's money and keeps a part of it,
+such as 50000 and 30000 for "they keep 30000 of my 50000 deposit". Otherwise null.
+their_amount: the rupees the writer would get or pay if they agreed today, so what comes back and not
+what is kept. If they return nothing, use 0. An earlier or another shop's
 price is not it. Null if it isn't clear.
 wanted_amount: what the writer wants to get or pay in the end. Null if it wasn't said.
 facts: up to {MAX_FACTS} things the writer could use in the conversation, such as proof, a promise,
@@ -115,7 +119,7 @@ an agreement, another price or a date. One short sentence each. The writer is "I
 is "they"; keep who did and who has each thing exactly as told. Leave out what they offer or charge now, what the writer wants, names, phone numbers and anything they didn't say.
 promised_date: a date the other side promised, as YYYY-MM-DD, or null.
 Example: "The painter wants 9000 now but agreed on 7000. I saved his chat. My neighbour paid 6500. I'll
-pay 7000." gives who "shopkeeper", topic "Painting work price", their_amount 9000, wanted_amount 7000,
+pay 7000." gives who "shopkeeper", topic "Painting work price", whole_amount null, kept_amount null, their_amount 9000, wanted_amount 7000,
 facts ["They agreed on 7000 earlier.", "I have the chat where they said it.", "My neighbour paid 6500
 for the same work."], promised_date null.
 Write topic and facts in {plain_language(language)}."""
@@ -132,16 +136,23 @@ Write topic and facts in {plain_language(language)}."""
         found = trusted_amount(value, said)
         return found if found and is_amount(found) else None
 
+    # Models often name the part that is kept, so the code works out what comes back
+    whole, kept = amount("whole_amount"), amount("kept_amount")
+    comes_back = whole - kept if whole and kept and kept < whole else amount("their_amount")
+
     return {
         "role": who if who in get_args(Role) else "company",
         "topic": topic[:1].upper() + topic[1:],
-        "offer": amount("their_amount"),
+        "offer": comes_back,
         "target": amount("wanted_amount"),
         # A fact with an amount nobody mentioned was made up
         "facts": [
             fact
             for fact in facts
-            if fact and set(numbers_in(fact)) <= set(numbers_in(said))
+            if fact
+            and set(numbers_in(fact)) <= set(numbers_in(said))
+            # What they keep is the problem, not something to argue with
+            and kept not in map(int, filter(None, numbers_in(fact)))
         ][:MAX_FACTS],
         "date": _date(answer.get("promised_date")),
     }

@@ -17,7 +17,7 @@ import type { Translation } from "@/types/tools"
 const MAX_CHARACTERS = 2000
 
 /** Turns speech into a message to send, and into the other person's language if needed. */
-export function MessageWriter() {
+export function MessageWriter({ under }: { under?: boolean }) {
   const { t, language } = useLanguage()
   const [text, setText] = useState("")
   // The language the message was spoken in, even if the page's language changes later
@@ -65,6 +65,7 @@ export function MessageWriter() {
 
   return (
     <ToolCard
+      under={under}
       id="message"
       character="friend"
       mood={text ? "happy" : "warm"}

@@ -31,6 +31,7 @@ export default function FamilyPage() {
         <h1 className="heading text-4xl sm:text-5xl">{t("familyTitle")}</h1>
       </header>
       <ToolCard
+          under
         character="partner"
         mood="happy"
         title={t("familyTitle")}

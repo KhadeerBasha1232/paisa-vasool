@@ -58,6 +58,7 @@ export default function CaseListPage() {
       </header>
 
       <ToolCard
+          under
         character="own"
         mood="warm"
         title={t("caseTellTitle")}

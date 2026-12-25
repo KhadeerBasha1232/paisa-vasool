@@ -53,7 +53,7 @@ export default function PausePage() {
             <p className="text-sm text-muted-foreground">
               {t("stepOf", { step: answers.length + 1, total: questions.length })}
             </p>
-            <h3 className="text-2xl leading-snug">{t(questions[answers.length])}</h3>
+            <h2 className="text-2xl leading-snug">{t(questions[answers.length])}</h2>
             <div className="grid grid-cols-2 gap-3">
               <PillButton className="h-14 text-lg" onClick={() => setAnswers([...answers, true])}>
                 {t("yes")}
@@ -72,7 +72,7 @@ export default function PausePage() {
             <div className={cn("flex gap-3 rounded-xl p-5", verdict.look)}>
               <verdict.icon className="mt-0.5 size-7 shrink-0" />
               <div className="min-w-0">
-                <h3 className="text-2xl font-semibold">{t(verdict.title)}</h3>
+                <h2 className="text-2xl font-semibold">{t(verdict.title)}</h2>
                 <p className="mt-1.5 text-lg leading-relaxed">{t(verdict.text)}</p>
               </div>
             </div>

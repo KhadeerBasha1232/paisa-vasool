@@ -252,7 +252,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
           {canSave && <SavePrompt className="lg:hidden" />}
           {result.style && <StyleReport style={result.style} />}
           {!isScam && <RealLifeCard level={briefing.id} result={result} />}
-          {!isScam && <MessageWriter />}
+          {!isScam && <MessageWriter under />}
           {!isScam && <ComicStrip level={briefing.id} result={result} messages={messages} />}
         </div>
       </div>
