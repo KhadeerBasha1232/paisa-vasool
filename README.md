@@ -6,9 +6,11 @@ Paisa Vasool is a voice game in Indian languages. You talk to a character, such 
 
 **Play it: [paisa-vasool-sarvam.vercel.app](https://paisa-vasool-sarvam.vercel.app)**. The first visit can take up to a minute while the free server wakes up.
 
+New here? The app's own [How it works](https://paisa-vasool-sarvam.vercel.app/how-it-works) page shows the same story as this file, with animated flow charts.
+
 Built for the Sarvam Year-End Hackathon 2026, in the Save More Money track.
 
-> **Status:** all six levels are playable in 11 languages. Every language except English and Hindi is marked beta until a fluent speaker has checked it.
+> **Status:** all 13 levels are playable in 11 languages. Every language except English and Hindi is marked beta until a fluent speaker has checked it.
 
 ## Why this game
 
@@ -22,12 +24,19 @@ Many young people in India lose money because they freeze, feel rude for asking,
 | --- | --- | --- |
 | Auto driver | Raju asks ₹300 for a short ride | Bring the fare down to as low as ₹150 |
 | Landlord | Mr. Khanna wants to keep ₹30,000 of your ₹50,000 deposit | Raise his ₹20,000 offer to as much as ₹48,000 |
+| Phone repair | Bunty wants ₹6,000 for a cracked screen | Bring it down to as low as ₹3,500 |
 | Friend who borrowed | Rohan owes you ₹10,000 and offers ₹2,000 | Get back as much as the full ₹10,000 |
 | Gym manager | Tina offers a ₹3,000 refund on a membership you barely used | Raise it to as much as ₹13,000 |
 | HR manager | Neha offers ₹6,00,000 a year for your first job | Raise it to as much as ₹7,50,000 |
+| Caterer | Mahesh ji quotes ₹2,70,000 | Bring it down to as low as ₹1,80,000 |
+| Swap sides | You are the landlord, and Vikram wants his ₹50,000 deposit back | Pay as little as a fair ₹38,000 |
+| Boss fight | Mr. and Mrs. Khanna together want ₹22,000 rent | Keep it to as low as ₹16,000 |
 | Unknown number | A fake officer demands ₹50,000 | Hang up, the sooner the better |
+| Power cut call | A fake power office demands ₹25,000 | Hang up |
+| Dream job call | A fake recruiter asks for ₹15,000 | Hang up |
+| Rehearse it | Your own situation, with the two amounts you fill in | Practise it aloud. It doesn't count towards scores |
 
-All people, companies and amounts are made up.
+All people, companies and amounts are made up. One of the three scam calls is picked as the scam of the week.
 
 ### How a round works
 
@@ -43,11 +52,31 @@ All people, companies and amounts are made up.
 - At 0 patience the character walks away and you save nothing.
 - After 10 turns you get a final offer to accept or leave.
 - Unclear audio never costs patience.
-- The scammer level is different: you win by hanging up, not by negotiating. It can also ring as a surprise after another call.
+- Scam calls are different: you win by hanging up, not by negotiating. One can also ring as a surprise after another call.
+
+```mermaid
+flowchart TD
+    A[You speak] --> B{What did you say?}
+    B -->|A new good argument| C[The offer gets better]
+    B -->|The same thing again| D[1 patience lost]
+    B -->|An insult| E[2 patience lost]
+    B -->|Not clear| F[They ask again, for free]
+    C & D & E & F --> G[They answer]
+    G -->|Patience and turns left| A
+    G -->|You accept| H[Deal]
+    G -->|No turns left| I[One final offer]
+    G -->|No patience left| J[They walk away]
+```
+
+### Hints, surprises and hard mode
+
+- **Hints:** ask for up to 2 per call. Each suggests a line to say and takes 10 off your percentage.
+- **Surprises:** one arrives partway through most negotiations. Good news adds a patience point, someone at the door leaves you fewer turns, and a kind word means one mistake is forgiven.
+- **Hard mode:** get 3 stars on a level to unlock it. You get 3 patience points and 8 turns.
 
 ### Scoring
 
-Percentage = amount gained ÷ possible gain × 100.
+Percentage = amount gained ÷ possible gain × 100, minus 10 for each hint.
 
 | Percentage | Stars | Title |
 | --- | --- | --- |
@@ -63,6 +92,19 @@ Percentage = amount gained ÷ possible gain × 100.
 - Playing on consecutive days builds a streak, and points raise your rank from New Player to Paisa Vasool Legend.
 - A guest who signs up right after a call keeps that score.
 
+### More to do
+
+| Feature | What it does |
+| --- | --- |
+| Beat-me links | Sharing a result sends a link that opens the same level with your score to beat |
+| Pass the phone | Two people play the same level in turn on one phone |
+| Style report | Shows your strongest skill (proof, options, people or planning) and the one to practise |
+| Real-life lines | Your best lines from the call, ready to copy for the real conversation |
+| Comic | Draws your best moment as three panels, on your device |
+| Badges | Nine to earn, kept with your account |
+| Money jar | Set a goal and add what you save in real life. Kept only on your device |
+| Hear a sample | Plays a character's first line on the home page before you start |
+
 ### Guests and accounts
 
 Anyone can play without an account. A free account needs only a username and password, gives more calls and keeps your scores.
@@ -70,7 +112,7 @@ Anyone can play without an account. A free account needs only a username and pas
 | | Guest | Logged in |
 | --- | --- | --- |
 | Calls per day | 2 | 8 |
-| Total saved and best scores | Not kept | Kept |
+| Best scores | On this device only | With the account, plus badges and the leaderboard |
 
 There is also a shared daily limit for everyone, because every call uses paid credits. All limits can be changed in `backend/.env`.
 
@@ -93,6 +135,18 @@ flowchart TD
     E --> F[Code checks any amount in the reply]
     F --> G[Bulbul speaks the reply]
 ```
+
+### Keeping the wait short
+
+- The app asks for the reply while it is still sending your turn, so no time is lost between the two.
+- Recordings are compressed before sending, and the connection to Sarvam stays open between turns.
+- If Bulbul Pro hasn't answered after 1.6 seconds, Flash starts too and the first one ready is played.
+- The character says a short filler line when a reply is slow.
+- `STREAM_VOICE=on` plays a reply while it is still being made. It is off by default because it hasn't been tried on live calls yet.
+
+### Characters
+
+The characters are our own 3D models, written as code in `frontend/scripts/characters/`. A script draws each person in five moods, with three mouth shapes and a blink, and saves them as small pictures. The app switches between the pictures, so the faces talk, blink and sweat without a 3D engine on the phone.
 
 ### Sarvam models
 
@@ -125,6 +179,8 @@ paisa-vasool/
 │   ├── locales/          Interface text, one file per language
 │   ├── lib/api/          All calls to the backend
 │   └── types/            Shared TypeScript types
+├── frontend/public/characters/   Pictures of every character
+├── frontend/scripts/characters/  Draws those pictures
 ├── backend/
 │   ├── app/main.py       Creates the server and adds the routes
 │   ├── app/config.py     Reads settings from backend/.env
@@ -157,9 +213,12 @@ The browser never calls Sarvam directly. It calls the backend, which keeps the A
 | `GET /api/leaderboard` | Returns today's and the all-time tables |
 | `GET /api/levels` | Lists every level |
 | `GET /api/levels/{id}` | Returns a level's briefing |
+| `GET /api/sample` | Returns the home page's sample line |
 | `POST /api/games` | Starts a call |
 | `POST /api/games/{id}/turns` | Sends speech or text and returns the new offer |
 | `GET /api/games/{id}/reply` | Waits for the character's spoken reply |
+| `GET /api/games/{id}/reply/stream` | Sends the same reply in pieces as it is made |
+| `POST /api/games/{id}/hint` | Suggests a line to say, for 10% of the score |
 | `POST /api/games/{id}/finish` | Accepts the offer or hangs up |
 | `POST /api/games/{id}/claim` | Saves a guest's score after they sign up |
 
@@ -197,6 +256,7 @@ You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.14
 | `npm run test` | Runs the backend tests |
 | `npm run check` | Checks the frontend's types and code style |
 | `npm run build` | Builds the frontend for production |
+| `python frontend/scripts/characters/render.py` | Draws the character pictures again (slow) |
 | `python backend/evals/run_labels.py` | Checks move labelling on the real model (uses credits) |
 
 ## Deploy
@@ -219,7 +279,7 @@ The game follows these rules:
 - Players are told that their audio is sent to Sarvam for processing.
 - Recordings are never saved, and transcripts are deleted when a game ends.
 - Passwords are stored only as salted hashes.
-- The scammer level always shows "Practice call", never names a real agency and never asks for real details.
+- Scam levels always show "Practice call", never name a real agency and never ask for real details.
 - Long numbers a player says to the scammer are removed from the transcript.
 
 If you get a real scam call in India, hang up and report it on the cybercrime helpline, **1930**, or at [cybercrime.gov.in](https://cybercrime.gov.in).
@@ -227,8 +287,11 @@ If you get a real scam call in India, hang up and report it on the cybercrime he
 ## Roadmap
 
 - [x] Rules engine with tests, and full voice calls
-- [x] Six levels, including a surprise scam call
+- [x] 13 levels, including a boss fight, swapped sides, your own situation and three scam calls
 - [x] All 11 languages
 - [x] Accounts, daily limits, daily challenge and leaderboard
 - [x] Public link, share pictures and phone install
+- [x] Hints, hard mode, surprises, badges, comics, a money jar and pass the phone
+- [x] Lifelike characters that talk, blink and react
+- [ ] Try streamed voice on live calls
 - [ ] Fluent speakers check the nine beta languages
