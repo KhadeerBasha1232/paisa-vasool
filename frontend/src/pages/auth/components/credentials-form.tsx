@@ -6,7 +6,8 @@ import { PillButton } from "@/components/pill-button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
-import { ApiError, getErrorMessage } from "@/lib/api/api-error"
+import { ApiError } from "@/lib/api/api-error"
+import { errorKey } from "@/lib/error-key"
 import type { Credentials } from "@/lib/api/auth-api"
 
 export interface CredentialsFormProps {
@@ -39,7 +40,7 @@ export function CredentialsForm({ mode, onSubmit }: CredentialsFormProps) {
       await onSubmit({ username: username.trim(), password })
     } catch (problem) {
       const key = problem instanceof ApiError ? errorTexts[problem.status] : undefined
-      setError(key ? t(key) : getErrorMessage(problem))
+      setError(t(key ?? errorKey(problem)))
       setSending(false)
     }
   }

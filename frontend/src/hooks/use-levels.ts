@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 
 import { useLanguage } from "@/hooks/use-language"
 import { gameApi } from "@/lib/api/game-api"
+import { savedPages } from "@/lib/saved-pages"
 import type { LevelCard } from "@/types/game"
 
 /** Several parts of a page show the levels, so each language is asked for once */
@@ -24,9 +25,20 @@ export function useLevels(): LevelCard[] | "failed" | null {
 
   useEffect(() => {
     let left = false
+    let answered = false
+    // The saved list shows at once. The server's list then adds this week's scam
+    const saved = savedPages(language).then((pages) => {
+      if (pages && !left && !answered) setLevels(pages.levels)
+      return pages
+    })
     loadLevels(language)
-      .then((loaded) => !left && setLevels(loaded))
-      .catch(() => !left && setLevels("failed"))
+      .then((loaded) => {
+        answered = true
+        if (!left) setLevels(loaded)
+      })
+      .catch(async () => {
+        if (!(await saved) && !left) setLevels("failed")
+      })
     return () => {
       left = true
     }

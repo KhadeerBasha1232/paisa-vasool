@@ -19,7 +19,7 @@ export function CallsLeft({ limits, className }: CallsLeftProps) {
       {limits.calls_left === 0 && account
         ? t("memberLimit")
         : t("callsLeft", { count: limits.calls_left })}
-      {!account && (
+      {!account && !limits.judge && (
         <>
           {" · "}
           <Link to={paths.signup} className="underline underline-offset-4">

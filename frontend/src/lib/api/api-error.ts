@@ -10,8 +10,3 @@ export class ApiError extends Error {
     this.status = status
   }
 }
-
-export function getErrorMessage(error: unknown): string {
-  if (error instanceof ApiError) return error.message
-  return "Something went wrong. Please try again."
-}

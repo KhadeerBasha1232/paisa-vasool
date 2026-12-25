@@ -22,7 +22,7 @@ class ToolLimits:
 
     def shared_keys(self, tool: Tool, player: Player) -> tuple[str, str]:
         """The counters that one use adds to, apart from the address."""
-        return f"{tool}:{player.key}", f"{tool}:everyone"
+        return f"{tool}:{player.key}", f"{tool}:{player.group}"
 
     def count(self, tool: Tool, player: Player) -> None:
         """Adds one use, or refuses when a limit is reached."""
@@ -32,6 +32,14 @@ class ToolLimits:
             self._uses.clear()
         own, everyone = self.shared_keys(tool, player)
         address = f"{tool}:{player.address}"
+        if player.judge:
+            if (
+                self._uses[own] >= settings.tool_uses_per_judge
+                or self._uses[everyone] >= settings.judge_tool_uses_per_day
+            ):
+                raise LimitReached("The judges' allowance for this tool is used up for today.")
+            self._uses.update((own, everyone))
+            return
         if self._uses[everyone] >= settings.tool_uses_per_day:
             raise LimitReached("This tool has reached today's limit. Please try again tomorrow.")
         if player.member:

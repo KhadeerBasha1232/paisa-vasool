@@ -57,6 +57,17 @@ class Settings:
         default_factory=lambda: int(_env("GUEST_TOOL_USES_PER_ADDRESS", "20"))
     )
     tool_uses_per_day: int = field(default_factory=lambda: int(_env("TOOL_USES_PER_DAY", "60")))
+    # Opens the judge link, /?judge=CODE. Empty or too short means there is no judge link
+    judge_code: str = field(default_factory=lambda: _env("JUDGE_CODE"), repr=False)
+    # Judges have their own allowance, so busy players can never lock them out
+    games_per_judge: int = field(default_factory=lambda: int(_env("GAMES_PER_JUDGE", "30")))
+    judge_games_per_day: int = field(
+        default_factory=lambda: int(_env("JUDGE_GAMES_PER_DAY", "60"))
+    )
+    tool_uses_per_judge: int = field(default_factory=lambda: int(_env("TOOL_USES_PER_JUDGE", "30")))
+    judge_tool_uses_per_day: int = field(
+        default_factory=lambda: int(_env("JUDGE_TOOL_USES_PER_DAY", "60"))
+    )
 
 
 settings = Settings()

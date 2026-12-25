@@ -4,7 +4,7 @@ import asyncio
 import secrets
 import time
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from app.config import settings
@@ -30,6 +30,7 @@ class GuestLimitReached(LimitReached):
 
 
 _EVERYONE = "everyone"
+_JUDGES = "judges"
 
 
 @dataclass(frozen=True)
@@ -39,10 +40,17 @@ class Player:
     key: str
     address: str
     member: bool
+    # Opened the judge link, so public limits don't apply
+    judge: bool = False
+
+    @property
+    def group(self) -> str:
+        """The shared counter this player adds to."""
+        return _JUDGES if self.judge else _EVERYONE
 
     def for_scam_calls(self) -> "Player":
         """Scam calls are short and mostly recorded, so they have their own allowance."""
-        return Player(f"{self.key}:scam", f"{self.address}:scam", self.member)
+        return replace(self, key=f"{self.key}:scam", address=f"{self.address}:scam")
 
 
 @dataclass
@@ -93,10 +101,18 @@ class SessionStore:
 
     def shared_keys(self, player: Player) -> tuple[str, str]:
         """The counters that one call adds to, apart from the address."""
-        return player.key, _EVERYONE
+        return player.key, player.group
 
     def calls_left(self, player: Player) -> int:
         self._start_day()
+        if player.judge:
+            return max(
+                0,
+                min(
+                    settings.games_per_judge - self._games[player.key],
+                    settings.judge_games_per_day - self._games[_JUDGES],
+                ),
+            )
         limits = [
             (player.key, settings.games_per_member if player.member else settings.games_per_guest),
             (_EVERYONE, settings.games_per_day),
@@ -107,13 +123,13 @@ class SessionStore:
 
     def _count_game(self, player: Player) -> None:
         if not self.calls_left(player):
-            if self._games[_EVERYONE] >= settings.games_per_day:
+            if player.judge or self._games[_EVERYONE] >= settings.games_per_day:
                 raise LimitReached("The game has reached today's limit. Please try again tomorrow.")
             if player.member:
                 raise LimitReached("You've used all your calls for today. Come back tomorrow!")
             raise GuestLimitReached("You've used today's free calls. Sign up to play more.")
         self._games.update(self.shared_keys(player))
-        if not player.member:
+        if not player.member and not player.judge:
             self._games[player.address] += 1
 
     def _drop_idle(self) -> None:

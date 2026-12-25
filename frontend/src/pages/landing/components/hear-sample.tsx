@@ -4,7 +4,7 @@ import { toast } from "sonner"
 
 import { PillButton } from "@/components/pill-button"
 import { useLanguage } from "@/hooks/use-language"
-import { getErrorMessage } from "@/lib/api/api-error"
+import { errorKey } from "@/lib/error-key"
 import { gameApi } from "@/lib/api/game-api"
 import { audioPlayer } from "@/lib/audio-player"
 import { cn } from "@/lib/utils"
@@ -32,7 +32,7 @@ export function HearSample() {
       setState("playing")
       await audioPlayer.playUrl(url)
     } catch (error) {
-      toast.error(getErrorMessage(error))
+      toast.error(t(errorKey(error)))
     } finally {
       setState("idle")
       setCaption("")

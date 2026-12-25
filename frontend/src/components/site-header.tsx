@@ -18,7 +18,7 @@ import { PillLink } from "@/components/pill-link"
 import { useAuth } from "@/hooks/use-auth"
 import { useLanguage } from "@/hooks/use-language"
 import { useScrolled } from "@/hooks/use-scrolled"
-import { getErrorMessage } from "@/lib/api/api-error"
+import { errorKey } from "@/lib/error-key"
 import { cn } from "@/lib/utils"
 import { paths } from "@/routes/paths"
 
@@ -61,7 +61,7 @@ export function SiteHeader() {
 
   const handleLogOut = () => {
     setOpenedOn(null)
-    void logOut().catch((error) => toast.error(getErrorMessage(error)))
+    void logOut().catch((error) => toast.error(t(errorKey(error))))
   }
 
   return (

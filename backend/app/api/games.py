@@ -19,7 +19,7 @@ from fastapi import (
     UploadFile,
 )
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from pymongo.errors import PyMongoError
 
 from app.accounts import service as accounts
@@ -40,6 +40,8 @@ router = APIRouter(tags=["games"])
 
 
 GUEST_COOKIE = "paisa_vasool_guest"
+JUDGE_COOKIE = "paisa_vasool_judge"
+MIN_JUDGE_CODE = 12
 
 
 # The home page plays this character's first line to visitors who haven't started a call
@@ -92,16 +94,28 @@ def _session(game_id: str) -> Session:
 CurrentSession = Annotated[Session, Depends(_session)]
 
 
+def _is_judge(code: str | None) -> bool:
+    """Compared with the current setting each time, so changing the code ends old links."""
+    secret = settings.judge_code
+    return (
+        code is not None
+        and len(secret) >= MIN_JUDGE_CODE
+        and secrets.compare_digest(code.encode(), secret.encode())
+    )
+
+
 def current_player(
     request: Request,
     response: Response,
     user: CurrentUser,
     guest: Annotated[str | None, Cookie(alias=GUEST_COOKIE, max_length=64)] = None,
+    judge: Annotated[str | None, Cookie(alias=JUDGE_COOKIE, max_length=128)] = None,
 ) -> Player:
     """Members are counted by account and guests by a random cookie."""
     address = f"address:{request.client.host if request.client else 'unknown'}"
+    is_judge = _is_judge(judge)
     if user:
-        return Player(f"member:{user['_id']}", address, member=True)
+        return Player(f"member:{user['_id']}", address, member=True, judge=is_judge)
     if not guest:
         guest = secrets.token_urlsafe(16)
         response.set_cookie(
@@ -112,10 +126,29 @@ def current_player(
             samesite="lax",
             secure=request.url.scheme == "https",
         )
-    return Player(f"guest:{guest}", address, member=False)
+    return Player(f"guest:{guest}", address, member=False, judge=is_judge)
 
 
 CurrentPlayer = Annotated[Player, Depends(current_player)]
+
+
+class JudgeCode(BaseModel):
+    code: str = Field(max_length=128)
+
+
+@router.post("/judge", status_code=204)
+def open_as_judge(body: JudgeCode, request: Request, response: Response) -> None:
+    """Gives this browser the judges' own daily allowance."""
+    if not _is_judge(body.code):
+        raise HTTPException(404, "This judge link isn't valid.")
+    response.set_cookie(
+        JUDGE_COOKIE,
+        body.code,
+        max_age=30 * 24 * 60 * 60,
+        httponly=True,
+        samesite="lax",
+        secure=request.url.scheme == "https",
+    )
 
 
 async def _save(session: Session, response: dict[str, Any]) -> dict[str, Any]:
@@ -181,10 +214,14 @@ def briefing(level_id: str, language: str) -> dict[str, Any]:
 
 
 @router.get("/limits")
-def limits(player: CurrentPlayer, level: str = "") -> dict[str, int]:
+def limits(player: CurrentPlayer, level: str = "") -> dict[str, int | bool]:
     if level in LEVELS and LEVELS[level].kind == "scam":
         player = player.for_scam_calls()
-    return {"calls_left": store.calls_left(player), "member_calls": settings.games_per_member}
+    return {
+        "calls_left": store.calls_left(player),
+        "member_calls": settings.games_per_member,
+        "judge": player.judge,
+    }
 
 
 @router.get("/lines/{level_id}/{language}/{key}")

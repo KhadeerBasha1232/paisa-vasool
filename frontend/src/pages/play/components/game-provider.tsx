@@ -5,11 +5,12 @@ import { toast } from "sonner"
 
 import { useAuth } from "@/hooks/use-auth"
 import { useLanguage } from "@/hooks/use-language"
-import { ApiError, getErrorMessage } from "@/lib/api/api-error"
+import { ApiError } from "@/lib/api/api-error"
 import { gameApi, type PlayerTurn } from "@/lib/api/game-api"
 import { audioPlayer } from "@/lib/audio-player"
 import { readChallenge } from "@/lib/beat-link"
 import { deviceProgress } from "@/lib/device-progress"
+import { errorKey } from "@/lib/error-key"
 import { pendingScore } from "@/lib/pending-score"
 import { voiceRecorder } from "@/lib/voice-recorder"
 import { useBriefing } from "@/pages/play/hooks/use-briefing"
@@ -147,7 +148,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
             action: { label: t("signup"), onClick: () => void navigate(paths.signup) },
           })
         } else {
-          toast.error(getErrorMessage(error))
+          toast.error(t(errorKey(error)))
         }
         voiceRecorder.close()
         setPhase("idle")
@@ -244,7 +245,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         }
       } catch (error) {
         if (!isCurrent()) return
-        toast.error(getErrorMessage(error))
+        toast.error(t(errorKey(error)))
         setFailedTurn(turn)
         setPhase("your_turn")
       } finally {
@@ -252,7 +253,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         waiting.abort()
       }
     },
-    [giveTurn, say, showResult]
+    [giveTurn, say, showResult, t]
   )
 
   const stopTalking = useCallback(async () => {
@@ -292,11 +293,11 @@ export function GameProvider({ level, children }: GameProviderProps) {
         showResult(response.result)
       } catch (error) {
         if (call !== callNumber.current) return
-        toast.error(getErrorMessage(error))
+        toast.error(t(errorKey(error)))
         setPhase("your_turn")
       }
     },
-    [say, showResult]
+    [say, showResult, t]
   )
 
   const askHint = useCallback(async () => {
@@ -308,11 +309,11 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setHint(answer.text)
       setState((current) => current && { ...current, hints_left: answer.state.hints_left })
     } catch (error) {
-      if (call === callNumber.current) toast.error(getErrorMessage(error))
+      if (call === callNumber.current) toast.error(t(errorKey(error)))
     } finally {
       setAsking(false)
     }
-  }, [])
+  }, [t])
 
   const value = useMemo<GameContextValue>(
     () => ({

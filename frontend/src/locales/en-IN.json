@@ -390,5 +390,11 @@
   "nodeTotal": "Checks that the total makes sense",
   "nodeRehearse": "Rehearse with the real amount",
   "nodeRead": "Read the permission line aloud",
-  "nodeWords": "Checks that the words match"
+  "nodeWords": "Checks that the words match",
+  "judgeWelcome": "Judge access is on. You have your own daily calls and tool uses.",
+  "judgeInvalid": "This judge link isn't valid. You can still play as a guest.",
+  "errorOffline": "We can't reach the server. Check your connection and try again.",
+  "errorModels": "The voice service isn't answering right now. Please try again in a moment.",
+  "errorEnded": "This call has ended. Please start a new one.",
+  "errorGeneral": "Something went wrong. Please try again."
 }

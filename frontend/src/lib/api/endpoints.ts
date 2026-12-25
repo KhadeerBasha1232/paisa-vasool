@@ -1,5 +1,6 @@
 export const endpoints = {
   health: "/health",
+  judge: "/judge",
   me: "/auth/me",
   signUp: "/auth/signup",
   logIn: "/auth/login",
