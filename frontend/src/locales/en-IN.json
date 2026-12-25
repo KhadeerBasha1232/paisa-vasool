@@ -53,8 +53,6 @@
   "playFree": "Play now",
   "noAccount": "Free. No account needed.",
   "heroEyebrow": "A voice game in Indian languages",
-  "demoYou": "Uncle, could you show me the bill?",
-  "demoHim": "Arre, who keeps bills! Fine, take ₹26,000.",
   "howTitle": "Three minutes, one tough conversation",
   "how1Title": "Know your facts",
   "how1Text": "Read a short briefing. Photos, agreements and prices are your ammunition.",
@@ -139,5 +137,14 @@
   "boardPromo": "A new challenge every day",
   "boardPromoText": "Everyone faces the same person. Your name goes on the board when you beat them.",
   "loadFailed": "This couldn't be loaded. Please try again.",
-  "wakingUp": "Waking the server up. This can take up to a minute."
+  "wakingUp": "Waking the server up. This can take up to a minute.",
+  "demoLandlordName": "Mr. Khanna",
+  "demoLandlordYou": "Uncle, could you show me the bill?",
+  "demoLandlordReply": "Arre, who keeps bills! Fine, take {amount}.",
+  "demoAutoName": "Raju",
+  "demoAutoYou": "The app shows ₹170 for the same trip.",
+  "demoAutoReply": "Arre, you know everything, boss! Fine, {amount}.",
+  "demoHrName": "Neha",
+  "demoHrYou": "At my internship, I cut page load time by 40 percent.",
+  "demoHrReply": "That's a strong point. Let me stretch to {amount}."
 }

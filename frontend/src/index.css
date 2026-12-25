@@ -13,6 +13,13 @@
 @import "@fontsource-variable/noto-sans-oriya";
 @import "@fontsource-variable/noto-sans-tamil";
 
+/* How far a character's mouth is open. Registered so that it can be animated. */
+@property --voice {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -54,18 +61,16 @@
   --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
   --animate-ring: ring 1s ease-in-out infinite;
   --animate-float: float 5s ease-in-out infinite;
+  --animate-talk: talk 0.9s ease-in-out infinite;
+  --animate-wave: wave 0.8s ease-in-out var(--delay, 0ms) infinite alternate;
+  --animate-fill: fill-up var(--duration, 5s) linear both;
 }
 
 :root {
-  --font-indic: "Noto Sans Devanagari Variable",
-    "Noto Sans Telugu Variable",
-    "Noto Sans Bengali Variable",
-    "Noto Sans Gujarati Variable",
-    "Noto Sans Gurmukhi Variable",
-    "Noto Sans Kannada Variable",
-    "Noto Sans Malayalam Variable",
-    "Noto Sans Oriya Variable",
-    "Noto Sans Tamil Variable";
+  --font-indic:
+    "Noto Sans Devanagari Variable", "Noto Sans Telugu Variable", "Noto Sans Bengali Variable",
+    "Noto Sans Gujarati Variable", "Noto Sans Gurmukhi Variable", "Noto Sans Kannada Variable",
+    "Noto Sans Malayalam Variable", "Noto Sans Oriya Variable", "Noto Sans Tamil Variable";
   --background: #fcfcfe;
   --foreground: #1f2030;
   --card: #ffffff;
@@ -108,14 +113,13 @@
 
 /* The saffron sunrise that fades through periwinkle into the page */
 @utility sunrise {
-  background:
-    radial-gradient(
-      120% 70% at 50% 0%,
-      var(--saffron) 0%,
-      color-mix(in oklab, var(--saffron) 75%, white) 28%,
-      color-mix(in oklab, var(--periwinkle) 75%, white) 62%,
-      transparent 100%
-    );
+  background: radial-gradient(
+    120% 70% at 50% 0%,
+    var(--saffron) 0%,
+    color-mix(in oklab, var(--saffron) 75%, white) 28%,
+    color-mix(in oklab, var(--periwinkle) 75%, white) 62%,
+    transparent 100%
+  );
 }
 
 @utility heading {
@@ -183,6 +187,32 @@
   }
   20% {
     transform: rotate(9deg);
+  }
+}
+
+@keyframes talk {
+  0%,
+  45%,
+  100% {
+    --voice: 0;
+  }
+  20% {
+    --voice: 0.8;
+  }
+  70% {
+    --voice: 0.5;
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes fill-up {
+  from {
+    transform: scaleX(0);
   }
 }
 

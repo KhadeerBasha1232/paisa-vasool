@@ -53,8 +53,6 @@
   "playFree": "ഇപ്പോൾ കളിക്കൂ",
   "noAccount": "Free. Account വേണ്ട.",
   "heroEyebrow": "ഇന്ത്യൻ ഭാഷകളിൽ സംസാരിച്ചു കളിക്കുന്ന game",
-  "demoYou": "അങ്കിൾ, bill ഒന്നു കാണിക്കാമോ?",
-  "demoHim": "അയ്യോ, bill ഒക്കെ ആരു സൂക്ഷിക്കും! ശരി, ₹26,000 എടുത്തോ.",
   "howTitle": "മൂന്നു മിനിറ്റ്, ഒരു കടുത്ത സംഭാഷണം",
   "how1Title": "വിവരങ്ങൾ അറിയൂ",
   "how1Text": "ചെറിയ briefing വായിക്കൂ. Photos, agreement, വിലകൾ, ഇവയാണ് നിങ്ങളുടെ ആയുധം.",
@@ -139,5 +137,14 @@
   "boardPromo": "ദിവസവും പുതിയ challenge",
   "boardPromoText": "എല്ലാവരും നേരിടുന്നത് ഒരേയാളെ. ജയിച്ചാൽ board-ൽ നിങ്ങളുടെ പേര്.",
   "loadFailed": "ഇത് load ആയില്ല. വീണ്ടും ശ്രമിക്കൂ.",
-  "wakingUp": "Server ഉണരുന്നു. ഇതിന് ഒരു മിനിറ്റ് വരെ എടുത്തേക്കാം."
+  "wakingUp": "Server ഉണരുന്നു. ഇതിന് ഒരു മിനിറ്റ് വരെ എടുത്തേക്കാം.",
+  "demoLandlordName": "ഖന്ന അങ്കിൾ",
+  "demoLandlordYou": "അങ്കിൾ, bill ഒന്നു കാണിക്കാമോ?",
+  "demoLandlordReply": "അയ്യോ, bill ഒക്കെ ആരു സൂക്ഷിക്കും! ശരി, {amount} എടുത്തോ.",
+  "demoAutoName": "രാജു",
+  "demoAutoYou": "App-ൽ ഇതേ യാത്രയ്ക്ക് ₹170 കാണിക്കുന്നു.",
+  "demoAutoReply": "അമ്പോ, നിങ്ങൾക്ക് എല്ലാം അറിയാമല്ലോ boss! ശരി, {amount}.",
+  "demoHrName": "നേഹ",
+  "demoHrYou": "Internship-ൽ ഞാൻ page load time 40 percent കുറച്ചു.",
+  "demoHrReply": "അതൊരു നല്ല point ആണ്. {amount} വരെ പോകാം."
 }

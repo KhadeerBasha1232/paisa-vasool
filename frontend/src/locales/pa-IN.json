@@ -53,8 +53,6 @@
   "playFree": "ਹੁਣੇ ਖੇਡੋ",
   "noAccount": "Free। Account ਦੀ ਲੋੜ ਨਹੀਂ।",
   "heroEyebrow": "ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਬੋਲਣ ਵਾਲੀ game",
-  "demoYou": "ਅੰਕਲ, bill ਦਿਖਾਓਗੇ?",
-  "demoHim": "ਓਏ, bill ਕੌਣ ਸਾਂਭਦਾ! ਚੱਲ, ₹26,000 ਲੈ ਲੈ।",
   "howTitle": "ਤਿੰਨ ਮਿੰਟ, ਇੱਕ ਔਖੀ ਗੱਲਬਾਤ",
   "how1Title": "ਜਾਣਕਾਰੀ ਲਓ",
   "how1Text": "ਛੋਟੀ briefing ਪੜ੍ਹੋ। Photos, agreement ਤੇ ਕੀਮਤਾਂ ਤੁਹਾਡੇ ਹਥਿਆਰ ਹਨ।",
@@ -139,5 +137,14 @@
   "boardPromo": "ਹਰ ਰੋਜ਼ ਨਵਾਂ challenge",
   "boardPromoText": "ਸਭ ਦੇ ਸਾਹਮਣੇ ਇੱਕੋ ਬੰਦਾ। ਉਸ ਨੂੰ ਹਰਾਓ ਤੇ board 'ਤੇ ਆਪਣਾ ਨਾਂ ਦੇਖੋ।",
   "loadFailed": "ਇਹ load ਨਹੀਂ ਹੋਇਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "wakingUp": "Server ਜਾਗ ਰਿਹਾ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਮਿੰਟ ਤੱਕ ਲੱਗ ਸਕਦਾ ਹੈ।"
+  "wakingUp": "Server ਜਾਗ ਰਿਹਾ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਮਿੰਟ ਤੱਕ ਲੱਗ ਸਕਦਾ ਹੈ।",
+  "demoLandlordName": "ਖੰਨਾ ਅੰਕਲ",
+  "demoLandlordYou": "ਅੰਕਲ, bill ਦਿਖਾਓਗੇ?",
+  "demoLandlordReply": "ਓਏ, bill ਕੌਣ ਸਾਂਭਦਾ! ਚੱਲ, {amount} ਲੈ ਲੈ।",
+  "demoAutoName": "ਰਾਜੂ",
+  "demoAutoYou": "App 'ਤੇ ਇਸੇ ਸਫ਼ਰ ਦੇ ₹170 ਦਿਸ ਰਹੇ ਹਨ।",
+  "demoAutoReply": "ਓਏ, ਤੁਹਾਨੂੰ ਤਾਂ ਸਭ ਪਤਾ ਹੈ boss! ਚਲੋ, {amount}।",
+  "demoHrName": "ਨੇਹਾ",
+  "demoHrYou": "Internship ਵਿੱਚ ਮੈਂ page load time 40 percent ਘਟਾਇਆ ਸੀ।",
+  "demoHrReply": "ਇਹ ਗੱਲ ਵਜ਼ਨਦਾਰ ਹੈ। ਮੈਂ {amount} ਤੱਕ ਜਾ ਸਕਦੀ ਹਾਂ।"
 }

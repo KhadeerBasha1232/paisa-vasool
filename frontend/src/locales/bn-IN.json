@@ -53,8 +53,6 @@
   "playFree": "এখনই খেলুন",
   "noAccount": "Free। Account লাগবে না।",
   "heroEyebrow": "ভারতীয় ভাষায় কথা বলার game",
-  "demoYou": "কাকু, bill-টা একটু দেখাবেন?",
-  "demoHim": "আরে, bill আবার কে রাখে! আচ্ছা, ₹26,000 নাও।",
   "howTitle": "তিন মিনিট, একটা কঠিন কথাবার্তা",
   "how1Title": "তথ্য জেনে নিন",
   "how1Text": "ছোট্ট briefing পড়ুন। Photo, agreement আর দাম আপনার হাতিয়ার।",
@@ -139,5 +137,14 @@
   "boardPromo": "রোজ নতুন challenge",
   "boardPromoText": "সবার সামনে একই মানুষ। তাঁকে হারালেই board-এ আপনার নাম।",
   "loadFailed": "Load করা গেল না। আবার চেষ্টা করুন।",
-  "wakingUp": "Server জাগছে। এতে এক মিনিট পর্যন্ত লাগতে পারে।"
+  "wakingUp": "Server জাগছে। এতে এক মিনিট পর্যন্ত লাগতে পারে।",
+  "demoLandlordName": "খান্না কাকু",
+  "demoLandlordYou": "কাকু, bill-টা একটু দেখাবেন?",
+  "demoLandlordReply": "আরে, bill আবার কে রাখে! আচ্ছা, {amount} নাও।",
+  "demoAutoName": "রাজু",
+  "demoAutoYou": "App-এ এই রাস্তার জন্য ₹170 দেখাচ্ছে।",
+  "demoAutoReply": "আরে, আপনি তো সব জানেন boss! ঠিক আছে, {amount}।",
+  "demoHrName": "নেহা",
+  "demoHrYou": "Internship-এ page load time 40 percent কমিয়েছি।",
+  "demoHrReply": "এটা জোরালো কথা। আমি {amount} পর্যন্ত যেতে পারি।"
 }
