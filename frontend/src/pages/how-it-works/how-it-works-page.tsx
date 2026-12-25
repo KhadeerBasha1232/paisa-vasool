@@ -1,23 +1,4 @@
-import {
-  RiArrowRightLine,
-  RiBankCard2Line,
-  RiCalendarCheckLine,
-  RiFileList3Line,
-  RiFireLine,
-  RiGroupLine,
-  RiImage2Line,
-  RiLightbulbFlashLine,
-  RiMoneyRupeeCircleLine,
-  RiPhoneLine,
-  RiQuestionAnswerLine,
-  RiSafe2Line,
-  RiShieldCheckLine,
-  RiSparkling2Line,
-  RiStarFill,
-  RiSwordLine,
-  RiUserVoiceLine,
-  type RemixiconComponentType,
-} from "@remixicon/react"
+import { RiArrowRightLine, RiStarFill } from "@remixicon/react"
 
 import { CharacterAvatar } from "@/components/characters/character-avatar"
 import { Ornament } from "@/components/ornament"
@@ -25,41 +6,19 @@ import { PillLink } from "@/components/pill-link"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { HINT_COST, STAR_PERCENT } from "@/lib/scoring"
 import { cn } from "@/lib/utils"
+import { CheatDemo } from "@/pages/how-it-works/components/cheat-demo"
+import { FeatureMap } from "@/pages/how-it-works/components/feature-map"
 import { IntegrationFlows } from "@/pages/how-it-works/components/integration-flows"
+import { Measured } from "@/pages/how-it-works/components/measured"
 import { ModelList } from "@/pages/how-it-works/components/model-list"
+import { PrivacyList } from "@/pages/how-it-works/components/privacy-list"
+import { RealStory } from "@/pages/how-it-works/components/real-story"
 import { RuleFlow } from "@/pages/how-it-works/components/rule-flow"
 import { SystemMap } from "@/pages/how-it-works/components/system-map"
 import { TurnFlow } from "@/pages/how-it-works/components/turn-flow"
 import { paths } from "@/routes/paths"
 
 const cast = ["repair", "landlord", "hr", "auto", "caterer"]
-
-const journey: { icon: RemixiconComponentType; title: TextKey; text: TextKey }[] = [
-  { icon: RiFileList3Line, title: "how1Title", text: "how1Text" },
-  { icon: RiPhoneLine, title: "how2Title", text: "how2Text" },
-  { icon: RiMoneyRupeeCircleLine, title: "how3Title", text: "how3Text" },
-]
-
-const extras: { icon: RemixiconComponentType; title: TextKey; text: TextKey }[] = [
-  { icon: RiCalendarCheckLine, title: "dailyTitle", text: "boardPromoText" },
-  { icon: RiUserVoiceLine, title: "extraBoss", text: "extraBossText" },
-  { icon: RiShieldCheckLine, title: "featured", text: "extraScamText" },
-  { icon: RiQuestionAnswerLine, title: "extraOwn", text: "extraOwnText" },
-  { icon: RiSparkling2Line, title: "extraTwist", text: "extraTwistText" },
-  { icon: RiFireLine, title: "hardMode", text: "hardText" },
-  { icon: RiLightbulbFlashLine, title: "extraHint", text: "extraHintText" },
-  { icon: RiGroupLine, title: "duelTitle", text: "duelText" },
-  { icon: RiSwordLine, title: "extraBeat", text: "extraBeatText" },
-  { icon: RiImage2Line, title: "extraComic", text: "extraComicText" },
-  { icon: RiBankCard2Line, title: "realTitle", text: "realText" },
-  { icon: RiSafe2Line, title: "jarTitle", text: "jarText" },
-]
-
-const promises: { title: TextKey; text: TextKey }[] = [
-  { title: "fairTitle", text: "fairText" },
-  { title: "privateTitle", text: "privateText" },
-  { title: "safeTitle", text: "safeText" },
-]
 
 const starTitles: TextKey[] = ["title1", "title2", "title3"]
 
@@ -92,27 +51,8 @@ export default function HowItWorksPage() {
       </header>
 
       <section className={section}>
-        <h2 className={title}>{t("howTitle")}</h2>
-        <ol className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
-          {journey.map(({ icon: Icon, title: name, text }, index) => [
-            index > 0 && (
-              <li
-                key={`${name}-arrow`}
-                className="grid rotate-90 place-items-center text-saffron md:rotate-0"
-                aria-hidden="true"
-              >
-                <RiArrowRightLine className="size-7" />
-              </li>
-            ),
-            <li key={name} className="reveal rounded-xl border bg-card p-6">
-              <Icon className="size-8 text-saffron" />
-              <h3 className="mt-3 text-xl font-semibold">
-                {index + 1}. {t(name)}
-              </h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{t(text)}</p>
-            </li>,
-          ])}
-        </ol>
+        <h2 className={title}>{t("howStoryTitle")}</h2>
+        <RealStory />
       </section>
 
       <section className={section}>
@@ -121,6 +61,14 @@ export default function HowItWorksPage() {
           <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t("flowText")}</p>
         </header>
         <TurnFlow />
+      </section>
+
+      <section className={section}>
+        <header className="reveal mx-auto max-w-2xl text-center">
+          <h2 className="heading text-3xl sm:text-4xl">{t("cheatTitle")}</h2>
+          <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t("cheatText")}</p>
+        </header>
+        <CheatDemo />
       </section>
 
       <section className={section}>
@@ -159,21 +107,8 @@ export default function HowItWorksPage() {
       </section>
 
       <section className={section}>
-        <h2 className={title}>{t("extrasTitle")}</h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {extras.map(({ icon: Icon, title: name, text }) => (
-            <li
-              key={name}
-              className="group reveal flex gap-4 rounded-xl border bg-card p-5 transition-colors hover:border-primary/25"
-            >
-              <Icon className="size-7 shrink-0 text-saffron transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-12" />
-              <div className="min-w-0">
-                <h3 className="font-semibold">{t(name)}</h3>
-                <p className="mt-1 leading-relaxed text-muted-foreground">{t(text)}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <h2 className={title}>{t("areasTitle")}</h2>
+        <FeatureMap />
       </section>
 
       <section className={section}>
@@ -184,9 +119,6 @@ export default function HowItWorksPage() {
       <section className={section}>
         <h2 className={title}>{t("flowsTitle")}</h2>
         <IntegrationFlows />
-        <PillLink to={paths.protect} tone="light" className="mx-auto">
-          {t("navTools")} <RiArrowRightLine />
-        </PillLink>
       </section>
 
       <section className={section}>
@@ -194,13 +126,20 @@ export default function HowItWorksPage() {
         <SystemMap />
       </section>
 
-      <section className="grid grid-cols-1 gap-10 md:grid-cols-3">
-        {promises.map(({ title: name, text }) => (
-          <div key={name} className="reveal border-t border-primary/15 pt-6">
-            <h2 className="heading text-2xl">{t(name)}</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{t(text)}</p>
-          </div>
-        ))}
+      <section className={section}>
+        <h2 className={title}>{t("measuredTitle")}</h2>
+        <Measured />
+        <p className="text-center text-sm text-muted-foreground">{t("measureNote")}</p>
+      </section>
+
+      <section className={section}>
+        <h2 className={title}>{t("privateTitle")}</h2>
+        <PrivacyList />
+      </section>
+
+      <section className="reveal mx-auto max-w-2xl text-center">
+        <h2 className="heading text-3xl">{t("safeTitle")}</h2>
+        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t("safeText")}</p>
       </section>
 
       <section className="reveal flex flex-col items-center gap-6 text-center">

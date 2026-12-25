@@ -29,7 +29,7 @@ const parts: { icon: RemixiconComponentType; title: TextKey; text: TextKey; tool
     title: "partSarvam",
     text: "partSarvamText",
     tools:
-      "Saaras v4 · Sarvam 105B · Bulbul v4 · Prism · Clef · Dictate · Translate · Document AI · Voice Cloning",
+      "Saaras v4 · Sarvam 105B · Bulbul v4 · Prism · Clef · Dictate · Translate · Document AI · EmbeddingGemma 2 · Voice Cloning",
   },
   { icon: RiDatabase2Line, title: "partData", text: "partDataText", tools: "MongoDB" },
 ]
