@@ -46,6 +46,8 @@ MIN_JUDGE_CODE = 12
 
 # The home page plays this character's first line to visitors who haven't started a call
 SAMPLE_LEVEL = "auto"
+# Lines of the one-minute rounds. Not a level, but recorded in the same way
+QUICK = "quick"
 
 
 class OwnFact(BaseModel):
@@ -66,6 +68,8 @@ class NewGame(BaseModel):
     level: str
     language: str
     hard: bool = False
+    # How the last call with this character went, kept on the player's device
+    met: Literal["won", "lost"] | None = None
     # Only for the rehearsal level
     own: OwnSituation | None = None
 
@@ -237,11 +241,14 @@ def limits(player: CurrentPlayer, level: str = "") -> dict[str, int | bool]:
 @router.get("/lines/{level_id}/{language}/{key}")
 async def line(level_id: str, language: str, key: str) -> Response:
     """A line that never changes. It is recorded the first time anyone needs it."""
-    _text(level_id, language)
+    is_quick = level_id == QUICK
+    if not is_quick or language not in content.available().get(QUICK, ()):
+        _text(level_id, language)
     try:
         # Without this, anyone could spend credits by asking for every line in every language
         is_sample = level_id == SAMPLE_LEVEL and key == "opening"
-        may_record = is_sample or store.is_being_played(level_id, language)
+        # Quick rounds have only a dozen lines, so recording them all still costs very little
+        may_record = is_sample or is_quick or store.is_being_played(level_id, language)
         audio = await recordings.get(level_id, language, key, may_record=may_record)
     except KeyError as error:
         raise HTTPException(404, "There is no such line.") from error
@@ -265,6 +272,7 @@ async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) ->
     except LimitReached as error:
         raise HTTPException(429, str(error)) from error
     session.user_id = user["_id"] if user else None
+    session.met = body.met
     await usage.record(player)
     return {
         "id": session.id,

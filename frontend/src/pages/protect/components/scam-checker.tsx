@@ -10,7 +10,7 @@ import { useLanguage } from "@/hooks/use-language"
 import { toolsApi } from "@/lib/api/tools-api"
 import { toSmallJpeg } from "@/lib/photo"
 import { toolErrorKey } from "@/lib/tool-error"
-import { ScamResult } from "@/pages/tools/components/scam-result"
+import { ScamResult } from "@/pages/protect/components/scam-result"
 import type { ScamCheck } from "@/types/tools"
 
 const MAX_CHARACTERS = 2000

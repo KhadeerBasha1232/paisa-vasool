@@ -139,7 +139,7 @@ export default function LandingPage() {
               ))}
             </ul>
           </div>
-          <PillLink to={paths.tools} className="shrink-0">
+          <PillLink to={paths.protect} className="shrink-0">
             {t("navTools")} <RiArrowRightLine />
           </PillLink>
         </section>

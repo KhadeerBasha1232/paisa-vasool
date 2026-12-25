@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Service charge on a restaurant bill",
+    "answer": "It's optional. A restaurant can't add it automatically, hide it under another name, or stop you from entering because you won't pay it. The Delhi High Court upheld these rules in March 2025.",
+    "say": "Please take the service charge off the bill. I'd rather not pay it.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"Scan this to receive money\"",
+    "answer": "You never scan a code or enter your PIN to receive money. If an app asks for your UPI PIN, you are sending money.",
+    "say": "I don't need a PIN to receive money. I'm ending this call.",
+    "where": "Call 1930 at once if money has already gone"
+  },
+  "arrest": {
+    "title": "\"Digital arrest\" on a video call",
+    "answer": "No government agency investigates people over a phone or video call. A caller who says you must stay on the line and pay is a criminal.",
+    "say": "I'll visit the police station myself. Goodbye.",
+    "where": "Call 1930, or cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "I lost money to an online scam",
+    "answer": "Report it immediately. The cybercrime helpline 1930 and cybercrime.gov.in both take reports. Then tell your bank, and keep every message and screenshot.",
+    "say": "I want to report a fraud that just happened. These are the transaction details.",
+    "where": "Call 1930, or cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "A shop or company won't put it right",
+    "answer": "You can register a complaint for free with the National Consumer Helpline. It passes complaints on and lets you track them. Keep the bill and your messages.",
+    "say": "I'd like to settle this with you first. Otherwise I'll register it with the consumer helpline.",
+    "where": "Call 1915, 8 am to 8 pm, or consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "An online shop isn't answering",
+    "answer": "E-commerce platforms have to acknowledge a complaint within 48 hours and settle it within one month of receiving it.",
+    "say": "Please give me a complaint number. I'm counting 48 hours for your reply.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan recovery calls",
+    "answer": "RBI rules bar recovery agents from calling before 8 am or after 7 pm about overdue loans. Threats, abuse and disturbing your family or friends are barred too. The lender answers for its agents.",
+    "say": "Please call only between 8 am and 7 pm, and tell me your name and agency.",
+    "where": "First the lender, then cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "Money left my account without me",
+    "answer": "If neither you nor the bank was at fault and you tell the bank within 3 working days of its message, you owe nothing. If you had shared a PIN or an OTP, you may bear the loss until you report it.",
+    "say": "This transaction isn't mine. Please block it and give me a complaint number.",
+    "where": "Your bank's helpline right away, and 1930"
+  },
+  "loan_fee": {
+    "title": "A loan that asks for money first",
+    "answer": "Banks and NBFCs take their processing fee out of the loan amount. RBI's advice is never to pay a fee in advance for a loan.",
+    "say": "Real lenders don't ask for money first. Please don't call again.",
+    "where": "Call 1930, or cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "My bank won't solve my complaint",
+    "answer": "Complain to the bank first. If there's no reply within 30 days, or you're not satisfied, you can complain to the RBI Ombudsman. Do it within the next 90 days.",
+    "say": "Please register this as a complaint and send me the number.",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "Salary that comes late",
+    "answer": "Monthly wages are due within 7 days of the next month. When you leave a job, wages are due within 2 working days. Employers must also give wage slips.",
+    "say": "My wages were due on the 7th. On which date will they be paid?",
+    "where": "Your local labour office"
+  },
+  "deposit": {
+    "title": "How much deposit is fair?",
+    "answer": "India has no single limit. The central model law proposes at most two months' rent for homes, but it counts only where a state has made its own law like it. What your written agreement says matters most.",
+    "say": "Let's go by what the agreement says about the deposit.",
+    "where": "Check your state's rent authority"
+  },
+  "spam": {
+    "title": "Suspicious calls and messages",
+    "answer": "You can report a call, SMS or WhatsApp message that tries to cheat you on the government's Chakshu page. Do it within 30 days. If you've already lost money, call 1930 instead.",
+    "say": "I don't share details on calls. Goodbye.",
+    "where": "sancharsaathi.gov.in"
+  }
+}

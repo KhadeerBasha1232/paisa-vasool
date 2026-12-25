@@ -93,6 +93,8 @@ VOICES: dict[str, dict[str, str]] = {
     "swap": _FRIEND,
     "boss": _ELDER,
     "boss_partner": _MANAGER,
+    # The same person in the one-minute rounds
+    "partner": _MANAGER,
     "own": _MANAGER,
     "scam": _THREATENING,
     "power": _THREATENING,
@@ -224,9 +226,11 @@ async def record(text: str, *, level_id: str, language: str, key: str) -> bytes:
     is_scam = level_id in SCAM_CALLERS
     moods = _SCAM_MOODS if is_scam else _LINE_MOODS
     default: Mood = "angry" if is_scam else "annoyed"
+    # Quick rounds borrow everyone's voice, and their keys start with the character
+    voice = key.split("_")[0] if level_id == "quick" else level_id
     return await speak(
         text,
-        voice=level_id,
+        voice=voice,
         language=language,
         mood=moods.get(key, default),
         flash_after=RECORDING_TIMEOUT_SECONDS,

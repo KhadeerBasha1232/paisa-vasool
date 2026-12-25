@@ -53,7 +53,7 @@ export function CheckStep({ item }: { item: MoneyCase }) {
       return
     }
     // Saved first, so nothing is lost if the plan can't be made
-    cases.update(item.id, { ...changed, plan: null })
+    cases.update(item.id, { ...changed, plan: null, rights: undefined })
     setBusy(true)
     try {
       const plan = await caseApi.plan({ language, role, topic, offer, target, facts })

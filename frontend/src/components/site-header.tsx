@@ -37,7 +37,7 @@ export function SiteHeader() {
     { to: paths.levels, text: t("navLevels"), icon: RiPhoneLine },
     { to: paths.leaderboard, text: t("navBoard"), icon: RiTrophyLine },
     { to: paths.progress, text: t("navProgress"), icon: RiSafe2Line },
-    { to: paths.tools, text: t("navTools"), icon: RiToolsLine },
+    { to: paths.protect, text: t("navTools"), icon: RiToolsLine },
     { to: paths.howItWorks, text: t("navHow"), icon: RiLightbulbLine },
   ]
 

@@ -179,6 +179,7 @@ async def _write(session: Session, transcript: str, *, is_partner: bool) -> str:
                 session.history,
                 transcript,
                 is_partner=is_partner,
+                met=session.met if state.turn == 1 else None,
             )
             text = finish_reply(raw, state.offer, must_name_offer=state.event != "stalled")
             if text and state.event != "final_offer" and sounds_final(text):
@@ -331,7 +332,12 @@ async def play_turn(
             "transcript": transcript,
             "state": state_view(session),
             "good_moves": [
-                {"id": m, "label": moves[m]["label"], "effect": session.level.moves[m].effect}
+                {
+                    "id": m,
+                    "label": moves[m]["label"],
+                    "effect": session.level.moves[m].effect,
+                    "skill": session.level.skills.get(m),
+                }
                 for m in session.state.fresh
             ],
             "reply": None,

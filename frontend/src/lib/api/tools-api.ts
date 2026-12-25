@@ -2,7 +2,17 @@ import { api } from "@/lib/api/api-client"
 import { endpoints } from "@/lib/api/endpoints"
 import type { LanguageCode } from "@/lib/languages"
 import type { SecondTry } from "@/types/game"
-import type { Bill, ScamCheck, Translation } from "@/types/tools"
+import type {
+  Bill,
+  CheckedBill,
+  Directions,
+  ExcuseAnswer,
+  Offer,
+  QuickAnswer,
+  QuickRound,
+  ScamCheck,
+  Translation,
+} from "@/types/tools"
 
 export interface VoiceRequest {
   recording: Blob
@@ -20,6 +30,10 @@ function form(values: Record<string, string | Blob>) {
   return data
 }
 
+function words(said: string | Blob): Record<string, string | Blob> {
+  return typeof said === "string" ? { text: said } : { audio: said }
+}
+
 export const toolsApi = {
   /** One line said again after a call. The score doesn't change. */
   sayAgain: ({ recording, ...line }: VoiceRequest) =>
@@ -35,6 +49,32 @@ export const toolsApi = {
     api.post<Translation>(endpoints.translate, { body: { text, source, target } }),
 
   readBill: (picture: Blob) => api.post<Bill>(endpoints.bill, { body: form({ picture }) }),
+
+  /** Every line of a bill or quote, with what is worth asking about */
+  checkBill: (picture: Blob) =>
+    api.post<CheckedBill>(endpoints.billCheck, { body: form({ picture }) }),
+
+  readOffer: (picture: Blob) => api.post<Offer>(endpoints.offer, { body: form({ picture }) }),
+
+  findRights: (question: string | Blob, language: LanguageCode) =>
+    api.post<{ said: string; cards: string[] }>(endpoints.rightsFind, {
+      body: form({ ...words(question), language }),
+    }),
+
+  answerExcuse: (excuse: string | Blob, language: LanguageCode) =>
+    api.post<ExcuseAnswer>(endpoints.excuse, { body: form({ ...words(excuse), language }) }),
+
+  /** Which part of the app fits. Nothing opens until the player agrees. */
+  ask: (wish: string | Blob, language: LanguageCode) =>
+    api.post<Directions>(endpoints.ask, { body: form({ ...words(wish), language }) }),
+
+  startQuick: (language: LanguageCode) =>
+    api.post<QuickRound>(endpoints.quick, { body: form({ language }) }),
+
+  answerQuick: (roundId: string, key: string, answer: string | Blob, language: LanguageCode) =>
+    api.post<QuickAnswer>(endpoints.quickAnswer(roundId), {
+      body: form({ ...words(answer), key, language }),
+    }),
 
   /** The line to read aloud before a voice can be used */
   permissionLine: (language: LanguageCode, signal?: AbortSignal) =>

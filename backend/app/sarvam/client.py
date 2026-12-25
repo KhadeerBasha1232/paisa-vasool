@@ -167,6 +167,18 @@ async def decide(
         raise SarvamError("Unexpected decision") from error
 
 
+async def embed(texts: list[str]) -> list[list[float]]:
+    """One vector for each text, in the same order. Close meanings have close vectors."""
+    body = await _post("/v2/embeddings", json={"model": settings.embedding_model, "input": texts})
+    try:
+        vectors = [[float(x) for x in item["embedding"]] for item in body["data"]]
+    except (KeyError, TypeError, ValueError) as error:
+        raise SarvamError("Unexpected embeddings") from error
+    if len(vectors) != len(texts):
+        raise SarvamError("Unexpected embeddings")
+    return vectors
+
+
 async def dictate(
     audio: bytes, content_type: str, language: str, *, rules: str
 ) -> tuple[str, str]:

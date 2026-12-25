@@ -33,6 +33,9 @@ class Settings:
     # Prism answers yes-or-no questions about text, and Clef about pictures
     decision_model: str = field(default_factory=lambda: _env("DECISION_MODEL", "sarvam-prism"))
     picture_model: str = field(default_factory=lambda: _env("PICTURE_MODEL", "clef"))
+    embedding_model: str = field(
+        default_factory=lambda: _env("EMBEDDING_MODEL", "embeddinggemma-2")
+    )
     translate_model: str = field(
         default_factory=lambda: _env("TRANSLATE_MODEL", "sarvam-translate:v1")
     )

@@ -1,7 +1,7 @@
 """Asks the chat model to label a player's turn and to write the character's reply."""
 
 import json
-from typing import Any
+from typing import Any, Literal
 
 from app.config import settings
 from app.game import scam
@@ -198,6 +198,15 @@ _TWISTS: dict[Twist, str] = {
 }
 
 
+# Fixed notes, so nothing from the player's device reaches the prompt
+_MET = {
+    "won": "You have talked to this player before and they got a great deal out of you. Mention in a "
+    "few words that you remember them and will be more careful today.",
+    "lost": "You have talked to this player before and you gave them almost nothing. Mention in a "
+    "few words that you remember them, and sound a little too confident.",
+}
+
+
 def _speaker(level: Level, *, is_partner: bool, just_joined: bool) -> str:
     """Who is talking. With two characters, each one needs to know about the other."""
     if not level.partner:
@@ -218,6 +227,7 @@ async def write_reply(
     transcript: str,
     *,
     is_partner: bool = False,
+    met: Literal["won", "lost"] | None = None,
 ) -> str:
     """Writes the character's next line, with {OFFER} standing in for the amount.
 
@@ -228,7 +238,7 @@ async def write_reply(
     system = f"""{_speaker(level, is_partner=is_partner, just_joined=just_joined)}
 {level.situation}
 This is a phone call in a practice game.
-{_TWISTS[state.twist] if state.twist else ""}
+{_TWISTS[state.twist] if state.twist else ""}{_MET[met] if met else ""}
 
 Speak {LANGUAGES[language]}. Sound like a real person on the phone, not a formal letter.
 Show feelings through what you say. Never announce them, as in "I am hurt".

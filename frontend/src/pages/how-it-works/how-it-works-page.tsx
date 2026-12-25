@@ -184,7 +184,7 @@ export default function HowItWorksPage() {
       <section className={section}>
         <h2 className={title}>{t("flowsTitle")}</h2>
         <IntegrationFlows />
-        <PillLink to={paths.tools} tone="light" className="mx-auto">
+        <PillLink to={paths.protect} tone="light" className="mx-auto">
           {t("navTools")} <RiArrowRightLine />
         </PillLink>
       </section>

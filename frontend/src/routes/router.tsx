@@ -9,7 +9,17 @@ const LandingPage = lazy(() => import("@/pages/landing/landing-page"))
 const LevelsPage = lazy(() => import("@/pages/levels/levels-page"))
 const LeaderboardPage = lazy(() => import("@/pages/leaderboard/leaderboard-page"))
 const ProgressPage = lazy(() => import("@/pages/progress/progress-page"))
-const ToolsPage = lazy(() => import("@/pages/tools/tools-page"))
+const ProtectPage = lazy(() => import("@/pages/protect/protect-page"))
+const ScamCheckPage = lazy(() => import("@/pages/protect/scam-check-page"))
+const PausePage = lazy(() => import("@/pages/protect/pause-page"))
+const BillCheckPage = lazy(() => import("@/pages/protect/bill-check-page"))
+const OfferLetterPage = lazy(() => import("@/pages/protect/offer-letter-page"))
+const QuotesPage = lazy(() => import("@/pages/protect/quotes-page"))
+const RightsPage = lazy(() => import("@/pages/protect/rights-page"))
+const ExcusePage = lazy(() => import("@/pages/protect/excuse-page"))
+const MessagePage = lazy(() => import("@/pages/protect/message-page"))
+const PromisesPage = lazy(() => import("@/pages/protect/promises-page"))
+const SavingsPage = lazy(() => import("@/pages/protect/savings-page"))
 const CaseListPage = lazy(() => import("@/pages/case/case-list-page"))
 const CasePage = lazy(() => import("@/pages/case/case-page"))
 const CueCardPage = lazy(() => import("@/pages/case/cue-card-page"))
@@ -32,7 +42,18 @@ export const router = createBrowserRouter([
       { path: paths.levels, element: <LevelsPage /> },
       { path: paths.leaderboard, element: <LeaderboardPage /> },
       { path: paths.progress, element: <ProgressPage /> },
-      { path: paths.tools, element: <ToolsPage /> },
+      { path: paths.protect, element: <ProtectPage /> },
+      { path: "/tools", element: <Navigate to={paths.protect} replace /> },
+      { path: paths.scamCheck, element: <ScamCheckPage /> },
+      { path: paths.pause, element: <PausePage /> },
+      { path: paths.billCheck, element: <BillCheckPage /> },
+      { path: paths.offerLetter, element: <OfferLetterPage /> },
+      { path: paths.quotes, element: <QuotesPage /> },
+      { path: paths.rights, element: <RightsPage /> },
+      { path: paths.excuse, element: <ExcusePage /> },
+      { path: paths.message, element: <MessagePage /> },
+      { path: paths.promises, element: <PromisesPage /> },
+      { path: paths.savings, element: <SavingsPage /> },
       { path: paths.cases, element: <CaseListPage /> },
       { path: paths.case(":id"), element: <CasePage /> },
       { path: paths.story, element: <StoryPage /> },

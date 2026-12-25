@@ -30,7 +30,7 @@ def test_any_other_amount_makes_a_reply_unusable(raw):
 
 @pytest.mark.parametrize(
     ("level_id", "language"),
-    [(level, language) for level, codes in content.available().items() for language in codes],
+    [(level, language) for level in LEVELS for language in content.available()[level]],
 )
 def test_every_language_has_the_same_text_and_usable_fallbacks(level_id, language):
     level = LEVELS[level_id]

@@ -5,7 +5,7 @@ import secrets
 import time
 from collections import Counter
 from dataclasses import dataclass, field, replace
-from typing import Any
+from typing import Any, Literal
 
 from app.config import settings
 from app.game import calendar, engine, twists
@@ -67,6 +67,8 @@ class Session:
     slips: list[tuple[str, engine.Event]] = field(default_factory=list)
     speech: list[Speech] = field(default_factory=list)
     requests: int = 0
+    # How their last call went, so the character can mention it once
+    met: Literal["won", "lost"] | None = None
     # The logged-in player, if there is one
     user_id: Any = None
     saved: bool = False

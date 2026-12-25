@@ -1,3 +1,4 @@
+import type { RightsCardId } from "@/lib/rights"
 import type { OwnRole } from "@/types/game"
 
 /** What the server understood from the player's words. Anything unclear is null. */
@@ -26,6 +27,8 @@ export interface MoneyCase extends CaseDraft {
   id: string
   created: number
   plan: CasePlan | null
+  /** The rights cards that fit, once they have been looked up */
+  rights?: RightsCardId[]
   /** The furthest the player would go */
   limit: number | null
   /** Best guess at how ready they are: the last rehearsal's percentage */

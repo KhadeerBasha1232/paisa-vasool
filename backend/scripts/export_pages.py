@@ -29,7 +29,7 @@ def pages(language: str) -> str:
 
 def main() -> None:
     only_check = "--check" in sys.argv
-    languages = sorted({code for codes in content.available().values() for code in codes})
+    languages = content.available()["landlord"]
     old = []
     FOLDER.mkdir(exist_ok=True)
     for language in languages:

@@ -90,7 +90,7 @@ def _date(value: object) -> str | None:
         return None
 
 
-def _language(language: str) -> str:
+def plain_language(language: str) -> str:
     return "simple, natural English" if language == "en-IN" else LANGUAGES[language]
 
 
@@ -109,7 +109,7 @@ facts: up to {MAX_FACTS} things the writer could use in the conversation, such a
 an agreement, another price or a date. One short sentence each, in the first person, with "they" for
 the other side. Leave out what the writer wants, names, phone numbers and anything they didn't say.
 promised_date: a date the other side promised, as YYYY-MM-DD, or null.
-Write topic and facts in {_language(language)}."""
+Write topic and facts in {plain_language(language)}."""
     _, answer = await asyncio.gather(
         _check(said), _ask(system, {"problem": said}, _CASE, 700)
     )
@@ -178,7 +178,7 @@ walk_away: advice to the speaker, one sentence: when to end the talk calmly, and
 answer in writing.
 message: a chat message of 2 to 4 sentences that asks for the same thing, without names.
 Use only these facts. The only amounts you may write are the ones in the data, in digits with ₹. Never mention a law, a section, a court or an authority, and never threaten.
-Write everything in {_language(language)}."""
+Write everything in {plain_language(language)}."""
     less = case.target < case.offer
     data = {
         "about": case.topic,

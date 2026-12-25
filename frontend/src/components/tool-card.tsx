@@ -11,8 +11,8 @@ export interface ToolCardProps {
   mood: Mood
   title: string
   text: string
-  /** What happens to anything the player adds */
-  privacy: string
+  /** What happens to anything the player adds. Left out when nothing is sent anywhere. */
+  privacy?: string
   children: ReactNode
 }
 
@@ -40,10 +40,12 @@ export function ToolCard({ id, character, mood, title, text, privacy, children }
         />
       </header>
       <div className="flex flex-1 flex-col items-start gap-4 p-5 sm:p-6">{children}</div>
-      <p className="flex gap-2.5 border-t bg-secondary/50 px-5 py-3.5 text-sm leading-relaxed text-muted-foreground sm:px-6">
-        <RiLock2Line className="mt-0.5 size-4.5 shrink-0" />
-        <span className="min-w-0">{privacy}</span>
-      </p>
+      {privacy && (
+        <p className="flex gap-2.5 border-t bg-secondary/50 px-5 py-3.5 text-sm leading-relaxed text-muted-foreground sm:px-6">
+          <RiLock2Line className="mt-0.5 size-4.5 shrink-0" />
+          <span className="min-w-0">{privacy}</span>
+        </p>
+      )}
     </section>
   )
 }

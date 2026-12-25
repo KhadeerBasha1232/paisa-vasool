@@ -1,0 +1,30 @@
+{
+  "lines": {
+    "landlord_1": "Beta, this is my final price. Take it or leave it.",
+    "landlord_2": "I will return your deposit... soon. Why are you in such a hurry?",
+    "auto_1": "Boss, today is a festival. Double fare, everyone is taking.",
+    "repair_1": "Your phone also needs a new battery. I have already opened it.",
+    "friend_1": "Yaar, money, money! Are we friends or a bank?",
+    "gym_1": "Sorry, the joining fee is non-refundable. It is our policy!",
+    "hr_1": "Honestly, this is the best package we give to anyone.",
+    "care_1": "Your refund is under process. Please wait for some more time.",
+    "broker_1": "Pay the token amount today, or the flat goes to someone else.",
+    "caterer_1": "Sir, madam, for good food, you must pay a good price!",
+    "swap_1": "This is a mint-condition bike. Someone else is coming at five.",
+    "partner_1": "All our other tenants pay more, and they never complain."
+  },
+  "better": {
+    "landlord_1": "I hear you, uncle. The flat next door is two thousand less. Can you match that?",
+    "landlord_2": "Which date will you transfer it? Please send me that on WhatsApp.",
+    "auto_1": "The app shows the normal fare. Shall I book that instead?",
+    "repair_1": "Please show me the old battery and the price list first.",
+    "friend_1": "We're friends, that's why I'm telling you honestly: my rent is due on Friday.",
+    "gym_1": "Could you show me where that policy is written in my form?",
+    "hr_1": "I like this team. I also have another offer, so could we look at the fixed pay again?",
+    "care_1": "Please give me a complaint number and the date I'll get it by.",
+    "broker_1": "I'll pay the token once I've seen the agreement. Can you send it today?",
+    "caterer_1": "I agree, good food matters. Please split the price for each dish.",
+    "swap_1": "Can I see the service record? Then I can decide today.",
+    "partner_1": "We've paid on time for two years, aunty, and we'd love to stay."
+  }
+}
