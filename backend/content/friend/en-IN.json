@@ -1,0 +1,65 @@
+{
+  "name": "The friend who owes you",
+  "teaser": "He borrowed ₹10,000. He's \"a little tight\" this month.",
+  "character": {
+    "name": "Rohan",
+    "role": "Your college friend"
+  },
+  "title": "Udhaar Wapas",
+  "situation": "Rohan borrowed ₹10,000 from you four months ago. He's offering ₹2,000 and a lot of old memories.",
+  "goal": "Get your money back without losing your nerve.",
+  "facts": [
+    {
+      "icon": "chat",
+      "text": "He texted: \"One month, promise.\" That was four months ago."
+    },
+    {
+      "icon": "photo",
+      "text": "He posted Goa trip photos last week."
+    },
+    {
+      "icon": "home",
+      "text": "Your rent is due on the 5th."
+    },
+    {
+      "icon": "cash",
+      "text": "He can pay by UPI, now or in parts."
+    }
+  ],
+  "lines": {
+    "opening": "Yaaar! Long time! Listen, about that money, this month is a little tight. I'll send two thousand, okay?",
+    "repeat_please": "Hello? Yaar, the network is bad. Say that again?",
+    "deal": "Okay yaar, done! Friendship first. Next coffee is on you, though!",
+    "walked_away": "Wow. All this for money? Forget it, yaar. Bye!"
+  },
+  "fillers": [
+    "Yaar...",
+    "Hmm...",
+    "See, actually..."
+  ],
+  "fallback": {
+    "improved": "Okay, okay, that's fair, yaar. I'll do {OFFER}.",
+    "stalled": "Yaar, remember our canteen days? I can do {OFFER}.",
+    "refused": "Am I a bank, yaar? {OFFER}.",
+    "offended": "Ouch! Is that how you talk to a friend? {OFFER}.",
+    "final_offer": "Last thing, yaar. {OFFER}. Okay or not?"
+  },
+  "moves": {
+    "remind_promise": {
+      "label": "Reminded him of his promise",
+      "better": "You texted that you'd return it in one month. It's been four."
+    },
+    "point_to_spending": {
+      "label": "Pointed to his spending",
+      "better": "Your Goa photos looked great, so I think you can manage this."
+    },
+    "share_need": {
+      "label": "Said why you need it",
+      "better": "My rent is due on the 5th, so I need it this week."
+    },
+    "fix_a_plan": {
+      "label": "Suggested a clear plan",
+      "better": "Send half by UPI now and the rest on Friday."
+    }
+  }
+}

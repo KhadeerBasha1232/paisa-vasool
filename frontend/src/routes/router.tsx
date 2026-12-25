@@ -6,6 +6,7 @@ import { paths } from "@/routes/paths"
 
 const LandingPage = lazy(() => import("@/pages/landing/landing-page"))
 const LevelsPage = lazy(() => import("@/pages/levels/levels-page"))
+const LeaderboardPage = lazy(() => import("@/pages/leaderboard/leaderboard-page"))
 const AuthPage = lazy(() => import("@/pages/auth/auth-page"))
 const PlayLayout = lazy(() => import("@/pages/play/play-layout"))
 const BriefingPage = lazy(() => import("@/pages/play/briefing-page"))
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
     children: [
       { path: paths.home, element: <LandingPage /> },
       { path: paths.levels, element: <LevelsPage /> },
+      { path: paths.leaderboard, element: <LeaderboardPage /> },
       { path: paths.login, element: <AuthPage mode="login" /> },
       { path: paths.signup, element: <AuthPage mode="signup" /> },
     ],
@@ -29,11 +31,11 @@ export const router = createBrowserRouter([
       {
         element: <SiteLayout />,
         children: [
-          { path: paths.landlord, element: <BriefingPage /> },
-          { path: paths.landlordResult, element: <ResultPage /> },
+          { path: paths.briefing(":level"), element: <BriefingPage /> },
+          { path: paths.result(":level"), element: <ResultPage /> },
         ],
       },
-      { path: paths.landlordCall, element: <CallPage /> },
+      { path: paths.call(":level"), element: <CallPage /> },
     ],
   },
   { path: "*", element: <Navigate to={paths.home} replace /> },

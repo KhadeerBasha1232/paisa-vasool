@@ -1,0 +1,65 @@
+{
+  "name": "Gym manager",
+  "teaser": "ಎರಡು ತಿಂಗಳು ಹೋದಿರಿ, ಹನ್ನೆರಡಕ್ಕೆ ಕಟ್ಟಿದಿರಿ. ಈಗ ಹೊರಬನ್ನಿ ನೋಡೋಣ.",
+  "character": {
+    "name": "ಟೀನಾ",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym ನಿಂದ ಬಿಡುಗಡೆ",
+  "situation": "FitAdda ಗೆ ಒಂದು ವರ್ಷಕ್ಕೆ ₹18,000 ಕಟ್ಟಿದಿರಿ, ಎರಡು ತಿಂಗಳು ಹೋದಿರಿ, ಈಗ ಊರು ಬದಲಿಸುತ್ತಿದ್ದೀರಿ. ಟೀನಾ ₹3,000 ಮತ್ತು ಒಂದು free smoothie ಕೊಡುತ್ತಿದ್ದಾಳೆ.",
+  "goal": "Membership cancel ಮಾಡಿ, ಆದಷ್ಟು ಹೆಚ್ಚು refund ಪಡೆಯಿರಿ.",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "ಬಳಸದ ತಿಂಗಳಿಗೆ refund ಇದೆ, ₹2,000 fee ಮಾತ್ರ ಕಡಿತ ಅಂತ form ನಲ್ಲಿದೆ."
+    },
+    {
+      "icon": "calendar",
+      "text": "Entry log ಪ್ರಕಾರ ನೀವು ಎರಡೇ ತಿಂಗಳು ಬಂದಿದ್ದೀರಿ."
+    },
+    {
+      "icon": "letter",
+      "text": "ಬೇರೆ ಊರಿನ transfer letter ನಿಮ್ಮ ಹತ್ತಿರ ಇದೆ."
+    },
+    {
+      "icon": "mail",
+      "text": "Refund ಮಾತು ಬರಹದಲ್ಲಿದ್ದರೆ ಮಾತ್ರ ಪಕ್ಕಾ."
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel ಆ? ಇಲ್ಲಿ ಯಾರೂ ಸೋಲು ಒಪ್ಪಲ್ಲ! ಸರಿ, ನಿಮಗಾಗಿ ಮೂರು ಸಾವಿರ refund, ಒಂದು free smoothie!",
+    "repeat_please": "Sorry champion, music ತುಂಬಾ ಜೋರಾಗಿದೆ! ಮತ್ತೆ ಹೇಳಿ?",
+    "deal": "Done, champion! ನಿಮ್ಮ energy ಮಿಸ್ ಆಗುತ್ತೆ. ಚುರುಕಾಗಿರಿ!",
+    "walked_away": "ಸಾಕು, ಇದು negative energy. ನನಗೆ Zumba class ಇದೆ. Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "ಹ್ಮ್...",
+    "ಅಂದ್ರೆ, actually..."
+  ],
+  "fallback": {
+    "improved": "ವಾವ್, ಪೂರ್ತಿ homework ಮಾಡಿದ್ದೀರಿ champion! ಸರಿ, {OFFER}.",
+    "stalled": "ಆದ್ರೆ champion, ನಿಮ್ಮ goals ಬಗ್ಗೆ ಯೋಚಿಸಿ! {OFFER} ಕೊಡಬಲ್ಲೆ.",
+    "refused": "Champion, ಅದು ನಮ್ಮ dumbbell ಗಿಂತ ಭಾರ! {OFFER}.",
+    "offended": "Positive vibes ಮಾತ್ರ please! {OFFER}.",
+    "final_offer": "ಕೊನೆಯ round champion. {OFFER}. ಹೌದಾ, ಇಲ್ವಾ?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Form ನಿಯಮ ಹೇಳಿದಿರಿ",
+      "better": "ಬಳಸದ ತಿಂಗಳಿಗೆ refund ಇದೆ ಅಂತ ನನ್ನ form ನಲ್ಲಿದೆ."
+    },
+    "show_attendance": {
+      "label": "Attendance ತೋರಿಸಿದಿರಿ",
+      "better": "Entry log ನೋಡಿ, ನಾನು ಎರಡೇ ತಿಂಗಳು ಬಂದಿದ್ದೀನಿ."
+    },
+    "prove_moving": {
+      "label": "ಊರು ಬದಲಾವಣೆಗೆ ಪುರಾವೆ ಕೊಟ್ಟಿರಿ",
+      "better": "ನನಗೆ transfer ಆಗಿದೆ. Letter ಕಳಿಸಬಲ್ಲೆ."
+    },
+    "get_it_written": {
+      "label": "ಬರಹದಲ್ಲಿ ಕೇಳಿದಿರಿ",
+      "better": "Refund ಮೊತ್ತ ಮತ್ತು ದಿನಾಂಕ ನನಗೆ email ಮಾಡಿ."
+    }
+  }
+}

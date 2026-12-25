@@ -1,7 +1,14 @@
 import { api } from "@/lib/api/api-client"
 import { endpoints } from "@/lib/api/endpoints"
 import type { CallLimits } from "@/types/limits"
-import type { Briefing, FinishResponse, LiveReply, StartedGame, TurnResponse } from "@/types/game"
+import type {
+  Briefing,
+  FinishResponse,
+  LevelCard,
+  LiveReply,
+  StartedGame,
+  TurnResponse,
+} from "@/types/game"
 
 export interface PlayerTurn {
   /** Stays the same when a turn is sent again, so it can't count twice */
@@ -11,7 +18,10 @@ export interface PlayerTurn {
 }
 
 export const gameApi = {
-  limits: (signal?: AbortSignal) => api.get<CallLimits>(endpoints.limits, { signal }),
+  levels: (language: string, signal?: AbortSignal) =>
+    api.get<LevelCard[]>(endpoints.levels(language), { signal }),
+  limits: (level: string, signal?: AbortSignal) =>
+    api.get<CallLimits>(endpoints.limits(level), { signal }),
   briefing: (level: string, language: string, signal?: AbortSignal) =>
     api.get<Briefing>(endpoints.briefing(level, language), { signal }),
 
@@ -30,4 +40,7 @@ export const gameApi = {
 
   finish: (gameId: string, action: "accept" | "hang_up") =>
     api.post<FinishResponse>(endpoints.finish(gameId), { body: { action } }),
+
+  /** Adds a guest's finished game to the account that is now logged in */
+  claim: (gameId: string) => api.post<void>(endpoints.claim(gameId)),
 }

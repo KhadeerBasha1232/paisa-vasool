@@ -1,6 +1,6 @@
 import { createContext, use } from "react"
 
-import type { GameResult, GameState, GoodMove } from "@/types/game"
+import type { Briefing, GameResult, GameState, GoodMove } from "@/types/game"
 
 export type Phase =
   "idle" | "connecting" | "speaking" | "your_turn" | "recording" | "thinking" | "ended"
@@ -11,6 +11,9 @@ export interface Message {
 }
 
 export interface GameContextValue {
+  level: string
+  /** The level's text in the current language, or null while it loads */
+  briefing: Briefing | null
   phase: Phase
   state: GameState | null
   messages: Message[]

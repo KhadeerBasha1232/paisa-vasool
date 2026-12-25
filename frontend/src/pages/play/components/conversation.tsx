@@ -38,7 +38,10 @@ export function Conversation({
       role="log"
       tabIndex={0}
       aria-label={characterName}
-      className={cn("relative flex flex-col gap-3 overflow-y-auto outline-none", className)}
+      className={cn(
+        "relative flex [scrollbar-width:none] flex-col gap-3 overflow-y-auto outline-none",
+        className
+      )}
     >
       <div className="mt-auto" />
       {messages.map((message, index) => {
@@ -47,7 +50,7 @@ export function Conversation({
           <p
             key={index}
             className={cn(
-              "max-w-[88%] rounded-xl px-4 py-2.5 leading-relaxed lg:text-lg",
+              "max-w-[88%] animate-rise-in rounded-xl px-4 py-2.5 leading-relaxed lg:text-lg",
               isPlayer
                 ? "ms-auto rounded-ee-sm bg-primary text-primary-foreground"
                 : "me-auto rounded-es-sm border bg-card"

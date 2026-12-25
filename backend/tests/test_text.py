@@ -38,8 +38,8 @@ def test_every_language_has_the_same_text_and_usable_fallbacks(level_id, languag
     reference = content.load(level_id, "en-IN")
     assert text.keys() == reference.keys()
     assert text["lines"].keys() == reference["lines"].keys()
-    assert text["fallback"].keys() == reference["fallback"].keys()
     assert len(text["facts"]) == len(reference["facts"])
-    assert text["moves"].keys() == level.moves.keys()
-    for line in text["fallback"].values():
+    assert text.get("moves", {}).keys() == level.moves.keys()
+    assert text.get("fallback", {}).keys() == reference.get("fallback", {}).keys()
+    for line in text.get("fallback", {}).values():
         assert finish(line) is not None

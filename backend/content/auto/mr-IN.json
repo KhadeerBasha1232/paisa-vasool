@@ -1,0 +1,65 @@
+{
+  "name": "रिक्षावाला",
+  "teaser": "एवढ्याशा अंतराचे ₹300? कमी करून घ्या.",
+  "character": {
+    "name": "राजू",
+    "role": "रिक्षा driver"
+  },
+  "title": "मोलभाव",
+  "situation": "तुम्हाला railway station ला जायचंय. राजू ₹300 मागतोय, आणि train थांबणार नाही.",
+  "goal": "शक्य तितक्या कमी भाड्यात station गाठा.",
+  "facts": [
+    {
+      "icon": "route",
+      "text": "Station 8 km लांब आहे."
+    },
+    {
+      "icon": "app",
+      "text": "Ride app वर याच प्रवासाचे ₹170 दिसतात."
+    },
+    {
+      "icon": "auto",
+      "text": "रस्त्यापलीकडे दुसरी रिक्षा उभी आहे."
+    },
+    {
+      "icon": "cash",
+      "text": "तुमच्या खिशात सुट्टे पैसे आहेत."
+    }
+  ],
+  "lines": {
+    "opening": "Railway station? बसा बसा boss! फक्त तीनशे रुपये. Traffic बघताय ना?",
+    "repeat_please": "काय boss? इथे horn फार आहे. पुन्हा बोला?",
+    "deal": "चला चला, बसा boss! मोलभावात तुम्ही उस्ताद निघालात!",
+    "walked_away": "राहू द्या boss! Bus पकडा. मी चाललो!"
+  },
+  "fillers": [
+    "अरे boss...",
+    "हम्म...",
+    "Petrol चा भाव बघा..."
+  ],
+  "fallback": {
+    "improved": "अरे, तुम्हाला तर सगळं माहीत आहे boss! चला, {OFFER}.",
+    "stalled": "Boss, traffic बघा ना! {OFFER} लागतील.",
+    "refused": "एवढ्यात तर engine पण start होणार नाही! {OFFER}.",
+    "offended": "जरा नीट बोला boss! {OFFER}, यायचं तर या.",
+    "final_offer": "शेवटचा भाव boss. {OFFER}. हो की नाही?"
+  },
+  "moves": {
+    "ask_meter": {
+      "label": "Meter चं विचारलं",
+      "better": "दादा, meter ने चला."
+    },
+    "compare": {
+      "label": "भाव तपासला",
+      "better": "App वर याच प्रवासाचे ₹170 दिसतात."
+    },
+    "ready_to_leave": {
+      "label": "जायची तयारी ठेवली",
+      "better": "हरकत नाही, मला ती दुसरी रिक्षा चालेल."
+    },
+    "make_it_easy": {
+      "label": "काम सोपं केलं",
+      "better": "माझ्याकडे सुट्टे आहेत, आणि आपण लगेच निघू शकतो."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "The HR manager",
+  "teaser": "The budget is \"fixed\". Is it really?",
+  "character": {
+    "name": "Neha",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "Salary Do",
+  "situation": "BlueKite offers you ₹6,00,000 a year for your first job. Neha says the budget is fixed.",
+  "goal": "Raise the offer without losing it.",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "The market report shows ₹7,00,000 to ₹8,00,000 for similar roles."
+    },
+    {
+      "icon": "speed",
+      "text": "You cut page load time by 40% at your internship."
+    },
+    {
+      "icon": "calendar",
+      "text": "The team wants someone within a month."
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonuses and early reviews can come from a different budget."
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, the team loved you! We are offering six lakh a year, and honestly, the budget is fixed.",
+    "repeat_please": "Sorry, you're breaking up. Could you say that again?",
+    "deal": "Wonderful! I'll send the letter today. Welcome to BlueKite!",
+    "walked_away": "I think our expectations don't match. All the best for your search."
+  },
+  "fillers": [
+    "Hmm...",
+    "I understand...",
+    "So, actually..."
+  ],
+  "fallback": {
+    "improved": "That's a strong point. Let me stretch to {OFFER}.",
+    "stalled": "I hear you, but our budget is tight. It is {OFFER}.",
+    "refused": "That's far beyond this role. I can offer {OFFER}.",
+    "offended": "Let's keep this professional, please. It is {OFFER}.",
+    "final_offer": "This is our final number. {OFFER}. Shall I send the letter?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Asked about the range",
+      "better": "May I know the salary band for this role?"
+    },
+    "use_market_data": {
+      "label": "Used market data",
+      "better": "The market report shows seven to eight lakh for similar roles."
+    },
+    "prove_value": {
+      "label": "Proved your value",
+      "better": "At my internship, I cut page load time by 40 percent."
+    },
+    "beyond_base": {
+      "label": "Looked beyond base pay",
+      "better": "Could we add a joining bonus, or a review after six months?"
+    }
+  }
+}

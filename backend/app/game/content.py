@@ -1,5 +1,6 @@
 """Loads the written text for each level and language."""
 
+import hashlib
 import json
 from functools import cache
 from pathlib import Path
@@ -21,6 +22,12 @@ def available() -> dict[str, tuple[str, ...]]:
     }
 
 
+def card(level_id: str, language: str) -> dict[str, Any]:
+    """What the level list shows."""
+    text = load(level_id, language)
+    return {"id": level_id, "name": text["name"], "teaser": text["teaser"]}
+
+
 @cache
 def load(level_id: str, language: str) -> dict[str, Any]:
     """Text for one level. Both arguments must already be known values from available()."""
@@ -34,8 +41,21 @@ def audio_path(level_id: str, language: str, key: str) -> Path:
     return AUDIO_DIR / level_id / language / f"{key}.mp3"
 
 
-def audio_url(level_id: str, language: str, key: str) -> str | None:
-    """Address of a line recorded in advance, or None if it hasn't been generated."""
-    if not audio_path(level_id, language, key).is_file():
-        return None
-    return f"/api/audio/{level_id}/{language}/{key}.mp3"
+@cache
+def spoken_lines(level_id: str, language: str) -> dict[str, str]:
+    """Every line that never changes, by its recording key."""
+    text = load(level_id, language)
+    fillers = {f"filler_{i}": line for i, line in enumerate(text.get("fillers", ()))}
+    return {**text["lines"], **fillers}
+
+
+def recording_name(level_id: str, language: str, key: str, text: str) -> str:
+    return f"{level_id}/{language}/{key}/{hashlib.sha256(text.encode()).hexdigest()[:12]}"
+
+
+def audio_url(level_id: str, language: str, key: str) -> str:
+    """Address of a recorded line. Lines without a file are recorded when first needed."""
+    if audio_path(level_id, language, key).is_file():
+        return f"/api/audio/{level_id}/{language}/{key}.mp3"
+    version = recording_name(level_id, language, key, spoken_lines(level_id, language)[key])[-12:]
+    return f"/api/lines/{level_id}/{language}/{key}?v={version}"

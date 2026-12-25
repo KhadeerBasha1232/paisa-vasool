@@ -11,6 +11,9 @@ export type GameEvent =
   | "deal"
   | "walked_away"
   | "hung_up"
+  | "pressure"
+  | "paid"
+  | "stayed"
 
 export interface GameState {
   offer: number
@@ -24,14 +27,26 @@ export interface GameState {
 }
 
 export interface Fact {
-  icon: "agreement" | "photo" | "tap" | "bill"
+  icon: string
   text: string
+}
+
+/** A scam is won by hanging up instead of arguing. */
+export type LevelKind = "negotiation" | "scam"
+
+export interface LevelCard {
+  id: string
+  kind: LevelKind
+  name: string
+  teaser: string
 }
 
 export interface Briefing {
   id: string
+  kind: LevelKind
   opening: number
   max_patience: number
+  name: string
   character: { name: string; role: string }
   title: string
   situation: string
@@ -67,6 +82,9 @@ export interface GameResult {
   stars: number
   used: (GoodMove & { quote: string })[]
   missed: (GoodMove & { better: string })[]
+  /** Only in the scam level */
+  lesson?: string
+  signs?: string[]
 }
 
 export interface StartedGame {

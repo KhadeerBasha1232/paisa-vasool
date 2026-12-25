@@ -21,6 +21,15 @@ _client: httpx.AsyncClient | None = None
 class SarvamError(Exception):
     """Sarvam couldn't be reached or refused the request."""
 
+    def __init__(self, message: str, *, status: int = 0) -> None:
+        super().__init__(message)
+        self.status = status
+
+    @property
+    def refused(self) -> bool:
+        """The request itself was turned down, so sending it again won't help."""
+        return self.status in (400, 404, 422)
+
 
 def _http() -> httpx.AsyncClient:
     global _client
@@ -50,7 +59,7 @@ async def _post(path: str, **kwargs: Any) -> dict[str, Any]:
     except httpx.HTTPStatusError as error:
         # The body can repeat the player's words, so only the status is logged
         logger.warning("Sarvam %s returned %s", path, error.response.status_code)
-        raise SarvamError(path) from error
+        raise SarvamError(path, status=error.response.status_code) from error
     except (httpx.HTTPError, ValueError) as error:
         logger.warning("Sarvam %s failed: %s", path, type(error).__name__)
         raise SarvamError(path) from error

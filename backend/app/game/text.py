@@ -10,13 +10,21 @@ _AMOUNT_WORDS = {
     unicodedata.normalize("NFD", word)
     for word in (
         "हज़ार हजार लाख सौ करोड़ వేలు వేల వెయ్యి లక్ష లక్షలు వంద వందలు "
+        "হাজার লাখ শো একশো હજાર લાખ સો शंभर ಸಾವಿರ ಲಕ್ಷ ನೂರು ലക്ഷം നൂറ് "
+        "ஆயிரம் லட்சம் நூறு ହଜାର ଲକ୍ଷ ଶହ ਹਜ਼ਾਰ ਹਜਾਰ ਲੱਖ ਸੌ "
         "thousand thousands hundred lakh lakhs crore hazaar hazar velu k"
     ).split()
 }
 
+# Malayalam and Tamil join the number to the word for thousand
+_THOUSAND_ENDINGS = tuple(
+    unicodedata.normalize("NFD", ending) for ending in ("യിരം", "യിരത്തി", "யிரம்", "யிரத்து")
+)
+
 # Calling an offer final too early would push players to settle for less
 _LAST_WORD = re.compile(
-    r"\bfinal\b|\blast (?:offer|word|price)|my word\b|फाइनल|फ़ाइनल|आखिरी|आख़िरी|अंतिम|ఫైనల్|చివరి|ఇక అంతే",
+    r"\bfinal\b|\blast (?:offer|word|price)|my word\b|फाइनल|फ़ाइनल|आखिरी|आख़िरी|अंतिम|ఫైనల్|చివరి|ఇక అంతే"
+    r"|(?:শেষ|ଶେଷ) (?:কথা|দাম|অঙ্ক|କଥା|ଦାମ|ରାଶି)|ফাইনাল|છેલ્લ|ફાઇનલ|शेवटच|ಕೊನೆಯ|അവസാന|கடைசி|ਆਖ਼ਰੀ|ਆਖਰੀ",
     re.IGNORECASE,
 )
 
@@ -35,6 +43,11 @@ def rupees(amount: int) -> str:
     return "₹" + ",".join([*groups, tail])
 
 
+def hide_numbers(text: str) -> str:
+    """Removes every number of four or more digits."""
+    return re.sub(r"\d(?:[\s,.-]*\d){3,}", "•••", text)
+
+
 def hide_long_numbers(text: str) -> str:
     """Removes anything that could be a phone, card or account number."""
     return _LONG_NUMBER.sub("•••", text)
@@ -44,7 +57,7 @@ def _names_an_amount(text: str) -> bool:
     if any(char.isdigit() for char in text) or "₹" in text:
         return True
     words = re.split(r"[\s,.!?…।:;\"'()-]+", unicodedata.normalize("NFD", text.lower()))
-    return any(word in _AMOUNT_WORDS for word in words)
+    return any(word in _AMOUNT_WORDS or word.endswith(_THOUSAND_ENDINGS) for word in words)
 
 
 def sounds_final(text: str) -> bool:

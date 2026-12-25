@@ -1,0 +1,65 @@
+{
+  "name": "ಆಟೋ ಡ್ರೈವರ್",
+  "teaser": "ಇಷ್ಟು ದೂರಕ್ಕೆ ₹300 ಅಂತೆ. ಕಡಿಮೆ ಮಾಡಿಸಿ.",
+  "character": {
+    "name": "ರಾಜು",
+    "role": "ಆಟೋ driver"
+  },
+  "title": "ಚೌಕಾಸಿ",
+  "situation": "ನೀವು railway station ಗೆ ಹೋಗಬೇಕು. ರಾಜು ₹300 ಕೇಳುತ್ತಿದ್ದಾನೆ, train ಕಾಯುವುದಿಲ್ಲ.",
+  "goal": "ಆದಷ್ಟು ಕಡಿಮೆ ಬಾಡಿಗೆಗೆ station ತಲುಪಿ.",
+  "facts": [
+    {
+      "icon": "route",
+      "text": "Station 8 km ದೂರ."
+    },
+    {
+      "icon": "app",
+      "text": "Ride app ನಲ್ಲಿ ಇದೇ ದಾರಿಗೆ ₹170 ತೋರಿಸುತ್ತಿದೆ."
+    },
+    {
+      "icon": "auto",
+      "text": "ರಸ್ತೆಯ ಆಚೆ ಇನ್ನೊಂದು ಆಟೋ ನಿಂತಿದೆ."
+    },
+    {
+      "icon": "cash",
+      "text": "ನಿಮ್ಮ ಹತ್ತಿರ ಸರಿಯಾದ ಚಿಲ್ಲರೆ ಇದೆ."
+    }
+  ],
+  "lines": {
+    "opening": "Railway station ಆ? ಕೂತ್ಕೊಳ್ಳಿ boss! ಮುನ್ನೂರು ರೂಪಾಯಿ ಅಷ್ಟೇ. Traffic ನೋಡಿದ್ರಾ?",
+    "repeat_please": "ಏನು boss? ಇಲ್ಲಿ horn ಜಾಸ್ತಿ. ಮತ್ತೆ ಹೇಳಿ?",
+    "deal": "ಸರಿ ಸರಿ, ಕೂತ್ಕೊಳ್ಳಿ boss! ಚೌಕಾಸಿಯಲ್ಲಿ ನೀವೇ ಗೆದ್ದಿರಿ. ಹೋಗೋಣ!",
+    "walked_away": "ಬಿಡಿ boss! Bus ಹತ್ತಿ. ನಾನು ಹೊರಟೆ!"
+  },
+  "fillers": [
+    "ಅಯ್ಯೋ boss...",
+    "ಹ್ಮ್...",
+    "Petrol ರೇಟ್ ನೋಡಿ..."
+  ],
+  "fallback": {
+    "improved": "ಅಬ್ಬಾ, ನಿಮಗೆ ಎಲ್ಲಾ ಗೊತ್ತು boss! ಸರಿ, {OFFER}.",
+    "stalled": "Boss, traffic ನೋಡಿ! {OFFER} ಆಗುತ್ತೆ.",
+    "refused": "ಅಷ್ಟಕ್ಕೆ engine ಕೂಡ start ಆಗಲ್ಲ! {OFFER}.",
+    "offended": "ಸ್ವಲ್ಪ ಚೆನ್ನಾಗಿ ಮಾತಾಡಿ boss! {OFFER}, ಬರೋದಾದ್ರೆ ಬನ್ನಿ.",
+    "final_offer": "ಕೊನೆಯ ಮಾತು boss. {OFFER}. ಹೌದಾ, ಇಲ್ವಾ?"
+  },
+  "moves": {
+    "ask_meter": {
+      "label": "Meter ಬಗ್ಗೆ ಕೇಳಿದಿರಿ",
+      "better": "ಅಣ್ಣಾ, meter ಹಾಕಿ ಹೋಗೋಣ."
+    },
+    "compare": {
+      "label": "ಬೆಲೆ ಹೋಲಿಸಿದಿರಿ",
+      "better": "App ನಲ್ಲಿ ಇದೇ ದಾರಿಗೆ ₹170 ತೋರಿಸುತ್ತಿದೆ."
+    },
+    "ready_to_leave": {
+      "label": "ಹೊರಡಲು ಸಿದ್ಧರಿದ್ದಿರಿ",
+      "better": "ಪರವಾಗಿಲ್ಲ, ಆ ಇನ್ನೊಂದು ಆಟೋದಲ್ಲಿ ಹೋಗ್ತೀನಿ."
+    },
+    "make_it_easy": {
+      "label": "ಕೆಲಸ ಸುಲಭ ಮಾಡಿದಿರಿ",
+      "better": "ನನ್ನ ಹತ್ತಿರ ಚಿಲ್ಲರೆ ಇದೆ, ಈಗಲೇ ಹೊರಡೋಣ."
+    }
+  }
+}

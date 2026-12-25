@@ -6,7 +6,7 @@ Paisa Vasool is a voice game in Indian languages. You talk to a character, such 
 
 Built for the Sarvam Year-End Hackathon 2026, in the Save More Money track.
 
-> **Status: in development.** The landlord level is playable in English, Hindi and Telugu. The [roadmap](#roadmap) shows what comes next.
+> **Status:** all six levels are playable in 11 languages. Every language except English and Hindi is marked beta until a fluent speaker has checked it.
 
 ## Why this game
 
@@ -18,10 +18,12 @@ Many young people in India lose money because they freeze, feel rude for asking,
 
 | Level | Situation | How you win |
 | --- | --- | --- |
-| Landlord | Mr. Khanna wants to keep ₹30,000 of your ₹50,000 deposit | Raise his ₹20,000 offer to as much as ₹48,000 |
 | Auto driver | Raju asks ₹300 for a short ride | Bring the fare down to as low as ₹150 |
-| Scammer | A fake officer demands ₹50,000 | Hang up, the sooner the better |
+| Landlord | Mr. Khanna wants to keep ₹30,000 of your ₹50,000 deposit | Raise his ₹20,000 offer to as much as ₹48,000 |
+| Friend who borrowed | Rohan owes you ₹10,000 and offers ₹2,000 | Get back as much as the full ₹10,000 |
+| Gym manager | Tina offers a ₹3,000 refund on a membership you barely used | Raise it to as much as ₹13,000 |
 | HR manager | Neha offers ₹6,00,000 a year for your first job | Raise it to as much as ₹7,50,000 |
+| Unknown number | A fake officer demands ₹50,000 | Hang up, the sooner the better |
 
 All people, companies and amounts are made up.
 
@@ -39,7 +41,7 @@ All people, companies and amounts are made up.
 - At 0 patience the character walks away and you save nothing.
 - After 10 turns you get a final offer to accept or leave.
 - Unclear audio never costs patience.
-- The scammer level is different: you win by hanging up, not by negotiating.
+- The scammer level is different: you win by hanging up, not by negotiating. It can also ring as a surprise after another call.
 
 ### Scoring
 
@@ -51,6 +53,13 @@ Percentage = amount gained ÷ possible gain × 100.
 | 60 to 89 | 2 | Pakka Negotiator |
 | 25 to 59 | 1 | Learning the Game |
 | Below 25 | 0 | Too Nice |
+
+### Daily challenge and leaderboard
+
+- Every day, everyone faces the same character. The best percentage wins, and fewer turns breaks a tie.
+- The all-time table adds up your best call on each level, worth up to 1,000 points each.
+- Playing on consecutive days builds a streak, and points raise your rank from New Player to Paisa Vasool Legend.
+- A guest who signs up right after a call keeps that score.
 
 ### Guests and accounts
 
@@ -65,7 +74,7 @@ There is also a shared daily limit for everyone, because every call uses paid cr
 
 ### Languages
 
-The game is designed for the 11 languages that Sarvam can both understand and speak: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. English, Hindi and Telugu are playable now, and English is the default.
+Every level works in the 11 languages that Sarvam can both understand and speak: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. English is the default.
 
 ## How it works
 
@@ -89,16 +98,18 @@ flowchart TD
 | --- | --- |
 | Saaras v4 | Turns the player's speech into text |
 | Sarvam 105B | Labels each move, writes replies in character and checks usernames |
-| Bulbul v4 Pro | Speaks live replies with emotion, and lines recorded in advance such as openings |
+| Bulbul v4 Pro | Speaks live replies with emotion, and fixed lines such as openings |
 | Bulbul v4 Flash | Takes over a live reply when Pro is slow or unavailable |
+
+Fixed lines are recorded once, the first time a player needs them, and then reused, so they cost credits only once.
 
 ### Tech stack
 
 | Part | Built with |
 | --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Three.js |
 | Backend | Python, FastAPI |
-| Database | MongoDB, for accounts and scores |
+| Database | MongoDB, for accounts, scores and recorded lines |
 
 ## Code guide
 
@@ -117,12 +128,12 @@ paisa-vasool/
 │   ├── app/config.py     Reads settings from backend/.env
 │   ├── app/db.py         Connects to MongoDB
 │   ├── app/api/          API routes, all under /api
-│   ├── app/accounts/     Sign-up, login and saved scores
+│   ├── app/accounts/     Sign-up, login, saved scores and the leaderboard
+│   ├── app/recordings.py Keeps fixed lines after their first recording
 │   ├── app/game/         Rules engine, levels and active calls
 │   ├── app/sarvam/       Everything that talks to Sarvam
 │   ├── content/          Each level's lines and facts, per language
-│   ├── audio/            Lines recorded in advance
-│   ├── scripts/          Creates the recorded lines
+│   ├── audio/            Landlord lines recorded in advance
 │   ├── evals/            Checks how well moves are labelled
 │   └── tests/            Automatic tests for the money rules
 └── package.json          Commands that run both apps
@@ -140,11 +151,15 @@ The browser never calls Sarvam directly. It calls the backend, which keeps the A
 | `POST /api/auth/signup`, `login`, `logout` | Opens and closes an account session |
 | `GET /api/auth/me` | Returns the logged-in player, or nothing for a guest |
 | `GET /api/limits` | Says how many calls are left today |
+| `GET /api/challenge` | Returns today's shared level and the time left |
+| `GET /api/leaderboard` | Returns today's and the all-time tables |
+| `GET /api/levels` | Lists every level |
 | `GET /api/levels/{id}` | Returns a level's briefing |
 | `POST /api/games` | Starts a call |
 | `POST /api/games/{id}/turns` | Sends speech or text and returns the new offer |
 | `GET /api/games/{id}/reply` | Waits for the character's spoken reply |
 | `POST /api/games/{id}/finish` | Accepts the offer or hangs up |
+| `POST /api/games/{id}/claim` | Saves a guest's score after they sign up |
 
 With the backend running, interactive API docs are at http://localhost:8000/docs.
 
@@ -180,7 +195,6 @@ You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.14
 | `npm run test` | Runs the backend tests |
 | `npm run check` | Checks the frontend's types and code style |
 | `npm run build` | Builds the frontend for production |
-| `python backend/scripts/generate_audio.py` | Creates missing recorded lines (uses credits) |
 | `python backend/evals/run_labels.py` | Checks move labelling on the real model (uses credits) |
 
 ## Deploy
@@ -198,7 +212,7 @@ If the backend address changes, update it in `frontend/vercel.json`. Active call
 
 ## Privacy and safety
 
-The game follows these rules. The scammer ones apply once that level is built.
+The game follows these rules:
 
 - Players are told that their audio is sent to Sarvam for processing.
 - Recordings are never saved, and transcripts are deleted when a game ends.
@@ -210,13 +224,9 @@ If you get a real scam call in India, hang up and report it on the cybercrime he
 
 ## Roadmap
 
-- [x] Frontend and backend set up and connected
-- [x] Rules engine and level data, with tests
-- [x] Landlord level with full voice
-- [x] Landing page, accounts and daily limits
-- [ ] Auto driver level and rupee wallet
-- [ ] Scammer level as a surprise incoming call
-- [ ] All 11 languages
-- [ ] Daily leaderboard
-- [ ] HR manager level
-- [ ] Public link
+- [x] Rules engine with tests, and full voice calls
+- [x] Six levels, including a surprise scam call
+- [x] All 11 languages
+- [x] Accounts, daily limits, daily challenge and leaderboard
+- [ ] Fluent speakers check the nine beta languages
+- [ ] Rupee wallet

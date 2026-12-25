@@ -1,0 +1,69 @@
+{
+  "name": "મકાનમાલિક",
+  "teaser": "તમારી deposit ના ₹30,000 દબાવીને બેઠા છે. પાછા લો.",
+  "character": {
+    "name": "ખન્ના અંકલ",
+    "role": "તમારા મકાનમાલિક"
+  },
+  "title": "Deposit પાછી",
+  "situation": "બે વર્ષ પછી તમે flat ખાલી કરો છો. ખન્ના અંકલ તમારી ₹50,000 deposit માંથી ₹30,000 રાખવા માગે છે.",
+  "goal": "બને એટલી વધુ deposit પાછી લો.",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "Agreement માં લખ્યું છે કે normal wear and tear નો ખર્ચ ભાડૂતનો નથી."
+    },
+    {
+      "icon": "photo",
+      "text": "Move-in photos માં દેખાય છે કે દીવાલના ડાઘ પહેલેથી હતા."
+    },
+    {
+      "icon": "tap",
+      "text": "રસોડાનો એક નળ તમારાથી તૂટ્યો છે. સરખો કરવાના ₹2,000 થશે."
+    },
+    {
+      "icon": "bill",
+      "text": "એમનો હિસાબ: painting ₹18,000, maintenance ₹8,000, cleaning ₹4,000. Bill બતાવ્યું નથી."
+    }
+  ],
+  "lines": {
+    "opening": "અરે બેટા, આવ આવ! જો, painting અને cleaning ના ત્રીસ હજાર થયા. તું વીસ હજાર લઈ લે, વાત પૂરી.",
+    "repeat_please": "હેલો? સંભળાતું નથી બેટા. ફરી બોલ.",
+    "deal": "ચાલ, થઈ ગયું! તને હરાવવું અઘરું છે બેટા. ખુશ રહે!",
+    "walked_away": "બસ! બહુ થયું. હવે મારે કોઈ વાત નથી કરવી!"
+  },
+  "fillers": [
+    "હમ્મ...",
+    "અરે બેટા...",
+    "અચ્છા... જો..."
+  ],
+  "fallback": {
+    "improved": "અરે, તારી તૈયારી તો પૂરી છે! ચાલ, {OFFER} લઈ લે.",
+    "stalled": "બેટા, આ વાત થઈ ગઈ છે. {OFFER} જ મળશે.",
+    "refused": "એટલા બધા? ના ના! {OFFER}, બસ.",
+    "offended": "વડીલો સાથે આમ વાત કરાય? {OFFER}, લેવા હોય તો લે.",
+    "final_offer": "જો, આ મારી છેલ્લી વાત છે. {OFFER}. હા કે ના?"
+  },
+  "moves": {
+    "ask_proof": {
+      "label": "Bill માગ્યું",
+      "better": "અંકલ, શેના કેટલા થયા? Bill બતાવશો?"
+    },
+    "use_photos": {
+      "label": "Photos વાપર્યા",
+      "better": "Move-in photos માં પણ દીવાલ પર આ જ ડાઘ છે."
+    },
+    "use_agreement": {
+      "label": "Agreement વાપર્યો",
+      "better": "Agreement માં છે કે normal wear and tear નો ખર્ચ મારો નથી."
+    },
+    "own_damage": {
+      "label": "પોતાની ભૂલ માની",
+      "better": "નળ મારાથી તૂટ્યો છે, એના બે હજાર કાપી લો."
+    },
+    "pin_down": {
+      "label": "તારીખ પાકી કરી",
+      "better": "પૈસા કઈ તારીખે આપશો? એક message માં લખી દો."
+    }
+  }
+}

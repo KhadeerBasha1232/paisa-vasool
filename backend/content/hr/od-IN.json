@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget \"fixed\" ଅଛି। ସତରେ?",
+  "character": {
+    "name": "ନେହା",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "ଦରମା ବଢ଼ାନ୍ତୁ",
+  "situation": "ଆପଣଙ୍କ ପ୍ରଥମ ଚାକିରି ପାଇଁ BlueKite ବର୍ଷକୁ ₹6,00,000 ଦେଉଛି। ନେହା କହୁଛନ୍ତି budget fixed।",
+  "goal": "Offer ନହରାଇ ତାକୁ ବଢ଼ାନ୍ତୁ।",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report ରେ ଏମିତି roles ପାଇଁ ₹7,00,000 ରୁ ₹8,00,000 ଅଛି।"
+    },
+    {
+      "icon": "speed",
+      "text": "Internship ରେ ଆପଣ page load time 40% କମାଇଥିଲେ।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Team କୁ ମାସକ ଭିତରେ ଲୋକ ଦରକାର।"
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus ଆଉ ଶୀଘ୍ର review ର budget ଅଲଗା ହୋଇପାରେ।"
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team କୁ ଆପଣ ବହୁତ ପସନ୍ଦ ଆସିଲେ! ଆମେ ବର୍ଷକୁ ଛଅ ଲକ୍ଷ ଦେଉଛୁ, ଆଉ ସତ କହିଲେ budget fixed।",
+    "repeat_please": "Sorry, ଶବ୍ଦ କଟିଯାଉଛି। ଆଉଥରେ କହିବେ?",
+    "deal": "ବହୁତ ଭଲ! Letter ଆଜି ହିଁ ପଠାଉଛି। BlueKite କୁ ସ୍ୱାଗତ!",
+    "walked_away": "ଲାଗୁଛି ଆମ ଆଶା ମେଳ ଖାଉନି। ଆପଣଙ୍କୁ all the best।"
+  },
+  "fillers": [
+    "ହମ୍...",
+    "ମୁଁ ବୁଝୁଛି...",
+    "ଦେଖନ୍ତୁ, actually..."
+  ],
+  "fallback": {
+    "improved": "ଏହା ଭଲ ଯୁକ୍ତି। ମୁଁ {OFFER} ଯାଏ ଯାଇପାରିବି।",
+    "stalled": "ମୁଁ ବୁଝୁଛି, କିନ୍ତୁ budget tight ଅଛି। {OFFER} ହିଁ ଅଛି।",
+    "refused": "ଏହି role ପାଇଁ ତାହା ବହୁତ ଅଧିକ। {OFFER} ଦେଇପାରିବି।",
+    "offended": "Please, professional ରହିବା। {OFFER} ଅଛି।",
+    "final_offer": "ଏହା ଆମର ଶେଷ ରାଶି। {OFFER}। Letter ପଠାଇବି?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range ପଚାରିଲେ",
+      "better": "ଏହି role ର salary band କେତେ?"
+    },
+    "use_market_data": {
+      "label": "Market data ଦେଲେ",
+      "better": "Market report ରେ ଏମିତି roles ପାଇଁ ସାତରୁ ଆଠ ଲକ୍ଷ ଅଛି।"
+    },
+    "prove_value": {
+      "label": "ନିଜ କାମ ଦେଖାଇଲେ",
+      "better": "Internship ରେ ମୁଁ page load time 40 percent କମାଇଥିଲି।"
+    },
+    "beyond_base": {
+      "label": "ଦରମା ବାହାରେ ଭାବିଲେ",
+      "better": "Joining bonus କିମ୍ବା ଛଅ ମାସ ପରେ review ହୋଇପାରିବ?"
+    }
+  }
+}

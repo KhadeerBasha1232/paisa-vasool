@@ -8,7 +8,9 @@ import { useLanguage } from "@/hooks/use-language"
 import { ApiError, getErrorMessage } from "@/lib/api/api-error"
 import { gameApi, type PlayerTurn } from "@/lib/api/game-api"
 import { audioPlayer } from "@/lib/audio-player"
+import { pendingScore } from "@/lib/pending-score"
 import { voiceRecorder } from "@/lib/voice-recorder"
+import { useBriefing } from "@/pages/play/hooks/use-briefing"
 import {
   GameContext,
   type GameContextValue,
@@ -35,7 +37,9 @@ function readingTime(text: string) {
 
 export function GameProvider({ level, children }: GameProviderProps) {
   const { language, t } = useLanguage()
-  const { refresh: refreshAccount } = useAuth()
+  const { account, refresh: refreshAccount } = useAuth()
+  const isGuest = account === null
+  const briefing = useBriefing(level)
   const navigate = useNavigate()
   const [phase, setPhase] = useState<Phase>("idle")
   const [state, setState] = useState<GameState | null>(null)
@@ -119,6 +123,17 @@ export function GameProvider({ level, children }: GameProviderProps) {
     }
   }, [giveTurn, language, level, navigate, say, t])
 
+  const showResult = useCallback(
+    (finished: GameResult) => {
+      setResult(finished)
+      setPhase("ended")
+      voiceRecorder.close()
+      if (isGuest) pendingScore.keep(gameId.current)
+      else refreshAccount()
+    },
+    [isGuest, refreshAccount]
+  )
+
   const sendTurn = useCallback(
     async (turn: PlayerTurn) => {
       const call = callNumber.current
@@ -162,10 +177,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         if (!isCurrent()) return
 
         if (response.result) {
-          setResult(response.result)
-          setPhase("ended")
-          voiceRecorder.close()
-          refreshAccount()
+          showResult(response.result)
         } else {
           giveTurn()
         }
@@ -176,7 +188,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         setPhase("your_turn")
       }
     },
-    [giveTurn, refreshAccount, say]
+    [giveTurn, say, showResult]
   )
 
   const stopTalking = useCallback(async () => {
@@ -213,20 +225,19 @@ export function GameProvider({ level, children }: GameProviderProps) {
           await say(text, url ? () => audioPlayer.playUrl(url) : null)
           if (call !== callNumber.current) return
         }
-        setResult(response.result)
-        setPhase("ended")
-        voiceRecorder.close()
-        refreshAccount()
+        showResult(response.result)
       } catch (error) {
         toast.error(getErrorMessage(error))
         setPhase("your_turn")
       }
     },
-    [refreshAccount, say]
+    [say, showResult]
   )
 
   const value = useMemo<GameContextValue>(
     () => ({
+      level,
+      briefing,
       phase,
       state,
       messages,
@@ -244,6 +255,8 @@ export function GameProvider({ level, children }: GameProviderProps) {
       finish: (action) => void finish(action),
     }),
     [
+      level,
+      briefing,
       phase,
       state,
       messages,

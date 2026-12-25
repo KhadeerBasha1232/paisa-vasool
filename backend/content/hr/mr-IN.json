@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget \"fixed\" आहे. खरंच?",
+  "character": {
+    "name": "नेहा",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "पगार वाढवा",
+  "situation": "BlueKite तुमच्या पहिल्या नोकरीसाठी वर्षाला ₹6,00,000 देतेय. नेहा म्हणते budget fixed आहे.",
+  "goal": "Offer न गमावता ती वाढवा.",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report मध्ये अशा roles चे ₹7,00,000 ते ₹8,00,000 आहेत."
+    },
+    {
+      "icon": "speed",
+      "text": "Internship मध्ये तुम्ही page load time 40% कमी केला."
+    },
+    {
+      "icon": "calendar",
+      "text": "Team ला एका महिन्यात माणूस हवाय."
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus आणि लवकर review चं budget वेगळं असू शकतं."
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team ला तुम्ही खूप आवडलात! आम्ही वर्षाला सहा लाख देतोय, आणि खरं सांगायचं तर budget fixed आहे.",
+    "repeat_please": "Sorry, आवाज तुटतोय. पुन्हा सांगाल का?",
+    "deal": "छान! Letter आजच पाठवते. BlueKite मध्ये स्वागत!",
+    "walked_away": "आपल्या अपेक्षा जुळत नाहीत असं वाटतं. तुम्हाला all the best."
+  },
+  "fillers": [
+    "हम्म...",
+    "मी समजू शकते...",
+    "बघा, actually..."
+  ],
+  "fallback": {
+    "improved": "हा मुद्दा पटला. मी {OFFER} पर्यंत जाऊ शकते.",
+    "stalled": "मी समजू शकते, पण budget tight आहे. {OFFER} च आहे.",
+    "refused": "या role साठी ते फार जास्त आहे. {OFFER} देऊ शकते.",
+    "offended": "Please, professional राहूया. {OFFER} आहे.",
+    "final_offer": "हा आमचा शेवटचा आकडा. {OFFER}. Letter पाठवू?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range विचारली",
+      "better": "या role चा salary band काय आहे?"
+    },
+    "use_market_data": {
+      "label": "Market data दिला",
+      "better": "Market report मध्ये अशा roles चे सात ते आठ लाख आहेत."
+    },
+    "prove_value": {
+      "label": "आपलं काम दाखवलं",
+      "better": "Internship मध्ये मी page load time 40 percent कमी केला."
+    },
+    "beyond_base": {
+      "label": "पगारापलीकडे विचार केला",
+      "better": "Joining bonus किंवा सहा महिन्यांनी review मिळेल का?"
+    }
+  }
+}

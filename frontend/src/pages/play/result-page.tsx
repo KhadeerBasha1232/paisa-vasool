@@ -1,46 +1,66 @@
-import {
-  RiCheckLine,
-  RiHomeLine,
-  RiLightbulbLine,
-  RiRefreshLine,
-  RiShareLine,
-  RiStarFill,
-} from "@remixicon/react"
+import type { CSSProperties } from "react"
+import { RiRefreshLine, RiShareLine, RiStarFill, RiTrophyLine } from "@remixicon/react"
 import { Link, Navigate, useNavigate } from "react-router"
 import { toast } from "sonner"
 
-import { LandlordAvatar } from "@/components/landlord-avatar"
-import { Ornament } from "@/components/ornament"
+import { CharacterAvatar } from "@/components/characters/character-avatar"
+import { CoinRain } from "@/components/coin-rain"
+import { IncomingCall } from "@/components/incoming-call"
+import { LevelGrid } from "@/components/level-grid"
 import { PillButton } from "@/components/pill-button"
+import { PillLink } from "@/components/pill-link"
 import { useAuth } from "@/hooks/use-auth"
 import { useCountUp } from "@/hooks/use-count-up"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatRupees } from "@/lib/format-rupees"
 import { cn } from "@/lib/utils"
+import { ResultMoves } from "@/pages/play/components/result-moves"
+import { ScamLesson } from "@/pages/play/components/scam-lesson"
 import { useGame } from "@/pages/play/hooks/use-game"
 import { paths } from "@/routes/paths"
-import type { GameResult } from "@/types/game"
+import type { Briefing, GameResult } from "@/types/game"
 
 const titles: TextKey[] = ["title0", "title1", "title2", "title3"]
+const scamTitles: TextKey[] = ["scamTitle0", "scamTitle1", "scamTitle2", "scamTitle3"]
 
-function Result({ result }: { result: GameResult }) {
+function useSummary(result: GameResult) {
+  const { t } = useLanguage()
+  const amount = formatRupees(result.gained)
+  const possible = formatRupees(result.possible)
+  switch (result.outcome) {
+    case "paid":
+      return t("scamPaid", { amount: possible })
+    case "stayed":
+      return t("scamStayed")
+    case "deal":
+      return result.gained > 0
+        ? t("gotBack", { amount })
+        : t("gotNothingMore", { amount: possible })
+    default:
+      return result.lesson ? t("scamWin", { amount }) : t("noDeal")
+  }
+}
+
+function Result({ briefing, result }: { briefing: Briefing; result: GameResult }) {
   const { t } = useLanguage()
   const navigate = useNavigate()
-  const { account } = useAuth()
-  const gained = useCountUp(result.gained, 0)
+  const { account, loading } = useAuth()
+  const isScam = briefing.kind === "scam"
   const isDeal = result.outcome === "deal"
-
-  const summary = !isDeal
-    ? t("noDeal")
-    : result.gained > 0
-      ? t("gotBack", { amount: formatRupees(result.gained) })
-      : t("gotNothingMore", { amount: formatRupees(result.possible) })
+  const gained = useCountUp(result.gained, 0)
+  const summary = useSummary(result)
+  const won = result.stars >= 2
+  // The scammer is cross when you win, and the others are happy with any deal
+  const mood = isScam ? (result.outcome === "paid" ? "happy" : "angry") : isDeal ? "happy" : "angry"
 
   const share = async () => {
-    const text = t("shareText", {
-      amount: formatRupees(result.gained),
-      percent: result.percent,
-    })
+    const text = isScam
+      ? t("shareScam")
+      : t("shareText", {
+          amount: formatRupees(result.gained),
+          percent: result.percent,
+          name: briefing.character.name,
+        })
     const url = window.location.origin
     try {
       if (navigator.share) {
@@ -56,96 +76,96 @@ function Result({ result }: { result: GameResult }) {
   }
 
   return (
-    <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-10 px-5 pt-4 pb-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-10">
-      <div className="flex min-w-0 flex-col gap-8 lg:sticky lg:top-10">
-        <header className="flex flex-col items-center gap-3 text-center">
-          <Ornament className="text-white" />
-          <LandlordAvatar mood={isDeal ? "happy" : "angry"} className="size-28" />
-          <div className="flex gap-1" role="img" aria-label={`${result.stars} / 3`}>
-            {[1, 2, 3].map((star) => (
-              <RiStarFill
-                key={star}
-                className={cn("size-9", star <= result.stars ? "text-primary" : "text-primary/20")}
-              />
-            ))}
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-5 pt-4 pb-16 lg:px-8 lg:pt-8">
+      {won && <CoinRain />}
+      {!isScam && <IncomingCall />}
+
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="flex min-w-0 flex-col gap-7 lg:sticky lg:top-8">
+          <header className="group flex flex-col items-center gap-3 text-center">
+            <CharacterAvatar
+              character={briefing.id}
+              mood={mood}
+              className="size-36 animate-pop ring-4 ring-white/70"
+            />
+            <div className="flex gap-1" role="img" aria-label={`${result.stars} / 3`}>
+              {[1, 2, 3].map((star) => (
+                <RiStarFill
+                  key={star}
+                  style={
+                    {
+                      "--delay": `${star * 180}ms`,
+                      animationDelay: `${star * 180}ms`,
+                    } as CSSProperties
+                  }
+                  className={cn(
+                    "size-10 animate-pop",
+                    star <= result.stars ? "text-[#e59a0c]" : "text-primary/15"
+                  )}
+                />
+              ))}
+            </div>
+            <h1 className="heading text-4xl">
+              {t(isScam ? scamTitles[result.stars] : isDeal ? titles[result.stars] : "titleNone")}
+            </h1>
+            <p className="heading text-6xl tabular-nums" aria-label={formatRupees(result.gained)}>
+              {formatRupees(gained)}
+            </p>
+            <p className="text-lg">{summary}</p>
+            {isDeal && (
+              <p className="text-sm text-muted-foreground">
+                {t("finalAmount")}: {formatRupees(result.final)} ·{" "}
+                {t("ofPossible", { percent: result.percent })}
+              </p>
+            )}
+          </header>
+
+          <div className="flex flex-wrap gap-3 *:grow">
+            <PillButton onClick={() => void navigate(paths.briefing(briefing.id))}>
+              <RiRefreshLine /> {t("playAgain")}
+            </PillButton>
+            <PillButton tone="light" onClick={() => void share()}>
+              <RiShareLine /> {t("share")}
+            </PillButton>
           </div>
-          <h1 className="heading text-4xl">{t(isDeal ? titles[result.stars] : "titleNone")}</h1>
-          <p className="heading text-6xl tabular-nums" aria-label={formatRupees(result.gained)}>
-            {formatRupees(gained)}
-          </p>
-          <p className="text-lg">{summary}</p>
-          {isDeal && (
-            <p className="text-sm text-muted-foreground">
-              {t("finalAmount")}: {formatRupees(result.final)} ·{" "}
-              {t("ofPossible", { percent: result.percent })}
-            </p>
+
+          {account ? (
+            <Link
+              to={paths.leaderboard}
+              className="group mx-auto flex items-center gap-2 font-medium underline-offset-4 hover:underline"
+            >
+              <RiTrophyLine className="size-5 transition-transform group-hover:-rotate-12" />
+              {t("points", { count: account.points })} · {t("viewBoard")}
+            </Link>
+          ) : (
+            !loading &&
+            result.percent > 0 && (
+              <div className="flex flex-col items-center gap-3 rounded-xl border bg-card p-5 text-center">
+                <p className="font-medium">{t("savePrompt")}</p>
+                <PillLink to={paths.signup} className="h-11">
+                  {t("signup")}
+                </PillLink>
+              </div>
+            )
           )}
-        </header>
-
-        <div className="grid grid-cols-2 gap-3">
-          <PillButton onClick={() => navigate(paths.landlord)}>
-            <RiRefreshLine /> {t("playAgain")}
-          </PillButton>
-          <PillButton tone="light" onClick={() => void share()}>
-            <RiShareLine /> {t("share")}
-          </PillButton>
         </div>
-        {account ? (
-          result.gained > 0 && (
-            <p className="text-center font-medium text-gain">
-              {t("saved")} · {t("totalSaved")}: {formatRupees(account.total_saved)}
-            </p>
-          )
-        ) : (
-          <Link to={paths.signup} className="text-center font-medium underline underline-offset-4">
-            {t("savePrompt")}
-          </Link>
-        )}
+
+        <div className="flex min-w-0 flex-col gap-8">
+          {result.lesson && <ScamLesson lesson={result.lesson} signs={result.signs ?? []} />}
+          <ResultMoves result={result} />
+        </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-8">
-        {result.used.length > 0 && (
-          <section className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold">{t("whatWorked")}</h2>
-            {result.used.map((move) => (
-              <article key={move.id} className="rounded-lg border bg-card p-4">
-                <div className="flex items-center gap-2">
-                  <RiCheckLine className="size-5 shrink-0 text-gain" />
-                  <h3 className="min-w-0 flex-1 font-medium">{move.label}</h3>
-                  <span className="font-semibold text-gain">+{formatRupees(move.effect)}</span>
-                </div>
-                {move.quote && <p className="mt-2 text-muted-foreground">“{move.quote}”</p>}
-              </article>
-            ))}
-          </section>
-        )}
-
-        {result.missed.length > 0 && (
-          <section className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold">{t("whatMissed")}</h2>
-            {result.missed.map((move) => (
-              <article key={move.id} className="rounded-lg border bg-card p-4">
-                <div className="flex items-center gap-2">
-                  <RiLightbulbLine className="size-5 shrink-0 text-saffron" />
-                  <h3 className="min-w-0 flex-1 font-medium">{move.better}</h3>
-                  <span className="font-semibold text-muted-foreground">
-                    +{formatRupees(move.effect)}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </section>
-        )}
-
-        <Link to={paths.levels} className="mx-auto flex items-center gap-1.5 py-2 font-medium">
-          <RiHomeLine className="size-5" /> {t("navLevels")}
-        </Link>
-      </div>
+      <section className="flex flex-col gap-6">
+        <h2 className="text-center heading text-3xl">{t("moreLevels")}</h2>
+        <LevelGrid except={briefing.id} limit={3} />
+      </section>
     </main>
   )
 }
 
 export default function ResultPage() {
-  const { result } = useGame()
-  return result ? <Result result={result} /> : <Navigate to={paths.landlord} replace />
+  const { briefing, level, result } = useGame()
+  if (!result) return <Navigate to={paths.briefing(level)} replace />
+  return briefing && <Result briefing={briefing} result={result} />
 }

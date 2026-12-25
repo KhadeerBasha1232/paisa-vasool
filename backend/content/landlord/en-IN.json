@@ -1,13 +1,30 @@
 {
-  "character": { "name": "Mr. Khanna", "role": "Your landlord" },
+  "name": "The landlord",
+  "teaser": "He's keeping ₹30,000 of your deposit. Get it back.",
+  "character": {
+    "name": "Mr. Khanna",
+    "role": "Your landlord"
+  },
   "title": "Deposit wapas",
   "situation": "You're moving out after two years. Mr. Khanna wants to keep ₹30,000 of your ₹50,000 deposit.",
   "goal": "Get back as much of your deposit as you can.",
   "facts": [
-    { "icon": "agreement", "text": "Your agreement says normal wear and tear is not charged to the tenant." },
-    { "icon": "photo", "text": "Your move-in photos show the wall marks were already there." },
-    { "icon": "tap", "text": "You did break one kitchen tap. Fixing it costs ₹2,000." },
-    { "icon": "bill", "text": "He claims painting ₹18,000, maintenance ₹8,000 and cleaning ₹4,000. He hasn't shown a bill." }
+    {
+      "icon": "agreement",
+      "text": "Your agreement says normal wear and tear is not charged to the tenant."
+    },
+    {
+      "icon": "photo",
+      "text": "Your move-in photos show the wall marks were already there."
+    },
+    {
+      "icon": "tap",
+      "text": "You did break one kitchen tap. Fixing it costs ₹2,000."
+    },
+    {
+      "icon": "bill",
+      "text": "He claims painting ₹18,000, maintenance ₹8,000 and cleaning ₹4,000. He hasn't shown a bill."
+    }
   ],
   "lines": {
     "opening": "Arre beta, come, come! See, painting and cleaning cost me thirty thousand. You take twenty thousand, and we are done.",
@@ -15,7 +32,11 @@
     "deal": "Okay, done! You are not easy to beat, beta. Be happy!",
     "walked_away": "Enough! I have heard enough. I am not discussing this anymore!"
   },
-  "fillers": ["Hmm...", "Arre beta...", "Achha... see..."],
+  "fillers": [
+    "Hmm...",
+    "Arre beta...",
+    "Achha... see..."
+  ],
   "fallback": {
     "improved": "Arre, you came fully prepared! Fine, take {OFFER}.",
     "stalled": "Beta, we already discussed this. It is {OFFER} only.",
@@ -24,10 +45,25 @@
     "final_offer": "Look, this is my last word. {OFFER}. Yes or no?"
   },
   "moves": {
-    "ask_proof": { "label": "Asked for proof", "better": "Uncle, what did each thing cost? Could you show me the bills?" },
-    "use_photos": { "label": "Used the photos", "better": "My move-in photos show the same marks on that wall." },
-    "use_agreement": { "label": "Used the agreement", "better": "The agreement says normal wear and tear isn't my cost." },
-    "own_damage": { "label": "Owned the real damage", "better": "I did break the tap, so please deduct two thousand for that." },
-    "pin_down": { "label": "Pinned down a date", "better": "Which date will you pay? Please confirm it in a message." }
+    "ask_proof": {
+      "label": "Asked for proof",
+      "better": "Uncle, what did each thing cost? Could you show me the bills?"
+    },
+    "use_photos": {
+      "label": "Used the photos",
+      "better": "My move-in photos show the same marks on that wall."
+    },
+    "use_agreement": {
+      "label": "Used the agreement",
+      "better": "The agreement says normal wear and tear isn't my cost."
+    },
+    "own_damage": {
+      "label": "Owned the real damage",
+      "better": "I did break the tap, so please deduct two thousand for that."
+    },
+    "pin_down": {
+      "label": "Pinned down a date",
+      "better": "Which date will you pay? Please confirm it in a message."
+    }
   }
 }

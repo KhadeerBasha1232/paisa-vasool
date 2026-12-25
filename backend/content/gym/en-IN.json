@@ -1,0 +1,65 @@
+{
+  "name": "The gym manager",
+  "teaser": "Two months used, twelve paid. Try leaving.",
+  "character": {
+    "name": "Tina",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym se Azaadi",
+  "situation": "You paid ₹18,000 for a year at FitAdda, went for two months, and now you're moving. Tina offers ₹3,000 back and a free smoothie.",
+  "goal": "Cancel, and get back as much as you can.",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "The form says unused months are refunded, minus a ₹2,000 fee."
+    },
+    {
+      "icon": "calendar",
+      "text": "The entry log shows you came for only two months."
+    },
+    {
+      "icon": "letter",
+      "text": "You have a transfer letter for another city."
+    },
+    {
+      "icon": "mail",
+      "text": "A refund promise only counts if it's in writing."
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel? No, no, we don't give up here! Okay, for you, a three thousand refund and one free smoothie!",
+    "repeat_please": "Sorry champion, the music is so loud! Say that again?",
+    "deal": "Done, champion! We will miss your energy. Keep moving!",
+    "walked_away": "Okay, this is negative energy. I have a Zumba class. Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "Hmm...",
+    "See, actually..."
+  ],
+  "fallback": {
+    "improved": "Wow, you did your homework, champion! Okay, {OFFER}.",
+    "stalled": "But champion, think of your goals! I can do {OFFER}.",
+    "refused": "Champion, that's heavier than our dumbbells! {OFFER}.",
+    "offended": "Positive vibes only, please! {OFFER}.",
+    "final_offer": "Last round, champion. {OFFER}. Yes or no?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Used the form's terms",
+      "better": "The form I signed says unused months are refunded."
+    },
+    "show_attendance": {
+      "label": "Showed the attendance",
+      "better": "Please check the entry log. I came for only two months."
+    },
+    "prove_moving": {
+      "label": "Proved you're moving",
+      "better": "I'm moving to another city. I can send my transfer letter."
+    },
+    "get_it_written": {
+      "label": "Asked for it in writing",
+      "better": "Please email me the refund amount and the date."
+    }
+  }
+}

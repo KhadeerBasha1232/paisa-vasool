@@ -1,0 +1,65 @@
+{
+  "name": "Gym manager",
+  "teaser": "രണ്ടു മാസം പോയി, പന്ത്രണ്ടിനു പണം കൊടുത്തു. ഇനി ഊരിപ്പോരൂ, കാണട്ടെ.",
+  "character": {
+    "name": "ടീന",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym-ൽ നിന്ന് മോചനം",
+  "situation": "FitAdda-യിൽ ഒരു വർഷത്തേക്ക് ₹18,000 കൊടുത്തു, രണ്ടു മാസം പോയി, ഇപ്പോൾ നാടു മാറുന്നു. ടീന ₹3,000-ഉം ഒരു free smoothie-യും തരാമെന്നു പറയുന്നു.",
+  "goal": "Membership cancel ചെയ്ത് കഴിയുന്നത്ര refund വാങ്ങൂ.",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "ഉപയോഗിക്കാത്ത മാസങ്ങൾക്ക് refund ഉണ്ട്, ₹2,000 fee മാത്രം കുറയ്ക്കും എന്ന് form-ലുണ്ട്."
+    },
+    {
+      "icon": "calendar",
+      "text": "Entry log പ്രകാരം നിങ്ങൾ രണ്ടു മാസമേ വന്നിട്ടുള്ളൂ."
+    },
+    {
+      "icon": "letter",
+      "text": "വേറെ നാട്ടിലേക്കുള്ള transfer letter നിങ്ങളുടെ കൈയിലുണ്ട്."
+    },
+    {
+      "icon": "mail",
+      "text": "Refund വാക്ക് എഴുത്തിലുണ്ടെങ്കിലേ ഉറപ്പുള്ളൂ."
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel-ഓ? ഇവിടെ ആരും തോറ്റുകൊടുക്കില്ല! ശരി, നിങ്ങൾക്കു വേണ്ടി മൂവായിരം refund, ഒരു free smoothie!",
+    "repeat_please": "Sorry champion, music ഭയങ്കര ഒച്ചയാ! ഒന്നൂടെ പറയൂ?",
+    "deal": "Done, champion! നിങ്ങളുടെ energy miss ചെയ്യും. Active ആയിരിക്കൂ!",
+    "walked_away": "മതി, ഇതു negative energy ആണ്. എനിക്ക് Zumba class ഉണ്ട്. Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "ഉം...",
+    "അതായത്, actually..."
+  ],
+  "fallback": {
+    "improved": "വൗ, നന്നായി homework ചെയ്തല്ലോ champion! ശരി, {OFFER}.",
+    "stalled": "പക്ഷേ champion, goals ഒന്ന് ഓർക്കൂ! {OFFER} തരാൻ പറ്റും.",
+    "refused": "Champion, അതു ഞങ്ങളുടെ dumbbell-നെക്കാൾ ഭാരമാ! {OFFER}.",
+    "offended": "Positive vibes മാത്രം please! {OFFER}.",
+    "final_offer": "അവസാന round champion. {OFFER}. സമ്മതമാണോ, അല്ലയോ?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Form-ലെ നിയമം പറഞ്ഞു",
+      "better": "ഉപയോഗിക്കാത്ത മാസങ്ങൾക്ക് refund ഉണ്ടെന്ന് എന്റെ form-ലുണ്ട്."
+    },
+    "show_attendance": {
+      "label": "Attendance കാണിച്ചു",
+      "better": "Entry log നോക്കൂ, ഞാൻ രണ്ടു മാസമേ വന്നിട്ടുള്ളൂ."
+    },
+    "prove_moving": {
+      "label": "നാടു മാറുന്നതിനു തെളിവു കൊടുത്തു",
+      "better": "എനിക്ക് transfer ആയി. Letter അയയ്ക്കാം."
+    },
+    "get_it_written": {
+      "label": "എഴുത്തിൽ ചോദിച്ചു",
+      "better": "Refund തുകയും തീയതിയും എനിക്ക് email ചെയ്യൂ."
+    }
+  }
+}

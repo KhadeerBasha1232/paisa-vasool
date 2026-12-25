@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget \"fixed\" ആണത്രേ. ശരിക്കും?",
+  "character": {
+    "name": "നേഹ",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "ശമ്പളം കൂട്ടൂ",
+  "situation": "നിങ്ങളുടെ ആദ്യ ജോലിക്ക് BlueKite വർഷം ₹6,00,000 തരുന്നു. Budget fixed ആണെന്ന് നേഹ പറയുന്നു.",
+  "goal": "Offer നഷ്ടപ്പെടാതെ അതു കൂട്ടൂ.",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report-ൽ ഇത്തരം roles-ന് ₹7,00,000 മുതൽ ₹8,00,000 വരെയാണ്."
+    },
+    {
+      "icon": "speed",
+      "text": "Internship-ൽ നിങ്ങൾ page load time 40% കുറച്ചു."
+    },
+    {
+      "icon": "calendar",
+      "text": "Team-ന് ഒരു മാസത്തിനകം ആളെ വേണം."
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus-ഉം നേരത്തേയുള്ള review-ഉം വേറെ budget-ൽ നിന്നു വരാം."
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team-ന് നിങ്ങളെ വളരെ ഇഷ്ടമായി! വർഷം ആറു ലക്ഷം തരാം, സത്യം പറഞ്ഞാൽ budget fixed ആണ്.",
+    "repeat_please": "Sorry, ശബ്ദം മുറിയുന്നു. ഒന്നുകൂടി പറയാമോ?",
+    "deal": "സന്തോഷം! Letter ഇന്നുതന്നെ അയയ്ക്കാം. BlueKite-ലേക്കു സ്വാഗതം!",
+    "walked_away": "നമ്മുടെ പ്രതീക്ഷകൾ ചേരുന്നില്ലെന്നു തോന്നുന്നു. നിങ്ങൾക്ക് all the best."
+  },
+  "fillers": [
+    "ഉം...",
+    "എനിക്കു മനസ്സിലാകും...",
+    "അതായത്, actually..."
+  ],
+  "fallback": {
+    "improved": "അതൊരു നല്ല point ആണ്. {OFFER} വരെ പോകാം.",
+    "stalled": "മനസ്സിലാകും, പക്ഷേ budget tight ആണ്. {OFFER} മാത്രം.",
+    "refused": "ഈ role-ന് അതു വളരെ കൂടുതലാണ്. {OFFER} തരാം.",
+    "offended": "Professional ആയി സംസാരിക്കാം, please. {OFFER}.",
+    "final_offer": "ഇതു ഞങ്ങളുടെ അവസാന തുകയാണ്. {OFFER}. Letter അയയ്ക്കട്ടെ?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range ചോദിച്ചു",
+      "better": "ഈ role-ന്റെ salary band എത്രയാണ്?"
+    },
+    "use_market_data": {
+      "label": "Market data പറഞ്ഞു",
+      "better": "Market report-ൽ ഇത്തരം roles-ന് ഏഴു മുതൽ എട്ടു ലക്ഷം വരെയുണ്ട്."
+    },
+    "prove_value": {
+      "label": "സ്വന്തം മികവു കാണിച്ചു",
+      "better": "Internship-ൽ ഞാൻ page load time 40 percent കുറച്ചു."
+    },
+    "beyond_base": {
+      "label": "ശമ്പളത്തിനപ്പുറം ചിന്തിച്ചു",
+      "better": "Joining bonus അല്ലെങ്കിൽ ആറു മാസം കഴിഞ്ഞ് review കിട്ടുമോ?"
+    }
+  }
+}

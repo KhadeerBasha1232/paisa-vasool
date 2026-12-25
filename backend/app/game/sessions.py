@@ -5,16 +5,17 @@ import secrets
 import time
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from app.config import settings
-from app.game import engine
+from app.game import calendar, engine
 from app.game.levels import Level
 
 IDLE_SECONDS = 20 * 60
 # A finished call is kept briefly, only so a dropped last response can be fetched again
 FINISHED_SECONDS = 2 * 60
+# The score alone is kept longer, so a guest can sign up and claim it
+CLAIM_SECONDS = 20 * 60
 # Unclear turns don't use up the game's ten turns, so requests need their own cap
 MAX_REQUESTS_PER_GAME = 30
 
@@ -38,6 +39,10 @@ class Player:
     address: str
     member: bool
 
+    def for_scam_calls(self) -> "Player":
+        """Scam calls are short and mostly recorded, so they have their own allowance."""
+        return Player(f"{self.key}:scam", f"{self.address}:scam", self.member)
+
 
 @dataclass
 class Session:
@@ -52,6 +57,8 @@ class Session:
     # The logged-in player, if there is one
     user_id: Any = None
     saved: bool = False
+    # The score, without anything the player said
+    score: dict[str, Any] | None = None
     last_turn_id: str = ""
     last_response: dict | None = None
     reply: asyncio.Task | None = None
@@ -71,8 +78,7 @@ class SessionStore:
         self._day = ""
 
     def _start_day(self) -> None:
-        # Days follow Indian time
-        today = (datetime.now(UTC) + timedelta(hours=5, minutes=30)).date().isoformat()
+        today = calendar.today().isoformat()
         if today != self._day:
             self._day = today
             self._games.clear()
@@ -100,11 +106,13 @@ class SessionStore:
 
     def _drop_idle(self) -> None:
         now = time.monotonic()
-        expired = [
-            key
-            for key, session in self._sessions.items()
-            if now - session.touched > (FINISHED_SECONDS if session.state.over else IDLE_SECONDS)
-        ]
+        expired = []
+        for key, session in self._sessions.items():
+            idle = now - session.touched
+            if session.state.over and idle > FINISHED_SECONDS:
+                session.last_response = None
+            if idle > (CLAIM_SECONDS if session.state.over else IDLE_SECONDS):
+                expired.append(key)
         for key in expired:
             session = self._sessions.pop(key)
             if session.reply:

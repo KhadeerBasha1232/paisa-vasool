@@ -5,9 +5,16 @@ import logging
 import random
 from typing import Any
 
-from app.game import content, engine
+from app.game import content, engine, scam
 from app.game.sessions import MAX_REQUESTS_PER_GAME, LimitReached, Session
-from app.game.text import OFFER_TOKEN, finish_reply, hide_long_numbers, rupees, sounds_final
+from app.game.text import (
+    OFFER_TOKEN,
+    finish_reply,
+    hide_long_numbers,
+    hide_numbers,
+    rupees,
+    sounds_final,
+)
 from app.sarvam import client, prompts, voices
 
 logger = logging.getLogger(__name__)
@@ -15,8 +22,6 @@ logger = logging.getLogger(__name__)
 MAX_PLAYER_CHARACTERS = 500
 # A second try takes about half a second and usually beats repeating a written line
 REPLY_ATTEMPTS = 2
-# Words that speech to text should listen for
-KEYTERMS = ("deposit", "agreement", "wear and tear", "move-in photos", "bill")
 
 _MOODS: dict[engine.Event, voices.Mood] = {
     "opening": "warm",
@@ -29,9 +34,19 @@ _MOODS: dict[engine.Event, voices.Mood] = {
     "deal": "happy",
     "walked_away": "angry",
     "hung_up": "annoyed",
+    "pressure": "angry",
+    "paid": "happy",
+    "stayed": "angry",
 }
 # These events play a line recorded in advance, so they are instant
-_PREPARED: tuple[engine.Event, ...] = ("repeat_please", "deal", "walked_away")
+_PREPARED: tuple[engine.Event, ...] = (
+    "repeat_please",
+    "deal",
+    "walked_away",
+    "pressure",
+    "paid",
+    "stayed",
+)
 
 
 def state_view(session: Session) -> dict[str, Any]:
@@ -50,6 +65,8 @@ def state_view(session: Session) -> dict[str, Any]:
 
 def result_view(session: Session) -> dict[str, Any]:
     level, state = session.level, session.state
+    if level.kind == "scam":
+        return _scam_result(session)
     moves = content.load(level.id, session.language)["moves"]
     score = engine.percent(state, level)
     return {
@@ -74,6 +91,25 @@ def result_view(session: Session) -> dict[str, Any]:
             for move in level.moves
             if move not in state.used
         ],
+    }
+
+
+def _scam_result(session: Session) -> dict[str, Any]:
+    level, state = session.level, session.state
+    text = content.load(level.id, session.language)
+    score = scam.percent(state)
+    return {
+        "outcome": state.event,
+        "opening": level.opening,
+        "final": 0 if state.event == "paid" else level.opening,
+        "gained": 0 if state.event == "paid" else level.opening,
+        "possible": level.opening,
+        "percent": score,
+        "stars": scam.stars(state),
+        "used": [],
+        "missed": [],
+        "lesson": text["lesson"],
+        "signs": text["signs"],
     }
 
 
@@ -110,7 +146,7 @@ async def _live_reply(session: Session, transcript: str) -> dict[str, Any]:
     ]
     session.last_line = text
     try:
-        audio = await voices.speak_live(
+        audio = await voices.speak(
             text, level_id=level.id, language=session.language, mood=_MOODS[state.event]
         )
     except client.SarvamError:
@@ -119,18 +155,34 @@ async def _live_reply(session: Session, transcript: str) -> dict[str, Any]:
 
 
 def _prepared_reply(session: Session) -> dict[str, Any]:
-    event = session.state.event
-    line = content.load(session.level.id, session.language)["lines"][event]
+    state = session.state
+    key = f"stage_{state.turn + 1}" if state.event == "pressure" else state.event
     return {
-        "text": line,
-        "audio_url": content.audio_url(session.level.id, session.language, event),
+        "text": content.load(session.level.id, session.language)["lines"][key],
+        "audio_url": content.audio_url(session.level.id, session.language, key),
     }
 
 
 async def _hear(session: Session, audio: bytes | None, content_type: str, text: str) -> str:
     if audio is not None:
-        text = await client.transcribe(audio, content_type, session.language, KEYTERMS)
-    return hide_long_numbers(" ".join(text.split())[:MAX_PLAYER_CHARACTERS])
+        text = await client.transcribe(audio, content_type, session.language, session.level.keyterms)
+    text = " ".join(text.split())[:MAX_PLAYER_CHARACTERS]
+    # Nobody should be able to leave an OTP or account number in the scam level
+    return hide_numbers(text) if session.level.kind == "scam" else hide_long_numbers(text)
+
+
+async def _apply(session: Session, transcript: str) -> engine.State:
+    if session.level.kind == "scam":
+        label = scam.UNCLEAR
+        if transcript:
+            label = await prompts.label_scam_turn(session.level, session.last_line, transcript)
+        return scam.apply_turn(session.state, label)
+    label = engine.UNCLEAR
+    if transcript:
+        label = await prompts.label_turn(
+            session.level, session.state, session.last_line, transcript
+        )
+    return engine.apply_turn(session.state, session.level, label)
 
 
 async def play_turn(
@@ -152,16 +204,11 @@ async def play_turn(
             await asyncio.shield(session.reply)
 
         transcript = await _hear(session, audio, content_type, text)
-        label = engine.UNCLEAR
-        if transcript:
-            label = await prompts.label_turn(
-                session.level, session.state, session.last_line, transcript
-            )
-        session.state = engine.apply_turn(session.state, session.level, label)
+        session.state = await _apply(session, transcript)
         for move in session.state.fresh:
             session.quotes[move] = transcript
 
-        moves = content.load(session.level.id, session.language)["moves"]
+        moves = content.load(session.level.id, session.language).get("moves", {})
         response: dict[str, Any] = {
             "transcript": transcript,
             "state": state_view(session),
@@ -175,6 +222,7 @@ async def play_turn(
         session.reply = None
         if session.state.event in _PREPARED:
             response["reply"] = _prepared_reply(session)
+            session.last_line = response["reply"]["text"]
         else:
             session.reply = asyncio.create_task(_live_reply(session, transcript))
         if session.state.over:
@@ -196,6 +244,8 @@ async def finish(session: Session, action: str) -> dict[str, Any]:
         if session.reply:
             session.reply.cancel()
             session.reply = None
+        if action == "accept" and session.level.kind == "scam":
+            raise engine.InvalidAction("There is nothing to accept here.")
         change = engine.accept if action == "accept" else engine.hang_up
         session.state = change(session.state)
         response = {
@@ -209,10 +259,11 @@ async def finish(session: Session, action: str) -> dict[str, Any]:
 
 def fillers(session: Session) -> list[str]:
     """Short sounds the character makes while the real reply loads."""
-    count = len(content.load(session.level.id, session.language)["fillers"])
+    lines = content.spoken_lines(session.level.id, session.language)
     urls = [
-        content.audio_url(session.level.id, session.language, f"filler_{i}") for i in range(count)
+        content.audio_url(session.level.id, session.language, key)
+        for key in lines
+        if key.startswith("filler_")
     ]
-    found = [url for url in urls if url]
-    random.shuffle(found)
-    return found
+    random.shuffle(urls)
+    return urls

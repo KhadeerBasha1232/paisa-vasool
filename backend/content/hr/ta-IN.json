@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget \"fixed\"-ஆம். நிஜமாவா?",
+  "character": {
+    "name": "நேஹா",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "சம்பளத்தை உயர்த்து",
+  "situation": "உங்கள் முதல் வேலைக்கு BlueKite வருடத்துக்கு ₹6,00,000 தருகிறது. Budget fixed என்கிறார் நேஹா.",
+  "goal": "Offer-ஐ இழக்காமல் அதை உயர்த்துங்கள்.",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report-இல் இதுபோன்ற roles-க்கு ₹7,00,000 முதல் ₹8,00,000 வரை உள்ளது."
+    },
+    {
+      "icon": "speed",
+      "text": "Internship-இல் page load time-ஐ 40% குறைத்தீர்கள்."
+    },
+    {
+      "icon": "calendar",
+      "text": "Team-க்கு ஒரு மாதத்துக்குள் ஆள் வேண்டும்."
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus, சீக்கிர review வேறு budget-இல் இருந்து வரலாம்."
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team-க்கு உங்களை ரொம்ப பிடிச்சிருக்கு! வருஷத்துக்கு ஆறு லட்சம் தரோம், உண்மையச் சொன்னா budget fixed.",
+    "repeat_please": "Sorry, குரல் கட் ஆகுது. திரும்ப சொல்றீங்களா?",
+    "deal": "ரொம்ப சந்தோஷம்! Letter இன்னைக்கே அனுப்பறேன். BlueKite-க்கு வரவேற்கிறோம்!",
+    "walked_away": "நம்ம எதிர்பார்ப்பு ஒத்துப்போகலன்னு நினைக்கிறேன். உங்களுக்கு all the best."
+  },
+  "fillers": [
+    "ம்ம்...",
+    "எனக்குப் புரியுது...",
+    "அதாவது, actually..."
+  ],
+  "fallback": {
+    "improved": "இது நல்ல point. {OFFER} வரைக்கும் போக முடியும்.",
+    "stalled": "புரியுது, ஆனா budget tight-ஆ இருக்கு. {OFFER}-தான்.",
+    "refused": "இந்த role-க்கு அது ரொம்ப அதிகம். {OFFER} தர முடியும்.",
+    "offended": "Professional-ஆ பேசுவோம், please. {OFFER}.",
+    "final_offer": "இதுதான் எங்க கடைசி தொகை. {OFFER}. Letter அனுப்பவா?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range கேட்டீர்கள்",
+      "better": "இந்த role-ஓட salary band என்ன?"
+    },
+    "use_market_data": {
+      "label": "Market data சொன்னீர்கள்",
+      "better": "Market report-ல இந்த மாதிரி roles-க்கு ஏழுல இருந்து எட்டு லட்சம் இருக்கு."
+    },
+    "prove_value": {
+      "label": "உங்கள் மதிப்பைக் காட்டினீர்கள்",
+      "better": "Internship-ல page load time-அ 40 percent குறைச்சேன்."
+    },
+    "beyond_base": {
+      "label": "சம்பளத்தைத் தாண்டி யோசித்தீர்கள்",
+      "better": "Joining bonus இல்லன்னா ஆறு மாசம் கழிச்சு review கிடைக்குமா?"
+    }
+  }
+}

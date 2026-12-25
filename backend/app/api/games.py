@@ -20,6 +20,7 @@ from pymongo.errors import PyMongoError
 
 from app.accounts import service as accounts
 from app.api.auth import CurrentUser
+from app import recordings
 from app.config import settings
 from app.db import DatabaseUnavailable
 from app.game import content, engine, service
@@ -92,16 +93,33 @@ CurrentPlayer = Annotated[Player, Depends(current_player)]
 
 async def _save(session: Session, response: dict[str, Any]) -> dict[str, Any]:
     """Adds a finished game to the player's account, once. Guests aren't saved."""
-    if response["result"] and session.user_id and not session.saved:
+    if response["result"] and session.score is None:
+        keep = ("gained", "percent", "stars")
+        session.score = {key: response["result"][key] for key in keep}
+    if session.score and session.user_id and not session.saved:
         session.saved = True
         try:
             await accounts.save_game(
-                session.user_id, session.level.id, session.language, response["result"]
+                session.user_id,
+                session.level.id,
+                session.language,
+                session.score,
+                session.state.turn,
             )
         except (DatabaseUnavailable, PyMongoError):
             session.saved = False
             logger.warning("A finished game couldn't be saved")
     return response
+
+
+@router.get("/levels")
+def levels(language: str) -> list[dict[str, Any]]:
+    """Every level that is written in this language, in playing order."""
+    return [
+        {**content.card(level.id, language), "kind": level.kind}
+        for level in LEVELS.values()
+        if language in content.available().get(level.id, ())
+    ]
 
 
 @router.get("/levels/{level_id}")
@@ -110,20 +128,40 @@ def briefing(level_id: str, language: str) -> dict[str, Any]:
     level = LEVELS[level_id]
     return {
         "id": level.id,
+        "kind": level.kind,
         "opening": level.opening,
         "max_patience": level.patience,
-        **{key: text[key] for key in ("character", "title", "situation", "goal", "facts")},
+        **{key: text[key] for key in ("name", "character", "title", "situation", "goal", "facts")},
     }
 
 
 @router.get("/limits")
-def limits(player: CurrentPlayer) -> dict[str, int]:
+def limits(player: CurrentPlayer, level: str = "") -> dict[str, int]:
+    if level in LEVELS and LEVELS[level].kind == "scam":
+        player = player.for_scam_calls()
     return {"calls_left": store.calls_left(player), "member_calls": settings.games_per_member}
+
+
+@router.get("/lines/{level_id}/{language}/{key}")
+async def line(level_id: str, language: str, key: str) -> Response:
+    """A line that never changes. It is recorded the first time anyone needs it."""
+    _text(level_id, language)
+    try:
+        audio = await recordings.get(level_id, language, key)
+    except KeyError as error:
+        raise HTTPException(404, "There is no such line.") from error
+    except SarvamError as error:
+        raise HTTPException(424, "This line can't be played right now.") from error
+    # The address changes when the text does, so browsers can keep it
+    headers = {"Cache-Control": "public, max-age=31536000, immutable"}
+    return Response(audio, media_type="audio/mpeg", headers=headers)
 
 
 @router.post("/games", status_code=201)
 async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) -> dict[str, Any]:
     text = _text(body.level, body.language)
+    if LEVELS[body.level].kind == "scam":
+        player = player.for_scam_calls()
     opening = text["lines"]["opening"]
     try:
         session = store.create(LEVELS[body.level], body.language, opening, player)
@@ -187,3 +225,14 @@ async def finish(body: Finish, session: CurrentSession) -> dict[str, Any]:
         return await _save(session, await service.finish(session, body.action))
     except engine.InvalidAction as error:
         raise HTTPException(409, str(error)) from error
+
+
+@router.post("/games/{game_id}/claim", status_code=204)
+async def claim(session: CurrentSession, user: CurrentUser) -> None:
+    """Adds a guest's finished game to the account they just opened."""
+    if user is None:
+        raise HTTPException(401, "Please log in first.")
+    if session.score is None or session.user_id:
+        raise HTTPException(409, "This score can't be claimed.")
+    session.user_id = user["_id"]
+    await _save(session, {"result": None})

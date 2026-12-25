@@ -48,8 +48,8 @@ export function TalkButton({ label, recording, disabled, onStart, onStop }: Talk
         onPointerCancel={onStop}
         onContextMenu={(event) => event.preventDefault()}
         className={cn(
-          "grid size-24 touch-none place-items-center rounded-full bg-linear-to-b from-[#3a3f5c] to-[#1e2033] text-white shadow-xl transition-all outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/60 disabled:opacity-40",
-          recording && "scale-110 from-saffron to-[#e85d00]"
+          "grid size-24 touch-none place-items-center rounded-full bg-linear-to-b from-[#3a3f5c] to-[#1e2033] text-white shadow-sm transition-all duration-200 outline-none select-none hover:scale-105 hover:brightness-125 focus-visible:ring-4 focus-visible:ring-ring/60 active:scale-95 disabled:opacity-40",
+          recording && "scale-110 from-saffron to-[#e85d00] hover:scale-110 active:scale-110"
         )}
       >
         <RiMicFill className="size-10" />

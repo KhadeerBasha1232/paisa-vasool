@@ -17,6 +17,10 @@ Event = Literal[
     "deal",
     "walked_away",
     "hung_up",
+    # Only in the scam level
+    "pressure",
+    "paid",
+    "stayed",
 ]
 
 

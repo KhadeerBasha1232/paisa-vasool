@@ -6,18 +6,103 @@ from typing import Literal
 from app.config import settings
 from app.sarvam import client
 
-Mood = Literal["warm", "hurt", "annoyed", "angry", "happy"]
+Mood = Literal["calm", "warm", "hurt", "annoyed", "angry", "happy"]
+
+# One voice for each kind of character, in every language
+_ELDER = {
+    "en-IN": "deven_en_conversation",
+    "hi-IN": "ashok_hi_character",
+    "te-IN": "tarun_te_narration",
+    "bn-IN": "arnab_bn_conversation",
+    "gu-IN": "bhavik_gu_conversation",
+    "kn-IN": "chetan_kn_conversation",
+    "ml-IN": "sreejith_ml_customer",
+    "mr-IN": "mukul_mr_stories",
+    "od-IN": "debasish_or_narration",
+    "pa-IN": "jaspal_pa_banking",
+    "ta-IN": "senthil_ta_documentary",
+}
+_DRIVER = {
+    "en-IN": "dev_en_conversational",
+    "hi-IN": "mohit_hi_conversational",
+    "te-IN": "charan_te_companion",
+    "bn-IN": "arnab_bn_conversation",
+    "gu-IN": "bhavik_gu_conversation",
+    "kn-IN": "yashas_kn_sales",
+    "ml-IN": "midhun_ml_companion",
+    "mr-IN": "nilesh_mr_conversation",
+    "od-IN": "niranjan_or_companion",
+    "pa-IN": "anand_pa_conversation",
+    "ta-IN": "arun_ta_customer",
+}
+_FRIEND = {
+    **_DRIVER,
+    "en-IN": "rohan_en_recovery",
+    "hi-IN": "kabir_hi_conversational",
+    "te-IN": "raviteja_te_narration",
+    "kn-IN": "darshan_kn_customer",
+    "mr-IN": "soham_mr_narration",
+    "od-IN": "manas_or_customer",
+    "ta-IN": "ilango_ta_customer",
+}
+_MANAGER = {
+    "en-IN": "simran_en_conversation",
+    "hi-IN": "ritu_hi_conversation",
+    "te-IN": "kavitha_te_conversation",
+    "bn-IN": "roopa_bn_conversational",
+    "gu-IN": "pooja_gu_conversational",
+    "kn-IN": "chaitra_kn_conversation",
+    "ml-IN": "anagha_ml_companion",
+    "mr-IN": "ishita_mr_conversational",
+    "od-IN": "snigdha_or_customer",
+    "pa-IN": "harpreet_pa_narration",
+    "ta-IN": "nila_ta_customer",
+}
+_SELLER = {
+    **_MANAGER,
+    "en-IN": "simran_en_sales",
+    "hi-IN": "simran_hi_sales",
+    "te-IN": "pooja_te_conversation",
+    "gu-IN": "pooja_gu_customer",
+    "kn-IN": "spoorthi_kn_customer",
+    "ml-IN": "nimisha_ml_companion",
+    "mr-IN": "rupali_mr_stories",
+    "od-IN": "subhashree_or_customer",
+    "ta-IN": "thenmozhi_ta_customer",
+}
+_THREATENING = {
+    **_ELDER,
+    "en-IN": "rustom_en_suspense",
+    "hi-IN": "mukul_hi_suspense",
+    "te-IN": "srinath_te_customer",
+    "bn-IN": "bimal_bn_suspense",
+    "kn-IN": "manjunath_kn_ivr",
+    "od-IN": "ashis_or_customer",
+    "ta-IN": "aravind_ta_suspense",
+}
 
 VOICES: dict[str, dict[str, str]] = {
-    "landlord": {
-        "hi-IN": "ashok_hi_character",
-        "en-IN": "deven_en_conversation",
-        "te-IN": "tarun_te_narration",
-    },
+    "auto": _DRIVER,
+    "landlord": _ELDER,
+    "friend": _FRIEND,
+    "gym": _SELLER,
+    "hr": _MANAGER,
+    "scam": _THREATENING,
+}
+
+# How to perform the lines that never change. Fillers and anything else are "annoyed"
+_LINE_MOODS: dict[str, Mood] = {"opening": "warm", "deal": "happy", "walked_away": "angry"}
+_SCAM_MOODS: dict[str, Mood] = {
+    "opening": "calm",
+    "stage_2": "calm",
+    "stage_3": "annoyed",
+    "stage_4": "annoyed",
+    "paid": "calm",
 }
 
 # Bulbul v4 Pro performs these tags. Flash would read them aloud, so it never gets them
 _PERFORMANCE: dict[Mood, str] = {
+    "calm": "",
     "warm": "<happy>",
     "hurt": "<sad>[SIGH] ",
     "annoyed": "<confused>",
@@ -27,31 +112,47 @@ _PERFORMANCE: dict[Mood, str] = {
 
 # Pro usually answers in about a second. Past this, Flash takes over so the call keeps moving
 PRO_TIMEOUT_SECONDS = 2.5
+# A recording is kept for good, so it is worth waiting longer for the better voice
+RECORDING_TIMEOUT_SECONDS = 12
+
+# Voices that Pro has refused. Odia and Malayalam voices only exist on Flash
+_flash_only = {
+    voice for voices in VOICES.values() for voice in (voices["od-IN"], voices["ml-IN"])
+}
 
 
-async def perform(text: str, *, level_id: str, language: str, mood: Mood) -> bytes:
-    """Speaks a prepared line with v4 Pro. Used ahead of time, so it can take longer."""
+async def speak(
+    text: str, *, level_id: str, language: str, mood: Mood, pro_timeout: float = PRO_TIMEOUT_SECONDS
+) -> bytes:
+    """Speaks a line: expressive if possible, quick if not."""
+    speaker = VOICES[level_id][language]
+    if speaker not in _flash_only:
+        try:
+            async with asyncio.timeout(pro_timeout):
+                return await client.speak(
+                    _PERFORMANCE[mood] + text,
+                    language=language,
+                    speaker=speaker,
+                    model=settings.tts_prepared_model,
+                )
+        except client.SarvamError as error:
+            if error.refused:
+                _flash_only.add(speaker)
+        except TimeoutError:
+            pass
     return await client.speak(
-        _PERFORMANCE[mood] + text,
-        language=language,
-        speaker=VOICES[level_id][language],
-        model=settings.tts_prepared_model,
-        timeout=90,
+        text, language=language, speaker=speaker, model=settings.tts_live_model
     )
 
 
-async def speak_live(text: str, *, level_id: str, language: str, mood: Mood) -> bytes:
-    """Speaks a reply during a call: expressive if possible, quick if not."""
-    speaker = VOICES[level_id][language]
-    try:
-        async with asyncio.timeout(PRO_TIMEOUT_SECONDS):
-            return await client.speak(
-                _PERFORMANCE[mood] + text,
-                language=language,
-                speaker=speaker,
-                model=settings.tts_prepared_model,
-            )
-    except (client.SarvamError, TimeoutError):
-        return await client.speak(
-            text, language=language, speaker=speaker, model=settings.tts_live_model
-        )
+async def record(text: str, *, level_id: str, language: str, key: str) -> bytes:
+    """Speaks a line that never changes, to be stored and reused."""
+    moods = _SCAM_MOODS if level_id == "scam" else _LINE_MOODS
+    default: Mood = "angry" if level_id == "scam" else "annoyed"
+    return await speak(
+        text,
+        level_id=level_id,
+        language=language,
+        mood=moods.get(key, default),
+        pro_timeout=RECORDING_TIMEOUT_SECONDS,
+    )

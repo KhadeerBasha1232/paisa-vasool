@@ -1,0 +1,65 @@
+{
+  "name": "Gym manager",
+  "teaser": "ଦୁଇ ମାସ ଗଲେ, ବାର ମାସର ଟଙ୍କା ଦେଲେ। ଏବେ ବାହାରି ଦେଖାନ୍ତୁ।",
+  "character": {
+    "name": "ଟିନା",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym ରୁ ମୁକ୍ତି",
+  "situation": "ଆପଣ FitAdda ରେ ବର୍ଷକ ପାଇଁ ₹18,000 ଦେଲେ, ଦୁଇ ମାସ ଗଲେ, ଆଉ ଏବେ ସହର ବଦଳାଉଛନ୍ତି। ଟିନା ₹3,000 ଆଉ ଗୋଟେ free smoothie ଦେଉଛନ୍ତି।",
+  "goal": "Membership cancel କରି ଯେତେ ଅଧିକ ପାରିବେ refund ନିଅନ୍ତୁ।",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "Form ରେ ଲେଖା ଅଛି: ବାକି ମାସର refund ମିଳିବ, ₹2,000 fee କଟିବ।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Entry log ଅନୁସାରେ ଆପଣ ମାତ୍ର ଦୁଇ ମାସ ଆସିଛନ୍ତି।"
+    },
+    {
+      "icon": "letter",
+      "text": "ଆପଣଙ୍କ ପାଖରେ ଅନ୍ୟ ସହରର transfer letter ଅଛି।"
+    },
+    {
+      "icon": "mail",
+      "text": "Refund କଥା ଲିଖିତ ଥିଲେ ହିଁ ପକ୍କା।"
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel? ନା ନା, ଏଠି କେହି ହାର ମାନନ୍ତିନି! ହଉ, ଆପଣଙ୍କ ପାଇଁ ତିନି ହଜାର refund ଆଉ ଗୋଟେ free smoothie!",
+    "repeat_please": "Sorry champion, music ବହୁତ ଜୋରରେ ଅଛି! ଆଉଥରେ କୁହନ୍ତୁ?",
+    "deal": "Done, champion! ଆପଣଙ୍କ energy ମନେ ପଡ଼ିବ। ଚାଲୁ ରଖନ୍ତୁ!",
+    "walked_away": "ବାସ୍, ଏହା negative energy। ମୋର Zumba class ଅଛି। Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "ହମ୍...",
+    "ଦେଖନ୍ତୁ, actually..."
+  ],
+  "fallback": {
+    "improved": "ବାଃ, ପୂରା homework କରି ଆସିଛନ୍ତି champion! ହଉ, {OFFER}।",
+    "stalled": "କିନ୍ତୁ champion, ନିଜ goals କଥା ଭାବନ୍ତୁ! {OFFER} ଦେଇପାରିବି।",
+    "refused": "Champion, ଏହା ତ ଆମ dumbbell ଠାରୁ ବି ଓଜନିଆ! {OFFER}।",
+    "offended": "କେବଳ positive vibes please! {OFFER}।",
+    "final_offer": "ଶେଷ round champion। {OFFER}। ହଁ ନା ନାହିଁ?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Form ର ନିୟମ କହିଲେ",
+      "better": "ମୋ form ରେ ଲେଖା ଅଛି, ବାକି ମାସର refund ମିଳିବ।"
+    },
+    "show_attendance": {
+      "label": "Attendance ଦେଖାଇଲେ",
+      "better": "Entry log ଦେଖନ୍ତୁ, ମୁଁ ମାତ୍ର ଦୁଇ ମାସ ଆସିଛି।"
+    },
+    "prove_moving": {
+      "label": "ସହର ବଦଳର ପ୍ରମାଣ ଦେଲେ",
+      "better": "ମୋର transfer ହୋଇଛି। Letter ପଠାଇପାରିବି।"
+    },
+    "get_it_written": {
+      "label": "ଲିଖିତ ମାଗିଲେ",
+      "better": "Refund ର ପରିମାଣ ଆଉ ତାରିଖ ମୋତେ email କରନ୍ତୁ।"
+    }
+  }
+}

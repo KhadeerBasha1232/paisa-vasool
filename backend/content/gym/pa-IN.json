@@ -1,0 +1,65 @@
+{
+  "name": "Gym manager",
+  "teaser": "ਦੋ ਮਹੀਨੇ ਗਏ, ਬਾਰਾਂ ਦੇ ਪੈਸੇ ਦਿੱਤੇ। ਹੁਣ ਨਿਕਲ ਕੇ ਦਿਖਾਓ।",
+  "character": {
+    "name": "ਟੀਨਾ",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym ਤੋਂ ਆਜ਼ਾਦੀ",
+  "situation": "ਤੁਸੀਂ FitAdda ਵਿੱਚ ਸਾਲ ਦੇ ₹18,000 ਦਿੱਤੇ, ਦੋ ਮਹੀਨੇ ਗਏ, ਤੇ ਹੁਣ ਸ਼ਹਿਰ ਬਦਲ ਰਹੇ ਹੋ। ਟੀਨਾ ₹3,000 ਤੇ ਇੱਕ free smoothie ਦੇ ਰਹੀ ਹੈ।",
+  "goal": "Membership cancel ਕਰੋ ਤੇ ਵੱਧ ਤੋਂ ਵੱਧ refund ਲਓ।",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "Form ਵਿੱਚ ਲਿਖਿਆ ਹੈ: ਬਾਕੀ ਮਹੀਨਿਆਂ ਦਾ refund ਮਿਲੇਗਾ, ₹2,000 fee ਕੱਟ ਕੇ।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Entry log ਮੁਤਾਬਕ ਤੁਸੀਂ ਸਿਰਫ਼ ਦੋ ਮਹੀਨੇ ਆਏ।"
+    },
+    {
+      "icon": "letter",
+      "text": "ਤੁਹਾਡੇ ਕੋਲ ਦੂਜੇ ਸ਼ਹਿਰ ਦਾ transfer letter ਹੈ।"
+    },
+    {
+      "icon": "mail",
+      "text": "Refund ਦਾ ਵਾਅਦਾ ਲਿਖਤੀ ਹੋਵੇ ਤਾਂ ਹੀ ਪੱਕਾ।"
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel? ਨਾ ਨਾ, ਇੱਥੇ ਕੋਈ ਹਾਰ ਨਹੀਂ ਮੰਨਦਾ! ਚਲੋ, ਤੁਹਾਡੇ ਲਈ ਤਿੰਨ ਹਜ਼ਾਰ refund ਤੇ ਇੱਕ free smoothie!",
+    "repeat_please": "Sorry champion, music ਬਹੁਤ ਉੱਚਾ ਹੈ! ਫਿਰ ਬੋਲੋ?",
+    "deal": "Done, champion! ਤੁਹਾਡੀ energy ਯਾਦ ਆਵੇਗੀ। ਚੱਲਦੇ ਰਹੋ!",
+    "walked_away": "ਬੱਸ, ਇਹ negative energy ਹੈ। ਮੇਰੀ Zumba class ਹੈ। Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "ਹਮਮ...",
+    "ਦੇਖੋ, actually..."
+  ],
+  "fallback": {
+    "improved": "ਵਾਹ, ਪੂਰਾ homework ਕਰ ਕੇ ਆਏ ਹੋ champion! ਚਲੋ, {OFFER}।",
+    "stalled": "ਪਰ champion, ਆਪਣੇ goals ਤਾਂ ਸੋਚੋ! {OFFER} ਦੇ ਸਕਦੀ ਹਾਂ।",
+    "refused": "Champion, ਇਹ ਤਾਂ ਸਾਡੇ dumbbell ਤੋਂ ਵੀ ਭਾਰਾ ਹੈ! {OFFER}।",
+    "offended": "ਸਿਰਫ਼ positive vibes please! {OFFER}।",
+    "final_offer": "ਆਖ਼ਰੀ round champion। {OFFER}। ਹਾਂ ਜਾਂ ਨਾਂਹ?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Form ਦਾ ਨਿਯਮ ਦੱਸਿਆ",
+      "better": "ਮੇਰੇ form ਵਿੱਚ ਲਿਖਿਆ ਹੈ ਕਿ ਬਾਕੀ ਮਹੀਨਿਆਂ ਦਾ refund ਮਿਲੇਗਾ।"
+    },
+    "show_attendance": {
+      "label": "Attendance ਦਿਖਾਈ",
+      "better": "Entry log ਦੇਖੋ, ਮੇਰੀ ਸਿਰਫ਼ ਦੋ ਮਹੀਨੇ ਦੀ entry ਹੈ।"
+    },
+    "prove_moving": {
+      "label": "ਸ਼ਹਿਰ ਬਦਲਣ ਦਾ ਸਬੂਤ ਦਿੱਤਾ",
+      "better": "ਮੇਰੀ transfer ਹੋ ਗਈ ਹੈ। Letter ਭੇਜ ਦਿਆਂ?"
+    },
+    "get_it_written": {
+      "label": "ਲਿਖਤੀ ਮੰਗਿਆ",
+      "better": "Refund ਦੀ ਰਕਮ ਤੇ ਤਾਰੀਖ਼ ਮੈਨੂੰ email ਕਰ ਦਿਓ।"
+    }
+  }
+}

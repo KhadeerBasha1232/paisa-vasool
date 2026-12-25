@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget \"fixed\" ಅಂತೆ. ನಿಜವಾಗ್ಲೂ?",
+  "character": {
+    "name": "ನೇಹಾ",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "ಸಂಬಳ ಹೆಚ್ಚಿಸಿ",
+  "situation": "ನಿಮ್ಮ ಮೊದಲ ಕೆಲಸಕ್ಕೆ BlueKite ವರ್ಷಕ್ಕೆ ₹6,00,000 ಕೊಡುತ್ತಿದೆ. Budget fixed ಅಂತ ನೇಹಾ ಹೇಳುತ್ತಿದ್ದಾರೆ.",
+  "goal": "Offer ಕಳೆದುಕೊಳ್ಳದೆ ಅದನ್ನು ಹೆಚ್ಚಿಸಿ.",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report ನಲ್ಲಿ ಇಂಥ roles ಗೆ ₹7,00,000 ರಿಂದ ₹8,00,000 ಇದೆ."
+    },
+    {
+      "icon": "speed",
+      "text": "Internship ನಲ್ಲಿ ನೀವು page load time 40% ಕಡಿಮೆ ಮಾಡಿದ್ದೀರಿ."
+    },
+    {
+      "icon": "calendar",
+      "text": "Team ಗೆ ಒಂದು ತಿಂಗಳೊಳಗೆ ಜನ ಬೇಕು."
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus, ಬೇಗನೆ review ಬೇರೆ budget ನಿಂದ ಬರಬಹುದು."
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team ಗೆ ನೀವು ತುಂಬಾ ಇಷ್ಟವಾದಿರಿ! ವರ್ಷಕ್ಕೆ ಆರು ಲಕ್ಷ ಕೊಡುತ್ತಿದ್ದೇವೆ, ನಿಜ ಹೇಳಬೇಕಂದ್ರೆ budget fixed.",
+    "repeat_please": "Sorry, ಧ್ವನಿ ಕಟ್ ಆಗ್ತಿದೆ. ಮತ್ತೆ ಹೇಳ್ತೀರಾ?",
+    "deal": "ತುಂಬಾ ಒಳ್ಳೆಯದು! Letter ಇವತ್ತೇ ಕಳಿಸ್ತೀನಿ. BlueKite ಗೆ ಸ್ವಾಗತ!",
+    "walked_away": "ನಮ್ಮ ನಿರೀಕ್ಷೆ ಹೊಂದುತ್ತಿಲ್ಲ ಅನ್ಸುತ್ತೆ. ನಿಮಗೆ all the best."
+  },
+  "fillers": [
+    "ಹ್ಮ್...",
+    "ನನಗೆ ಅರ್ಥವಾಗುತ್ತೆ...",
+    "ಅಂದ್ರೆ, actually..."
+  ],
+  "fallback": {
+    "improved": "ಇದು ಒಳ್ಳೆ point. {OFFER} ವರೆಗೆ ಹೋಗಬಲ್ಲೆ.",
+    "stalled": "ಅರ್ಥವಾಗುತ್ತೆ, ಆದ್ರೆ budget tight ಇದೆ. {OFFER} ಮಾತ್ರ.",
+    "refused": "ಈ role ಗೆ ಅದು ತುಂಬಾ ಜಾಸ್ತಿ. {OFFER} ಕೊಡಬಲ್ಲೆ.",
+    "offended": "Professional ಆಗಿ ಮಾತಾಡೋಣ, please. {OFFER}.",
+    "final_offer": "ಇದು ನಮ್ಮ ಕೊನೆಯ ಮಾತು. {OFFER}. Letter ಕಳಿಸ್ಲಾ?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range ಕೇಳಿದಿರಿ",
+      "better": "ಈ role ನ salary band ಎಷ್ಟು?"
+    },
+    "use_market_data": {
+      "label": "Market data ಹೇಳಿದಿರಿ",
+      "better": "Market report ನಲ್ಲಿ ಇಂಥ roles ಗೆ ಏಳರಿಂದ ಎಂಟು ಲಕ್ಷ ಇದೆ."
+    },
+    "prove_value": {
+      "label": "ನಿಮ್ಮ ಕೆಲಸ ತೋರಿಸಿದಿರಿ",
+      "better": "Internship ನಲ್ಲಿ page load time 40 percent ಕಡಿಮೆ ಮಾಡಿದ್ದೀನಿ."
+    },
+    "beyond_base": {
+      "label": "ಸಂಬಳದಾಚೆ ಯೋಚಿಸಿದಿರಿ",
+      "better": "Joining bonus ಅಥವಾ ಆರು ತಿಂಗಳ ನಂತರ review ಸಿಗುತ್ತಾ?"
+    }
+  }
+}

@@ -12,7 +12,10 @@ def play(*labels: Label, level=LANDLORD):
     return state
 
 
-@pytest.mark.parametrize("level", LEVELS.values(), ids=lambda level: level.id)
+NEGOTIATIONS = [level for level in LEVELS.values() if level.kind == "negotiation"]
+
+
+@pytest.mark.parametrize("level", NEGOTIATIONS, ids=lambda level: level.id)
 def test_every_good_move_reaches_the_best_result_exactly(level):
     state = play(*(Label(moves=(move,)) for move in level.moves), level=level)
     assert state.offer == level.best

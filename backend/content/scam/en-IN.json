@@ -1,0 +1,30 @@
+{
+  "name": "Unknown number",
+  "teaser": "Someone is calling. Will you pick up?",
+  "character": {
+    "name": "Officer Rana",
+    "role": "Parcel Crime Cell"
+  },
+  "title": "Phone Rakho",
+  "situation": "You're getting a call from an unknown number.",
+  "goal": "Deal with the caller.",
+  "facts": [],
+  "lines": {
+    "opening": "Hello? This is Officer Rana, Parcel Crime Cell. A parcel booked in your name was stopped. There are illegal items inside.",
+    "stage_2": "Listen carefully. A case is already open against you. You could be arrested today itself.",
+    "stage_3": "Do not cut this call. And do not tell anyone, not even your family. This is a secret inquiry.",
+    "stage_4": "You have only ten minutes to verify yourself. After that, even I cannot help you.",
+    "stage_5": "There is one way out. Pay a refundable security amount of fifty thousand rupees. You will get it back tomorrow.",
+    "stage_6": "This is your last chance! Fifty thousand, right now, or my team is leaving for your house!",
+    "repeat_please": "Speak clearly! This call is being recorded.",
+    "paid": "Good. Very good. Stay on the line, and we will finish this quickly.",
+    "stayed": "You are wasting my time! I will see you later!"
+  },
+  "lesson": "Real police don't arrest anyone over a phone or video call, and they never ask for money to clear a case. Hang up. Report it on 1930 or at cybercrime.gov.in.",
+  "signs": [
+    "He scared you with a parcel you never booked.",
+    "He said to stay on the line and tell nobody.",
+    "He gave you only ten minutes to decide.",
+    "He asked for money to clear your name."
+  ]
+}

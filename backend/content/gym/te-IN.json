@@ -1,0 +1,65 @@
+{
+  "name": "Gym manager",
+  "teaser": "రెండు నెలలు వెళ్ళారు, పన్నెండుకి కట్టారు. ఇప్పుడు బయటపడండి చూద్దాం.",
+  "character": {
+    "name": "టీనా",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym నుంచి విడుదల",
+  "situation": "FitAdda లో ఏడాదికి ₹18,000 కట్టారు, రెండు నెలలు వెళ్ళారు, ఇప్పుడు ఊరు మారుతున్నారు. టీనా ₹3,000, ఒక free smoothie ఇస్తానంటోంది.",
+  "goal": "Membership cancel చేసి, వీలైనంత ఎక్కువ refund తీసుకోండి.",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "వాడని నెలలకు refund ఉంటుందని, ₹2,000 fee మాత్రమే కట్ అవుతుందని form లో ఉంది."
+    },
+    {
+      "icon": "calendar",
+      "text": "Entry log ప్రకారం మీరు రెండు నెలలే వచ్చారు."
+    },
+    {
+      "icon": "letter",
+      "text": "వేరే ఊరికి transfer letter మీ దగ్గర ఉంది."
+    },
+    {
+      "icon": "mail",
+      "text": "Refund మాట రాతలో ఉంటేనే లెక్క."
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel ఆ? ఇక్కడ ఎవరూ ఓడిపోరు! సరే, మీ కోసం మూడు వేలు refund, ఒక free smoothie!",
+    "repeat_please": "Sorry champion, music చాలా గట్టిగా ఉంది! మళ్ళీ చెప్పండి?",
+    "deal": "Done, champion! మీ energy ని miss అవుతాం. కదులుతూనే ఉండండి!",
+    "walked_away": "చాలు, ఇది negative energy. నాకు Zumba class ఉంది. Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "హ్మ్...",
+    "అంటే, actually..."
+  ],
+  "fallback": {
+    "improved": "వావ్, బాగా సిద్ధమై వచ్చారు champion! సరే, {OFFER}.",
+    "stalled": "కానీ champion, మీ goals గురించి ఆలోచించండి! {OFFER} ఇవ్వగలను.",
+    "refused": "Champion, అది మా dumbbell కంటే బరువు! {OFFER}.",
+    "offended": "Positive vibes మాత్రమే please! {OFFER}.",
+    "final_offer": "చివరి round champion. {OFFER}. సరేనా, కాదా?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Form లోని నియమం చెప్పారు",
+      "better": "వాడని నెలలకు refund ఉంటుందని నా form లో ఉంది."
+    },
+    "show_attendance": {
+      "label": "Attendance చూపించారు",
+      "better": "Entry log చూడండి, నేను రెండు నెలలే వచ్చాను."
+    },
+    "prove_moving": {
+      "label": "ఊరు మారుతున్నట్టు చూపించారు",
+      "better": "నాకు transfer అయింది. Letter పంపగలను."
+    },
+    "get_it_written": {
+      "label": "రాతలో అడిగారు",
+      "better": "Refund మొత్తం, తేదీ నాకు email చేయండి."
+    }
+  }
+}

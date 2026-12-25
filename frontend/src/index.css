@@ -5,14 +5,19 @@
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/noto-sans-devanagari";
 @import "@fontsource-variable/noto-sans-telugu";
+@import "@fontsource-variable/noto-sans-bengali";
+@import "@fontsource-variable/noto-sans-gujarati";
+@import "@fontsource-variable/noto-sans-gurmukhi";
+@import "@fontsource-variable/noto-sans-kannada";
+@import "@fontsource-variable/noto-sans-malayalam";
+@import "@fontsource-variable/noto-sans-oriya";
+@import "@fontsource-variable/noto-sans-tamil";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Figtree Variable", "Noto Sans Devanagari Variable",
-    "Noto Sans Telugu Variable", sans-serif;
-  --font-heading: "Fraunces Variable", "Noto Sans Devanagari Variable",
-    "Noto Sans Telugu Variable", serif;
+  --font-sans: "Figtree Variable", var(--font-indic), sans-serif;
+  --font-heading: "Fraunces Variable", var(--font-indic), serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -43,9 +48,24 @@
   --radius-4xl: calc(var(--radius) * 2.6);
   --animate-rise: rise 1.8s ease-out forwards;
   --animate-shake: shake 0.45s ease-in-out;
+  --animate-page: page 0.35s ease-out backwards;
+  --animate-rise-in: rise-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) backwards;
+  --animate-fall: fall 3.2s cubic-bezier(0.3, 0.1, 0.7, 1) var(--delay, 0ms) both;
+  --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  --animate-ring: ring 1s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
 }
 
 :root {
+  --font-indic: "Noto Sans Devanagari Variable",
+    "Noto Sans Telugu Variable",
+    "Noto Sans Bengali Variable",
+    "Noto Sans Gujarati Variable",
+    "Noto Sans Gurmukhi Variable",
+    "Noto Sans Kannada Variable",
+    "Noto Sans Malayalam Variable",
+    "Noto Sans Oriya Variable",
+    "Noto Sans Tamil Variable";
   --background: #fcfcfe;
   --foreground: #1f2030;
   --card: #ffffff;
@@ -121,6 +141,83 @@
   }
 }
 
+/* Opacity alone, because a transform here would break the bar fixed to the bottom of a page */
+@keyframes page {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotateY(0) rotateZ(0);
+  }
+  to {
+    transform: translate3d(var(--drift, 0), 110vh, 0) rotateY(var(--spin, 900deg)) rotateZ(90deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes ring {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0);
+  }
+  10%,
+  30% {
+    transform: rotate(-9deg);
+  }
+  20% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+.character-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+
+.character-head {
+  transform-origin: 100px 160px;
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.group:hover .character-head {
+  transform: rotate(-4deg) translateY(-2px);
+}
+
 @keyframes shake {
   20%,
   60% {
@@ -129,6 +226,17 @@
   40%,
   80% {
     transform: translateX(6px) rotate(1deg);
+  }
+}
+
+/* Sections drift into place as they are scrolled to, where the browser supports it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
   }
 }
 

@@ -1,0 +1,65 @@
+{
+  "name": "The auto driver",
+  "teaser": "₹300 for a short ride? Bring it down.",
+  "character": {
+    "name": "Raju",
+    "role": "Auto driver"
+  },
+  "title": "Mol Bhav",
+  "situation": "You need to reach the railway station. Raju wants ₹300, and your train won't wait.",
+  "goal": "Get there for the lowest fare you can.",
+  "facts": [
+    {
+      "icon": "route",
+      "text": "The station is 8 km away."
+    },
+    {
+      "icon": "app",
+      "text": "A ride app shows ₹170 for the same trip."
+    },
+    {
+      "icon": "auto",
+      "text": "Another auto is waiting across the road."
+    },
+    {
+      "icon": "cash",
+      "text": "You have exact change in your pocket."
+    }
+  ],
+  "lines": {
+    "opening": "Railway station? Sit, sit, boss! Three hundred rupees only. Look at this traffic, no?",
+    "repeat_please": "What, boss? Too much horn here. Say again?",
+    "deal": "Okay okay, sit down, boss! You bargain better than my wife. Let's go!",
+    "walked_away": "Leave it, boss! Take the bus. I am going!"
+  },
+  "fillers": [
+    "Arre boss...",
+    "Hmm...",
+    "Petrol, boss..."
+  ],
+  "fallback": {
+    "improved": "Arre, you know everything, boss! Fine, {OFFER}.",
+    "stalled": "Boss, look at the traffic! It is {OFFER}.",
+    "refused": "For that much I can't even start the engine! {OFFER}.",
+    "offended": "Speak nicely, boss! {OFFER}, come or don't.",
+    "final_offer": "Last price, boss. {OFFER}. Yes or no?"
+  },
+  "moves": {
+    "ask_meter": {
+      "label": "Asked for the meter",
+      "better": "Bhaiya, please go by the meter."
+    },
+    "compare": {
+      "label": "Compared the price",
+      "better": "The app shows ₹170 for the same trip."
+    },
+    "ready_to_leave": {
+      "label": "Was ready to leave",
+      "better": "No problem, I'll take that other auto."
+    },
+    "make_it_easy": {
+      "label": "Made it easy",
+      "better": "I have exact change, and we can leave right now."
+    }
+  }
+}

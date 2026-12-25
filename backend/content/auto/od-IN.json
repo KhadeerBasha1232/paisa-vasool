@@ -1,0 +1,65 @@
+{
+  "name": "ଅଟୋ ଡ୍ରାଇଭର",
+  "teaser": "ଏତିକି ବାଟକୁ ₹300? କମାନ୍ତୁ।",
+  "character": {
+    "name": "ରାଜୁ",
+    "role": "ଅଟୋ driver"
+  },
+  "title": "ମୂଲଚାଲ",
+  "situation": "ଆପଣଙ୍କୁ railway station ଯିବାର ଅଛି। ରାଜୁ ₹300 ମାଗୁଛି, ଆଉ train ଅପେକ୍ଷା କରିବନି।",
+  "goal": "ଯେତେ କମ୍ ଭଡ଼ାରେ ପାରିବେ station ପହଞ୍ଚନ୍ତୁ।",
+  "facts": [
+    {
+      "icon": "route",
+      "text": "Station 8 km ଦୂର।"
+    },
+    {
+      "icon": "app",
+      "text": "Ride app ରେ ଏହି ବାଟ ପାଇଁ ₹170 ଦେଖାଉଛି।"
+    },
+    {
+      "icon": "auto",
+      "text": "ରାସ୍ତା ସେପଟେ ଆଉ ଗୋଟେ ଅଟୋ ଠିଆ ହୋଇଛି।"
+    },
+    {
+      "icon": "cash",
+      "text": "ଆପଣଙ୍କ ପକେଟରେ ଖୁଚୁରା ଅଛି।"
+    }
+  ],
+  "lines": {
+    "opening": "Railway station? ବସନ୍ତୁ ବସନ୍ତୁ boss! ମାତ୍ର ତିନିଶହ ଟଙ୍କା। Traffic ଦେଖୁଛନ୍ତି ତ?",
+    "repeat_please": "କଣ boss? ଏଠି horn ବହୁତ। ଆଉଥରେ କୁହନ୍ତୁ?",
+    "deal": "ହଉ ହଉ, ବସନ୍ତୁ boss! ମୂଲଚାଲରେ ଆପଣ ଓସ୍ତାଦ। ଚାଲନ୍ତୁ!",
+    "walked_away": "ଛାଡ଼ନ୍ତୁ boss! Bus ଧରନ୍ତୁ। ମୁଁ ଚାଲିଲି!"
+  },
+  "fillers": [
+    "ଆରେ boss...",
+    "ହମ୍...",
+    "Petrol ଦାମ ଦେଖନ୍ତୁ..."
+  ],
+  "fallback": {
+    "improved": "ଆରେ, ଆପଣ ତ ସବୁ ଜାଣନ୍ତି boss! ହଉ, {OFFER}।",
+    "stalled": "Boss, traffic ଦେଖନ୍ତୁ! {OFFER} ଲାଗିବ।",
+    "refused": "ସେତିକିରେ ତ engine ବି start ହେବନି! {OFFER}।",
+    "offended": "ଟିକେ ଭଲରେ କୁହନ୍ତୁ boss! {OFFER}, ଯିବେ ତ ଚାଲନ୍ତୁ।",
+    "final_offer": "ଶେଷ ଦାମ boss। {OFFER}। ହଁ ନା ନାହିଁ?"
+  },
+  "moves": {
+    "ask_meter": {
+      "label": "Meter କଥା କହିଲେ",
+      "better": "ଭାଇ, meter ରେ ଚାଲନ୍ତୁ।"
+    },
+    "compare": {
+      "label": "ଦାମ ତୁଳନା କଲେ",
+      "better": "App ରେ ଏହି ବାଟ ପାଇଁ ₹170 ଦେଖାଉଛି।"
+    },
+    "ready_to_leave": {
+      "label": "ଯିବାକୁ ପ୍ରସ୍ତୁତ ଥିଲେ",
+      "better": "ଠିକ୍ ଅଛି, ମୁଁ ସେଇ ଆର ଅଟୋରେ ଯିବି।"
+    },
+    "make_it_easy": {
+      "label": "କାମ ସହଜ କଲେ",
+      "better": "ମୋ ପାଖରେ ଖୁଚୁରା ଅଛି, ଏବେ ହିଁ ବାହାରିବା।"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Gym manager",
+  "teaser": "ரெண்டு மாசம் போனீங்க, பன்னிரண்டுக்குக் கட்டினீங்க. இப்ப வெளிய வாங்க பாப்போம்.",
+  "character": {
+    "name": "டீனா",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym-இல் இருந்து விடுதலை",
+  "situation": "FitAdda-வில் ஒரு வருடத்துக்கு ₹18,000 கட்டினீர்கள், இரண்டு மாதம் போனீர்கள், இப்போது ஊர் மாறுகிறீர்கள். டீனா ₹3,000-உம் ஒரு free smoothie-யும் தருகிறார்.",
+  "goal": "Membership-ஐ cancel செய்து, முடிந்தவரை அதிக refund வாங்குங்கள்.",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "பயன்படுத்தாத மாதங்களுக்கு refund உண்டு, ₹2,000 fee மட்டும் கழிக்கப்படும் என்று form-இல் உள்ளது."
+    },
+    {
+      "icon": "calendar",
+      "text": "Entry log படி நீங்கள் இரண்டு மாதம் மட்டுமே வந்தீர்கள்."
+    },
+    {
+      "icon": "letter",
+      "text": "வேறு ஊருக்கான transfer letter உங்களிடம் இருக்கிறது."
+    },
+    {
+      "icon": "mail",
+      "text": "Refund வாக்கு எழுத்தில் இருந்தால்தான் செல்லும்."
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel-ஆ? இங்க யாரும் தோல்வியை ஒத்துக்க மாட்டோம்! சரி, உங்களுக்காக மூவாயிரம் refund, ஒரு free smoothie!",
+    "repeat_please": "Sorry champion, music சத்தம் அதிகம்! திரும்ப சொல்லுங்க?",
+    "deal": "Done, champion! உங்க energy-ய miss பண்ணுவோம். ஆக்டிவா இருங்க!",
+    "walked_away": "போதும், இது negative energy. எனக்கு Zumba class இருக்கு. Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "ம்ம்...",
+    "அதாவது, actually..."
+  ],
+  "fallback": {
+    "improved": "வாவ், நல்லா homework பண்ணிருக்கீங்க champion! சரி, {OFFER}.",
+    "stalled": "ஆனா champion, உங்க goals-அ நினைச்சுப் பாருங்க! {OFFER} தர முடியும்.",
+    "refused": "Champion, அது எங்க dumbbell-அ விட கனம்! {OFFER}.",
+    "offended": "Positive vibes மட்டும் please! {OFFER}.",
+    "final_offer": "கடைசி round champion. {OFFER}. சரியா, இல்லையா?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Form விதியைச் சொன்னீர்கள்",
+      "better": "பயன்படுத்தாத மாசத்துக்கு refund உண்டுன்னு என் form-ல இருக்கு."
+    },
+    "show_attendance": {
+      "label": "Attendance காட்டினீர்கள்",
+      "better": "Entry log பாருங்க, நான் ரெண்டு மாசம்தான் வந்தேன்."
+    },
+    "prove_moving": {
+      "label": "ஊர் மாறுவதற்கு ஆதாரம் தந்தீர்கள்",
+      "better": "எனக்கு transfer ஆயிடுச்சு. Letter அனுப்ப முடியும்."
+    },
+    "get_it_written": {
+      "label": "எழுத்தில் கேட்டீர்கள்",
+      "better": "Refund தொகையும் தேதியும் எனக்கு email பண்ணுங்க."
+    }
+  }
+}

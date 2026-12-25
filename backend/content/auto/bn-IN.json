@@ -1,0 +1,65 @@
+{
+  "name": "অটোওয়ালা",
+  "teaser": "এইটুকু রাস্তার জন্য ₹300? কমান।",
+  "character": {
+    "name": "রাজু",
+    "role": "অটো driver"
+  },
+  "title": "দরাদরি",
+  "situation": "আপনাকে railway station যেতে হবে। রাজু ₹300 চাইছে, আর train দাঁড়াবে না।",
+  "goal": "যত কম ভাড়ায় পারেন station পৌঁছোন।",
+  "facts": [
+    {
+      "icon": "route",
+      "text": "Station 8 km দূরে।"
+    },
+    {
+      "icon": "app",
+      "text": "Ride app-এ এই রাস্তার জন্য ₹170 দেখাচ্ছে।"
+    },
+    {
+      "icon": "auto",
+      "text": "রাস্তার ওপারে আরেকটা অটো দাঁড়িয়ে।"
+    },
+    {
+      "icon": "cash",
+      "text": "আপনার পকেটে খুচরো আছে।"
+    }
+  ],
+  "lines": {
+    "opening": "Railway station? বসুন বসুন boss! মোটে তিনশো টাকা। Traffic দেখছেন তো?",
+    "repeat_please": "কী boss? এখানে বড্ড horn। আবার বলুন?",
+    "deal": "আচ্ছা আচ্ছা, বসুন boss! দরাদরিতে আপনিই ওস্তাদ। চলুন!",
+    "walked_away": "ছাড়ুন boss! Bus ধরুন। আমি চললাম!"
+  },
+  "fillers": [
+    "আরে boss...",
+    "হুম...",
+    "Petrol-এর দাম দেখুন..."
+  ],
+  "fallback": {
+    "improved": "আরে, আপনি তো সব জানেন boss! ঠিক আছে, {OFFER}।",
+    "stalled": "Boss, traffic দেখুন! {OFFER} লাগবে।",
+    "refused": "ওতে তো engine-ও start হবে না! {OFFER}।",
+    "offended": "একটু ভালো করে বলুন boss! {OFFER}, গেলে চলুন।",
+    "final_offer": "শেষ দাম boss। {OFFER}। হ্যাঁ নাকি না?"
+  },
+  "moves": {
+    "ask_meter": {
+      "label": "Meter-এর কথা বললেন",
+      "better": "দাদা, meter-এ চলুন।"
+    },
+    "compare": {
+      "label": "দাম তুলনা করলেন",
+      "better": "App-এ এই রাস্তার জন্য ₹170 দেখাচ্ছে।"
+    },
+    "ready_to_leave": {
+      "label": "চলে যেতে তৈরি ছিলেন",
+      "better": "ঠিক আছে, আমি ওই অন্য অটোটায় যাব।"
+    },
+    "make_it_easy": {
+      "label": "কাজ সহজ করলেন",
+      "better": "আমার কাছে খুচরো আছে, এখনই বেরোতে পারি।"
+    }
+  }
+}

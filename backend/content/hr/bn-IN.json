@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget নাকি \"fixed\"। সত্যি?",
+  "character": {
+    "name": "নেহা",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "মাইনে বাড়ান",
+  "situation": "আপনার প্রথম চাকরিতে BlueKite বছরে ₹6,00,000 দিচ্ছে। নেহা বলছেন budget fixed।",
+  "goal": "Offer না হারিয়ে সেটা বাড়ান।",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report-এ এরকম role-এ ₹7,00,000 থেকে ₹8,00,000।"
+    },
+    {
+      "icon": "speed",
+      "text": "Internship-এ আপনি page load time 40% কমিয়েছিলেন।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Team-এর এক মাসের মধ্যে লোক চাই।"
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus বা আগাম review অন্য budget থেকে আসতে পারে।"
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team-এর আপনাকে খুব পছন্দ হয়েছে! আমরা বছরে ছয় লাখ দিচ্ছি, আর সত্যি বলতে budget fixed।",
+    "repeat_please": "Sorry, কথা কেটে যাচ্ছে। আবার বলবেন?",
+    "deal": "দারুণ! Letter আজই পাঠাচ্ছি। BlueKite-এ স্বাগত!",
+    "walked_away": "মনে হচ্ছে আমাদের প্রত্যাশা মিলছে না। আপনার জন্য all the best।"
+  },
+  "fillers": [
+    "হুম...",
+    "বুঝতে পারছি...",
+    "দেখুন, actually..."
+  ],
+  "fallback": {
+    "improved": "এটা জোরালো কথা। আমি {OFFER} পর্যন্ত যেতে পারি।",
+    "stalled": "বুঝতে পারছি, কিন্তু budget tight। {OFFER}-ই আছে।",
+    "refused": "এই role-এর জন্য ওটা অনেক বেশি। {OFFER} দিতে পারি।",
+    "offended": "Professional থাকি, please। {OFFER} আছে।",
+    "final_offer": "এটাই আমাদের শেষ অঙ্ক। {OFFER}। Letter পাঠাব?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range জানতে চাইলেন",
+      "better": "এই role-এর salary band কত?"
+    },
+    "use_market_data": {
+      "label": "Market data দিলেন",
+      "better": "Market report-এ এরকম role-এ সাত থেকে আট লাখ।"
+    },
+    "prove_value": {
+      "label": "নিজের কাজ দেখালেন",
+      "better": "Internship-এ page load time 40 percent কমিয়েছি।"
+    },
+    "beyond_base": {
+      "label": "মাইনের বাইরেও ভাবলেন",
+      "better": "Joining bonus বা ছয় মাস পরে review হতে পারে?"
+    }
+  }
+}

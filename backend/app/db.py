@@ -35,7 +35,8 @@ async def connect() -> None:
         await db.logins.create_index("token_hash", unique=True)
         # MongoDB deletes a login by itself once this time passes
         await db.logins.create_index("expires_at", expireAfterSeconds=0)
-        await db.games.create_index([("played_at", DESCENDING), ("percent", DESCENDING)])
+        await db.users.create_index([("points", DESCENDING), ("games_played", ASCENDING)])
+        await db.games.create_index([("day", DESCENDING), ("level", ASCENDING)])
         await db.games.create_index([("user_id", ASCENDING), ("played_at", DESCENDING)])
     except PyMongoError as error:
         # Error details can include the server address, so only the kind is logged

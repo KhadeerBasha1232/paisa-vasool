@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget \"fixed\" ਹੈ। ਸੱਚੀਂ?",
+  "character": {
+    "name": "ਨੇਹਾ",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "ਤਨਖ਼ਾਹ ਵਧਾਓ",
+  "situation": "BlueKite ਤੁਹਾਡੀ ਪਹਿਲੀ ਨੌਕਰੀ ਲਈ ਸਾਲ ਦੇ ₹6,00,000 ਦੇ ਰਹੀ ਹੈ। ਨੇਹਾ ਕਹਿੰਦੀ ਹੈ ਕਿ budget fixed ਹੈ।",
+  "goal": "Offer ਗੁਆਏ ਬਿਨਾਂ ਉਸ ਨੂੰ ਵਧਾਓ।",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report ਵਿੱਚ ਅਜਿਹੇ roles ਦੇ ₹7,00,000 ਤੋਂ ₹8,00,000 ਹਨ।"
+    },
+    {
+      "icon": "speed",
+      "text": "Internship ਵਿੱਚ ਤੁਸੀਂ page load time 40% ਘਟਾਇਆ ਸੀ।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Team ਨੂੰ ਇੱਕ ਮਹੀਨੇ ਵਿੱਚ ਬੰਦਾ ਚਾਹੀਦਾ ਹੈ।"
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus ਤੇ ਛੇਤੀ review ਦਾ budget ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team ਨੂੰ ਤੁਸੀਂ ਬਹੁਤ ਪਸੰਦ ਆਏ! ਅਸੀਂ ਸਾਲ ਦੇ ਛੇ ਲੱਖ ਦੇ ਰਹੇ ਹਾਂ, ਤੇ ਸੱਚ ਦੱਸਾਂ ਤਾਂ budget fixed ਹੈ।",
+    "repeat_please": "Sorry, ਆਵਾਜ਼ ਕੱਟ ਰਹੀ ਹੈ। ਫਿਰ ਦੱਸੋਗੇ?",
+    "deal": "ਬਹੁਤ ਵਧੀਆ! Letter ਅੱਜ ਹੀ ਭੇਜਦੀ ਹਾਂ। BlueKite ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ!",
+    "walked_away": "ਲੱਗਦਾ ਹੈ ਸਾਡੀਆਂ ਉਮੀਦਾਂ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀਆਂ। ਤੁਹਾਨੂੰ all the best।"
+  },
+  "fillers": [
+    "ਹਮਮ...",
+    "ਮੈਂ ਸਮਝਦੀ ਹਾਂ...",
+    "ਦੇਖੋ, actually..."
+  ],
+  "fallback": {
+    "improved": "ਇਹ ਗੱਲ ਵਜ਼ਨਦਾਰ ਹੈ। ਮੈਂ {OFFER} ਤੱਕ ਜਾ ਸਕਦੀ ਹਾਂ।",
+    "stalled": "ਮੈਂ ਸਮਝਦੀ ਹਾਂ, ਪਰ budget tight ਹੈ। {OFFER} ਹੀ ਹੈ।",
+    "refused": "ਇਸ role ਲਈ ਇਹ ਬਹੁਤ ਜ਼ਿਆਦਾ ਹੈ। {OFFER} ਦੇ ਸਕਦੀ ਹਾਂ।",
+    "offended": "Please, professional ਰਹੀਏ। {OFFER} ਹੈ।",
+    "final_offer": "ਇਹ ਸਾਡੀ ਆਖ਼ਰੀ ਰਕਮ ਹੈ। {OFFER}। Letter ਭੇਜ ਦਿਆਂ?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range ਪੁੱਛੀ",
+      "better": "ਇਸ role ਦਾ salary band ਕੀ ਹੈ?"
+    },
+    "use_market_data": {
+      "label": "Market data ਦੱਸਿਆ",
+      "better": "Market report ਵਿੱਚ ਅਜਿਹੇ roles ਦੇ ਸੱਤ ਤੋਂ ਅੱਠ ਲੱਖ ਹਨ।"
+    },
+    "prove_value": {
+      "label": "ਆਪਣਾ ਕੰਮ ਦੱਸਿਆ",
+      "better": "Internship ਵਿੱਚ ਮੈਂ page load time 40 percent ਘਟਾਇਆ ਸੀ।"
+    },
+    "beyond_base": {
+      "label": "ਤਨਖ਼ਾਹ ਤੋਂ ਅੱਗੇ ਸੋਚਿਆ",
+      "better": "Joining bonus ਜਾਂ ਛੇ ਮਹੀਨੇ ਬਾਅਦ review ਹੋ ਸਕਦਾ ਹੈ?"
+    }
+  }
+}

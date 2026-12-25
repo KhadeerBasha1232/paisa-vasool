@@ -1,0 +1,65 @@
+{
+  "name": "Gym manager",
+  "teaser": "দু মাস গেছেন, বারো মাসের টাকা দিয়েছেন। এবার বেরিয়ে দেখান।",
+  "character": {
+    "name": "টিনা",
+    "role": "Sales manager, FitAdda"
+  },
+  "title": "Gym থেকে মুক্তি",
+  "situation": "FitAdda-য় এক বছরের ₹18,000 দিয়েছেন, দু মাস গেছেন, এখন শহর বদলাচ্ছেন। টিনা দিচ্ছে ₹3,000 আর একটা free smoothie।",
+  "goal": "Membership cancel করে যতটা পারেন refund নিন।",
+  "facts": [
+    {
+      "icon": "agreement",
+      "text": "Form-এ লেখা, বাকি মাসের টাকা ফেরত হবে, শুধু ₹2,000 fee কাটা যাবে।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Entry log বলছে আপনি মাত্র দু মাস এসেছেন।"
+    },
+    {
+      "icon": "letter",
+      "text": "আপনার কাছে অন্য শহরের transfer letter আছে।"
+    },
+    {
+      "icon": "mail",
+      "text": "Refund-এর কথা লিখিত হলে তবেই পাকা।"
+    }
+  ],
+  "lines": {
+    "opening": "Hiii champion! Cancel? না না, এখানে কেউ হার মানে না! আচ্ছা, আপনার জন্য তিন হাজার refund আর একটা free smoothie!",
+    "repeat_please": "Sorry champion, music বড্ড জোরে! আবার বলুন?",
+    "deal": "Done, champion! আপনার energy মনে পড়বে। চলতে থাকুন!",
+    "walked_away": "ব্যাস, এটা negative energy। আমার Zumba class আছে। Bye!"
+  },
+  "fillers": [
+    "Champion...",
+    "হুম...",
+    "দেখুন, actually..."
+  ],
+  "fallback": {
+    "improved": "বাহ, পুরো homework করে এসেছেন champion! আচ্ছা, {OFFER}।",
+    "stalled": "কিন্তু champion, নিজের goals-এর কথা ভাবুন! {OFFER} দিতে পারি।",
+    "refused": "Champion, এ তো আমাদের dumbbell-এর চেয়েও ভারী! {OFFER}।",
+    "offended": "শুধু positive vibes please! {OFFER}।",
+    "final_offer": "শেষ round champion। {OFFER}। হ্যাঁ নাকি না?"
+  },
+  "moves": {
+    "use_terms": {
+      "label": "Form-এর নিয়ম বললেন",
+      "better": "আমার form-এ লেখা, বাকি মাসের refund হবে।"
+    },
+    "show_attendance": {
+      "label": "Attendance দেখালেন",
+      "better": "Entry log দেখুন, আমি মাত্র দু মাস এসেছি।"
+    },
+    "prove_moving": {
+      "label": "শহর বদলের প্রমাণ দিলেন",
+      "better": "আমার transfer হয়েছে। Letter পাঠাতে পারি।"
+    },
+    "get_it_written": {
+      "label": "লিখিত চাইলেন",
+      "better": "Refund-এর অঙ্ক আর তারিখ email করে দিন।"
+    }
+  }
+}

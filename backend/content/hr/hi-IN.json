@@ -1,0 +1,65 @@
+{
+  "name": "HR manager",
+  "teaser": "Budget \"fixed\" है। सच में?",
+  "character": {
+    "name": "नेहा",
+    "role": "HR manager, BlueKite"
+  },
+  "title": "Salary दो",
+  "situation": "BlueKite आपकी पहली नौकरी के लिए साल के ₹6,00,000 दे रही है। नेहा कहती हैं कि budget fixed है।",
+  "goal": "Offer गँवाए बिना उसे बढ़वाइए।",
+  "facts": [
+    {
+      "icon": "chart",
+      "text": "Market report में ऐसे roles के ₹7,00,000 से ₹8,00,000 हैं।"
+    },
+    {
+      "icon": "speed",
+      "text": "Internship में आपने page load time 40% कम किया था।"
+    },
+    {
+      "icon": "calendar",
+      "text": "Team को एक महीने के अंदर कोई चाहिए।"
+    },
+    {
+      "icon": "gift",
+      "text": "Joining bonus और जल्दी review का budget अलग हो सकता है।"
+    }
+  ],
+  "lines": {
+    "opening": "Hi! Congratulations, team को आप बहुत पसंद आए! हम साल के छह लाख दे रहे हैं, और सच कहूँ तो budget fixed है।",
+    "repeat_please": "Sorry, आवाज़ कट रही है। फिर से बोलेंगे?",
+    "deal": "बहुत बढ़िया! Letter आज ही भेजती हूँ। BlueKite में स्वागत है!",
+    "walked_away": "लगता है हमारी उम्मीदें मेल नहीं खातीं। आपकी search के लिए all the best."
+  },
+  "fillers": [
+    "हम्म...",
+    "मैं समझती हूँ...",
+    "देखिए, actually..."
+  ],
+  "fallback": {
+    "improved": "यह तो अच्छी बात है। मैं {OFFER} तक जा सकती हूँ।",
+    "stalled": "मैं समझती हूँ, पर budget tight है। {OFFER} ही है।",
+    "refused": "यह इस role से बहुत ज़्यादा है। {OFFER} दे सकती हूँ।",
+    "offended": "Please, professional रहते हैं। {OFFER} है।",
+    "final_offer": "यह हमारा आख़िरी number है। {OFFER}। Letter भेज दूँ?"
+  },
+  "moves": {
+    "ask_range": {
+      "label": "Range पूछी",
+      "better": "इस role का salary band क्या है?"
+    },
+    "use_market_data": {
+      "label": "Market data बताया",
+      "better": "Market report में ऐसे roles के सात से आठ लाख हैं।"
+    },
+    "prove_value": {
+      "label": "अपना काम बताया",
+      "better": "Internship में मैंने page load time 40 percent कम किया था।"
+    },
+    "beyond_base": {
+      "label": "Salary से आगे सोचा",
+      "better": "Joining bonus या छह महीने बाद review हो सकता है?"
+    }
+  }
+}

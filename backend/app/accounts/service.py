@@ -10,8 +10,11 @@ from typing import Any
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
+from app.accounts import leaderboard
 from app.accounts.passwords import hash_password, verify_password
 from app.db import database
+from app.game import calendar
+from app.game.levels import LEVELS
 from app.sarvam.moderation import is_name_allowed
 
 LOGIN_DAYS = 30
@@ -51,6 +54,8 @@ def public_view(user: dict[str, Any]) -> dict[str, Any]:
         "total_saved": user.get("total_saved", 0),
         "games_played": user.get("games_played", 0),
         "best_percent": user.get("best_percent", {}),
+        "points": user.get("points", 0),
+        "streak": leaderboard.current_streak(user, calendar.today()),
     }
 
 
@@ -119,20 +124,35 @@ async def user_for_token(token: str) -> dict[str, Any] | None:
 
 
 async def save_game(
-    user_id: Any, level_id: str, language: str, result: dict[str, Any]
-) -> dict[str, Any] | None:
+    user_id: Any, level_id: str, language: str, result: dict[str, Any], turns: int
+) -> None:
     """Adds a finished game to the player's totals. The transcript is never saved."""
     db = database()
+    day = calendar.today()
+    # Money protected from the scammer isn't money saved, so it stays out of the total
+    saved = 0 if LEVELS[level_id].kind == "scam" else result["gained"]
     user = await db.users.find_one_and_update(
         {"_id": user_id},
         {
-            "$inc": {"games_played": 1, "total_saved": result["gained"]},
+            "$inc": {"games_played": 1, "total_saved": saved},
             "$max": {f"best_percent.{level_id}": result["percent"]},
         },
         return_document=ReturnDocument.AFTER,
     )
     if user is None:
-        return None
+        return
+    await db.users.update_one(
+        {"_id": user_id},
+        {
+            "$set": {
+                "points": leaderboard.points(user["best_percent"]),
+                "streak": leaderboard.next_streak(
+                    user.get("streak", 0), user.get("last_day"), day
+                ),
+                "last_day": day.isoformat(),
+            }
+        },
+    )
     await db.games.insert_one(
         {
             "user_id": user_id,
@@ -142,7 +162,8 @@ async def save_game(
             "gained": result["gained"],
             "percent": result["percent"],
             "stars": result["stars"],
+            "turns": turns,
+            "day": day.isoformat(),
             "played_at": datetime.now(UTC),
         }
     )
-    return public_view(user)
