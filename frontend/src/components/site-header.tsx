@@ -1,12 +1,20 @@
-import { RiLogoutBoxRLine, RiTrophyLine } from "@remixicon/react"
-import { Link, NavLink } from "react-router"
+import { useEffect, useRef, useState } from "react"
+import {
+  RiCloseLine,
+  RiLogoutBoxRLine,
+  RiMenuLine,
+  RiPhoneLine,
+  RiTrophyLine,
+} from "@remixicon/react"
+import { Link, NavLink, useLocation } from "react-router"
 import { toast } from "sonner"
 
 import { LanguageSelect } from "@/components/language-select"
+import { MobileMenu } from "@/components/mobile-menu"
 import { PillLink } from "@/components/pill-link"
 import { useAuth } from "@/hooks/use-auth"
 import { useLanguage } from "@/hooks/use-language"
-import { useScrollDirection } from "@/hooks/use-scroll-direction"
+import { useScrolled } from "@/hooks/use-scrolled"
 import { getErrorMessage } from "@/lib/api/api-error"
 import { cn } from "@/lib/utils"
 import { paths } from "@/routes/paths"
@@ -15,19 +23,50 @@ import { paths } from "@/routes/paths"
 export function SiteHeader() {
   const { t } = useLanguage()
   const { account, loading, logOut } = useAuth()
-  const { scrolled, down } = useScrollDirection()
+  const scrolled = useScrolled()
+  const { key: visit } = useLocation()
+  // Remembers the visit it was opened on, so going anywhere closes the menu
+  const [openedOn, setOpenedOn] = useState<string | null>(null)
+  const open = openedOn === visit
+  const bar = useRef<HTMLDivElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const links = [
-    { to: paths.levels, text: t("navLevels") },
-    { to: paths.leaderboard, text: t("navBoard") },
+    { to: paths.levels, text: t("navLevels"), icon: RiPhoneLine },
+    { to: paths.leaderboard, text: t("navBoard"), icon: RiTrophyLine },
   ]
 
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!bar.current?.contains(event.target as Node)) setOpenedOn(null)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setOpenedOn(null)
+      menuButton.current?.focus()
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [open])
+
+  const handleLogOut = () => {
+    setOpenedOn(null)
+    void logOut().catch((error) => toast.error(getErrorMessage(error)))
+  }
+
   return (
-    // The outer height stays the same, so the page doesn't jump when the bar shrinks on phones
-    <header className="pointer-events-none sticky top-3 z-40 mx-auto mt-3 h-[5.5rem] w-full max-w-6xl px-3 md:h-[3.125rem] lg:px-8">
+    // The outer height stays the same, so the open menu covers the page instead of pushing it down
+    <header className="pointer-events-none sticky top-3 z-40 mx-auto mt-3 h-[3.375rem] w-full max-w-6xl px-3 md:h-[3.125rem] lg:px-8">
       <div
+        ref={bar}
         className={cn(
           "pointer-events-auto flex flex-wrap items-center gap-x-2 rounded-xl border border-white/60 py-2 ps-3 pe-2 text-sm shadow-xs inset-shadow-2xs inset-shadow-white/80 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 sm:ps-4",
-          scrolled ? "bg-white/75" : "bg-white/30"
+          scrolled ? "bg-white/75" : "bg-white/30",
+          open && "max-md:bg-white/95"
         )}
       >
         <Link
@@ -37,13 +76,7 @@ export function SiteHeader() {
           Paisa Vasool
         </Link>
 
-        {/* Its own row on phones. It folds away while reading down and returns on the way up */}
-        <nav
-          className={cn(
-            "order-last flex h-8 w-full items-end gap-5 overflow-hidden font-medium transition-all duration-300 md:visible md:order-none md:ms-6 md:h-auto md:w-auto md:items-center md:opacity-100",
-            down && "invisible h-0 opacity-0"
-          )}
-        >
+        <nav className="ms-6 hidden items-center gap-5 font-medium md:flex">
           {links.map(({ to, text }) => (
             <NavLink
               key={to}
@@ -62,43 +95,58 @@ export function SiteHeader() {
 
         <div className="ms-auto flex items-center gap-1 sm:gap-2">
           <LanguageSelect />
-          {account ? (
-            <>
-              <Link
-                to={paths.leaderboard}
-                className="flex h-9 items-center gap-1.5 rounded-full px-2.5 font-medium transition hover:bg-white/60 active:scale-95 md:h-8"
-                title={t("points", { count: account.points })}
-              >
-                <span className="hidden max-w-32 truncate sm:inline">{account.username}</span>
-                <RiTrophyLine className="size-4" />
-                <span className="tabular-nums">{account.points}</span>
-              </Link>
-              <button
-                type="button"
-                aria-label={t("logout")}
-                title={t("logout")}
-                onClick={() => void logOut().catch((error) => toast.error(getErrorMessage(error)))}
-                className="grid size-9 shrink-0 place-items-center rounded-full transition outline-none hover:bg-white/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 md:size-8"
-              >
-                <RiLogoutBoxRLine className="size-4" />
-              </button>
-            </>
-          ) : (
-            !loading && (
+          <div className="hidden items-center gap-2 md:flex">
+            {account ? (
               <>
                 <Link
-                  to={paths.login}
-                  className="hidden h-8 items-center rounded-full px-3 font-medium whitespace-nowrap transition hover:bg-white/60 sm:flex"
+                  to={paths.leaderboard}
+                  className="flex h-8 items-center gap-1.5 rounded-full px-2.5 font-medium transition hover:bg-white/60 active:scale-95"
+                  title={t("points", { count: account.points })}
                 >
-                  {t("login")}
+                  <span className="max-w-32 truncate">{account.username}</span>
+                  <RiTrophyLine className="size-4" />
+                  <span className="tabular-nums">{account.points}</span>
                 </Link>
-                <PillLink to={paths.signup} className="h-9 px-4 text-sm md:h-8 md:px-3.5">
-                  {t("signup")}
-                </PillLink>
+                <button
+                  type="button"
+                  aria-label={t("logout")}
+                  title={t("logout")}
+                  onClick={handleLogOut}
+                  className="grid size-8 shrink-0 place-items-center rounded-full transition outline-none hover:bg-white/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90"
+                >
+                  <RiLogoutBoxRLine className="size-4" />
+                </button>
               </>
-            )
-          )}
+            ) : (
+              !loading && (
+                <>
+                  <Link
+                    to={paths.login}
+                    className="flex h-8 items-center rounded-full px-3 font-medium whitespace-nowrap transition hover:bg-white/60"
+                  >
+                    {t("login")}
+                  </Link>
+                  <PillLink to={paths.signup} className="h-8 px-3.5 text-sm">
+                    {t("signup")}
+                  </PillLink>
+                </>
+              )
+            )}
+          </div>
+          <button
+            ref={menuButton}
+            type="button"
+            aria-label={t("menu")}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpenedOn(open ? null : visit)}
+            className="grid size-9 shrink-0 place-items-center rounded-full transition outline-none hover:bg-white/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 md:hidden"
+          >
+            {open ? <RiCloseLine className="size-6" /> : <RiMenuLine className="size-6" />}
+          </button>
         </div>
+
+        <MobileMenu id="mobile-menu" open={open} links={links} onLogOut={handleLogOut} />
       </div>
     </header>
   )
