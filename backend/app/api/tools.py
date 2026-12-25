@@ -1,6 +1,7 @@
 """Tools for real life: check a message, write one, read a bill and hear your own voice."""
 
 import base64
+from dataclasses import asdict
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
@@ -9,7 +10,7 @@ from pydantic import BaseModel, Field
 from app import usage
 from app.api.games import CurrentPlayer
 from app.api.uploads import read_audio, read_picture
-from app.game import content, scam_signs
+from app.game import bill_check, content, scam_signs
 from app.game.sessions import GuestLimitReached, LimitReached, Player
 from app.game.text import hide_long_numbers
 from app.sarvam import bills, messages, own_voice, scam_check
@@ -115,6 +116,42 @@ async def read_bill(
         raise HTTPException(422, "We couldn't find a total in that photo.")
     amount, role = bill
     return {"amount": amount, "role": role}
+
+
+@router.post("/bill-check")
+async def check_bill(
+    player: CurrentPlayer, picture: Annotated[UploadFile, File()]
+) -> dict[str, Any]:
+    """Reads every line of a bill or quote and checks the arithmetic."""
+    data = await read_picture(picture)
+    await count_use("bill_check", player)
+    try:
+        bill, seller = await bills.read_lines(data)
+    except SarvamError as error:
+        if error.status != 422:
+            raise tool_failed(error) from error
+        bill, seller = bill_check.Bill([]), ""
+    if not bill.items:
+        raise HTTPException(422, "We couldn't read the lines in that photo.")
+    return {"seller": seller, **asdict(bill), "findings": bill_check.check(bill)}
+
+
+@router.post("/offer")
+async def read_offer(
+    player: CurrentPlayer, picture: Annotated[UploadFile, File()]
+) -> dict[str, float]:
+    """Splits a salary offer into certain, uncertain and one-time pay."""
+    data = await read_picture(picture)
+    await count_use("bill_check", player)
+    try:
+        offer = await bills.read_offer(data)
+    except SarvamError as error:
+        if error.status != 422:
+            raise tool_failed(error) from error
+        offer = None
+    if offer is None:
+        raise HTTPException(422, "We couldn't find the pay in that photo.")
+    return asdict(offer)
 
 
 @router.get("/voice")
