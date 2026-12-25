@@ -183,6 +183,19 @@ You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.14
 | `python backend/scripts/generate_audio.py` | Creates missing recorded lines (uses credits) |
 | `python backend/evals/run_labels.py` | Checks move labelling on the real model (uses credits) |
 
+## Deploy
+
+The backend runs on Render and the frontend on Vercel. Vercel passes `/api` calls on to Render, so players use one address and login cookies work.
+
+| | Render (backend) | Vercel (frontend) |
+| --- | --- | --- |
+| Root directory | `backend` | `frontend` |
+| Build | `pip install -r requirements.txt` | Vite preset |
+| Start | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` | Not needed |
+| Environment variables | `SARVAM_API_KEY`, `MONGODB_URI`, `PYTHON_VERSION` and `FORWARDED_ALLOW_IPS=*` | None |
+
+If the backend address changes, update it in `frontend/vercel.json`. Active calls and daily limits are kept in memory, so they reset whenever the backend restarts.
+
 ## Privacy and safety
 
 The game follows these rules. The scammer ones apply once that level is built.
