@@ -23,16 +23,16 @@ export function SiteHeader() {
 
   return (
     // The outer height stays the same, so the page doesn't jump when the bar shrinks on phones
-    <header className="pointer-events-none sticky top-3 z-40 mx-auto mt-3 h-[6.75rem] w-full max-w-6xl px-2 md:h-16">
+    <header className="pointer-events-none sticky top-3 z-40 mx-auto mt-3 h-[5.5rem] w-full max-w-6xl px-3 md:h-[3.125rem] lg:px-8">
       <div
         className={cn(
-          "pointer-events-auto flex flex-wrap items-center gap-x-3 rounded-xl border border-white/70 px-3 py-2.5 shadow-sm inset-shadow-2xs inset-shadow-white/80 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 lg:px-6",
-          scrolled ? "bg-white/70" : "bg-white/35"
+          "pointer-events-auto flex flex-wrap items-center gap-x-2 rounded-xl border border-white/60 py-2 ps-3 pe-2 text-sm shadow-xs inset-shadow-2xs inset-shadow-white/80 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 sm:ps-4",
+          scrolled ? "bg-white/75" : "bg-white/30"
         )}
       >
         <Link
           to={paths.home}
-          className="heading text-xl whitespace-nowrap transition-transform active:scale-95 sm:text-2xl"
+          className="heading text-xl leading-none whitespace-nowrap transition-transform active:scale-95"
         >
           Paisa Vasool
         </Link>
@@ -40,7 +40,7 @@ export function SiteHeader() {
         {/* Its own row on phones. It folds away while reading down and returns on the way up */}
         <nav
           className={cn(
-            "order-last flex h-10 w-full items-end gap-6 overflow-hidden font-medium transition-all duration-300 md:visible md:order-none md:ms-8 md:h-auto md:w-auto md:items-center md:opacity-100",
+            "order-last flex h-8 w-full items-end gap-5 overflow-hidden font-medium transition-all duration-300 md:visible md:order-none md:ms-6 md:h-auto md:w-auto md:items-center md:opacity-100",
             down && "invisible h-0 opacity-0"
           )}
         >
@@ -50,7 +50,7 @@ export function SiteHeader() {
               to={to}
               className={({ isActive }) =>
                 cn(
-                  "relative py-1.5 whitespace-nowrap after:absolute after:inset-x-0 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100",
+                  "relative py-1 whitespace-nowrap after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100",
                   isActive && "after:scale-x-100"
                 )
               }
@@ -60,13 +60,13 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ms-auto flex items-center gap-2 sm:gap-3">
+        <div className="ms-auto flex items-center gap-1 sm:gap-2">
           <LanguageSelect />
           {account ? (
             <>
               <Link
                 to={paths.leaderboard}
-                className="flex h-10 items-center gap-2 rounded-full bg-white/70 px-3 text-sm font-medium ring-1 ring-primary/10 transition ring-inset hover:bg-white active:scale-95 sm:px-4"
+                className="flex h-9 items-center gap-1.5 rounded-full px-2.5 font-medium transition hover:bg-white/60 active:scale-95 md:h-8"
                 title={t("points", { count: account.points })}
               >
                 <span className="hidden max-w-32 truncate sm:inline">{account.username}</span>
@@ -78,9 +78,9 @@ export function SiteHeader() {
                 aria-label={t("logout")}
                 title={t("logout")}
                 onClick={() => void logOut().catch((error) => toast.error(getErrorMessage(error)))}
-                className="grid size-10 shrink-0 place-items-center rounded-full transition outline-none hover:bg-white/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90"
+                className="grid size-9 shrink-0 place-items-center rounded-full transition outline-none hover:bg-white/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 md:size-8"
               >
-                <RiLogoutBoxRLine className="size-5" />
+                <RiLogoutBoxRLine className="size-4" />
               </button>
             </>
           ) : (
@@ -88,11 +88,11 @@ export function SiteHeader() {
               <>
                 <Link
                   to={paths.login}
-                  className="hidden font-medium whitespace-nowrap underline-offset-4 hover:underline sm:inline"
+                  className="hidden h-8 items-center rounded-full px-3 font-medium whitespace-nowrap transition hover:bg-white/60 sm:flex"
                 >
                   {t("login")}
                 </Link>
-                <PillLink to={paths.signup} className="h-10 px-3.5 text-sm sm:px-4">
+                <PillLink to={paths.signup} className="h-9 px-4 text-sm md:h-8 md:px-3.5">
                   {t("signup")}
                 </PillLink>
               </>

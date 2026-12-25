@@ -40,7 +40,7 @@ export default function LandingPage() {
   return (
     <>
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 pt-6 pb-20 lg:gap-28 lg:px-8 lg:pt-0">
-        <section className="grid grid-cols-1 items-center gap-10 lg:min-h-[min(calc(100svh-4.75rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <section className="grid grid-cols-1 items-center gap-10 lg:min-h-[min(calc(100svh-3.875rem),50rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div className="flex min-w-0 animate-rise-in flex-col items-center gap-5 text-center lg:items-start lg:text-start short:gap-3">
             <Ornament className="text-white" />
             <p className="font-medium">{t("heroEyebrow")}</p>
