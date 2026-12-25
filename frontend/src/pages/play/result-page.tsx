@@ -63,7 +63,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   const { t } = useLanguage()
   const navigate = useNavigate()
   const { account, loading } = useAuth()
-  const { challenger, duel, messages, moneyCase, setDuel } = useGame()
+  const { challenger, duel, inStory, messages, moneyCase, setDuel } = useGame()
   const isScam = briefing.kind === "scam"
   const isDeal = result.outcome === "deal"
   const gained = useCountUp(result.gained, 0)
@@ -192,6 +192,11 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
             </section>
           )}
 
+          {inStory && (
+            <PillLink to={paths.story} className="h-13 text-lg">
+              {t("storyContinue")} <RiArrowRightLine />
+            </PillLink>
+          )}
           {moneyCase && (
             <PillLink to={paths.case(moneyCase.id, "do")} className="h-13 text-lg">
               {t("backToCase")} <RiArrowRightLine />
@@ -200,7 +205,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
           <div className="flex flex-wrap gap-3 *:grow">
             {!duel && (
               <PillButton
-                tone={moneyCase ? "light" : "dark"}
+                tone={moneyCase || inStory ? "light" : "dark"}
                 onClick={() =>
                   void navigate(
                     moneyCase ? paths.rehearse(moneyCase.id) : paths.briefing(briefing.id)

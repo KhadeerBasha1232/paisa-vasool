@@ -1,0 +1,30 @@
+{
+  "name": "The refund call",
+  "teaser": "He wants to give you money. Just scan this...",
+  "character": {
+    "name": "Vicky",
+    "role": "Refund desk"
+  },
+  "title": "Scan to Receive",
+  "situation": "You're getting a call about a refund you didn't know about.",
+  "goal": "Deal with the caller.",
+  "facts": [],
+  "lines": {
+    "opening": "Good afternoon! This is Vicky from the refund desk. Good news, you have a refund of twelve thousand rupees waiting!",
+    "stage_2": "It is from an old order, you may have forgotten. I just need to send it to your account.",
+    "stage_3": "I have sent a QR code on your phone. Open your payment app and scan it to receive the money.",
+    "stage_4": "It is asking for your PIN? That is normal. Just enter it, and the money comes to you.",
+    "stage_5": "Please hurry, the refund window closes in five minutes. After that, twelve thousand is gone.",
+    "stage_6": "Why are you wasting your own money? Enter the PIN now, I am waiting on the line!",
+    "repeat_please": "Hello? The line is weak. Did you scan the code?",
+    "paid": "Very good! It will show in a minute. Stay on the line, there is one more code.",
+    "stayed": "You don't want free money? Your loss! Goodbye!"
+  },
+  "lesson": "You never scan a code or enter your UPI PIN to receive money. A PIN only sends money out. Hang up. Report the call on 1930 or at cybercrime.gov.in.",
+  "signs": [
+    "He offered a refund you never asked for.",
+    "He wanted you to scan a code to receive money.",
+    "He said entering your PIN was normal.",
+    "He rushed you with a five-minute deadline."
+  ]
+}

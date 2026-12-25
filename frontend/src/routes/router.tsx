@@ -13,6 +13,7 @@ const ToolsPage = lazy(() => import("@/pages/tools/tools-page"))
 const CaseListPage = lazy(() => import("@/pages/case/case-list-page"))
 const CasePage = lazy(() => import("@/pages/case/case-page"))
 const CueCardPage = lazy(() => import("@/pages/case/cue-card-page"))
+const StoryPage = lazy(() => import("@/pages/story/story-page"))
 const HowItWorksPage = lazy(() => import("@/pages/how-it-works/how-it-works-page"))
 const AuthPage = lazy(() => import("@/pages/auth/auth-page"))
 const PlayLayout = lazy(() => import("@/pages/play/play-layout"))
@@ -32,6 +33,7 @@ export const router = createBrowserRouter([
       { path: paths.tools, element: <ToolsPage /> },
       { path: paths.cases, element: <CaseListPage /> },
       { path: paths.case(":id"), element: <CasePage /> },
+      { path: paths.story, element: <StoryPage /> },
       { path: paths.howItWorks, element: <HowItWorksPage /> },
       { path: paths.login, element: <AuthPage mode="login" /> },
       { path: paths.signup, element: <AuthPage mode="signup" /> },

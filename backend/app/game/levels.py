@@ -492,6 +492,96 @@ BOSS = Level(
     ),
 )
 
+BROKER = Level(
+    id="broker",
+    opening=24_000,
+    best=12_000,
+    moves={
+        "ask_work": Move(
+            -3_000,
+            "asks what the fee is for, or what work he has done to earn it",
+            ("What exactly did you do for this fee?", "इतने पैसे किस काम के?"),
+        ),
+        "found_it_myself": Move(
+            -3_500,
+            "says they found the flat themselves, such as on an app, so he only opened the door",
+            ("I found this flat online on my own", "Flat तो मैंने app पर खुद ढूँढा था"),
+        ),
+        "usual_fee": Move(
+            -3_500,
+            "says other brokers here charge less, such as half a month's or fifteen days' rent",
+            ("Other brokers here take half a month", "बाकी brokers पंद्रह दिन का किराया लेते हैं"),
+        ),
+        "pay_after": Move(
+            -2_000,
+            "offers to pay only after the agreement is signed or the keys are given, or asks for a "
+            "receipt",
+            ("I'll pay once the agreement is signed", "चाबी मिलने के बाद दूँगा, receipt के साथ"),
+        ),
+    },
+    persona=(
+        "You are Pintu, 35, a flat broker. You are fast, flashy and always on two phones. You call "
+        "every flat a palace, say ten other people are waiting, and talk about your hard work."
+    ),
+    situation=(
+        "The player likes a flat with a rent of Rs 12,000 a month. You showed it once and want two "
+        "months' rent as your fee. Your offer is the fee the player would pay you."
+    ),
+    asked_amount_means="the broker's fee the player wants to pay",
+    keyterms=("broker", "brokerage", "agreement", "flat", "receipt"),
+    skills={
+        "ask_work": "proof",
+        "found_it_myself": "proof",
+        "usual_fee": "leverage",
+        "pay_after": "plan",
+    },
+)
+
+CARE = Level(
+    id="care",
+    opening=1_500,
+    best=8_000,
+    moves={
+        "show_photos": Move(
+            2_000,
+            "says they have photos or a video of the broken item, or of opening the box",
+            ("I filmed myself opening the box", "मेरे पास टूटे mixer की photo है"),
+        ),
+        "quote_policy": Move(
+            2_000,
+            "points to the company's own promise or policy, such as easy returns within seven days",
+            ("Your website says seven-day returns", "आपकी policy में लिखा है सात दिन में return"),
+        ),
+        "ask_senior": Move(
+            1_500,
+            "asks for a senior or supervisor, or a complaint number, or says they will escalate",
+            ("Please connect me to your supervisor", "मुझे complaint number दीजिए"),
+        ),
+        "want_refund": Move(
+            1_000,
+            "says clearly that they want the money back to their account, not a coupon",
+            ("I don't want a coupon, I want a refund", "Coupon नहीं, पैसे वापस चाहिए"),
+        ),
+    },
+    persona=(
+        "You are Kavya, 27, a customer care agent for an online shop called QuickKart. You are "
+        "cheerful and scripted. You thank people for their patience, offer coupons for everything, "
+        "and love the phrase as per policy."
+    ),
+    situation=(
+        "The player paid Rs 8,000 for a mixer grinder that arrived broken two days ago. You are "
+        "told to give as little money back as possible. Your offer is the refund amount."
+    ),
+    asked_amount_means="the refund the player wants",
+    keyterms=("refund", "coupon", "policy", "supervisor", "complaint number", "mixer"),
+    skills={
+        "show_photos": "proof",
+        "quote_policy": "leverage",
+        "ask_senior": "leverage",
+        "want_refund": "plan",
+    },
+)
+
 # A rehearsal with the player's own amounts. custom.py fills in the money and the character
 OWN = Level(
     id="own",
@@ -580,9 +670,42 @@ JOB = Level(
     keyterms=("job", "registration fee", "work from home", "OTP", "1930"),
 )
 
+REFUND = Level(
+    id="refund",
+    kind="scam",
+    opening=12_000,
+    best=0,
+    moves={},
+    persona="",
+    situation=(
+        "A caller says a refund is waiting for the player. He asks them to scan a QR code or enter "
+        "their UPI PIN to receive it, which would really send Rs 12,000 to him."
+    ),
+    asked_amount_means="",
+    max_turns=6,
+    keyterms=("refund", "QR code", "UPI PIN", "scan", "1930"),
+)
+
+RELATIVE = Level(
+    id="relative",
+    kind="scam",
+    opening=20_000,
+    best=0,
+    moves={},
+    persona="",
+    situation=(
+        "A caller pretends to be the player's cousin with a new number. He says he had an accident "
+        "and asks for Rs 20,000 at once, and to tell nobody."
+    ),
+    asked_amount_means="",
+    max_turns=6,
+    keyterms=("hospital", "accident", "UPI", "new number", "1930"),
+)
+
 LEVELS: dict[str, Level] = {
     level.id: level
     for level in (
-        AUTO, LANDLORD, REPAIR, FRIEND, GYM, HR, CATERER, SWAP, BOSS, SCAM, POWER, JOB, OWN,
+        AUTO, LANDLORD, REPAIR, FRIEND, BROKER, GYM, CARE, HR, CATERER, SWAP, BOSS,
+        SCAM, POWER, JOB, REFUND, RELATIVE, OWN,
     )
 }  # fmt: skip

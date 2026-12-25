@@ -15,6 +15,10 @@ export const backgrounds: Record<string, string> = {
   own: "linear-gradient(160deg, #eee6ff, #c6b1f7)",
   scam: "linear-gradient(160deg, #e3e6f1, #b4bace)",
   power: "linear-gradient(160deg, #e3e6f1, #b4bace)",
+  refund: "linear-gradient(160deg, #e3e6f1, #b4bace)",
+  relative: "linear-gradient(160deg, #e3e6f1, #b4bace)",
+  broker: "linear-gradient(160deg, #f6e3f7, #dcaee3)",
+  care: "linear-gradient(160deg, #dbeefb, #9fd0f2)",
   job: "linear-gradient(160deg, #e3e6f1, #b4bace)",
 }
 

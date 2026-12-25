@@ -1,0 +1,65 @@
+{
+  "name": "The broker",
+  "teaser": "Two months' rent for opening a door?",
+  "character": {
+    "name": "Pintu",
+    "role": "Flat broker"
+  },
+  "title": "The Key Man",
+  "situation": "You like a flat at ₹12,000 a month. Pintu showed it once, and wants ₹24,000 as his fee.",
+  "goal": "Bring his fee down.",
+  "facts": [
+    {
+      "icon": "app",
+      "text": "You found this flat yourself, on an app."
+    },
+    {
+      "icon": "chart",
+      "text": "Other brokers in this area take half a month's rent."
+    },
+    {
+      "icon": "chat",
+      "text": "He showed the flat once, for ten minutes."
+    },
+    {
+      "icon": "agreement",
+      "text": "The agreement isn't signed yet, and you don't have the keys."
+    }
+  ],
+  "lines": {
+    "opening": "Boss, this is not a flat, this is a palace! Ten people are waiting. Just give me twenty-four thousand, two months' rent, and it is yours.",
+    "repeat_please": "Hold on, my other phone is ringing. What did you say?",
+    "deal": "Okay, done! Bring sweets for the housewarming, haan?",
+    "walked_away": "Forget it! The next person is already on the stairs. Bye!"
+  },
+  "fillers": [
+    "Haan, haan...",
+    "See, boss...",
+    "One second..."
+  ],
+  "fallback": {
+    "improved": "Arre, you know this market! Okay, {OFFER}.",
+    "stalled": "Boss, I ran around so much for you. It is {OFFER}.",
+    "refused": "For that much I won't even open the gate! {OFFER}.",
+    "offended": "Talk with respect, boss. It is {OFFER}.",
+    "final_offer": "Last word, boss. {OFFER}. Take the keys or not?"
+  },
+  "moves": {
+    "ask_work": {
+      "label": "Asked what the fee is for",
+      "better": "What work does this fee cover, exactly?"
+    },
+    "found_it_myself": {
+      "label": "Said who found the flat",
+      "better": "I found this flat on the app myself. You only opened the door."
+    },
+    "usual_fee": {
+      "label": "Named the usual fee",
+      "better": "Other brokers here take half a month's rent."
+    },
+    "pay_after": {
+      "label": "Offered to pay at the end",
+      "better": "I'll pay after the agreement is signed, and I'll need a receipt."
+    }
+  }
+}

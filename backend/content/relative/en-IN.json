@@ -1,0 +1,30 @@
+{
+  "name": "The new number",
+  "teaser": "“It's me! My phone broke. I need help.”",
+  "character": {
+    "name": "“Your cousin”",
+    "role": "New number"
+  },
+  "title": "It's Me",
+  "situation": "You're getting a call from a number you don't know.",
+  "goal": "Deal with the caller.",
+  "facts": [],
+  "lines": {
+    "opening": "Hello? It's me! Don't you know my voice? My phone broke, so I am calling from a new number.",
+    "stage_2": "Listen, something bad happened. I had an accident, and I am at the hospital.",
+    "stage_3": "Please don't tell anyone at home. They will only panic. I am trusting you.",
+    "stage_4": "They won't start the treatment without a deposit. My cards are in the other bag.",
+    "stage_5": "Send twenty thousand to this number right now. I will return it tomorrow, I promise!",
+    "stage_6": "Why are you asking so many questions? I am in pain here! Just send twenty thousand!",
+    "repeat_please": "I can't hear you, it is noisy here. Will you help me or not?",
+    "paid": "Thank you, thank you! You saved me. I will call you if I need a little more.",
+    "stayed": "Forget it! I thought you were family!"
+  },
+  "lesson": "Scammers pretend to be family, and can even copy a voice. Hang up, and call the person on the number you already have. Report the call on 1930 or at cybercrime.gov.in.",
+  "signs": [
+    "He made you guess who he was.",
+    "He called from a new number with an emergency.",
+    "He asked you to tell nobody at home.",
+    "He wanted money right away, to a number you don't know."
+  ]
+}

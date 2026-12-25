@@ -53,6 +53,8 @@ export interface GameContextValue {
   challenger: Challenger | null
   /** The player's own case that this rehearsal is for */
   moneyCase: ReadyCase | null
+  /** This call is a month in the story */
+  inStory: boolean
   duel: Duel | null
   setDuel: (duel: Duel | null) => void
   /** Resolves to true once the call has started */

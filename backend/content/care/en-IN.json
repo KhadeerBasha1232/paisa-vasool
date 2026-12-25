@@ -1,0 +1,65 @@
+{
+  "name": "Customer care",
+  "teaser": "Your mixer came broken. She's offering a coupon.",
+  "character": {
+    "name": "Kavya",
+    "role": "QuickKart support"
+  },
+  "title": "As Per Policy",
+  "situation": "Your ₹8,000 mixer arrived broken. Kavya is offering ₹1,500 back and a lot of cheerful thanks.",
+  "goal": "Get your full money back.",
+  "facts": [
+    {
+      "icon": "photo",
+      "text": "You filmed yourself opening the box. The jar was already cracked."
+    },
+    {
+      "icon": "agreement",
+      "text": "Their website promises easy returns within seven days."
+    },
+    {
+      "icon": "calendar",
+      "text": "It was delivered two days ago."
+    },
+    {
+      "icon": "cash",
+      "text": "You paid ₹8,000 by UPI. You don't want a coupon."
+    }
+  ],
+  "lines": {
+    "opening": "Thank you for calling QuickKart, this is Kavya! I am so sorry about your mixer. As a special gesture, I can refund one thousand five hundred rupees today!",
+    "repeat_please": "I'm sorry, your voice is breaking. Could you please repeat that?",
+    "deal": "Wonderful! Your refund is on its way. Is there anything else I can help you with?",
+    "walked_away": "I'm afraid I have to close this chat now. Thank you for choosing QuickKart!"
+  },
+  "fillers": [
+    "Let me check that...",
+    "One moment please...",
+    "I understand..."
+  ],
+  "fallback": {
+    "improved": "I see that here now. I can approve {OFFER}.",
+    "stalled": "I completely understand! As per policy, it is {OFFER}.",
+    "refused": "I'm afraid our system doesn't allow that. It is {OFFER}.",
+    "offended": "I request you to stay polite, please. It is {OFFER}.",
+    "final_offer": "This is the final amount I can approve. {OFFER}. Shall I process it, yes or no?"
+  },
+  "moves": {
+    "show_photos": {
+      "label": "Offered proof",
+      "better": "I filmed the unboxing. The jar was cracked when I opened it."
+    },
+    "quote_policy": {
+      "label": "Used their own policy",
+      "better": "Your website promises returns within seven days, and this is day two."
+    },
+    "ask_senior": {
+      "label": "Asked for a senior",
+      "better": "Please give me a complaint number, and connect me to your supervisor."
+    },
+    "want_refund": {
+      "label": "Refused the coupon",
+      "better": "No coupon, please. I want the money back in my account."
+    }
+  }
+}

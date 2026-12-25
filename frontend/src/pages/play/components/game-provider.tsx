@@ -13,6 +13,7 @@ import { cases, isReady, useCases } from "@/lib/cases"
 import { deviceProgress } from "@/lib/device-progress"
 import { errorKey } from "@/lib/error-key"
 import { pendingScore } from "@/lib/pending-score"
+import { story } from "@/lib/story"
 import { voiceRecorder } from "@/lib/voice-recorder"
 import { useBriefing } from "@/pages/play/hooks/use-briefing"
 import {
@@ -65,6 +66,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const [search] = useSearchParams()
   const [challenger] = useState(() => readChallenge(search))
   const [caseId] = useState(() => (level === "own" ? search.get("case") : null))
+  const [inStory] = useState(() => search.has("story"))
   const savedCase = useCases().find((item) => item.id === caseId)
   const moneyCase = savedCase && isReady(savedCase) ? savedCase : null
 
@@ -179,10 +181,11 @@ export function GameProvider({ level, children }: GameProviderProps) {
         return
       }
       deviceProgress.addGame(level, finished)
+      if (inStory) story.finishCall(level, finished)
       if (isGuest) pendingScore.keep(gameId.current)
       else refreshAccount()
     },
-    [briefing, caseId, isGuest, level, refreshAccount]
+    [briefing, caseId, inStory, isGuest, level, refreshAccount]
   )
 
   const sendTurn = useCallback(
@@ -338,6 +341,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       askHint: () => void askHint(),
       challenger,
       moneyCase,
+      inStory,
       duel,
       setDuel,
       startCall,
@@ -364,6 +368,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       askHint,
       challenger,
       moneyCase,
+      inStory,
       duel,
       startCall,
       startTalking,

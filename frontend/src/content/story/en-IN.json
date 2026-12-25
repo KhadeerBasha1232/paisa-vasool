@@ -1,0 +1,101 @@
+{
+  "months": [
+    {
+      "name": "January",
+      "scene": "You found a flat for ₹12,000 a month. The broker wants two months' rent as his fee."
+    },
+    {
+      "name": "February",
+      "scene": "Your new office is 8 km away. Whatever you agree with the auto driver today, you'll pay twenty times this month."
+    },
+    {
+      "name": "March",
+      "scene": "Your trial period is over. HR calls with an offer. Every rupee you win here comes back every month."
+    },
+    {
+      "name": "April",
+      "scene": "You joined a gym in January and went four times. Can you get your money back?"
+    },
+    {
+      "name": "May",
+      "scene": "An old friend borrowed ₹10,000 before you moved. He just posted holiday photos."
+    },
+    {
+      "name": "June",
+      "scene": "Your phone screen cracked on the bus. The repair shop has a long list."
+    },
+    {
+      "name": "July",
+      "scene": "It's hot, the fan is on, and an unknown number is calling."
+    },
+    {
+      "name": "August",
+      "scene": "You paid ₹8,000 for a mixer grinder. It arrived in pieces."
+    },
+    {
+      "name": "September",
+      "scene": "You spent a night in hospital with a fever. The bill says ₹12,000, with one line called \"other charges\".",
+      "choices": [
+        "Ask for an item-by-item bill",
+        "Pay it and go home"
+      ],
+      "outcomes": [
+        "Two of the charges weren't yours. They took off ₹3,000.",
+        "You paid ₹12,000. Nobody explained the other charges."
+      ]
+    },
+    {
+      "name": "October",
+      "scene": "A new number is calling, late in the evening."
+    },
+    {
+      "name": "November",
+      "scene": "Your landlord wants to raise the rent, and this time he has brought his wife."
+    },
+    {
+      "name": "December",
+      "scene": "You're moving to a better flat. Now for the deposit from your old one."
+    }
+  ],
+  "extras": {
+    "1": {
+      "text": "Lunch at the office is adding up.",
+      "choices": [
+        "Share a tiffin with a colleague",
+        "Keep ordering in"
+      ]
+    },
+    "4": {
+      "text": "Your friends are planning a trip.",
+      "choices": [
+        "Go to the hills",
+        "Join for the picnic only"
+      ]
+    },
+    "7": {
+      "text": "Someone at work knows a scheme that \"doubles money\".",
+      "choices": [
+        "Put in ₹5,000",
+        "Say no, thanks"
+      ]
+    }
+  },
+  "endings": [
+    {
+      "title": "The fund is full",
+      "text": "You asked, you compared, you hung up in time. Whatever next year brings, you're ready for it."
+    },
+    {
+      "title": "So close",
+      "text": "Most of the fund is there. One or two braver calls, and it would be full."
+    },
+    {
+      "title": "Half a cushion",
+      "text": "You have something to fall back on. Think of the months when you took the first offer."
+    },
+    {
+      "title": "A costly year",
+      "text": "The city took more than it should have. The good news: every one of those calls can be practised."
+    }
+  ]
+}

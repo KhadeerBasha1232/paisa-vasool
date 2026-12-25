@@ -132,7 +132,12 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
 
 export default function BriefingPage() {
   const { t } = useLanguage()
-  const { briefing, moneyCase } = useGame()
+  const { briefing, inStory, moneyCase } = useGame()
+  const back = moneyCase
+    ? paths.case(moneyCase.id, "rehearse")
+    : inStory
+      ? paths.story
+      : paths.levels
   // Only a negotiation has a bar fixed to the bottom of the screen
   const hasBar = briefing?.kind === "negotiation"
 
@@ -144,7 +149,7 @@ export default function BriefingPage() {
       )}
     >
       <Link
-        to={moneyCase ? paths.case(moneyCase.id, "rehearse") : paths.levels}
+        to={back}
         className="group flex w-fit items-center gap-1 py-2 font-medium transition-transform active:scale-95"
       >
         <RiArrowLeftLine className="size-5 transition-transform group-hover:-translate-x-1" />{" "}

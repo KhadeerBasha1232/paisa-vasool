@@ -97,8 +97,12 @@ VOICES: dict[str, dict[str, str]] = {
     "scam": _THREATENING,
     "power": _THREATENING,
     "job": _SELLER,
+    "broker": _FRIEND,
+    "care": _MANAGER,
+    "refund": _DRIVER,
+    "relative": _FRIEND,
 }
-SCAM_CALLERS = ("scam", "power", "job")
+SCAM_CALLERS = ("scam", "power", "job", "refund", "relative")
 
 # How to perform the lines that never change. Fillers and anything else are "annoyed"
 _LINE_MOODS: dict[str, Mood] = {"opening": "warm", "deal": "happy", "walked_away": "angry"}
