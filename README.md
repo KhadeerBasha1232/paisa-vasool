@@ -105,6 +105,31 @@ Percentage = amount gained ÷ possible gain × 100, minus 10 for each hint.
 | Money jar | Set a goal and add what you save in real life. Kept only on your device |
 | Hear a sample | Plays a character's first line on the home page before you start |
 
+### Help for real life
+
+These tools work outside the game, for conversations that are real. The first two are on the [Tools](https://paisa-vasool-sarvam.vercel.app/tools) page.
+
+| Tool | What it does | Where |
+| --- | --- | --- |
+| Is this message a scam? | Paste a message or add a screenshot, and see its warning signs and what to do next | Tools page |
+| Write my message | Say what you want to tell someone and get a clear, polite message, in their language if you like | Tools page and after a call |
+| Rehearse with your real bill | Take a photo of a bill, quote or offer letter. The amount fills itself in for the "Rehearse it" level | "Rehearse it" briefing |
+| Hear yourself say it | Read one line aloud, then hear your own voice say your strongest line | After a call |
+
+```mermaid
+flowchart LR
+    A[Pasted message] --> B[Sarvam Prism]
+    C[Screenshot] --> D[Clef on Token Factory]
+    B & D -->|How likely each sign is| E[Code decides the warning]
+    F[You speak] --> G[Dictate] --> H[Code checks the amounts] --> I[Sarvam Translate]
+    J[Photo of a bill] --> K[Document AI] --> L[Code checks the total] --> M[Rehearsal call]
+    N[You read the permission line] --> O[Saaras checks the words] --> P[Voice Cloning]
+```
+
+- The scam checker never says a message is safe, because a scam can have none of the usual signs.
+- A rewritten message that changes an amount is thrown away, and your own words are used. If a translation changes a number, the app warns you.
+- Your voice is used only after you read a permission line aloud, and only to speak lines we wrote. This makes it hard to copy somebody else's voice.
+
 ### Guests and accounts
 
 Anyone can play without an account. A free account needs only a username and password, gives more calls and keeps your scores.
@@ -112,9 +137,10 @@ Anyone can play without an account. A free account needs only a username and pas
 | | Guest | Logged in |
 | --- | --- | --- |
 | Calls per day | 2 | 8 |
+| Uses of each tool per day | 4 | 12 |
 | Best scores | On this device only | With the account, plus badges and the leaderboard |
 
-There is also a shared daily limit for everyone, because every call uses paid credits. All limits can be changed in `backend/.env`.
+There are also shared daily limits for everyone, because every call and tool uses paid credits. All limits can be changed in `backend/.env`.
 
 ### Languages
 
@@ -148,14 +174,22 @@ flowchart TD
 
 The characters are our own 3D models, written as code in `frontend/scripts/characters/`. A script draws each person in five moods, with three mouth shapes and a blink, and saves them as small pictures. The app switches between the pictures, so the faces talk, blink and sweat without a 3D engine on the phone.
 
-### Sarvam models
+### Sarvam products
 
-| Model | Job |
+| Product | Job |
 | --- | --- |
 | Saaras v4 | Turns the player's speech into text |
-| Sarvam 105B | Labels each move, writes replies in character and checks usernames |
+| Sarvam 105B | Labels each move and writes replies in character |
 | Bulbul v4 Pro | Speaks live replies with emotion, and fixed lines such as openings |
 | Bulbul v4 Flash | Takes over a live reply when Pro is slow or unavailable |
+| Sarvam Prism | Spots warning signs in messages, judges whether a player gives in to a scammer, and checks usernames |
+| Token Factory (Clef) | Spots the same warning signs in screenshots |
+| Dictate | Turns speech into a finished message |
+| Sarvam Translate | Puts that message into the other person's language |
+| Document AI | Reads the total from a photo of a bill |
+| Voice Cloning (Content Studio) | Speaks one of our lines in the player's own voice |
+
+Prism answers yes-or-no questions with a probability, so the code decides where to draw the line. If it can't be reached during a scam call, Sarvam 105B judges the turn instead.
 
 Fixed lines are recorded once, the first time a player needs them, and then reused, so they cost credits only once. A new recording is made only while someone is playing that level and language.
 
@@ -187,6 +221,7 @@ paisa-vasool/
 │   ├── app/db.py         Connects to MongoDB
 │   ├── app/api/          API routes, all under /api
 │   ├── app/accounts/     Sign-up, login, saved scores and the leaderboard
+│   ├── app/tool_limits.py Daily limits for the real-life tools
 │   ├── app/recordings.py Keeps fixed lines after their first recording
 │   ├── app/game/         Rules engine, levels and active calls
 │   ├── app/sarvam/       Everything that talks to Sarvam
@@ -221,6 +256,12 @@ The browser never calls Sarvam directly. It calls the backend, which keeps the A
 | `POST /api/games/{id}/hint` | Suggests a line to say, for 10% of the score |
 | `POST /api/games/{id}/finish` | Accepts the offer or hangs up |
 | `POST /api/games/{id}/claim` | Saves a guest's score after they sign up |
+| `POST /api/tools/scam-check` | Finds the warning signs in a message or screenshot |
+| `POST /api/tools/message` | Turns speech into a message to send |
+| `POST /api/tools/translate` | Translates that message |
+| `POST /api/tools/bill` | Reads the total from a photo of a bill |
+| `GET /api/tools/voice` | Returns the permission line to read aloud |
+| `POST /api/tools/voice` | Speaks one of our lines in the player's voice |
 
 With the backend running, interactive API docs are at http://localhost:8000/docs.
 
@@ -281,6 +322,9 @@ The game follows these rules:
 - Passwords are stored only as salted hashes.
 - Scam levels always show "Practice call", never name a real agency and never ask for real details.
 - Long numbers a player says to the scammer are removed from the transcript.
+- Messages, screenshots, bills and voice recordings used in the tools are sent to Sarvam and never saved by us. The app says so before you add one.
+- Sarvam's Document AI keeps uploaded photos for up to 45 days by default, so the app asks you to cover names, addresses and account numbers first.
+- Photos are shrunk on your device, which also removes hidden details such as where they were taken.
 
 If you get a real scam call in India, hang up and report it on the cybercrime helpline, **1930**, or at [cybercrime.gov.in](https://cybercrime.gov.in).
 
@@ -293,5 +337,6 @@ If you get a real scam call in India, hang up and report it on the cybercrime he
 - [x] Public link, share pictures and phone install
 - [x] Hints, hard mode, surprises, badges, comics, a money jar and pass the phone
 - [x] Lifelike characters that talk, blink and react
+- [x] Real-life tools: scam checker, message writer, bill photos and your own voice
 - [ ] Try streamed voice on live calls
 - [ ] Fluent speakers check the nine beta languages

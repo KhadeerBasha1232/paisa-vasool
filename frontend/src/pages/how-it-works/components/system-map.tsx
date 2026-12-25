@@ -28,7 +28,8 @@ const parts: { icon: RemixiconComponentType; title: TextKey; text: TextKey; tool
     icon: RiVoiceprintLine,
     title: "partSarvam",
     text: "partSarvamText",
-    tools: "Saaras v4 · Sarvam 105B · Bulbul v4",
+    tools:
+      "Saaras v4 · Sarvam 105B · Bulbul v4 · Prism · Clef · Dictate · Translate · Document AI · Voice Cloning",
   },
   { icon: RiDatabase2Line, title: "partData", text: "partDataText", tools: "MongoDB" },
 ]
