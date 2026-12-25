@@ -9,6 +9,7 @@ const LandingPage = lazy(() => import("@/pages/landing/landing-page"))
 const LevelsPage = lazy(() => import("@/pages/levels/levels-page"))
 const LeaderboardPage = lazy(() => import("@/pages/leaderboard/leaderboard-page"))
 const ProgressPage = lazy(() => import("@/pages/progress/progress-page"))
+const ToolsPage = lazy(() => import("@/pages/tools/tools-page"))
 const HowItWorksPage = lazy(() => import("@/pages/how-it-works/how-it-works-page"))
 const AuthPage = lazy(() => import("@/pages/auth/auth-page"))
 const PlayLayout = lazy(() => import("@/pages/play/play-layout"))
@@ -25,6 +26,7 @@ export const router = createBrowserRouter([
       { path: paths.levels, element: <LevelsPage /> },
       { path: paths.leaderboard, element: <LeaderboardPage /> },
       { path: paths.progress, element: <ProgressPage /> },
+      { path: paths.tools, element: <ToolsPage /> },
       { path: paths.howItWorks, element: <HowItWorksPage /> },
       { path: paths.login, element: <AuthPage mode="login" /> },
       { path: paths.signup, element: <AuthPage mode="signup" /> },

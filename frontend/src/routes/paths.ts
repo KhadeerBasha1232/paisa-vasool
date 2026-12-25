@@ -3,6 +3,7 @@ export const paths = {
   levels: "/levels",
   leaderboard: "/leaderboard",
   progress: "/jar",
+  tools: "/tools",
   howItWorks: "/how-it-works",
   login: "/login",
   signup: "/signup",

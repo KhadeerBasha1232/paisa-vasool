@@ -30,7 +30,7 @@ export function MobileMenu({ id, open, links, onLogOut }: MobileMenuProps) {
     <div
       id={id}
       className={cn(
-        "order-last grid w-full transition-all duration-300 ease-out lg:hidden",
+        "order-last grid w-full transition-all duration-300 ease-out xl:hidden",
         open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
       )}
     >

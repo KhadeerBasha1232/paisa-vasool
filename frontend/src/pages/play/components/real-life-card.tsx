@@ -3,21 +3,23 @@ import { toast } from "sonner"
 
 import { PillButton } from "@/components/pill-button"
 import { useLanguage } from "@/hooks/use-language"
+import { OwnVoice } from "@/pages/play/components/own-voice"
 import type { GameResult } from "@/types/game"
 
 export interface RealLifeCardProps {
+  level: string
   result: GameResult
 }
 
 const MAX_LINES = 3
 
 /** The strongest lines from this call, ready for the real conversation. */
-export function RealLifeCard({ result }: RealLifeCardProps) {
+export function RealLifeCard({ level, result }: RealLifeCardProps) {
   const { t } = useLanguage()
-  const lines = [...result.used, ...result.missed]
+  const moves = [...result.used, ...result.missed]
     .sort((a, b) => Math.abs(b.effect) - Math.abs(a.effect))
     .slice(0, MAX_LINES)
-    .map((move) => move.better)
+  const lines = moves.map((move) => move.better)
   if (!lines.length) return null
 
   const copy = async () => {
@@ -46,6 +48,7 @@ export function RealLifeCard({ result }: RealLifeCardProps) {
       <PillButton tone="light" className="h-10 text-sm" onClick={() => void copy()}>
         <RiFileCopyLine /> {t("copyLines")}
       </PillButton>
+      <OwnVoice level={level} move={moves[0].id} />
     </section>
   )
 }

@@ -1,9 +1,12 @@
 import {
   RiArrowRightLine,
+  RiBillLine,
+  RiChatVoiceLine,
   RiFileList3Line,
   RiMoneyRupeeCircleLine,
   RiPhoneLine,
   RiScales3Line,
+  RiSearchEyeLine,
   RiShieldCheckLine,
 } from "@remixicon/react"
 
@@ -32,6 +35,11 @@ export default function LandingPage() {
     { icon: RiFileList3Line, title: t("how1Title"), text: t("how1Text") },
     { icon: RiPhoneLine, title: t("how2Title"), text: t("how2Text") },
     { icon: RiMoneyRupeeCircleLine, title: t("how3Title"), text: t("how3Text") },
+  ]
+  const tools = [
+    { icon: RiSearchEyeLine, title: t("checkTitle") },
+    { icon: RiChatVoiceLine, title: t("writeTitle") },
+    { icon: RiBillLine, title: t("billTitle") },
   ]
   const promises = [
     { icon: RiScales3Line, title: t("fairTitle"), text: t("fairText") },
@@ -99,7 +107,11 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
-          <PillLink to={paths.howItWorks} tone="light" className="mx-auto">
+          <PillLink
+            to={paths.howItWorks}
+            tone="light"
+            className="mx-auto h-auto min-h-12 max-w-full py-2 text-center whitespace-normal"
+          >
             {t("howPageTitle")} <RiArrowRightLine />
           </PillLink>
         </section>
@@ -130,6 +142,22 @@ export default function LandingPage() {
             </p>
           </header>
           <DailyChallenge />
+        </section>
+
+        <section className="reveal flex flex-col items-start gap-6 rounded-xl border bg-card p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <h2 className="heading text-3xl sm:text-4xl">{t("toolsTitle")}</h2>
+            <ul className="mt-4 flex flex-col gap-2.5 text-lg">
+              {tools.map(({ icon: Icon, title }) => (
+                <li key={title} className="flex gap-3">
+                  <Icon className="mt-1 size-5 shrink-0 text-saffron" /> {title}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <PillLink to={paths.tools} className="shrink-0">
+            {t("navTools")} <RiArrowRightLine />
+          </PillLink>
         </section>
 
         <section className="grid grid-cols-1 gap-10 md:grid-cols-2">

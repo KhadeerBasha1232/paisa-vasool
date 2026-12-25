@@ -9,6 +9,7 @@ import { portraitUrl } from "@/components/characters/looks"
 import { CoinRain } from "@/components/coin-rain"
 import { IncomingCall } from "@/components/incoming-call"
 import { LevelGrid } from "@/components/level-grid"
+import { MessageWriter } from "@/components/message-writer"
 import { PillButton } from "@/components/pill-button"
 import { useAuth } from "@/hooks/use-auth"
 import { useCountUp } from "@/hooks/use-count-up"
@@ -213,7 +214,8 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
           {/* On phones, what the player learnt comes before the sign-up box */}
           {canSave && <SavePrompt className="lg:hidden" />}
           {result.style && <StyleReport style={result.style} />}
-          {!isScam && <RealLifeCard result={result} />}
+          {!isScam && <RealLifeCard level={briefing.id} result={result} />}
+          {!isScam && <MessageWriter />}
           {!isScam && <ComicStrip level={briefing.id} result={result} messages={messages} />}
         </div>
       </div>

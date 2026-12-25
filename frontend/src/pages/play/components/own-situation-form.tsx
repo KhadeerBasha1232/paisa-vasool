@@ -7,6 +7,7 @@ import { RupeeInput } from "@/components/rupee-input"
 import { Label } from "@/components/ui/label"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
+import { BillPhoto } from "@/pages/play/components/bill-photo"
 import type { OwnRole, OwnSituation } from "@/types/game"
 
 export interface OwnSituationFormProps {
@@ -48,6 +49,12 @@ export function OwnSituationForm({ busy, noCallsLeft, onStart }: OwnSituationFor
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4 rounded-xl border bg-card p-5">
+      <BillPhoto
+        onRead={(bill) => {
+          setOffer(bill.amount)
+          if (bill.role) setRole(bill.role)
+        }}
+      />
       <fieldset>
         <legend className="text-sm font-medium">{t("ownWho")}</legend>
         <div className="mt-2 flex flex-wrap gap-2">

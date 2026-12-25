@@ -17,5 +17,11 @@ export const endpoints = {
   hint: (gameId: string) => `/games/${gameId}/hint`,
   sample: (language: string) => `/sample?language=${encodeURIComponent(language)}`,
   finish: (gameId: string) => `/games/${gameId}/finish`,
+  scamCheck: "/tools/scam-check",
+  message: "/tools/message",
+  translate: "/tools/translate",
+  bill: "/tools/bill",
+  voice: "/tools/voice",
+  permissionLine: (language: string) => `/tools/voice?language=${encodeURIComponent(language)}`,
   claim: (gameId: string) => `/games/${gameId}/claim`,
 } as const
