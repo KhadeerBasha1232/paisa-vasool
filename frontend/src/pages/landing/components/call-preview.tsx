@@ -80,7 +80,7 @@ export function CallPreview() {
         style={{ background: looks[scene.character].background }}
       >
         <div className="relative z-10 min-w-0 flex-1 self-center text-primary">
-          <p className="truncate font-semibold">{t(scene.name)}</p>
+          <p className="font-semibold whitespace-nowrap">{t(scene.name)}</p>
           <p className="mt-2 text-sm opacity-75 short:mt-0">{t("offer")}</p>
           <RollingOffer key={index} from={scene.from} to={improved ? scene.to : scene.from} />
           <p
