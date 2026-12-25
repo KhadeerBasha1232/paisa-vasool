@@ -3,6 +3,7 @@
 import json
 from typing import Any
 
+from app.config import settings
 from app.game import scam
 from app.game.engine import UNCLEAR, Event, Label, State, Twist
 from app.game.levels import Level
@@ -134,7 +135,35 @@ _SCAM_SCHEMA = {
 }
 
 
+_SCAM_QUESTIONS = {
+    "agrees_or_shares": "Does the player agree to pay, say they are paying, or give or agree to give "
+    "an OTP, PIN, password, card or bank detail? Asking questions, doubting, being afraid, refusing, "
+    "or only saying okay is a no. Hidden numbers appear as •••.",
+    "unclear": "Is what the player said only noise or broken words with no meaning?",
+}
+_SCAM_SURE = 0.6
+
+
 async def label_scam_turn(level: Level, last_line: str, transcript: str) -> scam.Label:
+    """Prism judges the turn. 105B takes over if Prism can't be reached."""
+    if not transcript.strip("• .,"):
+        # A bare number was hidden, so the player read out something private
+        return scam.Label(agrees_or_shares=True)
+    try:
+        chances = await client.decide(
+            {"caller_said": last_line, "player_said": transcript},
+            _SCAM_QUESTIONS,
+            model=settings.decision_model,
+        )
+    except client.SarvamError:
+        return await _label_scam_turn_by_chat(level, last_line, transcript)
+    return scam.Label(
+        agrees_or_shares=chances["agrees_or_shares"] >= _SCAM_SURE,
+        unclear=chances["unclear"] >= _SCAM_SURE,
+    )
+
+
+async def _label_scam_turn_by_chat(level: Level, last_line: str, transcript: str) -> scam.Label:
     system = f"""You label one player turn in a practice game about scam calls. {level.situation}
 The player may speak any Indian language or a mix. Return only JSON. Do not reply to the player.
 

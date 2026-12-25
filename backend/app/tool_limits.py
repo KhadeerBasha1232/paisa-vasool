@@ -1,0 +1,50 @@
+"""Daily limits for the real-life tools, counted apart from calls."""
+
+from collections import Counter
+from typing import Literal
+
+from app.config import settings
+from app.game import calendar
+from app.game.sessions import GuestLimitReached, LimitReached, Player
+
+Tool = Literal["scam_check", "message", "bill", "voice"]
+
+
+class ToolLimits:
+    def __init__(self) -> None:
+        self._uses: Counter[str] = Counter()
+        self._day = ""
+
+    def restore_counts(self, day: str, counts: dict[str, int]) -> None:
+        """Brings back the counts saved before a restart."""
+        self._day = day
+        self._uses = Counter(counts)
+
+    def shared_keys(self, tool: Tool, player: Player) -> tuple[str, str]:
+        """The counters that one use adds to, apart from the address."""
+        return f"{tool}:{player.key}", f"{tool}:everyone"
+
+    def count(self, tool: Tool, player: Player) -> None:
+        """Adds one use, or refuses when a limit is reached."""
+        today = calendar.today().isoformat()
+        if today != self._day:
+            self._day = today
+            self._uses.clear()
+        own, everyone = self.shared_keys(tool, player)
+        address = f"{tool}:{player.address}"
+        if self._uses[everyone] >= settings.tool_uses_per_day:
+            raise LimitReached("This tool has reached today's limit. Please try again tomorrow.")
+        if player.member:
+            if self._uses[own] >= settings.tool_uses_per_member:
+                raise LimitReached("You've used this enough for today. Come back tomorrow!")
+        elif (
+            self._uses[own] >= settings.tool_uses_per_guest
+            or self._uses[address] >= settings.guest_tool_uses_per_address
+        ):
+            raise GuestLimitReached("You've used today's free tries. Sign up to get more.")
+        self._uses.update((own, everyone))
+        if not player.member:
+            self._uses[address] += 1
+
+
+tool_limits = ToolLimits()

@@ -132,6 +132,122 @@ async def speak(
         raise SarvamError("Unexpected speech response") from error
 
 
+async def decide(
+    state: dict[str, str] | str,
+    questions: dict[str, str],
+    *,
+    model: str,
+    pictures: tuple[bytes, ...] = (),
+) -> dict[str, float]:
+    """Answers yes-or-no questions with how likely "yes" is, from 0 to 1."""
+    payload: dict[str, Any] = {
+        "model": model,
+        "state": state,
+        "questions": {
+            name: {"type": "noul", "instructions": question} for name, question in questions.items()
+        },
+    }
+    if pictures:
+        payload["images"] = [
+            f"data:image/jpeg;base64,{base64.b64encode(picture).decode()}" for picture in pictures
+        ]
+    body = await _post("/v2/systemone", json=payload)
+    try:
+        return {name: float(body["answers"][name]["noul"]) for name in questions}
+    except (KeyError, TypeError, ValueError) as error:
+        raise SarvamError("Unexpected decision") from error
+
+
+async def dictate(
+    audio: bytes, content_type: str, language: str, *, rules: str
+) -> tuple[str, str]:
+    """Returns the finished text, and the same text rewritten by the rules."""
+    extension = "mp4" if "mp4" in content_type else content_type.split("/")[-1]
+    body = await _post(
+        "/v2/dictate",
+        files={"file": (f"message.{extension}", audio, content_type)},
+        # Dictate is the one product that calls Odia "or-IN" on a normal request
+        data={"language_code": language.replace("od-IN", "or-IN"), "output_rules": rules},
+        timeout=30,
+    )
+    text = str(body.get("text") or "").strip()
+    output = body.get("output") or {}
+    rewritten = "" if output.get("degraded") else str(output.get("text") or "").strip()
+    return text, rewritten or text
+
+
+async def translate(text: str, *, source: str, target: str) -> str:
+    body = await _post(
+        "/translate",
+        json={
+            "input": text,
+            "source_language_code": source,
+            "target_language_code": target,
+            "model": settings.translate_model,
+        },
+        timeout=30,
+    )
+    translated = str(body.get("translated_text") or "").strip()
+    if not translated:
+        raise SarvamError("Unexpected translation")
+    return translated
+
+
+EXTRACT_WAIT_SECONDS = 40
+EXTRACT_POLL_SECONDS = 1.0
+
+
+async def _get(path: str) -> dict[str, Any]:
+    try:
+        response = await _http().get(path)
+        response.raise_for_status()
+        return response.json()
+    except httpx.HTTPStatusError as error:
+        logger.warning("Sarvam %s returned %s", "GET", error.response.status_code)
+        raise SarvamError(path, status=error.response.status_code) from error
+    except (httpx.HTTPError, ValueError) as error:
+        logger.warning("Sarvam GET failed: %s", type(error).__name__)
+        raise SarvamError(path) from error
+
+
+async def extract(picture: bytes, schema: dict[str, Any]) -> dict[str, Any]:
+    """Reads the fields in the schema from a photo of a document."""
+    job = await _post(
+        "/doc-ai/v1/job/extract",
+        files={"file": ("bill.jpg", picture, "image/jpeg")},
+        data={"schema": json.dumps(schema)},
+        timeout=30,
+    )
+    path = f"/doc-ai/v1/job/{job.get('job_id')}"
+    try:
+        async with asyncio.timeout(EXTRACT_WAIT_SECONDS):
+            while True:
+                await asyncio.sleep(EXTRACT_POLL_SECONDS)
+                status = (await _get(f"{path}/status")).get("status")
+                if status in ("completed", "partially_completed"):
+                    break
+                if status in ("failed", "rejected"):
+                    raise SarvamError("The document couldn't be read", status=422)
+    except TimeoutError as error:
+        raise SarvamError("The document took too long") from error
+    result = (await _get(f"{path}/results")).get("result")
+    return result if isinstance(result, dict) else {}
+
+
+async def speak_as(recording: bytes, text: str, *, language: str) -> bytes:
+    """Speaks the text in the voice from a short WAV recording. Nothing is saved as a voice."""
+    body = await _post(
+        "/voices/clone",
+        files={"ref_audio": ("voice.wav", recording, "audio/wav")},
+        data={"text": text, "language_code": language, "output_audio_codec": "mp3"},
+        timeout=30,
+    )
+    try:
+        return base64.b64decode(body["audio_b64"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise SarvamError("Unexpected speech response") from error
+
+
 # Streamed sound is raw 16-bit mono, which browsers can play piece by piece
 STREAM_SAMPLE_RATE = 24_000
 _STREAM_PIECE_BYTES = 9_600

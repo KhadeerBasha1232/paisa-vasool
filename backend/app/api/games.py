@@ -24,6 +24,7 @@ from pymongo.errors import PyMongoError
 
 from app.accounts import service as accounts
 from app.api.auth import CurrentUser
+from app.api.uploads import read_audio
 from app import recordings, usage
 from app.config import settings
 from app.db import DatabaseUnavailable
@@ -36,10 +37,6 @@ from app.sarvam.client import SarvamError
 logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["games"])
-
-# About 30 seconds of speech is far below this
-MAX_AUDIO_BYTES = 2_000_000
-AUDIO_TYPES = {"audio/webm", "video/webm", "audio/mp4", "video/mp4", "audio/ogg", "audio/wav"}
 
 
 GUEST_COOKIE = "paisa_vasool_guest"
@@ -244,12 +241,7 @@ async def play_turn(
 ) -> dict[str, Any]:
     data, content_type = None, ""
     if audio is not None:
-        content_type = (audio.content_type or "").split(";")[0].strip().lower()
-        if content_type not in AUDIO_TYPES:
-            raise HTTPException(415, "This recording format isn't supported.")
-        data = await audio.read(MAX_AUDIO_BYTES + 1)
-        if len(data) > MAX_AUDIO_BYTES:
-            raise HTTPException(413, "That recording is too long.")
+        data, content_type = await read_audio(audio)
     try:
         response = await service.play_turn(
             session, turn_id, audio=data, content_type=content_type, text=text

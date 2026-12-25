@@ -53,6 +53,15 @@ def hide_long_numbers(text: str) -> str:
     return _LONG_NUMBER.sub("•••", text)
 
 
+def numbers_in(text: str) -> list[str]:
+    """Every number in a text, without commas and in ordinary digits, so two texts can be compared."""
+    plain = "".join(
+        str(unicodedata.digit(char)) if unicodedata.digit(char, None) is not None else char
+        for char in text
+    )
+    return sorted(re.sub(r"\D", "", number) for number in re.findall(r"\d(?:,?\d)*", plain))
+
+
 def _names_an_amount(text: str) -> bool:
     if any(char.isdigit() for char in text) or "₹" in text:
         return True

@@ -30,6 +30,12 @@ class Settings:
     tts_prepared_model: str = field(
         default_factory=lambda: _env("TTS_PREPARED_MODEL", "bulbul:v4-pro")
     )
+    # Prism answers yes-or-no questions about text, and Clef about pictures
+    decision_model: str = field(default_factory=lambda: _env("DECISION_MODEL", "sarvam-prism"))
+    picture_model: str = field(default_factory=lambda: _env("PICTURE_MODEL", "clef"))
+    translate_model: str = field(
+        default_factory=lambda: _env("TRANSLATE_MODEL", "sarvam-translate:v1")
+    )
     # Plays live replies while they are still being made. Off until it is tried on the real API
     stream_voice: bool = field(default_factory=lambda: _env("STREAM_VOICE", "off") == "on")
     mongodb_uri: str = field(default_factory=lambda: _env("MONGODB_URI"), repr=False)
@@ -42,6 +48,15 @@ class Settings:
         default_factory=lambda: int(_env("GUEST_GAMES_PER_ADDRESS", "10"))
     )
     games_per_day: int = field(default_factory=lambda: int(_env("GAMES_PER_DAY", "40")))
+    # The same, for each real-life tool on its own
+    tool_uses_per_guest: int = field(default_factory=lambda: int(_env("TOOL_USES_PER_GUEST", "4")))
+    tool_uses_per_member: int = field(
+        default_factory=lambda: int(_env("TOOL_USES_PER_MEMBER", "12"))
+    )
+    guest_tool_uses_per_address: int = field(
+        default_factory=lambda: int(_env("GUEST_TOOL_USES_PER_ADDRESS", "20"))
+    )
+    tool_uses_per_day: int = field(default_factory=lambda: int(_env("TOOL_USES_PER_DAY", "60")))
 
 
 settings = Settings()
