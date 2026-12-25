@@ -1,0 +1,189 @@
+import asyncio
+import base64
+import logging
+import secrets
+from typing import Annotated, Any, Literal
+
+from fastapi import (
+    APIRouter,
+    Cookie,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Request,
+    Response,
+    UploadFile,
+)
+from pydantic import BaseModel
+from pymongo.errors import PyMongoError
+
+from app.accounts import service as accounts
+from app.api.auth import CurrentUser
+from app.config import settings
+from app.db import DatabaseUnavailable
+from app.game import content, engine, service
+from app.game.levels import LEVELS
+from app.game.sessions import GuestLimitReached, LimitReached, Player, Session, store
+from app.sarvam.client import SarvamError
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(tags=["games"])
+
+# About 30 seconds of speech is far below this
+MAX_AUDIO_BYTES = 2_000_000
+AUDIO_TYPES = {"audio/webm", "video/webm", "audio/mp4", "video/mp4", "audio/ogg", "audio/wav"}
+
+
+GUEST_COOKIE = "paisa_vasool_guest"
+
+
+class NewGame(BaseModel):
+    level: str
+    language: str
+
+
+class Finish(BaseModel):
+    action: Literal["accept", "hang_up"]
+
+
+def _text(level_id: str, language: str) -> dict[str, Any]:
+    if level_id not in LEVELS or language not in content.available().get(level_id, ()):
+        raise HTTPException(404, "This level isn't available in that language yet.")
+    return content.load(level_id, language)
+
+
+def _session(game_id: str) -> Session:
+    session = store.get(game_id)
+    if session is None:
+        raise HTTPException(404, "This call has ended. Please start a new one.")
+    return session
+
+
+CurrentSession = Annotated[Session, Depends(_session)]
+
+
+def current_player(
+    request: Request,
+    response: Response,
+    user: CurrentUser,
+    guest: Annotated[str | None, Cookie(alias=GUEST_COOKIE, max_length=64)] = None,
+) -> Player:
+    """Members are counted by account and guests by a random cookie."""
+    address = f"address:{request.client.host if request.client else 'unknown'}"
+    if user:
+        return Player(f"member:{user['_id']}", address, member=True)
+    if not guest:
+        guest = secrets.token_urlsafe(16)
+        response.set_cookie(
+            GUEST_COOKIE,
+            guest,
+            max_age=30 * 24 * 60 * 60,
+            httponly=True,
+            samesite="lax",
+            secure=request.url.scheme == "https",
+        )
+    return Player(f"guest:{guest}", address, member=False)
+
+
+CurrentPlayer = Annotated[Player, Depends(current_player)]
+
+
+async def _save(session: Session, response: dict[str, Any]) -> dict[str, Any]:
+    """Adds a finished game to the player's account, once. Guests aren't saved."""
+    if response["result"] and session.user_id and not session.saved:
+        session.saved = True
+        try:
+            await accounts.save_game(
+                session.user_id, session.level.id, session.language, response["result"]
+            )
+        except (DatabaseUnavailable, PyMongoError):
+            session.saved = False
+            logger.warning("A finished game couldn't be saved")
+    return response
+
+
+@router.get("/levels/{level_id}")
+def briefing(level_id: str, language: str) -> dict[str, Any]:
+    text = _text(level_id, language)
+    level = LEVELS[level_id]
+    return {
+        "id": level.id,
+        "opening": level.opening,
+        "max_patience": level.patience,
+        **{key: text[key] for key in ("character", "title", "situation", "goal", "facts")},
+    }
+
+
+@router.get("/limits")
+def limits(player: CurrentPlayer) -> dict[str, int]:
+    return {"calls_left": store.calls_left(player), "member_calls": settings.games_per_member}
+
+
+@router.post("/games", status_code=201)
+async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) -> dict[str, Any]:
+    text = _text(body.level, body.language)
+    opening = text["lines"]["opening"]
+    try:
+        session = store.create(LEVELS[body.level], body.language, opening, player)
+    except GuestLimitReached as error:
+        raise HTTPException(403, str(error)) from error
+    except LimitReached as error:
+        raise HTTPException(429, str(error)) from error
+    session.user_id = user["_id"] if user else None
+    return {
+        "id": session.id,
+        "state": service.state_view(session),
+        "reply": {
+            "text": opening,
+            "audio_url": content.audio_url(body.level, body.language, "opening"),
+        },
+        "fillers": service.fillers(session),
+    }
+
+
+@router.post("/games/{game_id}/turns")
+async def play_turn(
+    session: CurrentSession,
+    turn_id: Annotated[str, Form(min_length=8, max_length=64)],
+    text: Annotated[str, Form(max_length=500)] = "",
+    audio: Annotated[UploadFile | None, File()] = None,
+) -> dict[str, Any]:
+    data, content_type = None, ""
+    if audio is not None:
+        content_type = (audio.content_type or "").split(";")[0].strip().lower()
+        if content_type not in AUDIO_TYPES:
+            raise HTTPException(415, "This recording format isn't supported.")
+        data = await audio.read(MAX_AUDIO_BYTES + 1)
+        if len(data) > MAX_AUDIO_BYTES:
+            raise HTTPException(413, "That recording is too long.")
+    try:
+        response = await service.play_turn(
+            session, turn_id, audio=data, content_type=content_type, text=text
+        )
+        return await _save(session, response)
+    except engine.InvalidAction as error:
+        raise HTTPException(409, str(error)) from error
+    except LimitReached as error:
+        raise HTTPException(429, str(error)) from error
+    except SarvamError as error:
+        raise HTTPException(424, "The line is bad right now. Please say that again.") from error
+
+
+@router.get("/games/{game_id}/reply")
+async def live_reply(session: CurrentSession) -> dict[str, Any]:
+    """Waits for the reply that the last turn started."""
+    if session.reply is None:
+        raise HTTPException(409, "There is no reply to wait for.")
+    # Shielded so a dropped connection doesn't cancel the reply for the retry
+    reply = await asyncio.shield(session.reply)
+    return {"text": reply["text"], "audio": base64.b64encode(reply["audio"]).decode() or None}
+
+
+@router.post("/games/{game_id}/finish")
+async def finish(body: Finish, session: CurrentSession) -> dict[str, Any]:
+    try:
+        return await _save(session, await service.finish(session, body.action))
+    except engine.InvalidAction as error:
+        raise HTTPException(409, str(error)) from error

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "install-all": "npm install && npm --prefix frontend install && python -m pip install -r backend/requirements.txt",
-    "backend": "python -m uvicorn app.main:app --app-dir backend --reload --reload-dir backend --port 8000",
+    "backend": "python -m uvicorn app.main:app --app-dir backend --reload --reload-dir backend/app --timeout-graceful-shutdown 2 --port 8000",
     "frontend": "npm --prefix frontend run dev",
     "both": "concurrently -k -n backend,frontend -c green,cyan \"npm run backend\" \"npm run frontend\"",
     "test": "python -m pytest backend",

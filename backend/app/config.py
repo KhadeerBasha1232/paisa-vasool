@@ -30,6 +30,16 @@ class Settings:
     tts_prepared_model: str = field(
         default_factory=lambda: _env("TTS_PREPARED_MODEL", "bulbul:v4-pro")
     )
+    mongodb_uri: str = field(default_factory=lambda: _env("MONGODB_URI"), repr=False)
+    mongodb_name: str = field(default_factory=lambda: _env("MONGODB_NAME", "paisa_vasool"))
+    # Daily limits that protect the credits once the link is public
+    games_per_guest: int = field(default_factory=lambda: int(_env("GAMES_PER_GUEST", "2")))
+    games_per_member: int = field(default_factory=lambda: int(_env("GAMES_PER_MEMBER", "8")))
+    # Guests can clear their cookies, and many people can share one address
+    guest_games_per_address: int = field(
+        default_factory=lambda: int(_env("GUEST_GAMES_PER_ADDRESS", "10"))
+    )
+    games_per_day: int = field(default_factory=lambda: int(_env("GAMES_PER_DAY", "40")))
 
 
 settings = Settings()

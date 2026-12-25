@@ -1,7 +1,41 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
 
-from app.api import health
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
-app = FastAPI(title="Paisa Vasool")
+from app import db
+from app.api import auth, games, health
+from app.config import FRONTEND_DIST
+from app.game.content import AUDIO_DIR
+from app.sarvam import client
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    await db.connect()
+    yield
+    await db.close()
+    await client.close()
+
+
+app = FastAPI(title="Paisa Vasool", lifespan=lifespan)
 
 app.include_router(health.router, prefix="/api")
+app.include_router(auth.router, prefix="/api")
+app.include_router(games.router, prefix="/api")
+app.mount("/api/audio", StaticFiles(directory=AUDIO_DIR, check_dir=False), name="audio")
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def website(path: str) -> FileResponse:
+    """Serves the built website. Page addresses all open index.html."""
+    if path == "api" or path.startswith("api/"):
+        raise HTTPException(404, "Not found.")
+    file = (FRONTEND_DIST / path).resolve()
+    if path and file.is_file() and file.is_relative_to(FRONTEND_DIST):
+        return FileResponse(file)
+    index = FRONTEND_DIST / "index.html"
+    if not index.is_file():
+        raise HTTPException(404, "The website hasn't been built. Run npm run build.")
+    return FileResponse(index, headers={"Cache-Control": "no-cache"})

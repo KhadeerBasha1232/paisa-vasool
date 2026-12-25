@@ -6,7 +6,7 @@ Paisa Vasool is a voice game in Indian languages. You talk to a character, such 
 
 Built for the Sarvam Year-End Hackathon 2026, in the Save More Money track.
 
-> **Status: in development.** The frontend and backend are set up and connected. The game itself is being built now, and the [roadmap](#roadmap) shows what is done.
+> **Status: in development.** The landlord level is playable in English, Hindi and Telugu. The [roadmap](#roadmap) shows what comes next.
 
 ## Why this game
 
@@ -27,7 +27,7 @@ All people, companies and amounts are made up.
 
 ### How a round works
 
-1. **Home:** choose a language and a level.
+1. **Levels:** choose a language and a level.
 2. **Briefing:** read your goal and the facts you can use, such as "your move-in photos show the marks were already there".
 3. **Call:** hold the button to talk. The character answers aloud, with captions, the current offer and their patience on screen.
 4. **Result:** see the rupees saved, your stars, what worked, what you missed and a better line to try.
@@ -52,9 +52,20 @@ Percentage = amount gained ÷ possible gain × 100.
 | 25 to 59 | 1 | Learning the Game |
 | Below 25 | 0 | Too Nice |
 
+### Guests and accounts
+
+Anyone can play without an account. A free account needs only a username and password, gives more calls and keeps your scores.
+
+| | Guest | Logged in |
+| --- | --- | --- |
+| Calls per day | 2 | 8 |
+| Total saved and best scores | Not kept | Kept |
+
+There is also a shared daily limit for everyone, because every call uses paid credits. All limits can be changed in `backend/.env`.
+
 ### Languages
 
-The game is designed for the 11 languages that Sarvam can both understand and speak: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
+The game is designed for the 11 languages that Sarvam can both understand and speak: Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. English, Hindi and Telugu are playable now, and English is the default.
 
 ## How it works
 
@@ -77,9 +88,9 @@ flowchart TD
 | Model | Job |
 | --- | --- |
 | Saaras v4 | Turns the player's speech into text |
-| Sarvam 105B | Labels each move, writes replies in character and checks nicknames |
-| Bulbul v4 Flash | Speaks live replies quickly |
-| Bulbul v4 Pro | Creates expressive lines in advance, such as openings and angry walkouts |
+| Sarvam 105B | Labels each move, writes replies in character and checks usernames |
+| Bulbul v4 Pro | Speaks live replies with emotion, and lines recorded in advance such as openings |
+| Bulbul v4 Flash | Takes over a live reply when Pro is slow or unavailable |
 
 ### Tech stack
 
@@ -87,7 +98,7 @@ flowchart TD
 | --- | --- |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
 | Backend | Python, FastAPI |
-| Database | MongoDB, for nicknames and scores (planned) |
+| Database | MongoDB, for accounts and scores |
 
 ## Code guide
 
@@ -98,20 +109,26 @@ paisa-vasool/
 │   ├── routes/           Page addresses and which page each one opens
 │   ├── pages/            One folder per screen
 │   ├── components/ui/    Basic interface parts from shadcn/ui
+│   ├── locales/          Interface text, one file per language
 │   ├── lib/api/          All calls to the backend
 │   └── types/            Shared TypeScript types
 ├── backend/
 │   ├── app/main.py       Creates the server and adds the routes
 │   ├── app/config.py     Reads settings from backend/.env
+│   ├── app/db.py         Connects to MongoDB
 │   ├── app/api/          API routes, all under /api
-│   └── tests/            Automatic tests
+│   ├── app/accounts/     Sign-up, login and saved scores
+│   ├── app/game/         Rules engine, levels and active calls
+│   ├── app/sarvam/       Everything that talks to Sarvam
+│   ├── content/          Each level's lines and facts, per language
+│   ├── audio/            Lines recorded in advance
+│   ├── scripts/          Creates the recorded lines
+│   ├── evals/            Checks how well moves are labelled
+│   └── tests/            Automatic tests for the money rules
 └── package.json          Commands that run both apps
 ```
 
-These backend folders will be added as the game is built:
-
-- `backend/app/game/`: the rules engine, level data and active calls. It makes no network calls, so it is easy to test.
-- `backend/app/sarvam/`: everything that talks to Sarvam.
+The rules engine makes no network calls, so the money rules are easy to test. Active calls are kept in memory, so run only one server process.
 
 The browser never calls Sarvam directly. It calls the backend, which keeps the API key private.
 
@@ -120,6 +137,14 @@ The browser never calls Sarvam directly. It calls the backend, which keeps the A
 | Route | What it does |
 | --- | --- |
 | `GET /api/health` | Says whether the server is running and has a Sarvam key |
+| `POST /api/auth/signup`, `login`, `logout` | Opens and closes an account session |
+| `GET /api/auth/me` | Returns the logged-in player, or nothing for a guest |
+| `GET /api/limits` | Says how many calls are left today |
+| `GET /api/levels/{id}` | Returns a level's briefing |
+| `POST /api/games` | Starts a call |
+| `POST /api/games/{id}/turns` | Sends speech or text and returns the new offer |
+| `GET /api/games/{id}/reply` | Waits for the character's spoken reply |
+| `POST /api/games/{id}/finish` | Accepts the offer or hangs up |
 
 With the backend running, interactive API docs are at http://localhost:8000/docs.
 
@@ -135,7 +160,7 @@ You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.14
    npm run install-all
    ```
 
-2. Copy `backend/.env.example` to `backend/.env` and fill in `SARVAM_API_KEY`. The database isn't used yet, so `MONGODB_URI` can stay empty.
+2. Copy `backend/.env.example` to `backend/.env` and fill in `SARVAM_API_KEY`. Add `MONGODB_URI` to turn on accounts. Without it, people can still play as guests.
 
 3. Start both apps:
 
@@ -155,13 +180,16 @@ You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.14
 | `npm run test` | Runs the backend tests |
 | `npm run check` | Checks the frontend's types and code style |
 | `npm run build` | Builds the frontend for production |
+| `python backend/scripts/generate_audio.py` | Creates missing recorded lines (uses credits) |
+| `python backend/evals/run_labels.py` | Checks move labelling on the real model (uses credits) |
 
 ## Privacy and safety
 
-The game is being built to these rules:
+The game follows these rules. The scammer ones apply once that level is built.
 
 - Players are told that their audio is sent to Sarvam for processing.
 - Recordings are never saved, and transcripts are deleted when a game ends.
+- Passwords are stored only as salted hashes.
 - The scammer level always shows "Practice call", never names a real agency and never asks for real details.
 - Long numbers a player says to the scammer are removed from the transcript.
 
@@ -170,11 +198,12 @@ If you get a real scam call in India, hang up and report it on the cybercrime he
 ## Roadmap
 
 - [x] Frontend and backend set up and connected
-- [ ] Rules engine and level data, with tests
-- [ ] Landlord level with full voice
+- [x] Rules engine and level data, with tests
+- [x] Landlord level with full voice
+- [x] Landing page, accounts and daily limits
 - [ ] Auto driver level and rupee wallet
 - [ ] Scammer level as a surprise incoming call
 - [ ] All 11 languages
-- [ ] Nicknames, daily leaderboard and score sharing
+- [ ] Daily leaderboard
 - [ ] HR manager level
 - [ ] Public link

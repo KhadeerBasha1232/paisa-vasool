@@ -1,0 +1,128 @@
+"""Active calls, kept in memory. A restart ends them, so run one server process."""
+
+import asyncio
+import secrets
+import time
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
+from app.config import settings
+from app.game import engine
+from app.game.levels import Level
+
+IDLE_SECONDS = 20 * 60
+# A finished call is kept briefly, only so a dropped last response can be fetched again
+FINISHED_SECONDS = 2 * 60
+# Unclear turns don't use up the game's ten turns, so requests need their own cap
+MAX_REQUESTS_PER_GAME = 30
+
+
+class LimitReached(Exception):
+    """A usage limit that protects the shared credits was hit."""
+
+
+class GuestLimitReached(LimitReached):
+    """A guest is out of calls, but signing up would give them more."""
+
+
+_EVERYONE = "everyone"
+
+
+@dataclass(frozen=True)
+class Player:
+    """Who is playing, for counting calls."""
+
+    key: str
+    address: str
+    member: bool
+
+
+@dataclass
+class Session:
+    level: Level
+    language: str
+    state: engine.State
+    last_line: str
+    id: str = field(default_factory=lambda: secrets.token_urlsafe(16))
+    history: list[tuple[str, str]] = field(default_factory=list)
+    quotes: dict[str, str] = field(default_factory=dict)
+    requests: int = 0
+    # The logged-in player, if there is one
+    user_id: Any = None
+    saved: bool = False
+    last_turn_id: str = ""
+    last_response: dict | None = None
+    reply: asyncio.Task | None = None
+    lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+    touched: float = field(default_factory=time.monotonic)
+
+    def forget_conversation(self) -> None:
+        """Deletes what the player said once the game is over."""
+        self.history.clear()
+        self.quotes.clear()
+
+
+class SessionStore:
+    def __init__(self) -> None:
+        self._sessions: dict[str, Session] = {}
+        self._games: Counter[str] = Counter()
+        self._day = ""
+
+    def _start_day(self) -> None:
+        # Days follow Indian time
+        today = (datetime.now(UTC) + timedelta(hours=5, minutes=30)).date().isoformat()
+        if today != self._day:
+            self._day = today
+            self._games.clear()
+
+    def calls_left(self, player: Player) -> int:
+        self._start_day()
+        limits = [
+            (player.key, settings.games_per_member if player.member else settings.games_per_guest),
+            (_EVERYONE, settings.games_per_day),
+        ]
+        if not player.member:
+            limits.append((player.address, settings.guest_games_per_address))
+        return max(0, min(limit - self._games[key] for key, limit in limits))
+
+    def _count_game(self, player: Player) -> None:
+        if not self.calls_left(player):
+            if self._games[_EVERYONE] >= settings.games_per_day:
+                raise LimitReached("The game has reached today's limit. Please try again tomorrow.")
+            if player.member:
+                raise LimitReached("You've used all your calls for today. Come back tomorrow!")
+            raise GuestLimitReached("You've used today's free calls. Sign up to play more.")
+        self._games.update([player.key, _EVERYONE])
+        if not player.member:
+            self._games[player.address] += 1
+
+    def _drop_idle(self) -> None:
+        now = time.monotonic()
+        expired = [
+            key
+            for key, session in self._sessions.items()
+            if now - session.touched > (FINISHED_SECONDS if session.state.over else IDLE_SECONDS)
+        ]
+        for key in expired:
+            session = self._sessions.pop(key)
+            if session.reply:
+                session.reply.cancel()
+
+    def create(self, level: Level, language: str, opening: str, player: Player) -> Session:
+        self._drop_idle()
+        self._count_game(player)
+        session = Session(level, language, engine.start(level), last_line=opening)
+        self._sessions[session.id] = session
+        return session
+
+    def get(self, session_id: str) -> Session | None:
+        self._drop_idle()
+        session = self._sessions.get(session_id)
+        if session:
+            session.touched = time.monotonic()
+        return session
+
+
+store = SessionStore()

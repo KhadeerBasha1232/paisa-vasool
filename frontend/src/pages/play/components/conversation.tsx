@@ -1,0 +1,63 @@
+import { useEffect, useRef } from "react"
+
+import { cn } from "@/lib/utils"
+import type { Message } from "@/pages/play/hooks/use-game"
+
+export interface ConversationProps {
+  messages: Message[]
+  characterName: string
+  playerName: string
+  className?: string
+}
+
+/** Live captions for both sides. Scrolls to the newest line. */
+export function Conversation({
+  messages,
+  characterName,
+  playerName,
+  className,
+}: ConversationProps) {
+  const box = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" })
+  }, [messages])
+
+  // Keeps the newest line in view when a phone keyboard or the facts list takes up space
+  useEffect(() => {
+    const element = box.current
+    if (!element) return
+    const observer = new ResizeObserver(() => element.scrollTo({ top: element.scrollHeight }))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={box}
+      role="log"
+      tabIndex={0}
+      aria-label={characterName}
+      className={cn("relative flex flex-col gap-3 overflow-y-auto outline-none", className)}
+    >
+      <div className="mt-auto" />
+      {messages.map((message, index) => {
+        const isPlayer = message.from === "player"
+        return (
+          <p
+            key={index}
+            className={cn(
+              "max-w-[88%] rounded-xl px-4 py-2.5 leading-relaxed lg:text-lg",
+              isPlayer
+                ? "ms-auto rounded-ee-sm bg-primary text-primary-foreground"
+                : "me-auto rounded-es-sm border bg-card"
+            )}
+          >
+            <span className="sr-only">{isPlayer ? playerName : characterName}: </span>
+            {message.text}
+          </p>
+        )
+      })}
+    </div>
+  )
+}

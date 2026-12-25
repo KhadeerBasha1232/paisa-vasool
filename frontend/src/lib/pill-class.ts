@@ -1,0 +1,21 @@
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+const tones = {
+  dark: "bg-linear-to-b from-[#3a3f5c] to-[#1e2033] text-white hover:brightness-125",
+  light:
+    "bg-linear-to-b from-white to-[#f0f1f5] text-primary ring-1 ring-primary/15 ring-inset hover:to-[#e6e8f2]",
+  danger: "bg-destructive text-white hover:bg-destructive/90",
+}
+
+export type PillTone = keyof typeof tones
+
+/** The rounded button look, shared by PillButton and PillLink. */
+export function pillClass(tone: PillTone, className?: string) {
+  return cn(
+    buttonVariants(),
+    "h-12 gap-2 rounded-full px-6 text-base [&_svg:not([class*='size-'])]:size-5",
+    tones[tone],
+    className
+  )
+}
