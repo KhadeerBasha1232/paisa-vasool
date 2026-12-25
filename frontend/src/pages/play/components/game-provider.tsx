@@ -52,6 +52,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const gameId = useRef("")
   const fillers = useRef<string[]>([])
   const turnCount = useRef(0)
+  const patience = useRef(0)
   // Goes up when a call starts or ends, so late answers from an old call are ignored
   const callNumber = useRef(0)
 
@@ -103,6 +104,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       fillers.current = game.fillers
       game.fillers.forEach((url) => audioPlayer.preload(url))
       setState(game.state)
+      patience.current = game.state.patience
       const url = game.reply.audio_url
       void say(game.reply.text, url ? () => audioPlayer.playUrl(url) : null).then(() => {
         if (call === callNumber.current) giveTurn()
@@ -128,6 +130,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setResult(finished)
       setPhase("ended")
       voiceRecorder.close()
+      if (finished.stars >= 2) audioPlayer.coins()
       if (isGuest) pendingScore.keep(gameId.current)
       else refreshAccount()
     },
@@ -157,7 +160,11 @@ export function GameProvider({ level, children }: GameProviderProps) {
         if (response.good_moves.length) {
           audioPlayer.chime()
           navigator.vibrate?.([40, 40, 80])
+        } else if (response.state.patience < patience.current) {
+          audioPlayer.thud()
+          navigator.vibrate?.(120)
         }
+        patience.current = response.state.patience
 
         if (response.reply) {
           const { text, audio_url: url } = response.reply

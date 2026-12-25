@@ -5,6 +5,7 @@ import { useNavigate } from "react-router"
 import { UnknownAvatar } from "@/components/characters/unknown-avatar"
 import { useLanguage } from "@/hooks/use-language"
 import { useLevels } from "@/hooks/use-levels"
+import { audioPlayer } from "@/lib/audio-player"
 import { paths } from "@/routes/paths"
 
 const SEEN_KEY = "paisa-vasool-unknown-call"
@@ -23,6 +24,7 @@ export function IncomingCall() {
     const timer = setTimeout(() => {
       sessionStorage.setItem(SEEN_KEY, "yes")
       setRinging(true)
+      audioPlayer.ring()
       navigator.vibrate?.([300, 200, 300])
     }, DELAY_MS)
     return () => clearTimeout(timer)

@@ -37,7 +37,11 @@ async def _store(name: str, audio: bytes) -> None:
         logger.warning("A recording couldn't be stored")
 
 
-async def get(level_id: str, language: str, key: str) -> bytes:
+class NotRecorded(Exception):
+    """The line has no recording yet, and this request may not pay for one."""
+
+
+async def get(level_id: str, language: str, key: str, *, may_record: bool) -> bytes:
     """Raises KeyError for a line that doesn't exist, and SarvamError if it can't be spoken."""
     text = content.spoken_lines(level_id, language)[key]
     # The name changes with the text, so an edited line is recorded again
@@ -46,6 +50,8 @@ async def get(level_id: str, language: str, key: str) -> bytes:
         if name not in _memory:
             audio = await _stored(name)
             if audio is None:
+                if not may_record:
+                    raise NotRecorded(name)
                 audio = await voices.record(text, level_id=level_id, language=language, key=key)
                 await _store(name, audio)
             _memory[name] = audio

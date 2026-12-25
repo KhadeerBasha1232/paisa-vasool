@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react"
+import { useRef, type CSSProperties } from "react"
 import { RiRefreshLine, RiShareLine, RiStarFill, RiTrophyLine } from "@remixicon/react"
 import { Link, Navigate, useNavigate } from "react-router"
 import { toast } from "sonner"
@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/use-auth"
 import { useCountUp } from "@/hooks/use-count-up"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatRupees } from "@/lib/format-rupees"
+import { resultPicture } from "@/lib/result-picture"
 import { cn } from "@/lib/utils"
 import { ResultMoves } from "@/pages/play/components/result-moves"
 import { ScamLesson } from "@/pages/play/components/scam-lesson"
@@ -53,6 +54,9 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   // The scammer is cross when you win, and the others are happy with any deal
   const mood = isScam ? (result.outcome === "paid" ? "happy" : "angry") : isDeal ? "happy" : "angry"
 
+  const header = useRef<HTMLElement>(null)
+  const title = t(isScam ? scamTitles[result.stars] : isDeal ? titles[result.stars] : "titleNone")
+
   const share = async () => {
     const text = isScam
       ? t("shareScam")
@@ -64,7 +68,18 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
     const url = window.location.origin
     try {
       if (navigator.share) {
-        await navigator.share({ text, url })
+        const picture =
+          header.current &&
+          (await resultPicture(header.current, {
+            title,
+            amount: formatRupees(result.gained),
+            summary,
+            stars: result.stars,
+          }).catch(() => null))
+        // Many computers can share text but not pictures
+        const files = picture ? [picture] : []
+        const withPicture = files.length > 0 && navigator.canShare?.({ files })
+        await navigator.share(withPicture ? { text: `${text} ${url}`, files } : { text, url })
       } else {
         await navigator.clipboard.writeText(`${text} ${url}`)
         toast.success(t("copied"))
@@ -82,7 +97,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="flex min-w-0 flex-col gap-7 lg:sticky lg:top-8">
-          <header className="group flex flex-col items-center gap-3 text-center">
+          <header ref={header} className="group flex flex-col items-center gap-3 text-center">
             <CharacterAvatar
               character={briefing.id}
               mood={mood}
@@ -105,9 +120,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
                 />
               ))}
             </div>
-            <h1 className="heading text-4xl">
-              {t(isScam ? scamTitles[result.stars] : isDeal ? titles[result.stars] : "titleNone")}
-            </h1>
+            <h1 className="heading text-4xl">{title}</h1>
             <p className="heading text-6xl tabular-nums" aria-label={formatRupees(result.gained)}>
               {formatRupees(gained)}
             </p>

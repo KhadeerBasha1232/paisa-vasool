@@ -34,10 +34,31 @@ class AudioPlayer {
 
   /** A short rising chime for a good move. */
   chime() {
+    this.playNotes([659, 880, 1319], 0.09)
+  }
+
+  /** Two low notes when the character loses patience. */
+  thud() {
+    this.playNotes([196, 147], 0.12)
+  }
+
+  /** Coins landing, for a good result. */
+  coins() {
+    this.playNotes([988, 1319, 1175, 1568, 1319, 1976], 0.11)
+  }
+
+  /** Two rings of a phone. */
+  ring() {
+    this.playNotes([880, 1109, 880, 1109, 0, 0, 880, 1109, 880, 1109], 0.1)
+  }
+
+  /** Plays notes one after another. A frequency of 0 is a rest. Silent until sound is unlocked. */
+  private playNotes(frequencies: number[], gap: number) {
     const context = this.context
     if (!context) return
-    ;[659, 880, 1319].forEach((frequency, index) => {
-      const start = context.currentTime + index * 0.09
+    frequencies.forEach((frequency, index) => {
+      if (!frequency) return
+      const start = context.currentTime + index * gap
       const tone = context.createOscillator()
       const volume = context.createGain()
       tone.type = "triangle"

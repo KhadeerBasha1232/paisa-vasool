@@ -125,6 +125,12 @@ class SessionStore:
         self._sessions[session.id] = session
         return session
 
+    def is_being_played(self, level_id: str, language: str) -> bool:
+        return any(
+            session.level.id == level_id and session.language == language
+            for session in self._sessions.values()
+        )
+
     def get(self, session_id: str) -> Session | None:
         self._drop_idle()
         session = self._sessions.get(session_id)

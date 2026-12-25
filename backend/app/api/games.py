@@ -147,10 +147,12 @@ async def line(level_id: str, language: str, key: str) -> Response:
     """A line that never changes. It is recorded the first time anyone needs it."""
     _text(level_id, language)
     try:
-        audio = await recordings.get(level_id, language, key)
+        # Without this, anyone could spend credits by asking for every line in every language
+        may_record = store.is_being_played(level_id, language)
+        audio = await recordings.get(level_id, language, key, may_record=may_record)
     except KeyError as error:
         raise HTTPException(404, "There is no such line.") from error
-    except SarvamError as error:
+    except (SarvamError, recordings.NotRecorded) as error:
         raise HTTPException(424, "This line can't be played right now.") from error
     # The address changes when the text does, so browsers can keep it
     headers = {"Cache-Control": "public, max-age=31536000, immutable"}
