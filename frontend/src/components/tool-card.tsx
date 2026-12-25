@@ -24,7 +24,7 @@ export function ToolCard({ id, character, mood, title, text, privacy, children }
       className="group flex min-w-0 animate-rise-in scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/25"
     >
       <header
-        className="flex items-end gap-2 ps-5 sm:ps-6"
+        className="flex items-end gap-2 overflow-hidden ps-5 sm:ps-6"
         style={{ background: backgrounds[character] }}
       >
         <div className="min-w-0 flex-1 self-center py-5">
@@ -36,7 +36,7 @@ export function ToolCard({ id, character, mood, title, text, privacy, children }
           mood={mood}
           bare
           alive
-          className="mt-6 size-28 shrink-0 transition-transform duration-500 group-hover:scale-105 sm:size-36"
+          className="mt-6 -mb-1.5 size-28 shrink-0 transition-transform duration-500 group-hover:scale-105 sm:size-36"
         />
       </header>
       <div className="flex flex-1 flex-col items-start gap-4 p-5 sm:p-6">{children}</div>
