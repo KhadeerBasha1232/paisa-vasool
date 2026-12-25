@@ -18,12 +18,12 @@ export function DuelResult({ duel: { names, results }, onNext }: DuelResultProps
 
   // Fewer turns break a tie, as in the daily challenge
   const lead = second && (first.percent - second.percent || second.turns - first.turns)
-  const winner = lead === undefined || lead === 0 ? null : names[lead > 0 ? 0 : 1]
+  const winner = lead === undefined || lead === 0 ? null : lead > 0 ? 0 : 1
   return (
     <section className="flex animate-pop flex-col gap-4 rounded-xl border border-periwinkle bg-accent p-5 text-center">
       {second && (
         <h2 className="heading text-3xl">
-          {winner ? t("duelWin", { name: winner }) : t("duelTie")}
+          {winner === null ? t("duelTie") : t("duelWin", { name: names[winner] })}
         </h2>
       )}
       <ul className="grid grid-cols-2 gap-3">
@@ -32,7 +32,7 @@ export function DuelResult({ duel: { names, results }, onNext }: DuelResultProps
             key={index}
             className={cn(
               "min-w-0 rounded-lg border bg-card p-3",
-              winner === name && "border-gain ring-1 ring-gain"
+              winner === index && "border-gain ring-1 ring-gain"
             )}
           >
             <p className="truncate font-medium">{name}</p>

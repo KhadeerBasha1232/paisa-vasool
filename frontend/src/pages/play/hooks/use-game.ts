@@ -1,7 +1,15 @@
 import { createContext, use } from "react"
 
 import type { Challenger } from "@/lib/beat-link"
-import type { Briefing, GameResult, GameState, GoodMove, OwnSituation, Speaker, Twist } from "@/types/game"
+import type {
+  Briefing,
+  GameResult,
+  GameState,
+  GoodMove,
+  OwnSituation,
+  Speaker,
+  Twist,
+} from "@/types/game"
 
 export type Phase =
   "idle" | "connecting" | "speaking" | "your_turn" | "recording" | "thinking" | "ended"

@@ -126,8 +126,8 @@ export default function HowItWorksPage() {
         <RuleFlow />
       </section>
 
-      <section className="reveal grid items-center gap-8 rounded-xl bg-primary p-6 text-primary-foreground sm:p-12 lg:grid-cols-2">
-        <div>
+      <section className="reveal grid grid-cols-1 items-center gap-8 rounded-xl bg-primary p-6 text-primary-foreground sm:p-12 lg:grid-cols-2">
+        <div className="min-w-0 break-words">
           <h2 className="heading text-3xl sm:text-4xl">{t("scoreTitle")}</h2>
           <p className="mt-3 text-lg leading-relaxed opacity-85">
             {t("scoreText", { percent: HINT_COST })}
@@ -138,7 +138,7 @@ export default function HowItWorksPage() {
             .map((name, index) => (
               <li
                 key={name}
-                className="flex items-center gap-4 rounded-lg bg-white/10 px-4 py-3 text-lg"
+                className="flex items-center gap-3 rounded-lg bg-white/10 px-3 py-3 sm:gap-4 sm:px-4 sm:text-lg"
               >
                 <span className="flex" aria-label={`${index + 1} / 3`} role="img">
                   {[0, 1, 2].map((star) => (
@@ -148,7 +148,7 @@ export default function HowItWorksPage() {
                     />
                   ))}
                 </span>
-                <span className="min-w-0 flex-1 leading-snug">{t(name)}</span>
+                <span className="min-w-0 flex-1 leading-snug break-words">{t(name)}</span>
                 <span className="font-semibold tabular-nums">{STAR_PERCENT[index]}%+</span>
               </li>
             ))
