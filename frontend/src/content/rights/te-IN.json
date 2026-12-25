@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Restaurant bill లో service charge",
+    "answer": "అది మీ ఇష్టం. Restaurant దాన్ని దానంతట అదే వేయకూడదు, వేరే పేరుతో దాచకూడదు, ఇవ్వనన్నందుకు లోపలికి రానివ్వకుండా ఆపకూడదు. Delhi High Court March 2025 లో ఈ నియమాలను సమర్థించింది.",
+    "say": "దయచేసి bill నుంచి service charge తీసేయండి. నేను అది ఇవ్వదలచుకోలేదు.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"డబ్బు రావడానికి scan చేయండి\"",
+    "answer": "డబ్బు రావడానికి ఎప్పుడూ scan చేయక్కర్లేదు, PIN వేయక్కర్లేదు. App మీ UPI PIN అడిగితే, మీరు డబ్బు పంపుతున్నట్టు.",
+    "say": "డబ్బు రావడానికి PIN అక్కర్లేదు. నేను call పెట్టేస్తున్నాను.",
+    "where": "డబ్బు పోయి ఉంటే వెంటనే 1930 కి call చేయండి"
+  },
+  "arrest": {
+    "title": "Video call లో \"digital arrest\"",
+    "answer": "ఏ ప్రభుత్వ సంస్థా phone లేదా video call మీద విచారణ చేయదు. Line లో ఉండి డబ్బు కట్టమనేవాడు నేరస్థుడు.",
+    "say": "నేనే police station కి వచ్చి మాట్లాడతాను. నమస్కారం.",
+    "where": "1930 కి call చేయండి, లేదా cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "Online scam లో డబ్బు పోయింది",
+    "answer": "వెంటనే ఫిర్యాదు చేయండి. Cybercrime helpline 1930, cybercrime.gov.in రెండూ ఫిర్యాదులు తీసుకుంటాయి. తర్వాత bank కి చెప్పండి, ప్రతి message, screenshot దాచుకోండి.",
+    "say": "ఇప్పుడే జరిగిన మోసం గురించి ఫిర్యాదు చేయాలి. Transaction వివరాలు ఇవిగో.",
+    "where": "1930 కి call చేయండి, లేదా cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "Shop లేదా company సరిచేయడం లేదు",
+    "answer": "National Consumer Helpline లో ఉచితంగా ఫిర్యాదు నమోదు చేయవచ్చు. వాళ్ళు దాన్ని ముందుకు పంపుతారు, మీరు track చేయవచ్చు. Bill, messages దాచుకోండి.",
+    "say": "ముందు మీతోనే తేల్చుకోవాలనుకుంటున్నాను. లేదంటే consumer helpline లో నమోదు చేస్తాను.",
+    "where": "1915 కి call, 8 am నుంచి 8 pm, లేదా consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "Online shop జవాబివ్వడం లేదు",
+    "answer": "E-commerce platforms 48 గంటల్లో ఫిర్యాదు అందిందని చెప్పాలి, అందిన ఒక నెలలోపు పరిష్కరించాలి.",
+    "say": "దయచేసి complaint number ఇవ్వండి. మీ జవాబు కోసం 48 గంటలు లెక్కిస్తున్నాను.",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan వసూలు calls",
+    "answer": "RBI నియమాల ప్రకారం బాకీ loan కోసం recovery agents 8 am కి ముందు, 7 pm తర్వాత call చేయకూడదు. బెదిరింపులు, తిట్లు, మీ కుటుంబాన్ని, స్నేహితులను ఇబ్బంది పెట్టడం కూడా నిషేధం. Agents కి loan ఇచ్చినవారే బాధ్యులు.",
+    "say": "దయచేసి 8 am నుంచి 7 pm మధ్యే call చేయండి, మీ పేరు, agency చెప్పండి.",
+    "where": "ముందు loan ఇచ్చినవారు, తర్వాత cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "నాకు తెలియకుండా account నుంచి డబ్బు పోయింది",
+    "answer": "తప్పు మీదీ, bank దీ కాకపోతే, bank message వచ్చిన 3 working days లో మీరు చెప్తే, మీకు ఏ నష్టమూ లేదు. PIN లేదా OTP చెప్పి ఉంటే, ఫిర్యాదు చేసేదాకా నష్టం మీదే కావచ్చు.",
+    "say": "ఈ transaction నాది కాదు. దయచేసి block చేసి complaint number ఇవ్వండి.",
+    "where": "వెంటనే మీ bank helpline, ఇంకా 1930"
+  },
+  "loan_fee": {
+    "title": "ముందు డబ్బు అడిగే loan",
+    "answer": "Banks, NBFCs తమ processing fee ని loan మొత్తం నుంచే తీసుకుంటాయి. Loan కోసం ముందుగా fee ఎప్పుడూ కట్టవద్దని RBI సలహా.",
+    "say": "నిజంగా loan ఇచ్చేవాళ్ళు ముందు డబ్బు అడగరు. దయచేసి మళ్ళీ call చేయకండి.",
+    "where": "1930 కి call చేయండి, లేదా cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "Bank నా ఫిర్యాదు పరిష్కరించడం లేదు",
+    "answer": "ముందు bank కి ఫిర్యాదు చేయండి. 30 రోజుల్లో జవాబు రాకపోతే, లేదా తృప్తిగా లేకపోతే, RBI Ombudsman కి ఫిర్యాదు చేయవచ్చు. తర్వాతి 90 రోజుల్లోపు చేయండి.",
+    "say": "దయచేసి దీన్ని complaint గా నమోదు చేసి number పంపండి.",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "ఆలస్యంగా వచ్చే జీతం",
+    "answer": "నెల వేతనం తర్వాతి నెల 7 రోజుల్లో ఇవ్వాలి. ఉద్యోగం మానేస్తే వేతనం 2 working days లో ఇవ్వాలి. Wage slip కూడా ఇవ్వాలి.",
+    "say": "నా జీతం 7వ తేదీకి రావాలి. ఏ తేదీన ఇస్తారు?",
+    "where": "మీ దగ్గరి labour office"
+  },
+  "deposit": {
+    "title": "ఎంత deposit సరైనది?",
+    "answer": "దేశమంతటికీ ఒకే హద్దు లేదు. కేంద్రం నమూనా చట్టం ఇళ్ళకు గరిష్టంగా రెండు నెలల అద్దె సూచిస్తుంది, కానీ రాష్ట్రం అలాంటి చట్టం చేసిన చోటే అది వర్తిస్తుంది. మీ రాతపూర్వక agreement లో ఉన్నదే ముఖ్యం.",
+    "say": "Deposit గురించి agreement లో ఉన్న ప్రకారమే వెళ్దాం.",
+    "where": "మీ రాష్ట్ర rent authority ని అడగండి"
+  },
+  "spam": {
+    "title": "అనుమానాస్పద calls, messages",
+    "answer": "మోసం చేయాలని చూసే call, SMS, WhatsApp message ని ప్రభుత్వ Chakshu page లో 30 రోజుల్లో report చేయవచ్చు. ఇప్పటికే డబ్బు పోయి ఉంటే 1930 కి call చేయండి.",
+    "say": "నేను calls లో వివరాలు చెప్పను. నమస్కారం.",
+    "where": "sancharsaathi.gov.in"
+  }
+}

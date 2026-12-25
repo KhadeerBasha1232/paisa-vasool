@@ -1,0 +1,65 @@
+{
+  "name": "Broker",
+  "teaser": "দরজা খোলার জন্য দুই মাসের ভাড়া?",
+  "character": {
+    "name": "পিন্টু",
+    "role": "Flat broker"
+  },
+  "title": "চাবিওয়ালা",
+  "situation": "মাসে ₹12,000-এর একটা flat আপনার পছন্দ। পিন্টু একবার দেখিয়ে ₹24,000 fee চাইছে।",
+  "goal": "ওর fee কমান।",
+  "facts": [
+    {
+      "icon": "app",
+      "text": "এই flat আপনি নিজে app-এ খুঁজে পেয়েছেন।"
+    },
+    {
+      "icon": "chart",
+      "text": "এই এলাকায় অন্য brokers আধ মাসের ভাড়া নেয়।"
+    },
+    {
+      "icon": "chat",
+      "text": "ও flat একবারই দেখিয়েছে, দশ মিনিট।"
+    },
+    {
+      "icon": "agreement",
+      "text": "Agreement এখনও sign হয়নি, চাবিও আপনার কাছে নেই।"
+    }
+  ],
+  "lines": {
+    "opening": "Boss, এটা flat নয়, রাজবাড়ি! দশজন অপেক্ষা করছে। শুধু চব্বিশ হাজার দিন, দুই মাসের ভাড়া, flat আপনার।",
+    "repeat_please": "এক মিনিট, অন্য phone বাজছে। কী বললেন?",
+    "deal": "আচ্ছা, done! গৃহপ্রবেশে মিষ্টি খাওয়াবেন কিন্তু!",
+    "walked_away": "ছাড়ুন! পরের party সিঁড়িতে উঠে গেছে। Bye!"
+  },
+  "fillers": [
+    "হ্যাঁ, হ্যাঁ...",
+    "দেখুন boss...",
+    "এক সেকেন্ড..."
+  ],
+  "fallback": {
+    "improved": "আরে, আপনি তো market জানেন! ঠিক আছে, {OFFER}।",
+    "stalled": "Boss, আপনার জন্য কত ছুটেছি। {OFFER} লাগবে।",
+    "refused": "ওই টাকায় আমি gate-ও খুলব না! {OFFER}।",
+    "offended": "সম্মান দিয়ে কথা বলুন boss। {OFFER}-ই।",
+    "final_offer": "শেষ কথা boss। {OFFER}। চাবি নেবেন কি না?"
+  },
+  "moves": {
+    "ask_work": {
+      "label": "Fee কীসের জন্য জিজ্ঞাসা করলেন",
+      "better": "এই fee ঠিক কোন কাজের জন্য?"
+    },
+    "found_it_myself": {
+      "label": "Flat কে খুঁজেছে বললেন",
+      "better": "এই flat আমি নিজে app-এ খুঁজেছি। আপনি শুধু দরজা খুলেছেন।"
+    },
+    "usual_fee": {
+      "label": "চলতি fee বললেন",
+      "better": "এখানে অন্য brokers আধ মাসের ভাড়া নেয়।"
+    },
+    "pay_after": {
+      "label": "শেষে দেওয়ার কথা বললেন",
+      "better": "Agreement sign হলে তবে দেব, আর একটা receipt লাগবে।"
+    }
+  }
+}

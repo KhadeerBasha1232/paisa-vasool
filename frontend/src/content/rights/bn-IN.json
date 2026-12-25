@@ -1,0 +1,80 @@
+{
+  "service": {
+    "title": "Restaurant-এর bill-এ service charge",
+    "answer": "এটা দেওয়া আপনার ইচ্ছা। Restaurant নিজে থেকে যোগ করতে পারে না, অন্য নামে লুকোতে পারে না, আর না দিলে ঢুকতে বাধা দিতে পারে না। Delhi High Court March 2025-এ এই নিয়ম বহাল রেখেছে।",
+    "say": "দয়া করে bill থেকে service charge বাদ দিন। আমি এটা দিতে চাই না।",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "upi_pin": {
+    "title": "\"টাকা পেতে scan করুন\"",
+    "answer": "টাকা পেতে কখনো scan বা PIN লাগে না। App আপনার UPI PIN চাইলে, আপনি টাকা পাঠাচ্ছেন।",
+    "say": "টাকা পেতে PIN লাগে না। আমি call কেটে দিচ্ছি।",
+    "where": "টাকা চলে গেলে সঙ্গে সঙ্গে 1930-এ call করুন"
+  },
+  "arrest": {
+    "title": "Video call-এ \"digital arrest\"",
+    "answer": "কোনো সরকারি সংস্থা phone বা video call-এ তদন্ত করে না। যে line-এ থেকে টাকা দিতে বলে, সে অপরাধী।",
+    "say": "আমি নিজে police station-এ গিয়ে কথা বলব। নমস্কার।",
+    "where": "1930-এ call, বা cybercrime.gov.in"
+  },
+  "fraud": {
+    "title": "Online scam-এ আমার টাকা গেছে",
+    "answer": "সঙ্গে সঙ্গে অভিযোগ করুন। Cybercrime helpline 1930 আর cybercrime.gov.in, দুটোতেই অভিযোগ নেওয়া হয়। তারপর bank-কে জানান, আর সব message ও screenshot রেখে দিন।",
+    "say": "এইমাত্র হওয়া একটা প্রতারণার অভিযোগ জানাতে চাই। এই যে transaction-এর বিবরণ।",
+    "where": "1930-এ call, বা cybercrime.gov.in"
+  },
+  "consumer": {
+    "title": "দোকান বা company ঠিক করছে না",
+    "answer": "National Consumer Helpline-এ বিনামূল্যে অভিযোগ করা যায়। ওরা অভিযোগ এগিয়ে দেয় আর আপনি track করতে পারেন। Bill আর messages রেখে দিন।",
+    "say": "আমি আগে আপনার সঙ্গেই এটা মেটাতে চাই। নইলে consumer helpline-এ অভিযোগ করব।",
+    "where": "1915-এ call, 8 am থেকে 8 pm, বা consumerhelpline.gov.in"
+  },
+  "online": {
+    "title": "Online shop উত্তর দিচ্ছে না",
+    "answer": "E-commerce platforms-কে 48 ঘণ্টার মধ্যে অভিযোগ পাওয়ার কথা জানাতে হয়, আর পাওয়ার এক মাসের মধ্যে মেটাতে হয়।",
+    "say": "দয়া করে একটা complaint number দিন। আপনার উত্তরের জন্য 48 ঘণ্টা গুনছি।",
+    "where": "National Consumer Helpline, 1915"
+  },
+  "recovery": {
+    "title": "Loan আদায়ের call",
+    "answer": "RBI-এর নিয়মে বকেয়া loan-এর জন্য recovery agents 8 am-এর আগে বা 7 pm-এর পরে call করতে পারে না। হুমকি, গালাগালি আর পরিবার বা বন্ধুদের বিরক্ত করাও বারণ। Agents-এর জন্য loan-দাতাই দায়ী।",
+    "say": "দয়া করে 8 am থেকে 7 pm-এর মধ্যেই call করুন, আর নিজের নাম ও agency বলুন।",
+    "where": "আগে loan-দাতা, তারপর cms.rbi.org.in"
+  },
+  "bank_debit": {
+    "title": "আমাকে না জানিয়ে account থেকে টাকা গেছে",
+    "answer": "দোষ আপনার বা bank-এর না হলে, আর bank-এর message পাওয়ার 3 working days-এর মধ্যে জানালে, আপনার কোনো ক্ষতি নেই। PIN বা OTP দিয়ে থাকলে, জানানো পর্যন্ত ক্ষতি আপনার হতে পারে।",
+    "say": "এই transaction আমার নয়। দয়া করে block করুন আর complaint number দিন।",
+    "where": "সঙ্গে সঙ্গে bank-এর helpline, আর 1930"
+  },
+  "loan_fee": {
+    "title": "যে loan আগে টাকা চায়",
+    "answer": "Banks আর NBFCs processing fee loan-এর টাকা থেকেই কাটে। Loan-এর জন্য আগাম fee কখনো দেবেন না, এটাই RBI-এর পরামর্শ।",
+    "say": "আসল loan-দাতা আগে টাকা চায় না। দয়া করে আর call করবেন না।",
+    "where": "1930-এ call, বা cybercrime.gov.in"
+  },
+  "bank_reply": {
+    "title": "Bank আমার অভিযোগ মেটাচ্ছে না",
+    "answer": "আগে bank-এ অভিযোগ করুন। 30 দিনে উত্তর না এলে, বা সন্তুষ্ট না হলে, RBI Ombudsman-এ অভিযোগ করতে পারেন। পরের 90 দিনের মধ্যে করুন।",
+    "say": "দয়া করে এটা complaint হিসেবে নিন আর আমাকে number পাঠান।",
+    "where": "cms.rbi.org.in"
+  },
+  "salary": {
+    "title": "দেরিতে আসা মাইনে",
+    "answer": "মাসের মজুরি পরের মাসের 7 দিনের মধ্যে পাওয়ার কথা। চাকরি ছাড়লে মজুরি 2 working days-এর মধ্যে পাওয়ার কথা। Wage slip-ও দিতে হয়।",
+    "say": "আমার মাইনে 7 তারিখের মধ্যে আসার কথা ছিল। কোন তারিখে পাব?",
+    "where": "আপনার কাছের labour office"
+  },
+  "deposit": {
+    "title": "কত deposit ঠিক?",
+    "answer": "গোটা ভারতের জন্য একটাই সীমা নেই। কেন্দ্রের আদর্শ আইন বাড়ির জন্য সর্বোচ্চ দুই মাসের ভাড়া প্রস্তাব করে, কিন্তু রাজ্য তেমন আইন করলে তবেই তা খাটে। আপনার লিখিত agreement-এ কী আছে সেটাই সবচেয়ে জরুরি।",
+    "say": "Deposit নিয়ে agreement-এ যা লেখা আছে, সেই মতোই চলি।",
+    "where": "আপনার রাজ্যের rent authority-তে খোঁজ নিন"
+  },
+  "spam": {
+    "title": "সন্দেহজনক call আর message",
+    "answer": "ঠকানোর চেষ্টা করা call, SMS বা WhatsApp message সরকারের Chakshu page-এ 30 দিনের মধ্যে report করা যায়। টাকা চলে গেলে বদলে 1930-এ call করুন।",
+    "say": "আমি call-এ কোনো তথ্য দিই না। নমস্কার।",
+    "where": "sancharsaathi.gov.in"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Customer care",
+  "teaser": "আপনার mixer ভাঙা এসেছে। উনি coupon দিচ্ছেন।",
+  "character": {
+    "name": "কাব্যা",
+    "role": "QuickKart support"
+  },
+  "title": "Policy অনুযায়ী",
+  "situation": "আপনার ₹8,000-এর mixer ভাঙা এসেছে। কাব্যা ₹1,500 ফেরত আর অনেক মিষ্টি ধন্যবাদ দিচ্ছেন।",
+  "goal": "আপনার পুরো টাকা ফেরত নিন।",
+  "facts": [
+    {
+      "icon": "photo",
+      "text": "Box খোলার সময় আপনি video তুলেছিলেন। Jar আগেই ফাটা ছিল।"
+    },
+    {
+      "icon": "agreement",
+      "text": "ওদের website সাত দিনের মধ্যে সহজ return-এর কথা দেয়।"
+    },
+    {
+      "icon": "calendar",
+      "text": "দুই দিন আগে delivery হয়েছে।"
+    },
+    {
+      "icon": "cash",
+      "text": "আপনি UPI-তে ₹8,000 দিয়েছেন। আপনার coupon চাই না।"
+    }
+  ],
+  "lines": {
+    "opening": "QuickKart-এ call করার জন্য ধন্যবাদ, আমি কাব্যা! আপনার mixer-এর জন্য খুব sorry। Special gesture হিসেবে আজ এক হাজার পাঁচশো টাকা refund করতে পারি!",
+    "repeat_please": "Sorry, আপনার গলা কেটে যাচ্ছে। আরেকবার বলবেন?",
+    "deal": "খুব ভালো! আপনার refund রওনা হয়ে গেছে। আর কোনো সাহায্য লাগবে?",
+    "walked_away": "দুঃখিত, এখন আমাকে এই call শেষ করতে হবে। QuickKart বেছে নেওয়ার জন্য ধন্যবাদ!"
+  },
+  "fillers": [
+    "আমি check করছি...",
+    "এক মিনিট please...",
+    "আমি বুঝতে পারছি..."
+  ],
+  "fallback": {
+    "improved": "হ্যাঁ, এখন দেখতে পাচ্ছি। {OFFER} approve করতে পারি।",
+    "stalled": "আমি পুরোপুরি বুঝতে পারছি! Policy অনুযায়ী {OFFER}-ই।",
+    "refused": "আমাদের system অতটা allow করে না। {OFFER}-ই হবে।",
+    "offended": "দয়া করে শান্তভাবে কথা বলুন। {OFFER}-ই।",
+    "final_offer": "এটাই আমার approve করার final অঙ্ক। {OFFER}। Process করব, হ্যাঁ না না?"
+  },
+  "moves": {
+    "show_photos": {
+      "label": "প্রমাণ দেখালেন",
+      "better": "Box খোলার সময় video তুলেছি। খুলতেই jar ফাটা ছিল।"
+    },
+    "quote_policy": {
+      "label": "ওদের policy-ই ব্যবহার করলেন",
+      "better": "আপনাদের website সাত দিনের মধ্যে return-এর কথা দেয়, আর আজ দ্বিতীয় দিন।"
+    },
+    "ask_senior": {
+      "label": "Senior চাইলেন",
+      "better": "দয়া করে complaint number দিন, আর supervisor-এর সঙ্গে কথা বলিয়ে দিন।"
+    },
+    "want_refund": {
+      "label": "Coupon ফিরিয়ে দিলেন",
+      "better": "Coupon চাই না। টাকা আমার account-এ ফেরত চাই।"
+    }
+  }
+}
