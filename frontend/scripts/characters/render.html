@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Character renderer</title>
+  <canvas id="canvas"></canvas>
+  <script type="module">
+    import { frames } from "./expressions.js"
+    import { people, uniforms } from "./people.js"
+
+    // render.html?people=landlord,auto&frames=warm-0,happy-2&size=640&samples=2
+    const query = new URLSearchParams(location.search)
+    const pick = (name, all) => query.get(name)?.split(",").filter((id) => id in all) ?? Object.keys(all)
+    const size = Number(query.get("size") ?? 640)
+    const samples = Number(query.get("samples") ?? 3)
+    const TILE = 80
+
+    const canvas = document.querySelector("canvas")
+    canvas.width = canvas.height = size
+    const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false })
+    gl.getExtension("EXT_color_buffer_float")
+    const say = (text) => fetch("/log", { method: "POST", body: text })
+
+    const VERTEX = `#version 300 es
+      void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0, 0, 1); }`
+    const SHOW = `#version 300 es
+      precision highp float;
+      uniform sampler2D sum; uniform float count; out vec4 colour;
+      void main() { colour = texelFetch(sum, ivec2(gl_FragCoord.xy), 0) / count; }`
+
+    function program(fragment) {
+      const made = gl.createProgram()
+      for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]]) {
+        const shader = gl.createShader(type)
+        gl.shaderSource(shader, source)
+        gl.compileShader(shader)
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+          throw new Error(gl.getShaderInfoLog(shader))
+        gl.attachShader(made, shader)
+      }
+      gl.linkProgram(made)
+      if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made))
+      return made
+    }
+    function set(shader, values) {
+      for (const [name, value] of Object.entries(values)) {
+        const at = gl.getUniformLocation(shader, name)
+        const list = [value].flat()
+        gl[`uniform${list.length}fv`](at, list)
+      }
+    }
+
+    try {
+      const sculpture = await (await fetch("person.glsl")).text()
+      const show = program(SHOW)
+      const texture = gl.createTexture()
+      gl.bindTexture(gl.TEXTURE_2D, texture)
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, size, size)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+      const buffer = gl.createFramebuffer()
+      gl.viewport(0, 0, size, size)
+
+      for (const id of pick("people", people)) {
+        const began = performance.now()
+        const person = people[id]
+        const defines = Object.entries(person.shape).map(([name, value]) => {
+          const number = typeof value === "number" ? value.toFixed(4) : value
+          return `#define ${name} ${number}`
+        })
+        const shader = program(
+          ["#version 300 es", "precision highp float;", "precision highp int;", ...defines, sculpture].join("\n")
+        )
+        await say(`time to build ${id}: ${Math.round((performance.now() - began) / 1000)}s`)
+        for (const frame of pick("frames", frames)) {
+          gl.useProgram(shader)
+          set(shader, { ...uniforms(person), ...frames[frame], uSize: size })
+          gl.bindFramebuffer(gl.FRAMEBUFFER, buffer)
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
+          gl.clearColor(0, 0, 0, 0)
+          gl.clear(gl.COLOR_BUFFER_BIT)
+          gl.enable(gl.BLEND)
+          gl.blendFunc(gl.ONE, gl.ONE)
+          gl.enable(gl.SCISSOR_TEST)
+          // Small tiles keep the graphics card from timing out
+          for (let y = 0; y < size; y += TILE)
+            for (let x = 0; x < size; x += TILE) {
+              gl.scissor(x, y, TILE, TILE)
+              for (let sample = 0; sample < samples * samples; sample++) {
+                const at = [sample % samples, Math.floor(sample / samples)]
+                set(shader, { uOffset: at.map((step) => (step + 0.5) / samples - 0.5) })
+                gl.drawArrays(gl.TRIANGLES, 0, 3)
+              }
+              gl.finish()
+            }
+          gl.disable(gl.SCISSOR_TEST)
+          gl.disable(gl.BLEND)
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+          gl.useProgram(show)
+          set(show, { count: samples * samples })
+          gl.drawArrays(gl.TRIANGLES, 0, 3)
+          const picture = await new Promise((done) => canvas.toBlob(done))
+          await fetch(`/save/${id}/${frame}`, { method: "POST", body: picture })
+        }
+      }
+      await say("done")
+    } catch (error) {
+      await say(`failed ${error.message}`)
+    }
+  </script>
+</html>
