@@ -101,7 +101,7 @@ export function CallPreview() {
             character={scene.character}
             mood={improved ? scene.mood : "annoyed"}
             bare
-            className="size-36 translate-y-2 sm:size-48 short:size-32"
+            className="size-36 translate-y-2 max-[22rem]:size-26 sm:size-48 short:size-32"
           />
         </div>
       </div>

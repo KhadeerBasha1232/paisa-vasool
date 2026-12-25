@@ -61,7 +61,7 @@ export function FactList({ facts, className }: FactListProps) {
             <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
               <Icon className="size-5" />
             </span>
-            <span className="min-w-0 leading-relaxed">{fact.text}</span>
+            <span className="min-w-0 leading-relaxed wrap-anywhere">{fact.text}</span>
           </li>
         )
       })}

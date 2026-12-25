@@ -191,7 +191,7 @@ Do not repeat a sentence you have already used."""
     last_word = (
         "Say this is your last offer."
         if state.event == "final_offer"
-        else "Never say final or last about it, or that you can't go higher."
+        else "Never say final or last about it, or that you can't move any further."
     )
     reminder = (
         f"[Reply in character, in {LANGUAGES[language]}. Say your offer only as {OFFER_TOKEN}, with no other amount. "
