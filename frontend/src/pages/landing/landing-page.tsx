@@ -28,7 +28,7 @@ import { HeroCoins } from "@/pages/landing/components/hero-coins"
 import { paths } from "@/routes/paths"
 
 /** Long labels in some languages wrap inside the button instead of stretching the row */
-const heroButton = "h-auto min-h-12 px-6 py-2 text-center whitespace-normal"
+const heroButton = "h-auto min-h-12 min-w-0 shrink px-6 py-2 text-center"
 
 export default function LandingPage() {
   const { t } = useLanguage()

@@ -61,7 +61,7 @@ export function BillPhoto({ onRead }: BillPhotoProps) {
           label={busy ? t("billReading") : t("billPhoto")}
           busy={busy}
           onPhoto={(photo) => void read(photo)}
-          className="h-auto min-h-11 max-w-full min-w-0 shrink py-2 text-sm whitespace-normal"
+          className="h-auto min-h-11 max-w-full min-w-0 shrink py-2 text-sm wrap-anywhere"
         />
       </div>
       <p className="text-sm leading-relaxed text-muted-foreground">{t("billPrivacy")}</p>

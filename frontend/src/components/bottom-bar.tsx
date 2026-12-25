@@ -43,7 +43,13 @@ function Slot({ to, text, icon: Icon }: Place) {
       {({ isActive }) => (
         <>
           <Icon className={cn("size-6", isActive && "text-saffron")} />
-          <span className="max-w-full truncate px-0.5 text-[0.7rem] leading-tight font-medium">
+          <span
+            className={cn(
+              "max-w-full truncate text-[0.7rem] leading-tight font-medium",
+              // Indian scripts are wider, and one long word still has to fit a narrow phone
+              /[^ -~]{4}/.test(t(text)) && t(text).length > 6 && "text-[0.6rem] tracking-tight"
+            )}
+          >
             {t(text)}
           </span>
         </>
