@@ -7,6 +7,7 @@ ACTIONS: dict[str, str] = {
     "pause": "They are about to send money or are being asked to pay right now",
     "bill": "They want a bill, quote or receipt checked",
     "offer": "They want a job offer letter or salary breakup explained",
+    "emi": "They were offered an EMI or a loan and want to know what it really costs",
     "excuse": "Someone gave them an excuse and they want to know what to say back",
     "message": "They want to write or translate a message",
     "rights": "They ask what the rule, law or their right is, or where to complain",

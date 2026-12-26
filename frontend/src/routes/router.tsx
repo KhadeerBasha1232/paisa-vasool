@@ -16,6 +16,7 @@ const PausePage = lazy(() => import("@/pages/protect/pause-page"))
 const BillCheckPage = lazy(() => import("@/pages/protect/bill-check-page"))
 const OfferLetterPage = lazy(() => import("@/pages/protect/offer-letter-page"))
 const QuotesPage = lazy(() => import("@/pages/protect/quotes-page"))
+const EmiPage = lazy(() => import("@/pages/protect/emi-page"))
 const RightsPage = lazy(() => import("@/pages/protect/rights-page"))
 const ExcusePage = lazy(() => import("@/pages/protect/excuse-page"))
 const MessagePage = lazy(() => import("@/pages/protect/message-page"))
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
       { path: paths.billCheck, element: <BillCheckPage /> },
       { path: paths.offerLetter, element: <OfferLetterPage /> },
       { path: paths.quotes, element: <QuotesPage /> },
+      { path: paths.emi, element: <EmiPage /> },
       { path: paths.rights, element: <RightsPage /> },
       { path: paths.excuse, element: <ExcusePage /> },
       { path: paths.message, element: <MessagePage /> },

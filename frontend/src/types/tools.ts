@@ -57,6 +57,17 @@ export interface Offer {
   aside: number
 }
 
+/** An EMI or loan offer. Null where nothing was said or filled in. */
+export interface EmiFigures {
+  /** The price when paid in full today, or the loan amount */
+  price: number | null
+  monthly: number | null
+  months: number | null
+  fee: number | null
+  /** Paid on the first day */
+  down: number | null
+}
+
 export interface ExcuseAnswer {
   said: string
   you_say: string

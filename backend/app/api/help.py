@@ -1,5 +1,6 @@
-"""Small helpers that answer one question: rights cards, excuses, Ask Paisa and quick rounds."""
+"""Small helpers that answer one question: rights cards, excuses, EMIs, Ask Paisa and quick rounds."""
 
+from collections.abc import Callable
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
@@ -10,7 +11,7 @@ from app.api.uploads import read_audio
 from app.config import settings
 from app.game import content, quick
 from app.game.text import hide_long_numbers
-from app.sarvam import client, excuses, rights_search, router as front_desk
+from app.sarvam import client, emi, excuses, rights_search, router as front_desk
 from app.sarvam.client import SarvamError
 from app.tool_limits import Tool
 
@@ -27,11 +28,11 @@ class Words:
         self._text = text
         self._recording = recording
 
-    async def read(self) -> str:
+    async def read(self, hide: Callable[[str], str] = hide_long_numbers) -> str:
         text = self._text
         if self._recording:
             text = await client.transcribe(*self._recording, self.language)
-        text = hide_long_numbers(" ".join(text.split()))[:MAX_TEXT]
+        text = hide(" ".join(text.split()))[:MAX_TEXT]
         if not text:
             raise HTTPException(422, "We couldn't hear that. Please try again.")
         return text
@@ -77,6 +78,20 @@ async def answer_excuse(words: SaidWords, player: CurrentPlayer) -> dict[str, st
     if lines is None:
         raise tool_failed(SarvamError("No usable answer"))
     return {"said": said, **lines}
+
+
+@router.post("/emi")
+async def read_emi(words: SaidWords, player: CurrentPlayer) -> dict[str, Any]:
+    """The figures of an EMI or loan offer. The page works out the real cost with plain code."""
+    await _count("emi", player)
+    try:
+        said = await words.read(emi.hide_private_numbers)
+        figures = await emi.read(said)
+    except SarvamError as error:
+        raise tool_failed(error) from error
+    if not any(figures.values()):
+        raise HTTPException(422, "We couldn't find any amounts in that.")
+    return {"said": said, **figures}
 
 
 @router.post("/ask")

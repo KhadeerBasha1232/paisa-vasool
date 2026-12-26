@@ -10,6 +10,7 @@ export const paths = {
   billCheck: "/protect/bill",
   offerLetter: "/protect/offer",
   quotes: "/protect/quotes",
+  emi: "/protect/emi",
   rights: "/protect/rights",
   right: (card: string) => `/protect/rights#${card}`,
   excuse: "/protect/excuse",

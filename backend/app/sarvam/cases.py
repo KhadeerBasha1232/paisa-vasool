@@ -34,7 +34,7 @@ class NotForUs(ValueError):
     """The problem isn't about money, or the player wants to harm someone."""
 
 
-def _object(properties: dict[str, Any]) -> dict[str, Any]:
+def json_object(properties: dict[str, Any]) -> dict[str, Any]:
     return {
         "type": "object",
         "additionalProperties": False,
@@ -43,7 +43,7 @@ def _object(properties: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-async def _ask(system: str, data: dict[str, Any], schema: dict[str, Any], length: int) -> dict:
+async def ask_json(system: str, data: dict[str, Any], schema: dict[str, Any], length: int) -> dict:
     """Returns the model's JSON. Broken JSON gets one more try."""
     messages = [
         {"role": "system", "content": f"{system}\n{_DATA}"},
@@ -66,7 +66,7 @@ def _line(value: object, limit: int = MAX_LINE) -> str:
     return text if len(text) <= limit else ""
 
 
-_CASE = _object(
+_CASE = json_object(
     {
         "who": {"type": "string", "enum": list(get_args(Role))},
         "topic": {"type": "string"},
@@ -124,7 +124,7 @@ facts ["They agreed on 7000 earlier.", "I have the chat where they said it.", "M
 for the same work."], promised_date null.
 Write topic and facts in {plain_language(language)}."""
     _, answer = await asyncio.gather(
-        _check(said), _ask(system, {"problem": said}, _CASE, 700)
+        _check(said), ask_json(system, {"problem": said}, _CASE, 700)
     )
     facts = [_line(fact, 200) for fact in answer.get("facts") or []]
     who, topic = answer.get("who"), _line(answer.get("topic"), 100)
@@ -167,17 +167,17 @@ class Case:
     facts: list[str]
 
 
-_PLAN = _object(
+_PLAN = json_object(
     {
         "opening": {"type": "string"},
         "points": {
             "type": "array",
-            "items": _object({"fact": {"type": "integer"}, "line": {"type": "string"}}),
+            "items": json_object({"fact": {"type": "integer"}, "line": {"type": "string"}}),
         },
         "excuses": {
             "type": "array",
             "maxItems": 3,
-            "items": _object({"they_say": {"type": "string"}, "you_say": {"type": "string"}}),
+            "items": json_object({"they_say": {"type": "string"}, "you_say": {"type": "string"}}),
         },
         "walk_away": {"type": "string"},
         "message": {"type": "string"},
@@ -209,7 +209,7 @@ Write everything in {plain_language(language)}."""
         "speaker_wants_to_pay" if less else "speaker_wants_to_get": case.target,
         "facts": {str(number): fact for number, fact in enumerate(case.facts, 1)},
     }
-    answer = await _ask(system, data, _PLAN, 1600)
+    answer = await ask_json(system, data, _PLAN, 1600)
     # The gap between the two isn't allowed: it was mistaken for the amount to ask for
     allowed = {case.offer, case.target}
     allowed |= {

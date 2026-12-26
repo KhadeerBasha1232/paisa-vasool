@@ -6,6 +6,7 @@ import type {
   Bill,
   CheckedBill,
   Directions,
+  EmiFigures,
   ExcuseAnswer,
   Offer,
   QuickAnswer,
@@ -63,6 +64,12 @@ export const toolsApi = {
 
   answerExcuse: (excuse: string | Blob, language: LanguageCode) =>
     api.post<ExcuseAnswer>(endpoints.excuse, { body: form({ ...words(excuse), language }) }),
+
+  /** The amounts in a spoken or typed EMI offer. The page does the maths. */
+  readEmi: (offer: string | Blob, language: LanguageCode) =>
+    api.post<EmiFigures & { said: string }>(endpoints.emi, {
+      body: form({ ...words(offer), language }),
+    }),
 
   /** Which part of the app fits. Nothing opens until the player agrees. */
   ask: (wish: string | Blob, language: LanguageCode) =>

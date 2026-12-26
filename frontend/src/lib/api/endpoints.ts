@@ -26,6 +26,7 @@ export const endpoints = {
   offer: "/tools/offer",
   rightsFind: "/rights/find",
   excuse: "/excuse",
+  emi: "/emi",
   ask: "/ask",
   quick: "/quick",
   quickAnswer: (roundId: string) => `/quick/${roundId}/answers`,

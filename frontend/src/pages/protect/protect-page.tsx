@@ -7,6 +7,7 @@ import {
   RiFileList3Line,
   RiParentLine,
   RiPauseCircleLine,
+  RiPercentLine,
   RiPhoneLine,
   RiPriceTag3Line,
   RiScales3Line,
@@ -41,6 +42,7 @@ const groups: { title: TextKey; tiles: Tile[] }[] = [
       { to: paths.billCheck, icon: RiBillLine, title: "tileBill", text: "tileBillText" },
       { to: paths.offerLetter, icon: RiFileList3Line, title: "tileOffer", text: "tileOfferText" },
       { to: paths.quotes, icon: RiPriceTag3Line, title: "tileQuotes", text: "tileQuotesText" },
+      { to: paths.emi, icon: RiPercentLine, title: "tileEmi", text: "tileEmiText" },
     ],
   },
   {

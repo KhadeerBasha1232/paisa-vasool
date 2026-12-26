@@ -15,6 +15,7 @@ const places: Record<string, AskPlace | undefined> = {
   pause: { to: paths.pause, name: "tilePause" },
   bill: { to: paths.billCheck, name: "tileBill" },
   offer: { to: paths.offerLetter, name: "tileOffer" },
+  emi: { to: paths.emi, name: "tileEmi", takesWords: true },
   excuse: { to: paths.excuse, name: "tileExcuse", takesWords: true },
   message: { to: paths.message, name: "tileWrite" },
   rights: { to: paths.rights, name: "tileRights", takesWords: true },
