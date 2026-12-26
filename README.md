@@ -93,7 +93,7 @@ Files are in `backend/app/sarvam/`.
 | Sarvam Translate | Puts that message into another language | `messages.py` | Asks to try again |
 | Voice Cloning | Speaks one of our lines in the player's own voice | `own_voice.py` | Asks to try again |
 | Voice Agents | Plays the scammer in the live scam call | `live_call.py` | The practice calls in the game still work |
-| Managed Agents | Researches a kind of money problem on official websites | `researcher.py` | The plan and rights cards still work |
+| Managed Agents (the agent system that Sarvam's no-code Cowork also makes agents for) | Researches a kind of money problem on official websites | `researcher.py` | The plan and rights cards still work |
 
 The live call's agent only talks. Prism reads the words afterwards, and plain code decides the stars. The page never sees the agent's key: our server hands it a link that works for one call.
 
