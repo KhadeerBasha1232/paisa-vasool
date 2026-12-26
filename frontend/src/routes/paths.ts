@@ -5,6 +5,7 @@ export const paths = {
   progress: "/jar",
   protect: "/protect",
   scamCheck: "/protect/scam",
+  liveCall: "/protect/live",
   pause: "/protect/pause",
   billCheck: "/protect/bill",
   offerLetter: "/protect/offer",

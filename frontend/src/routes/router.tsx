@@ -11,6 +11,7 @@ const LeaderboardPage = lazy(() => import("@/pages/leaderboard/leaderboard-page"
 const ProgressPage = lazy(() => import("@/pages/progress/progress-page"))
 const ProtectPage = lazy(() => import("@/pages/protect/protect-page"))
 const ScamCheckPage = lazy(() => import("@/pages/protect/scam-check-page"))
+const LiveCallPage = lazy(() => import("@/pages/live-call/live-call-page"))
 const PausePage = lazy(() => import("@/pages/protect/pause-page"))
 const BillCheckPage = lazy(() => import("@/pages/protect/bill-check-page"))
 const OfferLetterPage = lazy(() => import("@/pages/protect/offer-letter-page"))
@@ -52,6 +53,7 @@ export const router = createBrowserRouter([
       { path: paths.protect, element: <ProtectPage /> },
       { path: "/tools", element: <Navigate to={paths.protect} replace /> },
       { path: paths.scamCheck, element: <ScamCheckPage /> },
+      { path: paths.liveCall, element: <LiveCallPage /> },
       { path: paths.pause, element: <PausePage /> },
       { path: paths.billCheck, element: <BillCheckPage /> },
       { path: paths.offerLetter, element: <OfferLetterPage /> },

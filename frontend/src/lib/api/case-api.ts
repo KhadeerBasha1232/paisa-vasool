@@ -1,7 +1,7 @@
 import { api } from "@/lib/api/api-client"
 import { endpoints } from "@/lib/api/endpoints"
 import type { LanguageCode } from "@/lib/languages"
-import type { CaseDraft, CasePlan, PlanRequest } from "@/types/case"
+import type { CaseDraft, CasePlan, PlanRequest, ResearchBrief } from "@/types/case"
 
 export const caseApi = {
   /** Fills in the case from what the player said or typed */
@@ -14,4 +14,10 @@ export const caseApi = {
   },
 
   plan: (body: PlanRequest) => api.post<CasePlan>(endpoints.casePlan, { body }),
+
+  /** Null while the pages are still being read. Ask again in a few seconds */
+  research: (problem: string, language: LanguageCode) =>
+    api.post<{ brief: ResearchBrief | null }>(endpoints.caseResearch, {
+      body: { problem, language },
+    }),
 }

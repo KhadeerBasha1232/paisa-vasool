@@ -7,6 +7,7 @@ import {
   RiFileList3Line,
   RiParentLine,
   RiPauseCircleLine,
+  RiPhoneLine,
   RiPriceTag3Line,
   RiScales3Line,
   RiSeedlingLine,
@@ -46,6 +47,7 @@ const groups: { title: TextKey; tiles: Tile[] }[] = [
     title: "groupKnow",
     tiles: [
       { to: paths.rights, icon: RiScales3Line, title: "tileRights", text: "tileRightsText" },
+      { to: paths.liveCall, icon: RiPhoneLine, title: "tileLive", text: "tileLiveText" },
       { to: paths.family, icon: RiParentLine, title: "tileFamily", text: "tileFamilyText" },
     ],
   },

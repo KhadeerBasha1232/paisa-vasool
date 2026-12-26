@@ -39,5 +39,8 @@ export const endpoints = {
   together: "/tools/together",
   caseUnderstand: "/cases/understand",
   casePlan: "/cases/plan",
+  caseResearch: "/cases/research",
+  liveCalls: "/live-calls",
+  liveCallFinish: (id: string) => `/live-calls/${id}/finish`,
   claim: (gameId: string) => `/games/${gameId}/claim`,
 } as const

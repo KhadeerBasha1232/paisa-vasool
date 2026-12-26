@@ -37,11 +37,14 @@ No account is needed. Judges with a judge link get their own daily allowance.
 
 Tell it about a real money problem once. It writes a plan from your own facts, lets you rehearse the call, gives you a cue card for the real one, and records what you saved. You check and correct the form before anything is planned.
 
+**Research my case** sends a Sarvam agent to official Indian websites and returns a short brief: what the rule says, what to do, what to keep ready and the pages it used.
+
 ### Protect
 
 | Tool | What it does |
 | --- | --- |
 | Scam check | Finds warning signs in a message or screenshot |
+| Live scam call | A made-up scammer rings and you just talk, with no button to hold. English for now |
 | Pause before you pay | Four questions before you send money. Works without AI |
 | Bill check | Reads the lines of a bill, then plain code adds them up again |
 | Offer letter | Splits yearly pay into what is fixed, what depends on targets and what comes once |
@@ -89,6 +92,12 @@ Files are in `backend/app/sarvam/`.
 | Dictate | Turns speech into a finished message | `messages.py` | Asks to try again |
 | Sarvam Translate | Puts that message into another language | `messages.py` | Asks to try again |
 | Voice Cloning | Speaks one of our lines in the player's own voice | `own_voice.py` | Asks to try again |
+| Voice Agents | Plays the scammer in the live scam call | `live_call.py` | The practice calls in the game still work |
+| Managed Agents | Researches a kind of money problem on official websites | `researcher.py` | The plan and rights cards still work |
+
+The live call's agent only talks. Prism reads the words afterwards, and plain code decides the stars. The page never sees the agent's key: our server hands it a link that works for one call.
+
+The researcher is told only the kind of problem, never the player's words, names or amounts. Code drops any link that isn't on an official site or wasn't in the agent's own search results, and any line that names an amount. Each brief is kept for 30 days and shared, so the same question is paid for once.
 
 Fixed lines are recorded once, the first time a player needs them, and then reused.
 
@@ -109,6 +118,7 @@ Every language except English and Hindi is marked beta until a fluent speaker ha
 
 - Recordings and photos are never saved by us. What you said in a call is deleted when it ends.
 - Audio, messages and photos are sent to Sarvam to be understood. The app says so first. Document AI can keep photos for up to 45 days, so the app asks you to cover private details.
+- Live scam calls run on Sarvam's servers, and Sarvam may keep a recording. The app says so before the call.
 - Cases, story, promises, costs and family drills stay on your device. Names in a drill link sit in a part of the link that never reaches our server.
 - Practice scam calls always say they are practice, never name a real agency and never ask for real details.
 - The scam check never says a message is safe.
@@ -163,11 +173,13 @@ The backend runs on Render and the frontend on Vercel. Vercel passes `/api` call
 | Root directory | `backend` | `frontend` |
 | Build | `pip install -r requirements.txt` | Vite preset |
 | Start | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` | Not needed |
-| Environment variables | `SARVAM_API_KEY`, `MONGODB_URI`, `PYTHON_VERSION`, `FORWARDED_ALLOW_IPS=*` and `JUDGE_CODE` | None |
+| Environment variables | `SARVAM_API_KEY`, `MONGODB_URI`, `PYTHON_VERSION`, `FORWARDED_ALLOW_IPS=*`, `JUDGE_CODE`, `RESEARCH_AGENT_ID`, `SARVAM_VOICE_AGENTS_KEY`, `VOICE_AGENTS_ORG`, `VOICE_AGENTS_WORKSPACE` and `VOICE_AGENT_ID` | None |
 
 If the backend address changes, update it in `frontend/vercel.json`. Active calls are kept in memory, so a restart ends them. Daily call counts are saved in MongoDB and survive a restart.
 
 `JUDGE_CODE` is optional and needs at least 12 characters. Open `/?judge=CODE` once to turn on the judge allowance on that device.
+
+Case research needs `RESEARCH_AGENT_ID`. Make the agent once with `python backend/scripts/create_researcher.py`. The live scam call needs an agent made on Sarvam's Voice Agents page and the four variables for it. Without them, the page says live calls aren't available.
 
 ## Reference
 
@@ -248,6 +260,7 @@ Percentage = amount gained ÷ possible gain × 100, minus 10 for each hint.
 | --- | --- | --- | --- |
 | Calls | 2 | 8 | 30 |
 | Uses of each tool | 4 | 12 | 30 |
+| Live scam calls | 2 | 2 | 6 |
 
 Everyone also shares a daily limit, because calls and tools use paid credits. Judges have a separate one. All limits can be changed in `backend/.env`.
 
@@ -275,7 +288,7 @@ paisa-vasool/
 └── package.json          Commands that run both apps
 ```
 
-Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and MongoDB. Calls and party rooms are kept in memory, so run only one server process. The browser never calls Sarvam directly.
+Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and MongoDB. Calls and party rooms are kept in memory, so run only one server process. The browser never calls Sarvam directly, except in a live scam call, where it uses a link that works once.
 
 ### API
 
@@ -299,6 +312,8 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `POST /api/games/{id}/claim` | Saves a guest's score after they sign up |
 | `POST /api/judge` | Turns on a judge's own allowance |
 | `POST /api/cases/understand`, `plan` | Reads a real money problem, then writes the plan |
+| `POST /api/cases/research` | Starts the research, then returns the brief once it is ready |
+| `POST /api/live-calls`, `/live-calls/{id}/finish` | Starts a live scam call, then judges it |
 | `POST /api/coach/again` | Judges a repeated line after a call, without changing the score |
 | `POST /api/rights/find` | Finds the closest rights cards |
 | `POST /api/excuse` | Answers an excuse and suggests a question |

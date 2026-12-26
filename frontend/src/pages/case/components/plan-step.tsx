@@ -4,6 +4,7 @@ import { PillLink } from "@/components/pill-link"
 import { useLanguage } from "@/hooks/use-language"
 import type { ReadyCase } from "@/lib/cases"
 import { formatRupees } from "@/lib/format-rupees"
+import { CaseResearch } from "@/pages/case/components/case-research"
 import { CaseRights } from "@/pages/case/components/case-rights"
 import { paths } from "@/routes/paths"
 import type { CasePlan } from "@/types/case"
@@ -71,6 +72,7 @@ export function PlanStep({ item, plan }: PlanStepProps) {
       )}
 
       <CaseRights item={item} />
+      <CaseResearch item={item} />
 
       <section className="flex gap-3 rounded-xl border border-saffron/30 bg-[#fff8f0] p-5">
         <RiHand className="mt-0.5 size-6 shrink-0 text-saffron" />

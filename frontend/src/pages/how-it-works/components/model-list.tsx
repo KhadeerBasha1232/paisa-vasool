@@ -5,6 +5,8 @@ import {
   RiHeadphoneLine,
   RiImageLine,
   RiMicLine,
+  RiPhoneLine,
+  RiRobot2Line,
   RiSearchEyeLine,
   RiShieldCheckLine,
   RiTranslate2,
@@ -27,6 +29,8 @@ const models: { icon: RemixiconComponentType; name: string; text: TextKey; fails
   { icon: RiSearchEyeLine, name: "EmbeddingGemma 2", text: "modelEmbed", fails: "failEmbed" },
   { icon: RiFileSearchLine, name: "Document AI", text: "modelDocument", fails: "failDocument" },
   { icon: RiUserVoiceLine, name: "Voice Cloning", text: "modelCloning", fails: "failTry" },
+  { icon: RiPhoneLine, name: "Voice Agents", text: "modelVoiceAgents", fails: "failLive" },
+  { icon: RiRobot2Line, name: "Managed Agents", text: "modelManaged", fails: "failResearch" },
 ]
 
 /** Every Sarvam product the app uses, and its job here. */

@@ -22,6 +22,16 @@ export interface CasePlan {
   message: string
 }
 
+/** What official pages say about one kind of problem */
+export interface ResearchBrief {
+  summary: string
+  steps: string[]
+  papers: string[]
+  sources: { url: string; title: string }[]
+  /** YYYY-MM-DD, the day the pages were read */
+  checked: string
+}
+
 /** A real money problem, kept only on this device */
 export interface MoneyCase extends CaseDraft {
   id: string
@@ -29,6 +39,7 @@ export interface MoneyCase extends CaseDraft {
   plan: CasePlan | null
   /** The rights cards that fit, once they have been looked up */
   rights?: RightsCardId[]
+  research?: ResearchBrief & { language: string }
   /** The furthest the player would go */
   limit: number | null
   /** Best guess at how ready they are: the last rehearsal's percentage */

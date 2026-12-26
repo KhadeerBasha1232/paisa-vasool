@@ -43,6 +43,7 @@ const areas: Area[] = [
     title: "navProtect",
     features: [
       { name: "tileScam", to: paths.scamCheck },
+      { name: "tileLive", to: paths.liveCall },
       { name: "tilePause", to: paths.pause },
       { name: "tileBill", to: paths.billCheck },
       { name: "tileQuotes", to: paths.quotes },

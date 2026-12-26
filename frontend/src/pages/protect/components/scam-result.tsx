@@ -1,36 +1,17 @@
-import type { CSSProperties } from "react"
 import {
-  RiAlarmWarningLine,
   RiAlertLine,
-  RiErrorWarningLine,
-  RiEyeOffLine,
-  RiGiftLine,
-  RiKey2Line,
-  RiLinksLine,
-  RiMoneyRupeeCircleLine,
   RiQuestionLine,
   RiSpamLine,
-  RiSpyLine,
   type RemixiconComponentType,
 } from "@remixicon/react"
 
+import { ScamSigns } from "@/components/scam-signs"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
-import type { Danger, ScamCheck, ScamSign } from "@/types/tools"
+import type { Danger, ScamCheck } from "@/types/tools"
 
 export interface ScamResultProps {
   check: ScamCheck
-}
-
-const signs: Record<ScamSign, { text: TextKey; icon: RemixiconComponentType }> = {
-  urgency: { text: "signUrgency", icon: RiAlarmWarningLine },
-  money: { text: "signMoney", icon: RiMoneyRupeeCircleLine },
-  secret: { text: "signSecret", icon: RiKey2Line },
-  link: { text: "signLink", icon: RiLinksLine },
-  threat: { text: "signThreat", icon: RiErrorWarningLine },
-  pretend: { text: "signPretend", icon: RiSpyLine },
-  prize: { text: "signPrize", icon: RiGiftLine },
-  secrecy: { text: "signSecrecy", icon: RiEyeOffLine },
 }
 
 const looks: Record<
@@ -71,28 +52,7 @@ export function ScamResult({ check }: ScamResultProps) {
           <p className="mt-1.5 leading-relaxed">{t(text)}</p>
         </div>
       </div>
-      {check.signs.length > 0 && (
-        <div>
-          <h3 className="font-semibold">{t("signsFound")}</h3>
-          <ul className="mt-3 grid grid-cols-1 gap-2.5">
-            {check.signs.map((sign, index) => {
-              const { text: name, icon: SignIcon } = signs[sign]
-              return (
-                <li
-                  key={sign}
-                  style={{ "--delay": `${150 + index * 90}ms` } as CSSProperties}
-                  className="flex animate-rise-in items-center gap-3 rounded-lg border p-3"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-saffron/10 text-[#b84a00]">
-                    <SignIcon className="size-5" />
-                  </span>
-                  <span className="min-w-0 leading-snug font-medium">{t(name)}</span>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      )}
+      <ScamSigns title={t("signsFound")} found={check.signs} />
     </div>
   )
 }
