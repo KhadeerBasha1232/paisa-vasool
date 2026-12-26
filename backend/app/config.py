@@ -39,6 +39,19 @@ class Settings:
     translate_model: str = field(
         default_factory=lambda: _env("TRANSLATE_MODEL", "sarvam-translate:v1")
     )
+    # The case researcher, a Managed Agent made by scripts/create_researcher.py. Empty turns it off
+    research_agent_id: str = field(default_factory=lambda: _env("RESEARCH_AGENT_ID"))
+    # The live scam call, an agent made on Sarvam's Voice Agents page. Any empty value turns it off
+    voice_agents_key: str = field(
+        default_factory=lambda: _env("SARVAM_VOICE_AGENTS_KEY"), repr=False
+    )
+    voice_agents_org: str = field(default_factory=lambda: _env("VOICE_AGENTS_ORG"))
+    voice_agents_workspace: str = field(default_factory=lambda: _env("VOICE_AGENTS_WORKSPACE"))
+    voice_agent_id: str = field(default_factory=lambda: _env("VOICE_AGENT_ID"))
+    # The languages switched on in that agent's settings, with commas between them
+    voice_agent_languages: str = field(
+        default_factory=lambda: _env("VOICE_AGENT_LANGUAGES", "en-IN")
+    )
     # Plays live replies while they are still being made. Off until it is tried on the real API
     stream_voice: bool = field(default_factory=lambda: _env("STREAM_VOICE", "off") == "on")
     mongodb_uri: str = field(default_factory=lambda: _env("MONGODB_URI"), repr=False)
@@ -60,6 +73,11 @@ class Settings:
         default_factory=lambda: int(_env("GUEST_TOOL_USES_PER_ADDRESS", "20"))
     )
     tool_uses_per_day: int = field(default_factory=lambda: int(_env("TOOL_USES_PER_DAY", "60")))
+    # Live calls cost more than anything else here, so they have small limits of their own
+    live_calls_per_person: int = field(
+        default_factory=lambda: int(_env("LIVE_CALLS_PER_PERSON", "2"))
+    )
+    live_calls_per_day: int = field(default_factory=lambda: int(_env("LIVE_CALLS_PER_DAY", "20")))
     # Opens the judge link, /?judge=CODE. Empty or too short means there is no judge link
     judge_code: str = field(default_factory=lambda: _env("JUDGE_CODE"), repr=False)
     # Judges have their own allowance, so busy players can never lock them out

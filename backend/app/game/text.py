@@ -122,3 +122,8 @@ def finish_reply(raw: str, offer: int, *, must_name_offer: bool) -> str | None:
     if must_name_offer and OFFER_TOKEN not in text:
         return None
     return text.replace(OFFER_TOKEN, rupees(offer))
+
+
+def mentions_money(text: str) -> bool:
+    """Whether the text gives an amount of money. Dates, days and section numbers are fine."""
+    return "₹" in text or bool(re.search(r"\brs\b|\brupees?\b", text.lower())) or _has_amount_word(text)

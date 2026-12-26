@@ -22,7 +22,13 @@ Tool = Literal[
     "quick",
     "room",
     "together",
+    "research",
+    "live",
 ]
+
+
+# Judges may try the live call a few more times than players
+LIVE_CALLS_PER_JUDGE = 6
 
 
 class ToolLimits:
@@ -47,6 +53,12 @@ class ToolLimits:
             self._uses.clear()
         own, everyone = self.shared_keys(tool, player)
         address = f"{tool}:{player.address}"
+        if tool == "live":
+            most = LIVE_CALLS_PER_JUDGE if player.judge else settings.live_calls_per_person
+            if self._uses[everyone] >= settings.live_calls_per_day:
+                raise LimitReached("Today's live calls are used up. Please try again tomorrow.")
+            if self._uses[own] >= most:
+                raise LimitReached("You've used today's live calls. Come back tomorrow!")
         if player.judge:
             if (
                 self._uses[own] >= settings.tool_uses_per_judge

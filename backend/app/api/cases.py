@@ -5,10 +5,13 @@ from typing import Annotated, Any
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
+from app import briefs
 from app.api.games import CurrentPlayer
 from app.api.tools import Language, count_use, tool_failed
 from app.api.uploads import read_audio
+from app.config import settings
 from app.game.custom import MAX_AMOUNT, MAX_FACTS, Role, is_amount
+from app.game.research import PROBLEMS
 from app.game.text import hide_long_numbers
 from app.sarvam import cases, client
 from app.sarvam.client import SarvamError
@@ -70,3 +73,30 @@ async def make_plan(body: PlanRequest, player: CurrentPlayer) -> dict[str, Any]:
         return await cases.plan(case, body.language)
     except SarvamError as error:
         raise tool_failed(error) from error
+
+
+class ResearchRequest(BaseModel):
+    """Only the kind of problem. The player's own words never go to the researcher."""
+
+    language: Language
+    problem: str = Field(max_length=30)
+
+
+@router.post("/research")
+async def research_case(body: ResearchRequest, player: CurrentPlayer) -> dict[str, Any]:
+    """The brief when it is ready. Until then the page asks again every few seconds."""
+    if body.problem not in PROBLEMS:
+        raise HTTPException(422, "We can't research this kind of problem.")
+    if not settings.research_agent_id:
+        raise HTTPException(404, "Research isn't available right now.")
+    key = (body.problem, body.language)
+    brief = await briefs.saved(*key)
+    if brief:
+        return {"status": "ready", "brief": brief}
+    if briefs.failed(*key):
+        raise tool_failed(SarvamError("Research failed"))
+    if not briefs.running(*key):
+        # Only a new search costs anything. Saved briefs and waiting are free
+        await count_use("research", player)
+        briefs.start(*key)
+    return {"status": "working", "brief": None}
