@@ -18,6 +18,7 @@ Tool = Literal[
     "again",
     "rights",
     "excuse",
+    "repair_demo",
     "emi",
     "ask",
     "quick",

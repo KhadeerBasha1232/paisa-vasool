@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "ਪੁਰਜ਼ੇ ਤੇ ਮਜ਼ਦੂਰੀ ਮਿਲਾ ਕੇ ₹4,500 ਹੋਏ। ਬਿੱਲ ਬਣਾ ਦਿਆਂ?",
+    "audio_url": "/api/lines/repair_demo/pa-IN/opening?v=b306fb9ebac0"
+  },
+  "push": {
+    "text": "ਕਿਹੜਾ ਖ਼ਰਚਾ ਵੇਖਾਂ? ਕੀ ਗ਼ਲਤ ਲੱਗ ਰਿਹਾ ਹੈ?",
+    "audio_url": "/api/lines/repair_demo/pa-IN/push?v=aeb12322627f"
+  },
+  "deal": {
+    "text": "ਸਹੀ ਕਿਹਾ, ਮਜ਼ਦੂਰੀ ਦੋ ਵਾਰ ਲਿਖੀ ਸੀ। ਇੱਕ ਹਟਾ ਦਿੱਤੀ। ਹੁਣ ₹3,200 ਹੋਏ।",
+    "audio_url": "/api/lines/repair_demo/pa-IN/deal?v=e8754a0dfd2f"
+  }
+}

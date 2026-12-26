@@ -47,8 +47,11 @@ MIN_JUDGE_CODE = 12
 
 # The home page plays this character's first line to visitors who haven't started a call
 SAMPLE_LEVEL = "auto"
-# Lines of the one-minute rounds. Not a level, but recorded in the same way
+# Lines of the one-minute rounds and the 60-second demo. Not levels, but recorded in the same way.
+# Each has a dozen lines or fewer, so anyone may ask for them and it still costs very little
 QUICK = "quick"
+REPAIR_DEMO = "repair_demo"
+OPEN_LINES = (QUICK, REPAIR_DEMO)
 
 
 class OwnFact(BaseModel):
@@ -254,14 +257,13 @@ def limits(player: CurrentPlayer, level: str = "") -> dict[str, int | bool]:
 @router.get("/lines/{level_id}/{language}/{key}")
 async def line(level_id: str, language: str, key: str) -> Response:
     """A line that never changes. It is recorded the first time anyone needs it."""
-    is_quick = level_id == QUICK
-    if not is_quick or language not in content.available().get(QUICK, ()):
+    is_open = level_id in OPEN_LINES
+    if not is_open or language not in content.available().get(level_id, ()):
         _text(level_id, language)
     try:
         # Without this, anyone could spend credits by asking for every line in every language
         is_sample = level_id == SAMPLE_LEVEL and key == "opening"
-        # Quick rounds have only a dozen lines, so recording them all still costs very little
-        may_record = is_sample or is_quick or store.is_being_played(level_id, language)
+        may_record = is_sample or is_open or store.is_being_played(level_id, language)
         audio = await recordings.get(level_id, language, key, may_record=may_record)
     except KeyError as error:
         raise HTTPException(404, "There is no such line.") from error

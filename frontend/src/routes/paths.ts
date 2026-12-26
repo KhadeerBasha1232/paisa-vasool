@@ -7,6 +7,8 @@ export const paths = {
   scamCheck: "/protect/scam",
   liveCall: "/protect/live",
   pause: "/protect/pause",
+  proof: "/protect/proof",
+  demo: "/demo",
   billCheck: "/protect/bill",
   offerLetter: "/protect/offer",
   quotes: "/protect/quotes",

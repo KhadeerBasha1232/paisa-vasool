@@ -2,6 +2,7 @@ import { useState } from "react"
 import { RiArrowRightLine, RiCheckboxCircleLine, RiScales3Line } from "@remixicon/react"
 import { Link } from "react-router"
 
+import { PillLink } from "@/components/pill-link"
 import { PhotoButton } from "@/components/photo-button"
 import { PillButton } from "@/components/pill-button"
 import { ToolCard } from "@/components/tool-card"
@@ -13,6 +14,7 @@ import { toolsApi } from "@/lib/api/tools-api"
 import { formatRupees } from "@/lib/format-rupees"
 import { BillLines } from "@/pages/protect/components/bill-lines"
 import { describeFinding, FindingCard } from "@/pages/protect/components/finding-card"
+import ProofPage from "@/pages/protect/proof-page"
 import { paths } from "@/routes/paths"
 import type { CheckedBill } from "@/types/tools"
 
@@ -21,6 +23,7 @@ const MAX_FACTS = 5
 /** Reads a bill and adds it up again. It says what to ask, never that someone cheated. */
 export default function BillCheckPage() {
   const { t } = useLanguage()
+  const [compare, setCompare] = useState(false)
   const startCase = useStartCase()
   const [bill, setBill] = useState<CheckedBill | null>(null)
   const { busy, send } = usePhotoReader(toolsApi.checkBill, setBill, "billNoLines")
@@ -40,6 +43,8 @@ export default function BillCheckPage() {
     })
   }
 
+  if (compare && bill) return <ProofPage initial={bill} />
+
   return (
     <ToolPage>
       <ToolCard
@@ -55,6 +60,20 @@ export default function BillCheckPage() {
           onPhoto={send}
           className="h-auto min-h-12 py-2 whitespace-normal"
         />
+        {bill ? (
+          <PillButton
+            tone="light"
+            disabled={busy}
+            onClick={() => setCompare(true)}
+            className="h-auto min-h-12 py-2"
+          >
+            {t("proofTitle")} <RiArrowRightLine />
+          </PillButton>
+        ) : (
+          <PillLink to={paths.proof} tone="light" className="h-auto min-h-12 py-2">
+            {t("proofTitle")} <RiArrowRightLine />
+          </PillLink>
+        )}
         {bill && !busy && (
           <div role="status" className="flex w-full animate-rise-in flex-col gap-4">
             {findings.length === 0 ? (

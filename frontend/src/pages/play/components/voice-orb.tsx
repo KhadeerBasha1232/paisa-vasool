@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react"
 import type { ReactNode } from "react"
 
-import { audioPlayer } from "@/lib/audio-player"
+import { useVoiceLevel } from "@/hooks/use-voice-level"
 import { cn } from "@/lib/utils"
 import type { Mood } from "@/types/game"
 
@@ -22,19 +21,7 @@ const glows: Record<Mood, string> = {
 
 /** A glow behind the character that grows with their voice, through the --voice variable. */
 export function VoiceOrb({ mood, listening, children, className }: VoiceOrbProps) {
-  const orb = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    let frame = 0
-    let voice = 0
-    const update = () => {
-      voice = voice * 0.7 + audioPlayer.level() * 0.3
-      orb.current?.style.setProperty("--voice", voice.toFixed(3))
-      frame = requestAnimationFrame(update)
-    }
-    frame = requestAnimationFrame(update)
-    return () => cancelAnimationFrame(frame)
-  }, [])
+  const orb = useVoiceLevel<HTMLDivElement>()
 
   return (
     <div ref={orb} className={cn("relative grid place-items-center", className)}>

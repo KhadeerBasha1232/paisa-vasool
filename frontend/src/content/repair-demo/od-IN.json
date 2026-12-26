@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "ଯନ୍ତ୍ରାଂଶ ଆଉ ମଜୁରି ମିଶି ₹4,500 ହେଲା। ବିଲ୍ କରିଦେବି?",
+    "audio_url": "/api/lines/repair_demo/od-IN/opening?v=f86aeb39c350"
+  },
+  "push": {
+    "text": "କେଉଁ ଖର୍ଚ୍ଚ ଦେଖିବି? କ’ଣ ଭୁଲ୍ ଲାଗୁଛି?",
+    "audio_url": "/api/lines/repair_demo/od-IN/push?v=7544b06cfb35"
+  },
+  "deal": {
+    "text": "ଠିକ୍ କହିଲେ, ମଜୁରି ଦୁଇଥର ଲେଖିଥିଲି। ଗୋଟିଏ କାଟିଦେଲି। ଏବେ ₹3,200।",
+    "audio_url": "/api/lines/repair_demo/od-IN/deal?v=4063fbe3a06b"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "That’s ₹4,500 for parts and labour. Shall I close the bill?",
+    "audio_url": "/api/lines/repair_demo/en-IN/opening?v=c62237dfd07c"
+  },
+  "push": {
+    "text": "Which charge should I check? What looks off?",
+    "audio_url": "/api/lines/repair_demo/en-IN/push?v=b2452554b88a"
+  },
+  "deal": {
+    "text": "You’re right, I entered labour twice. I’ve taken one off. That comes to ₹3,200.",
+    "audio_url": "/api/lines/repair_demo/en-IN/deal?v=fa483657ae90"
+  }
+}

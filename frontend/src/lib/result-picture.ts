@@ -1,4 +1,4 @@
-import { loadImage, toPngFile } from "@/lib/canvas"
+import { drawLine, glowCanvas, loadImage, toPngFile } from "@/lib/canvas"
 
 const WIDTH = 1080
 const HEIGHT = 1350
@@ -45,39 +45,9 @@ function drawStar(context: CanvasRenderingContext2D, x: number, y: number, radiu
   context.fill()
 }
 
-/** Writes centred text, making it smaller until it fits on one line. */
-function drawLine(context: CanvasRenderingContext2D, text: string, y: number, font: LineFont) {
-  let size = font.size
-  do {
-    context.font = `${font.weight} ${size}px ${font.family}`
-    size -= 2
-  } while (context.measureText(text).width > WIDTH - 140 && size > 20)
-  context.fillText(text, WIDTH / 2, y)
-}
-
-interface LineFont {
-  size: number
-  weight: number
-  family: string
-}
-
 /** Draws a finished result as a picture for sharing. The page heading lends it its font. */
 export async function resultPicture(heading: HTMLElement, text: ResultPictureText): Promise<File> {
-  const canvas = document.createElement("canvas")
-  canvas.width = WIDTH
-  canvas.height = HEIGHT
-  const context = canvas.getContext("2d")
-  if (!context) throw new Error("Nothing to draw")
-
-  context.fillStyle = "#ffffff"
-  context.fillRect(0, 0, WIDTH, HEIGHT)
-  const glow = context.createRadialGradient(WIDTH / 2, -80, 0, WIDTH / 2, -80, 1000)
-  glow.addColorStop(0, "#ff7a1a")
-  glow.addColorStop(0.35, "#ff9d57")
-  glow.addColorStop(0.7, "#bcc7ff")
-  glow.addColorStop(1, "rgba(255, 255, 255, 0)")
-  context.fillStyle = glow
-  context.fillRect(0, 0, WIDTH, HEIGHT)
+  const { canvas, context } = glowCanvas(WIDTH, HEIGHT)
 
   await drawPortrait(context, text.portrait, 130)
   for (let star = 0; star < 3; star++) {
@@ -87,7 +57,6 @@ export async function resultPicture(heading: HTMLElement, text: ResultPictureTex
 
   const headingFamily = getComputedStyle(heading).fontFamily
   const bodyFamily = getComputedStyle(document.body).fontFamily
-  context.textAlign = "center"
   context.fillStyle = "#1e2033"
   drawLine(context, text.title, 830, { size: 84, weight: 400, family: headingFamily })
   drawLine(context, text.amount, 1000, { size: 150, weight: 400, family: headingFamily })

@@ -13,6 +13,8 @@ const ProtectPage = lazy(() => import("@/pages/protect/protect-page"))
 const ScamCheckPage = lazy(() => import("@/pages/protect/scam-check-page"))
 const LiveCallPage = lazy(() => import("@/pages/live-call/live-call-page"))
 const PausePage = lazy(() => import("@/pages/protect/pause-page"))
+const ProofPage = lazy(() => import("@/pages/protect/proof-page"))
+const DemoPage = lazy(() => import("@/pages/protect/demo-page"))
 const BillCheckPage = lazy(() => import("@/pages/protect/bill-check-page"))
 const OfferLetterPage = lazy(() => import("@/pages/protect/offer-letter-page"))
 const QuotesPage = lazy(() => import("@/pages/protect/quotes-page"))
@@ -56,6 +58,8 @@ export const router = createBrowserRouter([
       { path: paths.scamCheck, element: <ScamCheckPage /> },
       { path: paths.liveCall, element: <LiveCallPage /> },
       { path: paths.pause, element: <PausePage /> },
+      { path: paths.proof, element: <ProofPage /> },
+      { path: paths.demo, element: <DemoPage /> },
       { path: paths.billCheck, element: <BillCheckPage /> },
       { path: paths.offerLetter, element: <OfferLetterPage /> },
       { path: paths.quotes, element: <QuotesPage /> },

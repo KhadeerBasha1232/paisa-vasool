@@ -62,6 +62,12 @@ export const toolsApi = {
       body: form({ ...words(question), language }),
     }),
 
+  repairDemo: (answer: string | Blob, language: LanguageCode, signal: AbortSignal) =>
+    api.post<{ said: string; duplicate: boolean }>(endpoints.repairDemo, {
+      body: form({ ...words(answer), language }),
+      signal,
+    }),
+
   answerExcuse: (excuse: string | Blob, language: LanguageCode) =>
     api.post<ExcuseAnswer>(endpoints.excuse, { body: form({ ...words(excuse), language }) }),
 

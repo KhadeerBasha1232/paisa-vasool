@@ -103,6 +103,8 @@ VOICES: dict[str, dict[str, str]] = {
     "care": _MANAGER,
     "refund": _DRIVER,
     "relative": _FRIEND,
+    # The mechanic in the 60-second demo
+    "repair_demo": _DRIVER,
 }
 SCAM_CALLERS = ("scam", "power", "job", "refund", "relative")
 

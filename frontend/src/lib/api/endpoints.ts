@@ -25,6 +25,7 @@ export const endpoints = {
   billCheck: "/tools/bill-check",
   offer: "/tools/offer",
   rightsFind: "/rights/find",
+  repairDemo: "/repair-demo",
   excuse: "/excuse",
   emi: "/emi",
   ask: "/ask",

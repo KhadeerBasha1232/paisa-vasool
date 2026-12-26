@@ -1,4 +1,5 @@
-"""Writes the level list and every briefing to files, so these pages open while the server sleeps.
+"""Writes the level list, every briefing and the demo's lines to files, so they open while the
+server sleeps.
 
 Run it after changing a level or its text: npm run pages. `--check` only says if that was forgotten.
 """
@@ -10,10 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.api.games import briefing, levels  # noqa: E402
+from app.api.games import REPAIR_DEMO, briefing, levels  # noqa: E402
 from app.game import content  # noqa: E402
 
 FOLDER = ROOT / "frontend" / "public" / "data"
+DEMO_FOLDER = ROOT / "frontend" / "src" / "content" / "repair-demo"
 
 
 def pages(language: str) -> str:
@@ -27,19 +29,27 @@ def pages(language: str) -> str:
     )
 
 
+def demo(language: str) -> str:
+    """What the mechanic says, and where to hear it."""
+    lines = {
+        key: {"text": text, "audio_url": content.audio_url(REPAIR_DEMO, language, key)}
+        for key, text in content.spoken_lines(REPAIR_DEMO, language).items()
+    }
+    return json.dumps(lines, ensure_ascii=False, indent=2) + "\n"
+
+
 def main() -> None:
     only_check = "--check" in sys.argv
-    languages = content.available()["landlord"]
     old = []
-    FOLDER.mkdir(exist_ok=True)
-    for language in languages:
-        file = FOLDER / f"{language}.json"
-        text = pages(language)
-        if file.is_file() and file.read_text(encoding="utf-8") == text:
-            continue
-        old.append(language)
-        if not only_check:
-            file.write_text(text, encoding="utf-8", newline="\n")
+    for language in content.available()["landlord"]:
+        for folder, text in ((FOLDER, pages(language)), (DEMO_FOLDER, demo(language))):
+            file = folder / f"{language}.json"
+            if file.is_file() and file.read_text(encoding="utf-8") == text:
+                continue
+            old.append(f"{folder.name}/{language}")
+            if not only_check:
+                folder.mkdir(parents=True, exist_ok=True)
+                file.write_text(text, encoding="utf-8", newline="\n")
     if only_check and old:
         sys.exit(f"The saved pages are out of date for {', '.join(old)}. Run npm run pages.")
 

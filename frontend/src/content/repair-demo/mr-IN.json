@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "सुटे भाग आणि मजुरी मिळून ₹4,500 झाले. बिल करू का?",
+    "audio_url": "/api/lines/repair_demo/mr-IN/opening?v=9145b4004989"
+  },
+  "push": {
+    "text": "कोणता खर्च तपासू? काय चुकलं असं वाटतं?",
+    "audio_url": "/api/lines/repair_demo/mr-IN/push?v=35182e4d9596"
+  },
+  "deal": {
+    "text": "बरोबर, मजुरी दोनदा लिहिली होती. एक काढली. आता ₹3,200 झाले.",
+    "audio_url": "/api/lines/repair_demo/mr-IN/deal?v=e0c07395a457"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "যন্ত্রাংশ আর মজুরি মিলে ₹4,500। বিল করে দিই?",
+    "audio_url": "/api/lines/repair_demo/bn-IN/opening?v=c5eafba8631b"
+  },
+  "push": {
+    "text": "কোন খরচটা দেখব? কী ভুল মনে হচ্ছে?",
+    "audio_url": "/api/lines/repair_demo/bn-IN/push?v=5dea6ccd702e"
+  },
+  "deal": {
+    "text": "ঠিক বলেছেন, মজুরি দুবার লিখেছি। একটা বাদ দিলাম। এখন ₹3,200।",
+    "audio_url": "/api/lines/repair_demo/bn-IN/deal?v=954268dc75ad"
+  }
+}

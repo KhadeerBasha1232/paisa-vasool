@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "पुर्ज़े और मज़दूरी मिलाकर ₹4,500 हुए। बिल पक्का कर दूँ?",
+    "audio_url": "/api/lines/repair_demo/hi-IN/opening?v=1cf1a68dc607"
+  },
+  "push": {
+    "text": "कौन सा खर्च देखूँ? क्या गड़बड़ लग रही है?",
+    "audio_url": "/api/lines/repair_demo/hi-IN/push?v=fb260f27d836"
+  },
+  "deal": {
+    "text": "हाँ, मज़दूरी दो बार लिख दी थी। एक हटा दी। अब ₹3,200 हुए।",
+    "audio_url": "/api/lines/repair_demo/hi-IN/deal?v=f00247da6fa6"
+  }
+}

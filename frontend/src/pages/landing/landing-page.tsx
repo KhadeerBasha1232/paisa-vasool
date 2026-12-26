@@ -5,6 +5,7 @@ import {
   RiFileList3Line,
   RiMoneyRupeeCircleLine,
   RiPhoneLine,
+  RiPlayCircleLine,
   RiScales3Line,
   RiSearchEyeLine,
   RiShieldCheckLine,
@@ -61,8 +62,11 @@ export default function LandingPage() {
             <p className="max-w-xl text-lg leading-relaxed short:text-base short:leading-relaxed">
               {t("homeText")}
             </p>
-            <div className="mt-1 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
-              <PillLink to={paths.cases} className={heroButton}>
+            <div className="mt-1 flex w-full flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+              <PillLink to={paths.demo} className={heroButton}>
+                <RiPlayCircleLine /> {t("proofTry")}
+              </PillLink>
+              <PillLink to={paths.cases} tone="light" className={heroButton}>
                 {t("homeProblem")} <RiArrowRightLine />
               </PillLink>
               <PillLink to={paths.levels} tone="light" className={heroButton}>

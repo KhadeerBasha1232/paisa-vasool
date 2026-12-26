@@ -12,6 +12,7 @@ import {
   RiPercentLine,
   RiPhoneLine,
   RiRobot2Line,
+  RiSafe2Line,
   RiScales3Line,
   RiSearchEyeLine,
   RiShieldCheckLine,
@@ -81,6 +82,17 @@ const flows: Flow[] = [
       { icon: RiFileSearchLine, by: "Document AI", text: "modelDocument" },
       { icon: RiCheckDoubleLine, by: "code", text: "nodeTotal" },
       { icon: RiPhoneLine, by: "you", text: "nodeRehearse" },
+    ],
+  },
+  {
+    icon: RiSafe2Line,
+    title: "proofTitle",
+    text: "proofText",
+    nodes: [
+      { icon: RiCameraLine, by: "you", text: "nodePhoto" },
+      { icon: RiFileSearchLine, by: "Document AI", text: "modelDocument" },
+      { icon: RiCheckDoubleLine, by: "code", text: "nodeCompare" },
+      { icon: RiSafe2Line, by: "you", text: "proofJar" },
     ],
   },
   {

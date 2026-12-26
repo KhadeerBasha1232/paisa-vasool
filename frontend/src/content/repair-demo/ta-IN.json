@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "பாகங்களும் கூலியும் சேர்த்து ₹4,500. பில் போடலாமா?",
+    "audio_url": "/api/lines/repair_demo/ta-IN/opening?v=e07a6a66560c"
+  },
+  "push": {
+    "text": "எந்தச் செலவைப் பார்க்கணும்? என்ன தப்பா இருக்கு?",
+    "audio_url": "/api/lines/repair_demo/ta-IN/push?v=6a2d27115ce8"
+  },
+  "deal": {
+    "text": "ஆமாம், கூலியை இரண்டு முறை எழுதிட்டேன். ஒன்றை நீக்கிட்டேன். இப்போ ₹3,200.",
+    "audio_url": "/api/lines/repair_demo/ta-IN/deal?v=e758032052d2"
+  }
+}

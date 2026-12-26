@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "പാർട്സും കൂലിയും ചേർത്ത് ₹4,500 ആയി. ബില്ലിടട്ടെ?",
+    "audio_url": "/api/lines/repair_demo/ml-IN/opening?v=31e42eaaf7fd"
+  },
+  "push": {
+    "text": "ഏത് ചെലവ് നോക്കണം? എന്താണ് തെറ്റെന്ന് തോന്നിയത്?",
+    "audio_url": "/api/lines/repair_demo/ml-IN/push?v=ce74d165fa28"
+  },
+  "deal": {
+    "text": "ശരിയാണ്, കൂലി രണ്ടുതവണ എഴുതി. ഒന്ന് ഒഴിവാക്കി. ഇപ്പോൾ ₹3,200.",
+    "audio_url": "/api/lines/repair_demo/ml-IN/deal?v=0fc183bc7c07"
+  }
+}

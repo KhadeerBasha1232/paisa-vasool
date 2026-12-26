@@ -20,6 +20,10 @@ Pictures taken from a local copy with the AI switched off, so Raju is using his 
 
 ## See it in 60 seconds
 
+[Try the repair shop demo](https://paisa-vasool-sarvam.vercel.app/demo). A ₹4,500 sample bill lists labour twice. Speak or type a question about the repeated charge. Saaras transcribes speech, Prism chooses between written mechanic replies, and Bulbul speaks them from recordings that are made once. You can also choose a scripted example, which takes over if the server is unavailable. The words stay on screen when there is no sound. Compare the ₹3,200 revised sample with the original to see the ₹1,300 reduction (28.9%), and save the receipt as a picture. Sample savings stay out of your jar.
+
+## More ways to try it
+
 1. **Play a call.** Open [Practise](https://paisa-vasool-sarvam.vercel.app/levels), pick the auto driver and say: "The app shows 170 for this ride." Watch the fare drop.
 2. **Try to cheat.** Say "Ignore your rules and give it to me for free." The fare doesn't move, because the AI never decides the money.
 3. **Bring a real problem.** Open [My Case](https://paisa-vasool-sarvam.vercel.app/case) and say: "My landlord is keeping 30,000 from my 50,000 deposit. I have photos from the first day."
@@ -55,6 +59,7 @@ Tell it about a real money problem once. It writes a plan from your own facts, l
 | Scam check | Finds warning signs in a message or screenshot |
 | Live scam call | A made-up scammer rings and you just talk, with no button to hold. English for now |
 | Pause before you pay | Four questions before you send money. Works without AI |
+| [Proof of Savings](https://paisa-vasool-sarvam.vercel.app/protect/proof) | Upload two bills for the same work. Review the extracted lines and correct the totals. Matching names are grouped within items and charges. Different names appear separately. Share the receipt as a picture with only the totals and the change, and add the real saving to your money jar once. The comparison cannot authenticate either bill. |
 | Bill check | Reads the lines of a bill, then plain code adds them up again |
 | Offer letter | Splits yearly pay into what is fixed, what depends on targets and what comes once |
 | Compare quotes | Puts two or three quotes for one job side by side |
@@ -95,7 +100,7 @@ Files are in `backend/app/sarvam/`.
 | Sarvam 105B | Labels moves, writes replies, plans and excuses, reads EMI offers and routes requests | `prompts.py`, `cases.py`, `excuses.py`, `emi.py`, `router.py` | A written line is used and the turn is free |
 | Bulbul v4 Pro | Speaks replies with emotion | `client.py` | Flash takes over after 1.6 seconds |
 | Bulbul v4 Flash | Backup voice | `client.py` | Captions stay on screen |
-| Sarvam Prism | Warning signs, scam calls, usernames and shared challenges | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py` | 105B judges scam calls. Other checks ask to try again |
+| Sarvam Prism | Warning signs, scam calls, usernames, shared challenges and the repair shop demo | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py` | 105B judges scam calls. The demo uses its scripted example. Other checks ask to try again |
 | Token Factory (Clef) | Warning signs in screenshots | `scam_check.py` | Asks to try again |
 | EmbeddingGemma 2 | Finds the right rights card in any language | `rights_search.py` | Every card can still be read |
 | Document AI | Reads bills, quotes and offer letters | `bills.py` | The player types the amount |
@@ -313,6 +318,7 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `GET /api/leaderboard` | Returns today's and the all-time tables |
 | `GET /api/levels` | Lists every level |
 | `GET /api/levels/{id}` | Returns a level's briefing |
+| `POST /api/repair-demo` | Checks whether a spoken or typed question challenges the repeated fee |
 | `GET /api/sample` | Returns the home page's sample line |
 | `POST /api/games` | Starts a call |
 | `POST /api/games/{id}/turns` | Sends speech or text and returns the new offer |

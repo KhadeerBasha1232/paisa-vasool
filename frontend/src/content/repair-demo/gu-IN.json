@@ -1,0 +1,14 @@
+{
+  "opening": {
+    "text": "ભાગો અને મજૂરી સાથે ₹4,500 થયા. બિલ બનાવી દઉં?",
+    "audio_url": "/api/lines/repair_demo/gu-IN/opening?v=4d1a42021626"
+  },
+  "push": {
+    "text": "કયો ખર્ચ તપાસું? શું ખોટું લાગે છે?",
+    "audio_url": "/api/lines/repair_demo/gu-IN/push?v=5eaddfef7cf2"
+  },
+  "deal": {
+    "text": "સાચી વાત, મજૂરી બે વાર લખી હતી. એક કાઢી નાખી. હવે ₹3,200 થયા.",
+    "audio_url": "/api/lines/repair_demo/gu-IN/deal?v=dd512af82e6f"
+  }
+}
