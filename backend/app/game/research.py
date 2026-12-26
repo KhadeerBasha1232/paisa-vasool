@@ -1,5 +1,6 @@
 """What the case researcher may look into, and the checks on what it brings back."""
 
+import re
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -33,10 +34,15 @@ def is_official(url: str) -> bool:
     )
 
 
+def _plain(text: str) -> str:
+    """One tidy line, without the agent's citation codes."""
+    return " ".join(re.sub(r"\[cite:[^\]]*\],?", "", text).split())
+
+
 def _lines(values: Any) -> list[str]:
     if not isinstance(values, list):
         return []
-    lines = [" ".join(value.split()) for value in values if isinstance(value, str)]
+    lines = [_plain(value) for value in values if isinstance(value, str)]
     # Our own code gives every amount, so a line with one is dropped
     return [line for line in lines if line and not mentions_money(line)]
 
@@ -48,7 +54,7 @@ def checked(answer: Any, found: dict[str, str]) -> dict[str, Any] | None:
     """
     if not isinstance(answer, dict) or not isinstance(answer.get("summary"), str):
         return None
-    summary = " ".join(answer["summary"].split())
+    summary = _plain(answer["summary"])
     if not summary or mentions_money(summary):
         return None
     links: dict[str, str] = {}
