@@ -10,6 +10,7 @@ import {
   RiSearchEyeLine,
   RiShieldCheckLine,
 } from "@remixicon/react"
+import { Link } from "react-router"
 
 import { CharacterAvatar } from "@/components/characters/character-avatar"
 import { DailyChallenge } from "@/components/daily-challenge"
@@ -62,20 +63,28 @@ export default function LandingPage() {
             <p className="max-w-xl text-lg leading-relaxed short:text-base short:leading-relaxed">
               {t("homeText")}
             </p>
-            <div className="mt-1 flex w-full flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+            <div className="mt-1 flex w-full flex-col gap-2.5 sm:flex-row sm:justify-center lg:justify-start">
               <PillLink to={paths.demo} className={heroButton}>
                 <RiPlayCircleLine /> {t("proofTry")}
               </PillLink>
               <PillLink to={paths.cases} tone="light" className={heroButton}>
                 {t("homeProblem")} <RiArrowRightLine />
               </PillLink>
-              <PillLink to={paths.levels} tone="light" className={heroButton}>
-                {t("homePlay")}
-              </PillLink>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm lg:justify-start">
-              <HearSample />
+              <Link
+                to={paths.levels}
+                className="flex items-center gap-1.5 rounded-sm py-1.5 font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <RiPhoneLine className="size-4.5 text-saffron" /> {t("homePlay")}
+              </Link>
               <span aria-hidden="true" className="size-1 rounded-full bg-primary/30" />
+              <HearSample />
+              {/* On phones the next words start a new line, where a dot would dangle */}
+              <span
+                aria-hidden="true"
+                className="hidden size-1 rounded-full bg-primary/30 sm:block"
+              />
               <p className="text-muted-foreground">{t("noAccount")}</p>
             </div>
           </div>
