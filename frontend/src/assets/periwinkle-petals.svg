@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <path id="bloom" d="M21-21C7-13 9 9 15 18C-5 29 4 59 27 56C17 78 42 97 60 83C71 104 99 94 95 69C114 78 132 55 120 39V-21Z"/>
+    <clipPath id="outline"><use href="#bloom"/></clipPath>
+    <linearGradient id="sky" x1=".6" y1=".16" x2=".45" y2=".96">
+      <stop stop-color="#d6e2fc"/>
+      <stop offset=".62" stop-color="#a2baf0"/>
+      <stop offset="1" stop-color="#829edc"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffe1a6"/>
+      <stop offset="1" stop-color="#ffad2e"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <g clip-path="url(#outline)">
+    <use href="#bloom" fill="url(#gold)"/>
+    <use href="#bloom" x="4" y="-9" fill="url(#sky)" filter="url(#soft)"/>
+  </g>
+</svg>

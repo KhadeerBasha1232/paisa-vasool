@@ -103,7 +103,7 @@ export default function LandingPage() {
           <StoryCard />
           <h2 className="mt-3 font-semibold">{t("homeToday")}</h2>
           <DailyChallenge />
-          <ShortGames />
+          <ShortGames illustrated />
         </section>
 
         <section className="flex flex-col gap-8">
