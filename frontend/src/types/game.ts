@@ -1,4 +1,5 @@
 import type { BadgeId } from "@/types/account"
+import type { WorkStep } from "@/types/steps"
 
 export type Mood = "warm" | "hurt" | "annoyed" | "angry" | "happy"
 
@@ -106,6 +107,7 @@ export interface LiveReply {
   text: string
   audio: string | null
   speaker: Speaker
+  steps?: WorkStep[]
 }
 
 /** One line of a streamed reply: the caption first, then its sound as base64 */
@@ -195,6 +197,7 @@ export interface TurnResponse {
   /** Null when a live reply is on its way */
   reply: PreparedReply | null
   result: GameResult | null
+  steps?: WorkStep[]
 }
 
 export interface FinishResponse {

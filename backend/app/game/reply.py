@@ -15,6 +15,8 @@ class LiveReply:
         self.audio = b""
         self.pieces: list[bytes] = []
         self.finished = False
+        # Which services made it, for the "Under the hood" panel
+        self.steps: list[dict[str, Any]] = []
         self.task: asyncio.Task[None] | None = None
         self._changed = asyncio.Condition()
 

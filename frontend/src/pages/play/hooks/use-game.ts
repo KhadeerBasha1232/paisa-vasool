@@ -15,6 +15,7 @@ import type {
   Speaker,
   Twist,
 } from "@/types/game"
+import type { WorkStep } from "@/types/steps"
 
 export type Phase =
   "idle" | "connecting" | "speaking" | "your_turn" | "recording" | "thinking" | "ended"
@@ -61,6 +62,8 @@ export interface GameContextValue {
   hint: string | null
   askingHint: boolean
   askHint: () => void
+  /** What did the work in the last turn */
+  steps: WorkStep[]
   /** The friend whose link opened this level */
   challenger: Challenger | null
   /** The player's own case that this rehearsal is for */

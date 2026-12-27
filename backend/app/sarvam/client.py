@@ -9,6 +9,7 @@ from typing import Any
 
 import httpx
 
+from app import steps
 from app.config import settings
 
 logger = logging.getLogger(__name__)
@@ -75,6 +76,7 @@ async def transcribe(
     return text
 
 
+@steps.noted("saaras")
 async def transcribe_with_times(
     audio: bytes, content_type: str, language: str, keyterms: tuple[str, ...] = ()
 ) -> tuple[str, list[Any]]:
@@ -94,6 +96,7 @@ async def transcribe_with_times(
     return str(body.get("transcript") or "").strip(), body.get("words") or []
 
 
+@steps.noted("105b")
 async def chat(
     messages: list[dict[str, str]],
     *,
@@ -123,22 +126,23 @@ async def speak(
     text: str, *, language: str, speaker: str, model: str, pace: float = 1.0, timeout: float = 12
 ) -> bytes:
     """Returns the spoken text as MP3."""
-    body = await _post(
-        "/text-to-speech",
-        json={
-            "text": text,
-            "language_code": language,
-            "model": model,
-            "speaker": speaker,
-            "pace": pace,
-            "output_audio_codec": "mp3",
-        },
-        timeout=timeout,
-    )
-    try:
-        return base64.b64decode(body["audios"][0])
-    except (KeyError, IndexError, TypeError, ValueError) as error:
-        raise SarvamError("Unexpected speech response") from error
+    with steps.step("bulbul_pro" if "pro" in model else "bulbul_flash"):
+        body = await _post(
+            "/text-to-speech",
+            json={
+                "text": text,
+                "language_code": language,
+                "model": model,
+                "speaker": speaker,
+                "pace": pace,
+                "output_audio_codec": "mp3",
+            },
+            timeout=timeout,
+        )
+        try:
+            return base64.b64decode(body["audios"][0])
+        except (KeyError, IndexError, TypeError, ValueError) as error:
+            raise SarvamError("Unexpected speech response") from error
 
 
 async def decide(
@@ -160,13 +164,15 @@ async def decide(
         payload["images"] = [
             f"data:image/jpeg;base64,{base64.b64encode(picture).decode()}" for picture in pictures
         ]
-    body = await _post("/v2/systemone", json=payload)
-    try:
-        return {name: float(body["answers"][name]["noul"]) for name in questions}
-    except (KeyError, TypeError, ValueError) as error:
-        raise SarvamError("Unexpected decision") from error
+    with steps.step("clef" if pictures else "prism"):
+        body = await _post("/v2/systemone", json=payload)
+        try:
+            return {name: float(body["answers"][name]["noul"]) for name in questions}
+        except (KeyError, TypeError, ValueError) as error:
+            raise SarvamError("Unexpected decision") from error
 
 
+@steps.noted("gemma")
 async def embed(texts: list[str]) -> list[list[float]]:
     """One vector for each text, in the same order. Close meanings have close vectors."""
     body = await _post("/v2/embeddings", json={"model": settings.embedding_model, "input": texts})
@@ -179,6 +185,7 @@ async def embed(texts: list[str]) -> list[list[float]]:
     return vectors
 
 
+@steps.noted("dictate")
 async def dictate(
     audio: bytes, content_type: str, language: str, *, rules: str
 ) -> tuple[str, str]:
@@ -197,6 +204,7 @@ async def dictate(
     return text, rewritten or text
 
 
+@steps.noted("translate")
 async def translate(text: str, *, source: str, target: str) -> str:
     body = await _post(
         "/translate",
@@ -231,6 +239,7 @@ async def _get(path: str) -> dict[str, Any]:
         raise SarvamError(path) from error
 
 
+@steps.noted("document")
 async def extract(picture: bytes, schema: dict[str, Any]) -> dict[str, Any]:
     """Reads the fields in the schema from a photo of a document."""
     job = await _post(

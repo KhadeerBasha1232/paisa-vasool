@@ -7,8 +7,16 @@
     "text": "எந்தச் செலவைப் பார்க்கணும்? என்ன தப்பா இருக்கு?",
     "audio_url": "/api/lines/repair_demo/ta-IN/push?v=6a2d27115ce8"
   },
-  "deal": {
-    "text": "ஆமாம், கூலியை இரண்டு முறை எழுதிட்டேன். ஒன்றை நீக்கிட்டேன். இப்போ ₹3,200.",
-    "audio_url": "/api/lines/repair_demo/ta-IN/deal?v=e758032052d2"
+  "ask": {
+    "text": "கூலி இரண்டு முறை இருக்கு. நான் செய்தது ஒரு வேலையா, இரண்டா?",
+    "audio_url": "/api/lines/repair_demo/ta-IN/ask?v=f3b43f43529f"
+  },
+  "fee": {
+    "text": "சரி, ஒரு கூலியை நீக்கிட்டேன். ஆனா ₹300 பரிசோதனைக் கட்டணம் இருக்கு. மொத்தம் ₹3,500.",
+    "audio_url": "/api/lines/repair_demo/ta-IN/fee?v=4e83167e1d42"
+  },
+  "stands": {
+    "text": "பிரேக், செயின் இரண்டும் செய்தேன். இரண்டு வேலை, இதோ இரண்டு ஜாப் கார்டும். அதனால ₹4,500 தான்.",
+    "audio_url": "/api/lines/repair_demo/ta-IN/stands?v=66ea6e57694b"
   }
 }

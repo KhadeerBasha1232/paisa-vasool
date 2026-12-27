@@ -7,8 +7,16 @@
     "text": "ਕਿਹੜਾ ਖ਼ਰਚਾ ਵੇਖਾਂ? ਕੀ ਗ਼ਲਤ ਲੱਗ ਰਿਹਾ ਹੈ?",
     "audio_url": "/api/lines/repair_demo/pa-IN/push?v=aeb12322627f"
   },
-  "deal": {
-    "text": "ਸਹੀ ਕਿਹਾ, ਮਜ਼ਦੂਰੀ ਦੋ ਵਾਰ ਲਿਖੀ ਸੀ। ਇੱਕ ਹਟਾ ਦਿੱਤੀ। ਹੁਣ ₹3,200 ਹੋਏ।",
-    "audio_url": "/api/lines/repair_demo/pa-IN/deal?v=e8754a0dfd2f"
+  "ask": {
+    "text": "ਮਜ਼ਦੂਰੀ ਦੋ ਵਾਰ ਲਿਖੀ ਹੈ। ਮੈਂ ਇੱਕ ਕੰਮ ਕੀਤਾ ਸੀ ਜਾਂ ਦੋ?",
+    "audio_url": "/api/lines/repair_demo/pa-IN/ask?v=d6e6f2c02d7f"
+  },
+  "fee": {
+    "text": "ਠੀਕ ਹੈ, ਇੱਕ ਮਜ਼ਦੂਰੀ ਹਟਾ ਦਿੱਤੀ। ਪਰ ₹300 ਜਾਂਚ ਦੇ ਲੱਗਣਗੇ। ਕੁੱਲ ₹3,500 ਹੋਏ।",
+    "audio_url": "/api/lines/repair_demo/pa-IN/fee?v=586a005b2720"
+  },
+  "stands": {
+    "text": "ਮੈਂ ਬ੍ਰੇਕ ਤੇ ਚੇਨ, ਦੋਵੇਂ ਠੀਕ ਕੀਤੇ। ਦੋ ਕੰਮ ਹੋਏ, ਇਹ ਰਹੇ ਦੋਵੇਂ ਜੌਬ ਕਾਰਡ। ਇਸ ਲਈ ₹4,500 ਹੀ ਰਹਿਣਗੇ।",
+    "audio_url": "/api/lines/repair_demo/pa-IN/stands?v=668296c8f1e3"
   }
 }

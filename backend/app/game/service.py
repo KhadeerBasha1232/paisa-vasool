@@ -6,6 +6,7 @@ import random
 import time
 from typing import Any
 
+from app import steps
 from app.config import settings
 from app.game import content, engine, scam, speaking, style
 from app.game.reply import LiveReply
@@ -190,6 +191,7 @@ async def _write(session: Session, transcript: str, *, is_partner: bool) -> str:
     except client.SarvamError:
         pass
     if text is None:
+        steps.note("written")
         lines = content.load(level.id, session.language)["fallback"]
         text = lines[state.event].replace(OFFER_TOKEN, rupees(state.offer))
     return text
@@ -221,7 +223,8 @@ async def _make_reply(session: Session, reply: LiveReply, transcript: str) -> No
     offer = session.state.offer
     audio = b""
     try:
-        with timed("write reply"):
+        # Its own list, because the turn has been answered long before this is ready
+        with timed("write reply"), steps.collect() as reply.steps:
             text = await _write(session, transcript, is_partner=reply.speaker == "partner")
         session.history += [
             ("player", transcript),
@@ -229,8 +232,9 @@ async def _make_reply(session: Session, reply: LiveReply, transcript: str) -> No
         ]
         session.last_line = text
         await reply.set_text(text)
-        with timed("speak reply"):
+        with timed("speak reply"), steps.collect() as voice:
             audio = await _speak(session, reply, text)
+        reply.steps = [*reply.steps, *voice]
     finally:
         # Also runs when the call is ended early, so nobody is left waiting
         await reply.finish(audio)
@@ -318,10 +322,12 @@ async def play_turn(
         if session.reply:
             await session.reply.wait()
 
-        with timed("hear"):
-            transcript = await _hear(session, audio, content_type, text)
-        with timed("label"):
-            session.state = await _apply(session, transcript)
+        with steps.collect() as used:
+            with timed("hear"):
+                transcript = await _hear(session, audio, content_type, text)
+            with timed("label"):
+                session.state = await _apply(session, transcript)
+            steps.note("rules")
         for move in session.state.fresh:
             session.quotes[move] = transcript
         if session.state.event in _SLIPS and session.level.kind != "scam":
@@ -342,10 +348,12 @@ async def play_turn(
             ],
             "reply": None,
             "result": None,
+            "steps": used,
         }
         session.reply = None
         if session.state.event in _PREPARED:
             response["reply"] = _prepared_reply(session)
+            used.append({"service": "prepared", "ms": None, "ok": True})
             session.last_line = response["reply"]["text"]
         else:
             session.reply = _start_reply(session, transcript)

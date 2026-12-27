@@ -4,6 +4,7 @@ import { Navigate } from "react-router"
 
 import { preloadPortraits } from "@/components/characters/looks"
 import { PillButton } from "@/components/pill-button"
+import { UnderTheHood } from "@/components/under-the-hood"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatRupees } from "@/lib/format-rupees"
 import { CallStage } from "@/pages/play/components/call-stage"
@@ -123,6 +124,8 @@ export default function CallPage() {
           thinking={phase === "thinking" && !game.result}
           className="min-h-0 flex-1"
         />
+
+        <UnderTheHood steps={game.steps} className="shrink-0" />
 
         {facts.length > 0 && (
           <FactChips

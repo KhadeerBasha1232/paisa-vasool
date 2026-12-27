@@ -1,7 +1,9 @@
 import { api } from "@/lib/api/api-client"
 import { endpoints } from "@/lib/api/endpoints"
 import type { LanguageCode } from "@/lib/languages"
+import type { DemoMove } from "@/lib/repair-demo"
 import type { SecondTry } from "@/types/game"
+import type { WorkStep } from "@/types/steps"
 import type {
   Bill,
   CheckedBill,
@@ -62,9 +64,14 @@ export const toolsApi = {
       body: form({ ...words(question), language }),
     }),
 
-  repairDemo: (answer: string | Blob, language: LanguageCode, signal: AbortSignal) =>
-    api.post<{ said: string; duplicate: boolean }>(endpoints.repairDemo, {
-      body: form({ ...words(answer), language }),
+  repairDemo: (
+    answer: string | Blob,
+    step: "question" | "count",
+    language: LanguageCode,
+    signal: AbortSignal
+  ) =>
+    api.post<{ said: string; move: DemoMove; steps: WorkStep[] }>(endpoints.repairDemo, {
+      body: form({ ...words(answer), step, language }),
       signal,
     }),
 

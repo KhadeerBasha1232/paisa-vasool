@@ -380,6 +380,7 @@ async def live_reply(
         "text": reply.text,
         "speaker": reply.speaker,
         "audio": base64.b64encode(reply.audio).decode() or None,
+        "steps": reply.steps,
     }
 
 

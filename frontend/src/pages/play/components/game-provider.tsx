@@ -32,6 +32,7 @@ import {
 import { fetchReply } from "@/pages/play/lib/live-reply"
 import { paths } from "@/routes/paths"
 import type { GameResult, GameState, GoodMove, Speaker } from "@/types/game"
+import type { WorkStep } from "@/types/steps"
 
 export interface GameProviderProps {
   level: string
@@ -67,6 +68,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const [micReady, setMicReady] = useState(false)
   const [hint, setHint] = useState<string | null>(null)
   const [asking, setAsking] = useState(false)
+  const [steps, setSteps] = useState<WorkStep[]>([])
   const [duel, setDuel] = useState<Duel | null>(null)
   // Read once, because the address changes when the call starts
   const [search] = useSearchParams()
@@ -127,6 +129,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setMessages([])
       setGoodMoves([])
       setTurns([])
+      setSteps([])
       setHint(null)
       turnCount.current = 0
       knownTwist.current = false
@@ -248,6 +251,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
           setMessages((current) => [...current, { from: "twist", twist }])
         }
         setState(response.state)
+        setSteps(response.steps ?? [])
         setGoodMoves(response.good_moves)
         setHint(null)
         if (response.good_moves.length) {
@@ -272,6 +276,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
           clearTimeout(fillerTimer)
           await fillerDone
           if (!isCurrent()) return
+          setSteps((current) => [...current, ...reply.steps])
           await say(reply.text, reply.play, reply.speaker)
         }
         if (!isCurrent()) return
@@ -368,6 +373,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       hint,
       askingHint: asking,
       askHint: () => void askHint(),
+      steps,
       challenger,
       moneyCase,
       made,
@@ -399,6 +405,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       hint,
       asking,
       askHint,
+      steps,
       challenger,
       moneyCase,
       made,

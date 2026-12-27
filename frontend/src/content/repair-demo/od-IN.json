@@ -7,8 +7,16 @@
     "text": "କେଉଁ ଖର୍ଚ୍ଚ ଦେଖିବି? କ’ଣ ଭୁଲ୍ ଲାଗୁଛି?",
     "audio_url": "/api/lines/repair_demo/od-IN/push?v=7544b06cfb35"
   },
-  "deal": {
-    "text": "ଠିକ୍ କହିଲେ, ମଜୁରି ଦୁଇଥର ଲେଖିଥିଲି। ଗୋଟିଏ କାଟିଦେଲି। ଏବେ ₹3,200।",
-    "audio_url": "/api/lines/repair_demo/od-IN/deal?v=4063fbe3a06b"
+  "ask": {
+    "text": "ମଜୁରି ଦୁଇଥର ଲେଖା ଅଛି। ମୁଁ ଗୋଟିଏ କାମ କରିଥିଲି ନା ଦୁଇଟି?",
+    "audio_url": "/api/lines/repair_demo/od-IN/ask?v=9c1bd891fc6a"
+  },
+  "fee": {
+    "text": "ଠିକ୍ ଅଛି, ଗୋଟିଏ ମଜୁରି କାଟିଦେଲି। କିନ୍ତୁ ₹300 ଯାଞ୍ଚ ଫି ଅଛି। ମୋଟ ₹3,500।",
+    "audio_url": "/api/lines/repair_demo/od-IN/fee?v=ebee7c18a303"
+  },
+  "stands": {
+    "text": "ମୁଁ ବ୍ରେକ୍ ଆଉ ଚେନ୍, ଦୁଇଟି କାମ କରିଛି। ଏଇ ଦୁଇଟି ଜବ୍ କାର୍ଡ। ତେଣୁ ₹4,500 ହିଁ ରହିବ।",
+    "audio_url": "/api/lines/repair_demo/od-IN/stands?v=54031aa61d74"
   }
 }

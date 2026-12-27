@@ -20,7 +20,16 @@ Pictures taken from a local copy with the AI switched off, so Raju is using his 
 
 ## See it in 60 seconds
 
-[Try the repair shop demo](https://paisa-vasool-sarvam.vercel.app/demo). A ₹4,500 sample bill lists labour twice. Speak or type a question about the repeated charge. Saaras transcribes speech, Prism chooses between written mechanic replies, and Bulbul speaks them from recordings that are made once. You can also choose a scripted example, which takes over if the server is unavailable. The words stay on screen when there is no sound. Compare the ₹3,200 revised sample with the original to see the ₹1,300 reduction (28.9%), and save the receipt as a picture. Sample savings stay out of your jar.
+[Try the repair shop demo](https://paisa-vasool-sarvam.vercel.app/demo). A made-up ₹4,500 bill lists labour twice.
+
+1. Speak or type a question about the repeated charge. Asking for a discount changes nothing, because the mechanic wants a reason.
+2. He asks whether one job was done or two. Answer, or ask for the job cards.
+3. One charge comes off, but he adds a ₹300 inspection fee. The new bill is ₹3,500, so you save ₹1,000. Change the fee to ₹800 and the receipt changes to ₹4,000 and ₹500 saved.
+4. Tap **Try another outcome**. This time two jobs really were done, both job cards show it, and the honest answer is ₹0 saved.
+
+Saaras turns speech into text, Prism names the move, plain code does the maths, and Bulbul speaks written lines that are recorded once. If the connection drops, the demo stays where it was and offers to try again. It never wins on your behalf. A scripted example is there too, and it says that it is one. Sample savings stay out of your jar.
+
+Open **Under the hood** below any answer, here or in a call, to see which services did the work, whether each one was live or made earlier, and how long it took on our server.
 
 ## More ways to try it
 
@@ -100,7 +109,7 @@ Files are in `backend/app/sarvam/`.
 | Sarvam 105B | Labels moves, writes replies, plans and excuses, reads EMI offers and routes requests | `prompts.py`, `cases.py`, `excuses.py`, `emi.py`, `router.py` | A written line is used and the turn is free |
 | Bulbul v4 Pro | Speaks replies with emotion | `client.py` | Flash takes over after 1.6 seconds |
 | Bulbul v4 Flash | Backup voice | `client.py` | Captions stay on screen |
-| Sarvam Prism | Warning signs, scam calls, usernames, shared challenges and the repair shop demo | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py` | 105B judges scam calls. The demo uses its scripted example. Other checks ask to try again |
+| Sarvam Prism | Warning signs, scam calls, usernames, shared challenges and the repair shop demo | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py` | 105B judges scam calls. The demo and the other checks ask to try again |
 | Token Factory (Clef) | Warning signs in screenshots | `scam_check.py` | Asks to try again |
 | EmbeddingGemma 2 | Finds the right rights card in any language | `rights_search.py` | Every card can still be read |
 | Document AI | Reads bills, quotes and offer letters | `bills.py` | The player types the amount |
@@ -318,7 +327,7 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `GET /api/leaderboard` | Returns today's and the all-time tables |
 | `GET /api/levels` | Lists every level |
 | `GET /api/levels/{id}` | Returns a level's briefing |
-| `POST /api/repair-demo` | Checks whether a spoken or typed question challenges the repeated fee |
+| `POST /api/repair-demo` | Names the move in a spoken or typed answer to the mechanic |
 | `GET /api/sample` | Returns the home page's sample line |
 | `POST /api/games` | Starts a call |
 | `POST /api/games/{id}/turns` | Sends speech or text and returns the new offer |

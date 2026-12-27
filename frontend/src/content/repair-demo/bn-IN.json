@@ -7,8 +7,16 @@
     "text": "কোন খরচটা দেখব? কী ভুল মনে হচ্ছে?",
     "audio_url": "/api/lines/repair_demo/bn-IN/push?v=5dea6ccd702e"
   },
-  "deal": {
-    "text": "ঠিক বলেছেন, মজুরি দুবার লিখেছি। একটা বাদ দিলাম। এখন ₹3,200।",
-    "audio_url": "/api/lines/repair_demo/bn-IN/deal?v=954268dc75ad"
+  "ask": {
+    "text": "মজুরি দুবার লেখা আছে। আমি একটা কাজ করেছি, না দুটো?",
+    "audio_url": "/api/lines/repair_demo/bn-IN/ask?v=cf635fde66b1"
+  },
+  "fee": {
+    "text": "ঠিক আছে, একটা মজুরি বাদ দিলাম। তবে ₹300 পরীক্ষার ফি আছে। মোট ₹3,500।",
+    "audio_url": "/api/lines/repair_demo/bn-IN/fee?v=502d8b3c4a78"
+  },
+  "stands": {
+    "text": "আমি ব্রেক আর চেন, দুটোই ঠিক করেছি। দুটো কাজ, এই দেখুন দুটো জব কার্ড। তাই ₹4,500-ই থাকবে।",
+    "audio_url": "/api/lines/repair_demo/bn-IN/stands?v=557e3ac9997b"
   }
 }

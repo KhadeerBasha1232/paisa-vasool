@@ -7,8 +7,16 @@
     "text": "Which charge should I check? What looks off?",
     "audio_url": "/api/lines/repair_demo/en-IN/push?v=b2452554b88a"
   },
-  "deal": {
-    "text": "You’re right, I entered labour twice. I’ve taken one off. That comes to ₹3,200.",
-    "audio_url": "/api/lines/repair_demo/en-IN/deal?v=fa483657ae90"
+  "ask": {
+    "text": "Labour is on there twice. Did I do one job, or two?",
+    "audio_url": "/api/lines/repair_demo/en-IN/ask?v=7531978b55df"
+  },
+  "fee": {
+    "text": "Fine, I've taken one labour off. But there's a ₹300 inspection fee. That comes to ₹3,500.",
+    "audio_url": "/api/lines/repair_demo/en-IN/fee?v=91895db7a961"
+  },
+  "stands": {
+    "text": "I did the brakes and the chain. That's two jobs, and here are both job cards. So it stays ₹4,500.",
+    "audio_url": "/api/lines/repair_demo/en-IN/stands?v=334cefc15703"
   }
 }

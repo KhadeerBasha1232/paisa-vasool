@@ -7,8 +7,16 @@
     "text": "ഏത് ചെലവ് നോക്കണം? എന്താണ് തെറ്റെന്ന് തോന്നിയത്?",
     "audio_url": "/api/lines/repair_demo/ml-IN/push?v=ce74d165fa28"
   },
-  "deal": {
-    "text": "ശരിയാണ്, കൂലി രണ്ടുതവണ എഴുതി. ഒന്ന് ഒഴിവാക്കി. ഇപ്പോൾ ₹3,200.",
-    "audio_url": "/api/lines/repair_demo/ml-IN/deal?v=0fc183bc7c07"
+  "ask": {
+    "text": "കൂലി രണ്ടുതവണയുണ്ട്. ഞാൻ ചെയ്തത് ഒരു പണിയോ രണ്ടോ?",
+    "audio_url": "/api/lines/repair_demo/ml-IN/ask?v=677bb29a428a"
+  },
+  "fee": {
+    "text": "ശരി, ഒരു കൂലി ഒഴിവാക്കി. പക്ഷേ ₹300 പരിശോധനാ ഫീസുണ്ട്. ആകെ ₹3,500.",
+    "audio_url": "/api/lines/repair_demo/ml-IN/fee?v=240d6e112def"
+  },
+  "stands": {
+    "text": "ഞാൻ ബ്രേക്കും ചെയിനും ശരിയാക്കി. രണ്ടു പണി, ഇതാ രണ്ടു ജോബ് കാർഡും. അതുകൊണ്ട് ₹4,500 തന്നെ.",
+    "audio_url": "/api/lines/repair_demo/ml-IN/stands?v=805e2cf39b45"
   }
 }

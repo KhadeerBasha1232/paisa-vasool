@@ -7,8 +7,16 @@
     "text": "ఏ ఖర్చు చూడాలి? ఏం తేడా అనిపించింది?",
     "audio_url": "/api/lines/repair_demo/te-IN/push?v=a6e8aab0ad08"
   },
-  "deal": {
-    "text": "నిజమే, కూలీ రెండుసార్లు రాశాను. ఒకటి తీసేశాను. ఇప్పుడు ₹3,200.",
-    "audio_url": "/api/lines/repair_demo/te-IN/deal?v=0685e5a9bd03"
+  "ask": {
+    "text": "కూలీ రెండుసార్లు ఉంది. నేను చేసింది ఒక పనా, రెండు పనులా?",
+    "audio_url": "/api/lines/repair_demo/te-IN/ask?v=deda141cc7f6"
+  },
+  "fee": {
+    "text": "సరే, ఒక కూలీ తీసేశాను. కానీ ₹300 తనిఖీ ఫీజు ఉంది. మొత్తం ₹3,500.",
+    "audio_url": "/api/lines/repair_demo/te-IN/fee?v=f4aaa7ee5220"
+  },
+  "stands": {
+    "text": "నేను బ్రేకులు, చైన్ రెండూ చేశాను. రెండు పనులు, ఇవిగో రెండు జాబ్ కార్డులు. కాబట్టి ₹4,500 ఉంటుంది.",
+    "audio_url": "/api/lines/repair_demo/te-IN/stands?v=31c0235f6c2c"
   }
 }
