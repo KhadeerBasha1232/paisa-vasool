@@ -53,14 +53,17 @@ export function CheckStep({ item }: { item: MoneyCase }) {
       return
     }
     // Saved first, so nothing is lost if the plan can't be made
-    cases.update(item.id, { ...changed, plan: null, rights: undefined })
+    const revision = cases.revise(item.id, { ...changed, plan: null, rights: undefined })
+    // The amounts may be changed again, from another tab for example, while the plan is written
+    const isCurrent = () => cases.get(item.id)?.revision === revision
     setBusy(true)
     try {
       const plan = await caseApi.plan({ language, role, topic, offer, target, facts })
+      if (!isCurrent()) return
       cases.update(item.id, { plan })
       void navigate(paths.case(item.id, "plan"))
     } catch (error) {
-      toast.error(t(toolErrorKey(error, "caseAmountError")))
+      if (isCurrent()) toast.error(t(toolErrorKey(error, "caseAmountError")))
     } finally {
       setBusy(false)
     }

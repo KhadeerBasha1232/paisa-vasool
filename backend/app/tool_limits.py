@@ -12,6 +12,8 @@ Tool = Literal[
     "message",
     "bill",
     "bill_check",
+    "bill_fix",
+    "match",
     "voice",
     "case",
     "plan",

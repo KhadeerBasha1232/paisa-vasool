@@ -18,5 +18,9 @@
   "stands": {
     "text": "ମୁଁ ବ୍ରେକ୍ ଆଉ ଚେନ୍, ଦୁଇଟି କାମ କରିଛି। ଏଇ ଦୁଇଟି ଜବ୍ କାର୍ଡ। ତେଣୁ ₹4,500 ହିଁ ରହିବ।",
     "audio_url": "/api/lines/repair_demo/od-IN/stands?v=54031aa61d74"
+  },
+  "stop": {
+    "text": "କାରଣ ନାହିଁ, ବଦଳ ନାହିଁ। ବିଲ୍ ₹4,500 ହିଁ ରହିବ।",
+    "audio_url": "/api/lines/repair_demo/od-IN/stop?v=7ba4eb97276a"
   }
 }

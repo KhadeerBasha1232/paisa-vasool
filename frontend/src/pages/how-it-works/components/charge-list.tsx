@@ -1,0 +1,23 @@
+import { useLanguage, type TextKey } from "@/hooks/use-language"
+
+/** What the player decides in each real-life tool */
+const choices: { name: TextKey; text: TextKey }[] = [
+  { name: "tileBill", text: "chargeBill" },
+  { name: "proofTitle", text: "chargeProof" },
+  { name: "jarTitle", text: "chargeJar" },
+]
+
+/** The parts that never happen on their own. */
+export function ChargeList() {
+  const { t } = useLanguage()
+  return (
+    <dl className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+      {choices.map(({ name, text }) => (
+        <div key={name} className="reveal border-t border-primary/15 pt-4">
+          <dt className="text-lg font-semibold">{t(name)}</dt>
+          <dd className="mt-1 leading-relaxed text-muted-foreground">{t(text)}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

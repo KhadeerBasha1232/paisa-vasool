@@ -18,5 +18,9 @@
   "stands": {
     "text": "ನಾನು ಬ್ರೇಕ್ ಮತ್ತು ಚೈನ್ ಎರಡೂ ಮಾಡಿದೆ. ಎರಡು ಕೆಲಸ, ಇಲ್ಲಿವೆ ಎರಡೂ ಜಾಬ್ ಕಾರ್ಡ್. ಹಾಗಾಗಿ ₹4,500 ಇರುತ್ತೆ.",
     "audio_url": "/api/lines/repair_demo/kn-IN/stands?v=449d3d294346"
+  },
+  "stop": {
+    "text": "ಕಾರಣ ಇಲ್ಲ, ಬದಲಾವಣೆ ಇಲ್ಲ. ಬಿಲ್ ₹4,500 ಇರುತ್ತೆ.",
+    "audio_url": "/api/lines/repair_demo/kn-IN/stop?v=999e6afd6888"
   }
 }

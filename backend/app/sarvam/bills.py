@@ -1,8 +1,12 @@
 """Reads photos of bills, quotes and offer letters. The arithmetic is in game/bill_check.py."""
 
-from app.game import bill_check
+from dataclasses import dataclass
+
+from app.game import bill_check, bill_rows
 from app.game.custom import MAX_AMOUNT, MIN_AMOUNT, Role
+from app.game.text import numbers_in
 from app.sarvam import client
+from app.sarvam.cases import ask_json, json_object
 
 _ROLES: dict[str, Role] = {
     "rent_or_deposit": "landlord",
@@ -79,10 +83,52 @@ _LINES = {
 }
 
 
-async def read_lines(picture: bytes) -> tuple[bill_check.Bill, str]:
-    """Returns every row of the bill, and who it is from."""
-    raw = await client.extract(picture, _LINES)
-    return bill_check.read(raw), str(raw.get("seller") or "")[:60]
+@dataclass(frozen=True)
+class ReadBill:
+    rows: list[bill_rows.Row]
+    warnings: list[bill_rows.Warning]
+    discount: float
+    total: float | None
+    seller: str
+
+
+async def read_lines(picture: bytes) -> ReadBill:
+    """Returns every row of the bill, where it is on the photo, and who it is from."""
+    found = await client.extract_with_places(picture, _LINES)
+    raw = found.fields
+    rows = bill_rows.read(raw, found.notes)
+    return ReadBill(
+        rows,
+        bill_rows.warnings(raw, rows, partial=found.partial),
+        bill_check.clean_number(raw.get("discount")) or 0,
+        bill_check.clean_number(raw.get("total")),
+        str(raw.get("seller") or "")[:60],
+    )
+
+
+_CORRECTION = json_object({"row": {"type": ["integer", "null"]}, "amount": {"type": ["number", "null"]}})
+
+
+async def understand_correction(
+    said: str, rows: list[tuple[str, float | None]]
+) -> tuple[int, int] | None:
+    """Which row the player means and its new amount, or None. The player still has to confirm."""
+    system = """A bill was scanned, and the reader made a mistake. Say which row the person is correcting
+and the amount it should have. row: its number in the list, or null if it isn't clear.
+amount: the right amount in rupees, never the wrong one they mention. Null if they didn't say one.
+Example: "The labour is 350, not 850" gives the number of the labour row and 350."""
+    listed = {str(place): {"name": name, "read_as": amount} for place, (name, amount) in enumerate(rows, 1)}
+    answer = await ask_json(system, {"rows": listed, "said": said}, _CORRECTION, 60)
+    row, amount = answer.get("row"), answer.get("amount")
+    if not isinstance(row, int) or not 1 <= row <= len(rows):
+        return None
+    if isinstance(amount, bool) or not isinstance(amount, int | float) or amount <= 0:
+        return None
+    numbers = [int(number) for number in numbers_in(said) if number]
+    # With digits in the sentence, an amount that isn't one of them was made up
+    if numbers and round(amount) not in numbers:
+        return None
+    return row - 1, round(amount)
 
 
 _OFFER = {

@@ -5,17 +5,17 @@ from dataclasses import asdict
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 from pymongo.errors import PyMongoError
 
-from app import together, usage
+from app import steps, together, usage
 from app.api.games import CurrentPlayer
 from app.api.uploads import read_audio, read_picture
 from app.db import DatabaseUnavailable
-from app.game import bill_check, content, scam_signs
+from app.game import bill_check, bill_rows, content, scam_signs
 from app.game.sessions import GuestLimitReached, LimitReached, Player
 from app.game.text import hide_long_numbers
-from app.sarvam import bills, messages, own_voice, scam_check
+from app.sarvam import bills, client, matching, messages, own_voice, scam_check
 from app.sarvam.client import SarvamError
 from app.tool_limits import Tool, tool_limits
 
@@ -127,15 +127,107 @@ async def check_bill(
     """Reads every line of a bill or quote and checks the arithmetic."""
     data = await read_picture(picture)
     await count_use("bill_check", player)
-    try:
-        bill, seller = await bills.read_lines(data)
-    except SarvamError as error:
-        if error.status != 422:
-            raise tool_failed(error) from error
-        bill, seller = bill_check.Bill([]), ""
-    if not bill.items:
+    with steps.collect() as used:
+        try:
+            read = await bills.read_lines(data)
+        except SarvamError as error:
+            if error.status != 422:
+                raise tool_failed(error) from error
+            read = None
+    if read is None or not any(row.kind == "item" for row in read.rows):
         raise HTTPException(422, "We couldn't read the lines in that photo.")
-    return {"seller": seller, **asdict(bill), "findings": bill_check.check(bill)}
+    bill, findings = bill_rows.review(read.rows, read.discount, read.total)
+    return {
+        "seller": read.seller,
+        **asdict(bill),
+        "findings": findings,
+        "rows": [asdict(row) for row in read.rows],
+        "warnings": read.warnings,
+        "steps": used,
+    }
+
+
+MAX_ROWS = 2 * bill_check.MAX_ITEMS
+Money = Annotated[float, Field(ge=0, le=100_000_000)]
+
+
+class ReviewedRow(BaseModel):
+    id: str = Field(min_length=1, max_length=20)
+    kind: bill_rows.Kind
+    name: str = Field(max_length=80)
+    amount: Money | None
+    quantity: Money | None = None
+    rate: Money | None = None
+    percent: Money | None = None
+
+
+class ReviewedBill(BaseModel):
+    rows: list[ReviewedRow] = Field(max_length=MAX_ROWS)
+    discount: Money = 0
+    total: Money | None = None
+
+
+@router.post("/bill-review")
+def review_bill(body: ReviewedBill) -> dict[str, Any]:
+    """Checks the arithmetic again after a correction. Nothing is read a second time."""
+    rows = [bill_rows.Row(**row.model_dump()) for row in body.rows]
+    bill, findings = bill_rows.review(rows, body.discount, body.total)
+    return {**asdict(bill), "findings": findings}
+
+
+class NamedAmount(BaseModel):
+    name: str = Field(max_length=80)
+    amount: Money | None
+
+
+_row_list = TypeAdapter(Annotated[list[NamedAmount], Field(min_length=1, max_length=MAX_ROWS)])
+
+
+@router.post("/bill-correct")
+async def correct_bill(
+    player: CurrentPlayer,
+    language: Annotated[Language, Form()],
+    rows: Annotated[str, Form(max_length=20_000)],
+    text: Annotated[str, Form(max_length=300)] = "",
+    audio: Annotated[UploadFile | None, File()] = None,
+) -> dict[str, Any]:
+    """Finds the row and amount in a spoken or typed correction. The player confirms it."""
+    try:
+        listed = _row_list.validate_json(rows)
+    except ValidationError as error:
+        raise HTTPException(422, "These rows can't be used.") from error
+    recording = await read_audio(audio) if audio else None
+    if not recording and not text.strip():
+        raise HTTPException(422, "Please say or type something.")
+    await count_use("bill_fix", player)
+    try:
+        said = await client.transcribe(*recording, language) if recording else text
+        said = hide_long_numbers(" ".join(said.split()))
+        if not said:
+            raise HTTPException(422, "We couldn't hear that. Please try again.")
+        found = await bills.understand_correction(said, [(row.name, row.amount) for row in listed])
+    except SarvamError as error:
+        raise tool_failed(error) from error
+    row, amount = found or (None, None)
+    return {"said": said, "row": row, "amount": amount}
+
+
+Name = Annotated[str, Field(min_length=1, max_length=80)]
+
+
+class Names(BaseModel):
+    first: list[Name] = Field(min_length=1, max_length=bill_check.MAX_ITEMS)
+    last: list[Name] = Field(min_length=1, max_length=bill_check.MAX_ITEMS)
+
+
+@router.post("/match-names")
+async def match_names(body: Names, player: CurrentPlayer) -> list[dict[str, str]]:
+    """Names that may mean the same thing. Only the names are sent, never the amounts."""
+    await count_use("match", player)
+    try:
+        return await matching.likely_pairs(body.first, body.last)
+    except SarvamError as error:
+        raise tool_failed(error) from error
 
 
 @router.post("/offer")

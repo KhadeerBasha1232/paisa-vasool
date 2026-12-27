@@ -4,6 +4,9 @@ import { useNavigate } from "react-router"
 
 import { useLanguage } from "@/hooks/use-language"
 import { cases } from "@/lib/cases"
+import { formatExact } from "@/lib/format-rupees"
+import { outcomes, useOutcomes } from "@/lib/outcomes"
+import { toRupees } from "@/lib/paise"
 import { paths } from "@/routes/paths"
 
 const look =
@@ -14,6 +17,16 @@ export function DeleteCase({ id }: { id: string }) {
   const { t } = useLanguage()
   const navigate = useNavigate()
   const [asking, setAsking] = useState(false)
+  const outcomeId = `case:${id}`
+  const outcome = useOutcomes().entries.find((entry) => entry.id === outcomeId)
+  const inJar = outcome?.paise ? formatExact(toRupees(outcome.paise)) : null
+
+  const remove = (keepMoney: boolean) => {
+    void navigate(paths.cases, { replace: true })
+    if (keepMoney) outcomes.forget(outcomeId)
+    else outcomes.remove(outcomeId)
+    cases.remove(id)
+  }
 
   if (!asking) {
     return (
@@ -37,15 +50,21 @@ export function DeleteCase({ id }: { id: string }) {
       >
         {t("back")}
       </button>
+      {inJar && (
+        <button
+          type="button"
+          onClick={() => remove(true)}
+          className={`${look} text-destructive hover:bg-destructive/10`}
+        >
+          {t("caseDeleteKeep", { amount: inJar })}
+        </button>
+      )}
       <button
         type="button"
-        onClick={() => {
-          void navigate(paths.cases, { replace: true })
-          cases.remove(id)
-        }}
+        onClick={() => remove(false)}
         className={`${look} text-destructive hover:bg-destructive/10`}
       >
-        {t("caseDeleteYes")}
+        {t(inJar ? "caseDeleteAll" : "caseDeleteYes")}
       </button>
     </div>
   )

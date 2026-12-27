@@ -23,6 +23,7 @@ import { ShortGames } from "@/components/short-games"
 import { StoryCard } from "@/components/story-card"
 import { Tilt } from "@/components/tilt"
 import { useLanguage } from "@/hooks/use-language"
+import { useCases } from "@/lib/cases"
 import { CallPreview } from "@/pages/landing/components/call-preview"
 import { HearSample } from "@/pages/landing/components/hear-sample"
 import { TalkingFaces } from "@/pages/landing/components/talking-faces"
@@ -34,6 +35,7 @@ const heroButton = "h-auto min-h-12 min-w-0 shrink px-6 py-2 text-center"
 
 export default function LandingPage() {
   const { t } = useLanguage()
+  const openCase = useCases().find(({ final }) => final === null)
   const steps = [
     { icon: RiFileList3Line, title: t("how1Title"), text: t("how1Text") },
     { icon: RiPhoneLine, title: t("how2Title"), text: t("how2Text") },
@@ -67,8 +69,12 @@ export default function LandingPage() {
               <PillLink to={paths.demo} className={heroButton}>
                 <RiPlayCircleLine /> {t("proofTry")}
               </PillLink>
-              <PillLink to={paths.cases} tone="light" className={heroButton}>
-                {t("homeProblem")} <RiArrowRightLine />
+              <PillLink
+                to={openCase ? paths.case(openCase.id) : paths.cases}
+                tone="light"
+                className={heroButton}
+              >
+                {t(openCase ? "caseContinue" : "homeProblem")} <RiArrowRightLine />
               </PillLink>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm lg:justify-start">

@@ -3,6 +3,8 @@ import type { CheckedBill } from "@/types/tools"
 export const PARTS = 1900
 export const LABOUR = 1300
 export const DEFAULT_FEE = 300
+/** After this many turns without a reason, the mechanic stops talking about it */
+export const MAX_MISSES = 3
 
 /** The two made-up repairs. Only the job cards tell them apart. */
 export type Repair = "one_job" | "two_jobs"

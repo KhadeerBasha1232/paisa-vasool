@@ -1,56 +1,91 @@
 import { useState } from "react"
-import { RiSafe2Line } from "@remixicon/react"
+import { RiCheckLine, RiSafe2Line } from "@remixicon/react"
+import { toast } from "sonner"
 
 import { CoinRain } from "@/components/coin-rain"
 import { PillButton } from "@/components/pill-button"
 import { PillLink } from "@/components/pill-link"
 import { useLanguage } from "@/hooks/use-language"
 import { audioPlayer } from "@/lib/audio-player"
-import { countedReceipts, useIsCounted } from "@/lib/counted-receipts"
-import { deviceProgress } from "@/lib/device-progress"
-import { formatRupees } from "@/lib/format-rupees"
+import { formatExact } from "@/lib/format-rupees"
+import { outcomes, useOutcomes } from "@/lib/outcomes"
+import { toPaise } from "@/lib/paise"
 import { paths } from "@/routes/paths"
 
 export interface AddToJarProps {
+  /** The same ID corrects the same entry, so nothing counts twice */
+  id: string
+  label: string
   before: number
   after: number
-  onAdded: () => void
+  /** The saving for the same work, in rupees. It can be zero or less. */
+  saved: number
+  /** Closing a case with nothing saved is a result too */
+  canClose?: boolean
+  onSaved?: () => void
 }
 
-/** Puts a real saving in the money jar, once for each pair of bills. */
-export function AddToJar({ before, after, onAdded }: AddToJarProps) {
+/** Puts a real saving in the money jar, or corrects one that is there. */
+export function AddToJar({
+  id,
+  label,
+  before,
+  after,
+  saved,
+  canClose = false,
+  onSaved,
+}: AddToJarProps) {
   const { t } = useLanguage()
-  const counted = useIsCounted(before, after)
+  const { entries } = useOutcomes()
   const [celebrate, setCelebrate] = useState(false)
-  // The jar holds whole rupees
-  const saved = Math.round(before - after)
-  if (saved < 1) return null
+  const [isOther, setIsOther] = useState(false)
+  const old = entries.find((entry) => entry.id === id)
+  const paise = Math.max(0, toPaise(saved))
+  const totals: [number, number] = [toPaise(before), toPaise(after)]
+  const isDone =
+    old?.paise === paise && old.evidence === "document" && old.totals?.join() === totals.join()
+
+  if (isDone) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        {celebrate && <CoinRain />}
+        <p role="status" className="flex gap-2 leading-relaxed">
+          <RiCheckLine className="mt-0.5 size-5 shrink-0 text-gain" />
+          {paise > 0 ? t("doneSaved", { amount: formatExact(saved) }) : t("doneNothing")}
+        </p>
+        <PillLink to={paths.progress} tone="light" className="h-auto min-h-12 py-2">
+          <RiSafe2Line /> {t("jarTitle")}
+        </PillLink>
+      </div>
+    )
+  }
+  if (paise === 0 && !old && !canClose) return null
 
   const add = () => {
-    deviceProgress.addReal(saved)
-    countedReceipts.add(before, after)
-    audioPlayer.unlock()
-    audioPlayer.coins()
-    setCelebrate(true)
-    onAdded()
+    if (!outcomes.put({ id, label, evidence: "document", paise, totals })) {
+      toast.warning(t("storageFailed"))
+    }
+    if (paise > 0) {
+      audioPlayer.unlock()
+      audioPlayer.coins()
+      setCelebrate(true)
+    }
+    onSaved?.()
   }
 
-  if (!counted) {
+  if (paise > 0 && !isOther && !old && outcomes.hasTotals(before, after, id)) {
     return (
-      <PillButton className="h-auto min-h-12 py-2" onClick={add}>
-        <RiSafe2Line /> {t("proofJar")}
-      </PillButton>
+      <div className="flex flex-col items-start gap-3 rounded-xl border border-saffron/40 bg-[#fff6ec] p-4">
+        <p className="leading-relaxed">{t("ledgerSame")}</p>
+        <PillButton tone="light" onClick={() => setIsOther(true)}>
+          {t("ledgerOther")}
+        </PillButton>
+      </div>
     )
   }
   return (
-    <div className="flex flex-col items-start gap-3">
-      {celebrate && <CoinRain />}
-      <p role="status" className="leading-relaxed">
-        {t("doneSaved", { amount: formatRupees(saved) })}
-      </p>
-      <PillLink to={paths.progress} tone="light" className="h-auto min-h-12 py-2">
-        <RiSafe2Line /> {t("jarTitle")}
-      </PillLink>
-    </div>
+    <PillButton className="h-auto min-h-12 py-2" onClick={add}>
+      <RiSafe2Line /> {paise > 0 ? t("proofJar") : t("caseClose")}
+    </PillButton>
   )
 }

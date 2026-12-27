@@ -18,5 +18,9 @@
   "stands": {
     "text": "ਮੈਂ ਬ੍ਰੇਕ ਤੇ ਚੇਨ, ਦੋਵੇਂ ਠੀਕ ਕੀਤੇ। ਦੋ ਕੰਮ ਹੋਏ, ਇਹ ਰਹੇ ਦੋਵੇਂ ਜੌਬ ਕਾਰਡ। ਇਸ ਲਈ ₹4,500 ਹੀ ਰਹਿਣਗੇ।",
     "audio_url": "/api/lines/repair_demo/pa-IN/stands?v=668296c8f1e3"
+  },
+  "stop": {
+    "text": "ਵਜ੍ਹਾ ਨਹੀਂ, ਤਾਂ ਬਦਲਾਅ ਨਹੀਂ। ਬਿੱਲ ₹4,500 ਹੀ ਰਹੇਗਾ।",
+    "audio_url": "/api/lines/repair_demo/pa-IN/stop?v=f8119ce30f7d"
   }
 }

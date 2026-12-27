@@ -18,5 +18,9 @@
   "stands": {
     "text": "ഞാൻ ബ്രേക്കും ചെയിനും ശരിയാക്കി. രണ്ടു പണി, ഇതാ രണ്ടു ജോബ് കാർഡും. അതുകൊണ്ട് ₹4,500 തന്നെ.",
     "audio_url": "/api/lines/repair_demo/ml-IN/stands?v=805e2cf39b45"
+  },
+  "stop": {
+    "text": "കാരണമില്ല, മാറ്റവുമില്ല. ബിൽ ₹4,500 തന്നെ.",
+    "audio_url": "/api/lines/repair_demo/ml-IN/stop?v=d767cfbc4ced"
   }
 }

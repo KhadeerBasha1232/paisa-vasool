@@ -18,5 +18,9 @@
   "stands": {
     "text": "பிரேக், செயின் இரண்டும் செய்தேன். இரண்டு வேலை, இதோ இரண்டு ஜாப் கார்டும். அதனால ₹4,500 தான்.",
     "audio_url": "/api/lines/repair_demo/ta-IN/stands?v=66ea6e57694b"
+  },
+  "stop": {
+    "text": "காரணம் இல்லை, மாற்றமும் இல்லை. பில் ₹4,500 தான்.",
+    "audio_url": "/api/lines/repair_demo/ta-IN/stop?v=fdcbf1943f02"
   }
 }

@@ -18,14 +18,21 @@ export const emptyDraft: CaseDraft = {
 
 /** The player's cases, newest first. */
 export const cases = {
+  all: () => store.get(),
   get: (id: string) => store.get().find((item) => item.id === id),
-  add: (draft: CaseDraft) => {
+  add: (draft: CaseDraft & Pick<MoneyCase, "bill">) => {
     const id = Date.now().toString(36)
     store.set([
       { ...draft, id, created: Date.now(), plan: null, limit: null, rehearsed: null, final: null },
       ...store.get(),
     ])
     return id
+  },
+  /** Marks the facts or amounts as changed, so an answer to an older version isn't used */
+  revise: (id: string, change: Partial<MoneyCase>) => {
+    const revision = (cases.get(id)?.revision ?? 0) + 1
+    cases.update(id, { ...change, revision })
+    return revision
   },
   update: (id: string, change: Partial<MoneyCase>) =>
     store.set(store.get().map((item) => (item.id === id ? { ...item, ...change } : item))),

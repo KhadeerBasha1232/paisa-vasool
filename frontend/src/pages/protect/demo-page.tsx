@@ -19,6 +19,7 @@ import { audioPlayer } from "@/lib/audio-player"
 import { formatExact, formatRupees } from "@/lib/format-rupees"
 import {
   DEFAULT_FEE,
+  MAX_MISSES,
   firstBill,
   LABOUR,
   lastBill,
@@ -35,7 +36,7 @@ import { paths } from "@/routes/paths"
 import type { WorkStep } from "@/types/steps"
 
 /** What the mechanic can say. `npm run pages` writes these from the server's files. */
-type LineName = "opening" | "push" | "ask" | "fee" | "stands"
+type LineName = "opening" | "push" | "ask" | "fee" | "stands" | "stop"
 type Lines = Record<LineName, { text: string; audio_url: string }>
 
 const stages: DemoStage[] = ["bill", "talk", "count", "reply", "receipt"]
@@ -53,6 +54,8 @@ export default function DemoPage() {
   const [repair, setRepair] = useState<Repair>("one_job")
   const [line, setLine] = useState<LineName>("opening")
   const [cards, setCards] = useState(false)
+  /** Turns that gave no reason to change anything */
+  const [misses, setMisses] = useState(0)
   const [busy, setBusy] = useState(false)
   const [scripted, setScripted] = useState(false)
   const [said, setSaid] = useState("")
@@ -69,7 +72,8 @@ export default function DemoPage() {
 
   const names = { parts: t("proofParts"), labour: t("proofLabour"), fee: t("demoFee") }
   const first = firstBill(names.parts, names.labour)
-  const last = lastBill(repair, names, fee ?? 0)
+  const gaveUp = misses >= MAX_MISSES
+  const last = gaveUp ? first : lastBill(repair, names, fee ?? 0)
   const net = first.total - last.total
   const suggestion = t("sayTwice", { name: names.labour })
   const isTalking = stage === "talk" || stage === "count"
@@ -95,6 +99,14 @@ export default function DemoPage() {
     setLost(null)
     setSteps([...work, RULES])
     if (next.showCards) setCards(true)
+    if (stage === "talk" && next.stage === "talk") {
+      setMisses(misses + 1)
+      if (misses + 1 >= MAX_MISSES) {
+        setStage("reply")
+        speak("stop")
+        return
+      }
+    }
     setStage(next.stage)
     if (next.stage === "reply") speak(repair === "two_jobs" ? "stands" : "fee")
     else speak(next.stage === "count" ? "ask" : "push")
@@ -140,6 +152,7 @@ export default function DemoPage() {
     hush()
     setRepair(next)
     setCards(false)
+    setMisses(0)
     setSaid("")
     setScripted(false)
     setSteps([])
@@ -166,7 +179,7 @@ export default function DemoPage() {
       <div ref={face}>
         <ToolCard
           character="repair"
-          mood={stage === "receipt" ? "happy" : isTalking ? "hurt" : "warm"}
+          mood={stage === "receipt" && !gaveUp ? "happy" : isTalking ? "hurt" : "warm"}
           title={t("proofRepair")}
           text={t("proofSample")}
           privacy={isTalking ? t("writePrivacy") : undefined}
@@ -327,7 +340,11 @@ export default function DemoPage() {
 
           {stage === "receipt" && (
             <>
-              {repair === "one_job" ? (
+              {gaveUp ? (
+                <p role="status" className="w-full rounded-xl bg-secondary p-4 leading-relaxed">
+                  {t("demoNoReason")}
+                </p>
+              ) : repair === "one_job" ? (
                 <div className="flex w-full flex-col gap-2 rounded-xl border border-saffron/40 bg-[#fff6ec] p-4">
                   <Label htmlFor="demo-fee" className="leading-relaxed">
                     {t("demoFee")} · {t("demoTryFee")}

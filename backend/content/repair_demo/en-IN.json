@@ -4,6 +4,7 @@
     "push": "Which charge should I check? What looks off?",
     "ask": "Labour is on there twice. Did I do one job, or two?",
     "fee": "Fine, I've taken one labour off. But there's a ₹300 inspection fee. That comes to ₹3,500.",
-    "stands": "I did the brakes and the chain. That's two jobs, and here are both job cards. So it stays ₹4,500."
+    "stands": "I did the brakes and the chain. That's two jobs, and here are both job cards. So it stays ₹4,500.",
+    "stop": "No reason, no change. The bill stays ₹4,500."
   }
 }

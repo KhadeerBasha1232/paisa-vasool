@@ -2,7 +2,8 @@ import { useSyncExternalStore } from "react"
 
 export interface DeviceStore<T> {
   get: () => T
-  set: (value: T) => void
+  /** False when the browser couldn't keep it, so it lasts only until the page closes */
+  set: (value: T) => boolean
   subscribe: (listener: () => void) => () => void
 }
 
@@ -22,16 +23,26 @@ export function createDeviceStore<T>(
   }
   let current = read()
   const listeners = new Set<() => void>()
+  const tell = () => listeners.forEach((listener) => listener())
+  // Another tab changed it. Without this, the next change here would undo theirs
+  globalThis.window?.addEventListener("storage", (event) => {
+    if (event.key !== key) return
+    current = read()
+    tell()
+  })
   return {
     get: () => current,
     set: (value) => {
       current = value
+      let kept = true
       try {
         localStorage.setItem(key, JSON.stringify(value))
       } catch {
         // A full or blocked storage only means it's forgotten when the page closes
+        kept = false
       }
-      listeners.forEach((listener) => listener())
+      tell()
+      return kept
     },
     subscribe: (listener) => {
       listeners.add(listener)

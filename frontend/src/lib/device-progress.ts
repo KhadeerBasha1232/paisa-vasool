@@ -11,7 +11,7 @@ export interface DeviceProgress {
   /** Best percentage for each level played here */
   best: Record<string, number>
   goal: SavingsGoal | null
-  /** Rupees the player says they saved in real life */
+  /** The old total of real savings. `outcomes` took it over, and this copy is never changed. */
   real: number
 }
 
@@ -48,5 +48,4 @@ export const deviceProgress = {
       best: { ...current.best, [level]: Math.max(current.best[level] ?? 0, percent) },
     }),
   setGoal: (goal: SavingsGoal | null) => update({ goal }),
-  addReal: (amount: number) => update({ real: current.real + amount }),
 }

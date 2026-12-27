@@ -1,5 +1,6 @@
 import type { RightsCardId } from "@/lib/rights"
 import type { OwnRole } from "@/types/game"
+import type { CheckedBill } from "@/types/tools"
 
 /** What the server understood from the player's words. Anything unclear is null. */
 export interface CaseDraft {
@@ -46,6 +47,10 @@ export interface MoneyCase extends CaseDraft {
   rehearsed: number | null
   /** What they agreed on in the end */
   final: number | null
+  /** The first bill, once the player has reviewed it */
+  bill?: CheckedBill
+  /** Goes up when the facts or amounts change */
+  revision?: number
 }
 
 export interface PlanRequest {

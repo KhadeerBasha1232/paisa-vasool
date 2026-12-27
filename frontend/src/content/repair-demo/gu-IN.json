@@ -18,5 +18,9 @@
   "stands": {
     "text": "મેં બ્રેક અને ચેઇન, બંને રિપેર કર્યાં. બે કામ થયાં, આ રહ્યા બંને જોબ કાર્ડ. એટલે ₹4,500 જ રહેશે.",
     "audio_url": "/api/lines/repair_demo/gu-IN/stands?v=5c94858a1654"
+  },
+  "stop": {
+    "text": "કારણ નહીં, તો ફેરફાર નહીં. બિલ ₹4,500 જ રહેશે.",
+    "audio_url": "/api/lines/repair_demo/gu-IN/stop?v=2dc021b958a4"
   }
 }

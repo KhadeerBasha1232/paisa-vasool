@@ -2,7 +2,7 @@ import { portraitUrl } from "@/components/characters/looks"
 import type { TextKey } from "@/hooks/use-language"
 import type { PastCall } from "@/lib/call-history"
 import type { DeviceProgress } from "@/lib/device-progress"
-import { formatRupees } from "@/lib/format-rupees"
+import { formatExact, formatRupees } from "@/lib/format-rupees"
 import { skills } from "@/lib/skills"
 import type { Skill } from "@/types/game"
 
@@ -42,9 +42,9 @@ export function storyCards({ calls, progress, strongest, nameOf }: StoryFacts, t
     {
       id: "won",
       label: t("wrapWon"),
-      big: formatRupees(progress.real + progress.saved),
+      big: formatExact(progress.real + progress.saved),
       small: t("wrapWonText", {
-        real: formatRupees(progress.real),
+        real: formatExact(progress.real),
         practice: formatRupees(progress.saved),
       }),
       portrait: portraitUrl("own", "happy"),

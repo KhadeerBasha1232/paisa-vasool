@@ -6,6 +6,7 @@ import type { SecondTry } from "@/types/game"
 import type { WorkStep } from "@/types/steps"
 import type {
   Bill,
+  BillRow,
   CheckedBill,
   Directions,
   EmiFigures,
@@ -56,6 +57,38 @@ export const toolsApi = {
   /** Every line of a bill or quote, with what is worth asking about */
   checkBill: (picture: Blob) =>
     api.post<CheckedBill>(endpoints.billCheck, { body: form({ picture }) }),
+
+  /** Checks the arithmetic again after a correction */
+  reviewBill: ({ rows = [], discount, total }: CheckedBill) =>
+    api.post<Pick<CheckedBill, "findings">>(endpoints.billReview, {
+      body: {
+        rows: rows.map(({ id, kind, name, amount, quantity, rate, percent }) => ({
+          id,
+          kind,
+          name,
+          amount,
+          quantity,
+          rate,
+          percent,
+        })),
+        discount,
+        total,
+      },
+    }),
+
+  /** The row and amount in a spoken correction. Nothing changes until the player agrees. */
+  correctBill: (answer: string | Blob, rows: BillRow[], language: LanguageCode) =>
+    api.post<{ said: string; row: number | null; amount: number | null }>(endpoints.billCorrect, {
+      body: form({
+        ...words(answer),
+        language,
+        rows: JSON.stringify(rows.map(({ name, amount }) => ({ name, amount }))),
+      }),
+    }),
+
+  /** Names on two bills that may mean the same thing */
+  matchNames: (first: string[], last: string[]) =>
+    api.post<{ first: string; last: string }[]>(endpoints.matchNames, { body: { first, last } }),
 
   readOffer: (picture: Blob) => api.post<Offer>(endpoints.offer, { body: form({ picture }) }),
 

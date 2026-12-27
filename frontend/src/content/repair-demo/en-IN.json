@@ -18,5 +18,9 @@
   "stands": {
     "text": "I did the brakes and the chain. That's two jobs, and here are both job cards. So it stays ₹4,500.",
     "audio_url": "/api/lines/repair_demo/en-IN/stands?v=334cefc15703"
+  },
+  "stop": {
+    "text": "No reason, no change. The bill stays ₹4,500.",
+    "audio_url": "/api/lines/repair_demo/en-IN/stop?v=70e9c9649f95"
   }
 }

@@ -1,8 +1,10 @@
 import { useState } from "react"
 import type { FormEvent } from "react"
 import { RiAddLine, RiPencilLine } from "@remixicon/react"
+import { toast } from "sonner"
 
 import { PillButton } from "@/components/pill-button"
+import { ExactInput } from "@/components/exact-input"
 import { RupeeInput } from "@/components/rupee-input"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -11,7 +13,10 @@ import { useLanguage } from "@/hooks/use-language"
 import { useProgress } from "@/hooks/use-progress"
 import { audioPlayer } from "@/lib/audio-player"
 import { deviceProgress } from "@/lib/device-progress"
-import { formatRupees } from "@/lib/format-rupees"
+import { formatExact, formatRupees } from "@/lib/format-rupees"
+import { newId } from "@/lib/new-id"
+import { outcomes } from "@/lib/outcomes"
+import { toPaise } from "@/lib/paise"
 import { JarPicture } from "@/pages/progress/components/jar-picture"
 
 const MAX_NAME_LENGTH = 40
@@ -37,7 +42,8 @@ export function MoneyJar() {
     if (!added) return
     audioPlayer.unlock()
     audioPlayer.coins()
-    deviceProgress.addReal(added)
+    const entry = { id: `added:${newId()}`, label: "", evidence: "self", paise: toPaise(added) } as const
+    if (!outcomes.put(entry)) toast.warning(t("storageFailed"))
     setAdded(null)
   }
 
@@ -59,7 +65,7 @@ export function MoneyJar() {
                 <RiPencilLine className="size-4.5" />
               </button>
             </p>
-            <p className="heading text-5xl tabular-nums">{formatRupees(shown)}</p>
+            <p className="heading text-5xl tabular-nums">{formatExact(shown === Math.round(real) ? real : shown)}</p>
             <p className="mt-1 text-muted-foreground">
               {real >= goal.amount
                 ? t("jarFull")
@@ -70,7 +76,7 @@ export function MoneyJar() {
             <Label htmlFor="jar-add">{t("jarAdd")}</Label>
             <div className="flex gap-2">
               <div className="min-w-0 flex-1">
-                <RupeeInput id="jar-add" value={added} onChange={setAdded} />
+                <ExactInput id="jar-add" value={added} onChange={setAdded} />
               </div>
               <PillButton type="submit" className="h-11 shrink-0 px-5" disabled={!added}>
                 <RiAddLine /> {t("add")}

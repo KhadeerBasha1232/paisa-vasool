@@ -18,5 +18,9 @@
   "stands": {
     "text": "আমি ব্রেক আর চেন, দুটোই ঠিক করেছি। দুটো কাজ, এই দেখুন দুটো জব কার্ড। তাই ₹4,500-ই থাকবে।",
     "audio_url": "/api/lines/repair_demo/bn-IN/stands?v=557e3ac9997b"
+  },
+  "stop": {
+    "text": "কারণ নেই, তাই বদলও নেই। বিল ₹4,500-ই থাকল।",
+    "audio_url": "/api/lines/repair_demo/bn-IN/stop?v=113dc42b0066"
   }
 }

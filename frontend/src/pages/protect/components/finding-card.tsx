@@ -1,7 +1,9 @@
+import type { ReactNode } from "react"
 import { RiErrorWarningLine } from "@remixicon/react"
 
 import { useLanguage } from "@/hooks/use-language"
 import { formatExact } from "@/lib/format-rupees"
+
 import type { BillFinding } from "@/types/tools"
 
 type Translate = ReturnType<typeof useLanguage>["t"]
@@ -13,7 +15,8 @@ export function describeFinding(finding: BillFinding, t: Translate) {
     case "line":
     case "tax": {
       const values = {
-        ...finding,
+        name: finding.kind === "sum" ? "" : finding.name,
+        percent: finding.kind === "tax" ? finding.percent : 0,
         expected: formatExact(finding.expected),
         printed: formatExact(finding.printed),
       }
@@ -41,8 +44,14 @@ function whatToSay(finding: BillFinding, t: Translate) {
   }
 }
 
+export interface FindingCardProps {
+  finding: BillFinding
+  /** What the player can decide about it */
+  children?: ReactNode
+}
+
 /** One thing worth asking about, with a line to say. */
-export function FindingCard({ finding }: { finding: BillFinding }) {
+export function FindingCard({ finding, children }: FindingCardProps) {
   const { t } = useLanguage()
   return (
     <li className="flex gap-3 rounded-xl border bg-card p-4">
@@ -53,6 +62,7 @@ export function FindingCard({ finding }: { finding: BillFinding }) {
           <span className="block text-sm text-muted-foreground">{t("rightsSay")}</span>“
           {whatToSay(finding, t)}”
         </p>
+        {children && <div className="mt-3">{children}</div>}
       </div>
     </li>
   )

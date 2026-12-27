@@ -18,5 +18,9 @@
   "stands": {
     "text": "నేను బ్రేకులు, చైన్ రెండూ చేశాను. రెండు పనులు, ఇవిగో రెండు జాబ్ కార్డులు. కాబట్టి ₹4,500 ఉంటుంది.",
     "audio_url": "/api/lines/repair_demo/te-IN/stands?v=31c0235f6c2c"
+  },
+  "stop": {
+    "text": "కారణం లేదు, మార్పూ లేదు. బిల్లు ₹4,500 గానే ఉంటుంది.",
+    "audio_url": "/api/lines/repair_demo/te-IN/stop?v=410fbae0b1e2"
   }
 }

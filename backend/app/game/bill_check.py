@@ -13,13 +13,13 @@ TAX_ROUNDING = 2.0
 _SERVICE = re.compile(r"service\s*(charge|fee|chg)|s\.?\s?c\.?$|सर्विस|सेवा", re.IGNORECASE)
 
 
-def _number(value: object) -> float | None:
+def clean_number(value: object) -> float | None:
     if isinstance(value, bool) or not isinstance(value, int | float):
         return None
     return round(float(value), 2) if 0 <= value <= 100_000_000 else None
 
 
-def _name(value: object) -> str:
+def clean_name(value: object) -> str:
     return " ".join(value.split())[:80] if isinstance(value, str) else ""
 
 
@@ -60,16 +60,16 @@ def read(raw: dict[str, Any]) -> Bill:
         return [row for row in found if isinstance(row, dict)] if isinstance(found, list) else []
 
     items = [
-        Line(_name(row.get("name")), amount, _number(row.get("quantity")), _number(row.get("rate")))
+        Line(clean_name(row.get("name")), amount, clean_number(row.get("quantity")), clean_number(row.get("rate")))
         for row in rows("items")[:MAX_ITEMS]
-        if (amount := _number(row.get("amount"))) is not None
+        if (amount := clean_number(row.get("amount"))) is not None
     ]
     charges = [
-        Charge(_name(row.get("name")), amount, _number(row.get("percent")))
+        Charge(clean_name(row.get("name")), amount, clean_number(row.get("percent")))
         for row in rows("charges")[:MAX_ITEMS]
-        if (amount := _number(row.get("amount")))
+        if (amount := clean_number(row.get("amount")))
     ]
-    return Bill(items, charges, _number(raw.get("discount")) or 0, _number(raw.get("total")))
+    return Bill(items, charges, clean_number(raw.get("discount")) or 0, clean_number(raw.get("total")))
 
 
 def _found(kind: Finding, amount: float, **details: Any) -> dict[str, Any]:
@@ -77,9 +77,10 @@ def _found(kind: Finding, amount: float, **details: Any) -> dict[str, Any]:
 
 
 def check(bill: Bill) -> list[dict[str, Any]]:
-    """Things worth asking about. `amount` is how much each one may have added."""
+    """Things worth asking about. `amount` is how much each one may have added, and `rows` says
+    which rows it is about, as a kind and a place in that list."""
     findings = []
-    for item in bill.items:
+    for place, item in enumerate(bill.items):
         if item.quantity and item.rate:
             expected = item.quantity * item.rate
             if item.amount - expected > ROUNDING:
@@ -87,6 +88,7 @@ def check(bill: Bill) -> list[dict[str, Any]]:
                     _found(
                         "line",
                         item.amount - expected,
+                        rows=[("item", place)],
                         name=item.name,
                         expected=round(expected, 2),
                         printed=item.amount,
@@ -94,22 +96,24 @@ def check(bill: Bill) -> list[dict[str, Any]]:
                 )
 
     seen = set()
-    for item in bill.items:
+    for place, item in enumerate(bill.items):
         key = (item.name.casefold(), item.amount)
         if item.name and item.amount and key in seen:
-            findings.append(_found("twice", item.amount, name=item.name))
+            findings.append(
+                _found("twice", item.amount, rows=[("item", place)], name=item.name)
+            )
         seen.add(key)
 
     items = sum(item.amount for item in bill.items)
     service = sum(charge.amount for charge in bill.charges if charge.is_service)
     findings += [
-        _found("service", charge.amount, name=charge.name)
-        for charge in bill.charges
+        _found("service", charge.amount, rows=[("charge", place)], name=charge.name)
+        for place, charge in enumerate(bill.charges)
         if charge.is_service
     ]
     # Bills add tax before or after the service charge and the discount, so the largest base counts
     base = items + service
-    for charge in bill.charges:
+    for place, charge in enumerate(bill.charges):
         if charge.is_service or not charge.percent:
             continue
         expected = base * charge.percent / 100
@@ -118,6 +122,7 @@ def check(bill: Bill) -> list[dict[str, Any]]:
                 _found(
                     "tax",
                     charge.amount - expected,
+                    rows=[("charge", place)],
                     name=charge.name,
                     percent=charge.percent,
                     expected=round(expected, 2),
@@ -135,6 +140,7 @@ def check(bill: Bill) -> list[dict[str, Any]]:
                 _found(
                     "sum",
                     bill.total - expected,
+                    rows=[],
                     expected=round(expected, 2),
                     printed=bill.total,
                 )
@@ -155,14 +161,14 @@ class Offer:
 
 
 def read_offer(raw: dict[str, Any]) -> Offer | None:
-    total = _number(raw.get("yearly_total"))
+    total = clean_number(raw.get("yearly_total"))
     if not total:
         return None
-    variable = _number(raw.get("variable_pay")) or 0
-    one_time = _number(raw.get("one_time_pay")) or 0
+    variable = clean_number(raw.get("variable_pay")) or 0
+    one_time = clean_number(raw.get("one_time_pay")) or 0
     parts = raw.get("retirement_parts")
     aside = sum(
-        _number(part.get("amount")) or 0
+        clean_number(part.get("amount")) or 0
         for part in (parts if isinstance(parts, list) else [])
         if isinstance(part, dict)
     )

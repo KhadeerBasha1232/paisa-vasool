@@ -3,7 +3,7 @@ import { RiDownloadLine, RiShareLine } from "@remixicon/react"
 import { toast } from "sonner"
 import { PillButton } from "@/components/pill-button"
 import { useLanguage } from "@/hooks/use-language"
-import { compareBills } from "@/lib/bill-comparison"
+import { compareBills, type SameNames } from "@/lib/bill-comparison"
 import { formatExact } from "@/lib/format-rupees"
 import { receiptPicture } from "@/lib/receipt-picture"
 import { downloadFile, shareText } from "@/lib/share"
@@ -17,19 +17,33 @@ export function SavingsReceipt({
   first,
   last,
   sample = false,
+  same,
+  comparable = null,
+  isPending = false,
 }: {
   first: CheckedBill
   last: CheckedBill
   sample?: boolean
+  /** Renamed items that the player joined */
+  same?: SameNames
+  /** The saving for the same work, when it differs from the change in the total */
+  comparable?: number | null
+  /** It isn't known yet whether both bills are for the same work */
+  isPending?: boolean
 }) {
   const { t } = useLanguage()
   const heading = useRef<HTMLHeadingElement>(null)
-  const result = compareBills(first, last)
+  const result = compareBills(first, last, same)
   if (!result) return null
-  const { before, after, saved, percent, rows } = result
+  const { before, after, saved: change, rows } = result
+  const saved = comparable ?? change
+  const isAdjusted = saved !== change
+  const percent = before ? ((Math.abs(saved) * 100) / before).toFixed(1) : null
   const source = t(sample ? "proofSample" : "proofUploaded")
   const totals = money(before) + " → " + money(after)
-  const label = t(saved > 0 ? "totalSaved" : "proofChange")
+  const label = t(
+    isPending || saved <= 0 ? "proofChange" : comparable === null ? "totalSaved" : "likeForLike"
+  )
   const amount = (saved < 0 ? "+" : "") + money(Math.abs(saved))
   const hasRate = percent !== null && Number(percent) !== 0
   const rate = hasRate ? " (" + (saved < 0 ? "+" : "") + percent + "%)" : ""
@@ -46,7 +60,7 @@ export function SavingsReceipt({
       amount,
       percent: hasRate ? (saved < 0 ? "+" : "−") + percent + "%" : "",
       source,
-      isSaving: saved > 0,
+      isSaving: saved > 0 && !isPending,
     })
   }
   async function share() {
@@ -78,10 +92,16 @@ export function SavingsReceipt({
         <h2 ref={heading} className="my-2 heading text-2xl wrap-anywhere sm:text-3xl">
           {totals}
         </h2>
-        <p className={saved > 0 ? "font-semibold text-gain" : "font-semibold"}>
+        {isAdjusted && (
+          <p>
+            {t("proofChange")} · {money(-change)}
+          </p>
+        )}
+        <p className={saved > 0 && !isPending ? "font-semibold text-gain" : "font-semibold"}>
           {label} · {amount}
           {rate}
         </p>
+        {isPending && <p className="mt-2 text-sm leading-relaxed">{t("scopePending")}</p>}
       </div>
       <dl className="divide-y border-y border-dashed px-4 sm:px-6">
         {rows.map(({ kind, name, before, after, delta }, index) => (

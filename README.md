@@ -27,6 +27,8 @@ Pictures taken from a local copy with the AI switched off, so Raju is using his 
 3. One charge comes off, but he adds a ₹300 inspection fee. The new bill is ₹3,500, so you save ₹1,000. Change the fee to ₹800 and the receipt changes to ₹4,000 and ₹500 saved.
 4. Tap **Try another outcome**. This time two jobs really were done, both job cards show it, and the honest answer is ₹0 saved.
 
+Ask three times without naming a charge and nothing changes: the bill stays ₹4,500.
+
 Saaras turns speech into text, Prism names the move, plain code does the maths, and Bulbul speaks written lines that are recorded once. If the connection drops, the demo stays where it was and offers to try again. It never wins on your behalf. A scripted example is there too, and it says that it is one. Sample savings stay out of your jar.
 
 Open **Under the hood** below any answer, here or in a call, to see which services did the work, whether each one was live or made earlier, and how long it took on our server.
@@ -57,7 +59,9 @@ No account is needed. Judges with a judge link get their own daily allowance.
 
 ### My Case
 
-Tell it about a real money problem once. It writes a plan from your own facts, lets you rehearse the call, gives you a cue card for the real one, and records what you saved. You check and correct the form before anything is planned.
+Tell it about a real money problem once. It writes a plan from your own facts, lets you rehearse the call, gives you a cue card for the real one, and records what you saved. You check and correct the form before anything is planned. A case that began with a bill keeps it, so you can compare the new bill when it arrives. A case can also close with nothing saved.
+
+Every real saving has its own line in the money jar, marked as your own word or as two bills you checked. Correcting a case changes its line instead of adding another. Practice money and samples never go in.
 
 **Research my case** sends a Sarvam agent to official Indian websites and returns a short brief: what the rule says, what to do, what to keep ready and the pages it used.
 
@@ -68,8 +72,8 @@ Tell it about a real money problem once. It writes a plan from your own facts, l
 | Scam check | Finds warning signs in a message or screenshot |
 | Live scam call | A made-up scammer rings and you just talk, with no button to hold. English for now |
 | Pause before you pay | Four questions before you send money. Works without AI |
-| [Proof of Savings](https://paisa-vasool-sarvam.vercel.app/protect/proof) | Upload two bills for the same work. Review the extracted lines and correct the totals. Matching names are grouped within items and charges. Different names appear separately. Share the receipt as a picture with only the totals and the change, and add the real saving to your money jar once. The comparison cannot authenticate either bill. |
-| Bill check | Reads the lines of a bill, then plain code adds them up again |
+| [Proof of Savings](https://paisa-vasool-sarvam.vercel.app/protect/proof) | Upload or type two bills. Check each row next to the photo, then say whether the work was the same. If some of it was dropped, only the difference on the same work counts, and if you're not sure nothing goes in the jar. Renamed items are suggested, even across languages, and joined only when you agree. Share the receipt as a picture with only the totals and the change. The comparison cannot authenticate either bill. |
+| Bill check | Cover private details on your own device, then the bill is read and each row is marked on the photo. Correct a row by typing or saying "the labour is 350, not 850". Plain code adds it up again, and you choose which findings to ask about. Those go into a case |
 | Offer letter | Splits yearly pay into what is fixed, what depends on targets and what comes once |
 | Compare quotes | Puts two or three quotes for one job side by side |
 | EMI and loan check | Say an offer or fill it in. Plain code shows the total, the extra and the real yearly interest, then you can rehearse asking for less. Filling it in works without AI |
@@ -111,8 +115,8 @@ Files are in `backend/app/sarvam/`.
 | Bulbul v4 Flash | Backup voice | `client.py` | Captions stay on screen |
 | Sarvam Prism | Warning signs, scam calls, usernames, shared challenges and the repair shop demo | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py` | 105B judges scam calls. The demo and the other checks ask to try again |
 | Token Factory (Clef) | Warning signs in screenshots | `scam_check.py` | Asks to try again |
-| EmbeddingGemma 2 | Finds the right rights card in any language | `rights_search.py` | Every card can still be read |
-| Document AI | Reads bills, quotes and offer letters | `bills.py` | The player types the amount |
+| EmbeddingGemma 2 | Finds the right rights card in any language, and suggests renamed items on two bills | `rights_search.py`, `matching.py` | Every card can still be read. Items stay separate |
+| Document AI | Reads bills, quotes and offer letters, with the place of each row | `bills.py` | The player types the amount |
 | Dictate | Turns speech into a finished message | `messages.py` | Asks to try again |
 | Sarvam Translate | Puts that message into another language | `messages.py` | Asks to try again |
 | Voice Cloning | Speaks one of our lines in the player's own voice | `own_voice.py` | Asks to try again |
@@ -141,7 +145,7 @@ Every language except English and Hindi is marked beta until a fluent speaker ha
 ## Safety and privacy
 
 - Recordings and photos are never saved by us. What you said in a call is deleted when it ends.
-- Audio, messages and photos are sent to Sarvam to be understood. The app says so first. Document AI can keep photos for up to 45 days, so the app asks you to cover private details.
+- Audio, messages and photos are sent to Sarvam to be understood. The app says so first. Document AI can keep photos for up to 45 days, so bill check lets you black them out on your device before the photo is sent. Other tools ask you to cover them.
 - Live scam calls run on Sarvam's servers, and Sarvam may keep a recording. The app says so before the call.
 - Cases, story, promises, costs and family drills stay on your device. Names in a drill link sit in a part of the link that never reaches our server.
 - Practice scam calls always say they are practice, never name a real agency and never ask for real details.
@@ -352,6 +356,9 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `POST /api/tools/translate` | Translates that message |
 | `POST /api/tools/bill` | Reads the total from a photo of a bill |
 | `POST /api/tools/bill-check` | Reads every line of a bill and checks the maths |
+| `POST /api/tools/bill-review` | Checks the maths again after a correction. Uses no AI |
+| `POST /api/tools/bill-correct` | Finds the row and amount in a spoken correction |
+| `POST /api/tools/match-names` | Suggests names on two bills that may mean the same thing |
 | `POST /api/tools/offer` | Reads the pay table of an offer letter |
 | `GET`, `POST /api/tools/together` | Shows or adds to the total saved by everyone |
 | `GET /api/tools/voice` | Returns the permission line to read aloud |

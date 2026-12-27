@@ -5,6 +5,7 @@ import base64
 import json
 import logging
 from collections.abc import AsyncIterator
+from dataclasses import dataclass
 from typing import Any
 
 import httpx
@@ -239,9 +240,23 @@ async def _get(path: str) -> dict[str, Any]:
         raise SarvamError(path) from error
 
 
-@steps.noted("document")
+@dataclass(frozen=True)
+class Extraction:
+    fields: dict[str, Any]
+    # The same shape as the fields, with the place and confidence of each value
+    notes: dict[str, Any]
+    # Some of the document couldn't be read
+    partial: bool = False
+
+
 async def extract(picture: bytes, schema: dict[str, Any]) -> dict[str, Any]:
     """Reads the fields in the schema from a photo of a document."""
+    return (await extract_with_places(picture, schema)).fields
+
+
+@steps.noted("document")
+async def extract_with_places(picture: bytes, schema: dict[str, Any]) -> Extraction:
+    """The fields, and where on the page each one was found."""
     job = await _post(
         "/doc-ai/v1/job/extract",
         files={"file": ("bill.jpg", picture, "image/jpeg")},
@@ -260,8 +275,13 @@ async def extract(picture: bytes, schema: dict[str, Any]) -> dict[str, Any]:
                     raise SarvamError("The document couldn't be read", status=422)
     except TimeoutError as error:
         raise SarvamError("The document took too long") from error
-    result = (await _get(f"{path}/results")).get("result")
-    return result if isinstance(result, dict) else {}
+    answer = await _get(f"{path}/results")
+    result, notes = answer.get("result"), answer.get("annotations")
+    return Extraction(
+        result if isinstance(result, dict) else {},
+        notes if isinstance(notes, dict) else {},
+        partial=status == "partially_completed",
+    )
 
 
 async def speak_as(recording: bytes, text: str, *, language: str) -> bytes:

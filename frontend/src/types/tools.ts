@@ -1,4 +1,5 @@
 import type { OwnRole, Skill } from "@/types/game"
+import type { WorkStep } from "@/types/steps"
 
 /** There is no "safe": a message without these signs can still be a scam */
 export type Danger = "high" | "some" | "none"
@@ -24,7 +25,7 @@ export interface Bill {
 }
 
 /** Something in a bill that is worth asking about. `amount` is how much it may have added. */
-export type BillFinding = { amount: number } & (
+export type BillFinding = { amount: number; /** The rows it is about */ rows?: string[] } & (
   | { kind: "sum"; expected: number; printed: number }
   | { kind: "line"; name: string; expected: number; printed: number }
   | { kind: "twice"; name: string }
@@ -39,6 +40,24 @@ export interface BillLine {
   rate: number | null
 }
 
+/** One row as it was read. Its amount is null when it couldn't be read. */
+export interface BillRow {
+  id: string
+  kind: "item" | "charge"
+  name: string
+  amount: number | null
+  quantity: number | null
+  rate: number | null
+  percent: number | null
+  /** Left, top, right and bottom on the photo, from 0 to 1 */
+  box: [number, number, number, number] | null
+  page: number
+  /** False when the reader itself wasn't certain */
+  sure: boolean
+}
+
+export type BillWarning = "partial" | "missing_amount" | "row_limit"
+
 export interface CheckedBill {
   seller: string
   items: BillLine[]
@@ -46,6 +65,12 @@ export interface CheckedBill {
   discount: number
   total: number | null
   findings: BillFinding[]
+  rows?: BillRow[]
+  /** Why the rows may not be the whole bill */
+  warnings?: BillWarning[]
+  /** The player compared every row with the paper */
+  reviewed?: boolean
+  steps?: WorkStep[]
 }
 
 /** A yearly salary offer, split into certain and uncertain pay */

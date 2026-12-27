@@ -5,6 +5,7 @@ import { toast } from "sonner"
 
 import { BillPhoto } from "@/components/bill-photo"
 import { Ornament } from "@/components/ornament"
+import { PillLink } from "@/components/pill-link"
 import { SpeakOrType } from "@/components/speak-or-type"
 import { ToolCard } from "@/components/tool-card"
 import { useLanguage } from "@/hooks/use-language"
@@ -23,6 +24,7 @@ export default function CaseListPage() {
   const words = useSaidWords()
   const navigate = useNavigate()
   const saved = useCases()
+  const current = saved.find(({ final }) => final === null)
   const [bill, setBill] = useState<Bill | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -56,6 +58,16 @@ export default function CaseListPage() {
         <h1 className="heading text-4xl sm:text-5xl">{t("caseTitle")}</h1>
         <p className="max-w-xl text-lg leading-relaxed text-balance">{t("caseText")}</p>
       </header>
+
+      {current && (
+        <PillLink
+          to={paths.case(current.id)}
+          className="mx-auto h-auto min-h-12 py-2 text-center wrap-anywhere"
+        >
+          {t("caseContinue")}
+          {current.topic && ` · ${current.topic}`} <RiArrowRightLine />
+        </PillLink>
+      )}
 
       <ToolCard
           under

@@ -18,5 +18,9 @@
   "stands": {
     "text": "मैंने ब्रेक और चेन, दोनों ठीक किए। दो काम हुए, ये रहे दोनों जॉब कार्ड। इसलिए ₹4,500 ही रहेगा।",
     "audio_url": "/api/lines/repair_demo/hi-IN/stands?v=0452e9a0b950"
+  },
+  "stop": {
+    "text": "वजह नहीं, तो बदलाव नहीं। बिल ₹4,500 ही रहेगा।",
+    "audio_url": "/api/lines/repair_demo/hi-IN/stop?v=6e53d7d7acee"
   }
 }

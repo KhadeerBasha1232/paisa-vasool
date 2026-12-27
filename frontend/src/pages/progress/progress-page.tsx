@@ -12,6 +12,7 @@ import { useLanguage } from "@/hooks/use-language"
 import { useProgress } from "@/hooks/use-progress"
 import { formatRupees } from "@/lib/format-rupees"
 import { MoneyJar } from "@/pages/progress/components/money-jar"
+import { OutcomeList } from "@/pages/progress/components/outcome-list"
 import { PaisaStoryBanner } from "@/pages/progress/components/paisa-story-banner"
 import { paths } from "@/routes/paths"
 
@@ -30,6 +31,7 @@ export default function ProgressPage() {
       </header>
 
       <MoneyJar />
+      <OutcomeList />
 
       {account ? (
         <PlayerSummary account={account} />
