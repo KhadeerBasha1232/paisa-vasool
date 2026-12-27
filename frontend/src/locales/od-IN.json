@@ -1245,5 +1245,6 @@
   "chargeFamily": "Practice call ବାଛିବାକୁ କେବଳ ଚାଲର ପ୍ରକାର ନିଆଯାଏ। ଯିଏ ପାଏ ସିଏ ଠିକ୍ କରେ କେବେ ଆରମ୍ଭ, ଯେକୌଣସି ସମୟରେ କାଟିପାରେ।",
   "proAskDate": "ନମସ୍କାର {name}, {amount} ଏଯାଏ ବାକି ଅଛି। କେଉଁ ଦିନ ପଠାଇପାରିବେ?",
   "nextDay": "ତାରିଖ",
-  "proByMeWho": "କାହାକୁ ଦେବେ?"
+  "proByMeWho": "କାହାକୁ ଦେବେ?",
+  "evAskPlain": "Quote {quote} ଥିଲା। ଅଧିକା {amount} କାହା ପାଇଁ?"
 }

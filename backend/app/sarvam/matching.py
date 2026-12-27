@@ -37,9 +37,10 @@ _NAMES = json_object({"names": {"type": "array", "items": {"type": "string"}}})
 
 async def readable(names: list[str], language: str) -> list[str | None]:
     """The same names in one language. None where a number changed, so a size can't be altered."""
-    system = f"""These are names of products and services on price quotes in India. Write each one in
-{plain_language(language)}, in the same order and in its own script. Keep brand names, model numbers and sizes exactly as
-they are, and leave common English words in English. Return exactly {len(names)} names."""
+    system = f"""These are names of products and services on price quotes in India. The reader may not read
+English. Translate each one into {plain_language(language)}, in its own script and in the same order, so they
+understand what it is. Write brand names and well-known terms such as AC the way they sound. Keep
+numbers, model numbers and sizes exactly as they are. Return exactly {len(names)} names."""
     answer = await ask_json(system, {"names": names}, _NAMES, 1200)
     found = answer.get("names")
     if not isinstance(found, list) or len(found) != len(names):

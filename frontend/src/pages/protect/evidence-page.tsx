@@ -64,7 +64,7 @@ export default function EvidencePage() {
     billed: formatExact(billed!),
     amount: formatExact(sums.pending),
   }
-  const ask = money && t("evAsk", money)
+  const ask = money && t(sums.agreed > 0 ? "evAsk" : "evAskPlain", money)
 
   const addRead = (found: Claim[], work: WorkStep[]) => {
     const all = addClaims(claims, found, newId)

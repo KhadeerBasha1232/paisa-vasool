@@ -77,7 +77,7 @@ function PriceForm({ cost, onDone }: { cost: MonthlyCost; onDone: () => void }) 
 export function LowerPrice({ cost }: { cost: MonthlyCost }) {
   const { t, language } = useLanguage()
   const [open, setOpen] = useState(false)
-  const [paid, setPaid] = useState<number | null>(cost.change?.price ?? null)
+  const [paid, setPaid] = useState<number | null>(null)
   const { change } = cost
 
   if (!change) {
@@ -120,6 +120,7 @@ export function LowerPrice({ cost }: { cost: MonthlyCost }) {
             event.preventDefault()
             if (paid === null) return
             if (!monthlyCosts.confirm(cost.id, month, paid)) toast.warning(t("storageFailed"))
+            setPaid(null)
           }}
           className="flex flex-wrap items-end gap-3"
         >

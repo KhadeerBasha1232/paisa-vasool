@@ -3,7 +3,7 @@
 These are suggestions with the words they came from. The player decides what was really agreed.
 """
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from app.config import settings
@@ -14,6 +14,7 @@ from app.sarvam.cases import ask_json, json_object
 
 MAX_CLAIMS = 6
 MAX_WORDS = 1500
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 KINDS = ("owed", "offered", "accepted", "refused", "promised", "paid")
 _SURE = 0.6
 
@@ -50,6 +51,7 @@ _CLAIMS = json_object(
                     "item": {"type": "string"},
                     "amount": {"type": ["number", "null"]},
                     "when": {"type": ["string", "null"]},
+                    "weekday": {"type": ["string", "null"], "enum": [*WEEKDAYS, None]},
                     "date": {"type": ["string", "null"]},
                     "quote": {"type": "string"},
                 }
@@ -68,25 +70,31 @@ kind:
 - offered: a new or extra price somebody names, as in "It will be another 500". An offer is not agreed.
 - accepted: somebody clearly agrees, as in "Please proceed" or "ok, do it".
 - refused: somebody says no to it.
-- promised: somebody says they will pay later, as in "I'll give 2000 on Friday".
+- promised: somebody says they will pay later, as in "I'll give 2000 on Friday" or "I will pay 500
+  next month". List it even when the day is vague or missing.
 - paid: somebody says a payment was already made or received.
 speaker: who said it. "me" is the person showing this, "them" is the other side. Lines marked "right"
 are from "me". Use "unknown" if it isn't clear.
 item: what it is for, in up to 5 words of the same language, or "".
 amount: the rupees in that statement, or null. Never add up or work out an amount.
 when: the words used for the day, or null.
-date: that day as YYYY-MM-DD, only if the words name one exact day, such as "Friday" or "5 January".
-Null for vague words such as "next month", "soon" or "kal pakka".
+weekday: the day of the week in English, if they name one in any language, such as "Friday" or
+"शुक्रवार". Never work out its date.
+date: YYYY-MM-DD for any other exact day, such as "tomorrow" or "5 January". Null for vague words such as "next month", "soon" or "kal pakka".
 quote: the exact words of the statement, copied from the text.
-Leave out anything that isn't about this money. An empty list is fine."""
+Leave out anything that isn't about this money. The text may be a single sentence
+from one person. Return an empty list only when no statement fits."""
 
 
 def _plain(text: str) -> str:
     return "".join(char for char in text.lower() if char.isalnum())
 
 
-def _coming_day(value: object) -> str | None:
-    """An exact day from today on. A day in the past would be a wrong guess."""
+def _coming_day(weekday: object, value: object) -> str | None:
+    """An exact day from today on. The next "Friday" is worked out here, not by the model."""
+    if weekday in WEEKDAYS:
+        ahead = (WEEKDAYS.index(str(weekday)) - today().weekday() - 1) % 7 + 1
+        return (today() + timedelta(days=ahead)).isoformat()
     try:
         day = date.fromisoformat(str(value))
     except ValueError:
@@ -120,7 +128,7 @@ def usable(raw: object, said: str) -> list[dict[str, Any]]:
                 "item": hide_long_numbers(str(claim.get("item") or ""))[:80],
                 "amount": amount,
                 "when": str(claim["when"])[:60] if claim.get("when") else None,
-                "date": _coming_day(claim.get("date")),
+                "date": _coming_day(claim.get("weekday"), claim.get("date")),
                 "quote": quote,
             }
         )

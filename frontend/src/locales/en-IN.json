@@ -1245,5 +1245,6 @@
   "chargeFamily": "Only the kind of trick is used to pick a practice call. The person who gets it decides when to start, and can hang up at any time.",
   "proAskDate": "Hi {name}, {amount} is still left. Which day can you send it?",
   "nextDay": "Date",
-  "proByMeWho": "Who will you pay?"
+  "proByMeWho": "Who will you pay?",
+  "evAskPlain": "The quote was {quote}. What is the extra {amount} for?"
 }

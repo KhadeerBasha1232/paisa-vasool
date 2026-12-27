@@ -312,7 +312,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         waiting.abort()
       }
     },
-    [giveTurn, say, showResult, t]
+    [giveTurn, level, say, showResult, t]
   )
 
   const stopTalking = useCallback(async () => {

@@ -1245,5 +1245,6 @@
   "chargeFamily": "Practice call বাছতে শুধু ফাঁদের ধরনটা নেওয়া হয়। যিনি পান তিনিই ঠিক করেন কখন শুরু, যেকোনো সময় কাটতে পারেন।",
   "proAskDate": "নমস্কার {name}, {amount} এখনও বাকি আছে। কোন দিন পাঠাতে পারবেন?",
   "nextDay": "তারিখ",
-  "proByMeWho": "কাকে দেবেন?"
+  "proByMeWho": "কাকে দেবেন?",
+  "evAskPlain": "Quote ছিল {quote}। বাড়তি {amount} কীসের?"
 }

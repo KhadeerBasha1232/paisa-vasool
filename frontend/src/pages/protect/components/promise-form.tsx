@@ -19,13 +19,11 @@ function fromClaims(claims: Claim[]) {
   const owed = claims.find(({ kind }) => kind === "owed")
   const total = owed?.amount ?? promised?.amount ?? null
   const part = promised?.amount ?? null
-  const speaker = promised?.speaker ?? owed?.speaker
   return {
     total,
     next: part !== null && total !== null && part < total ? part : null,
     due: promised?.date ?? "",
     when: promised?.when ?? null,
-    direction: speaker === "me" && promised ? ("out" as const) : ("in" as const),
   }
 }
 
@@ -47,7 +45,6 @@ export function PromiseForm() {
     setNext(found.next)
     setDue(found.due)
     setWhen(found.when)
-    setDirection(found.direction)
   }
 
   const add = (event: FormEvent) => {

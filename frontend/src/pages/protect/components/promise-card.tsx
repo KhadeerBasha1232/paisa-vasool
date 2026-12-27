@@ -91,7 +91,12 @@ export function PromiseCard({ promise }: { promise: MoneyPromise }) {
             id={`due-${promise.id}`}
             type="date"
             className="h-11 text-base sm:w-56"
-            onChange={(event) => promises.setDue(promise.id, event.target.value)}
+            min={dayFromNow()}
+            onChange={(event) => {
+              // A year that is still being typed gives a date long ago
+              const { value } = event.target
+              if (value >= dayFromNow()) promises.setDue(promise.id, value)
+            }}
           />
         </div>
       )}
@@ -166,7 +171,13 @@ export function PromiseCard({ promise }: { promise: MoneyPromise }) {
               </PillButton>
             )}
           </div>
-          {paying && <PaymentForm promise={promise} onDone={() => setPaying(false)} />}
+          {paying && (
+            <PaymentForm
+              key={payments.length}
+              promise={promise}
+              onDone={() => setPaying(false)}
+            />
+          )}
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {due && (
               <button
