@@ -1,0 +1,12 @@
+{
+  "lines": {
+    "opening": "Cancel? Wait! Stay for just ₹299 a month for three months. Shall I switch you?",
+    "later": "After three months? It goes back to ₹499, of course.",
+    "commitment": "No new lock-in. You can still leave any month.",
+    "fee": "No, there is no extra fee for this.",
+    "written": "I'll send it: ₹299 for three months, then ₹499. No fee, no lock-in.",
+    "push": "Just ₹299! Such a small amount. Shall I switch you now?",
+    "kept": "Wonderful! The new price starts today.",
+    "cancelled": "All right. It ends this month, and I'll send you that in writing."
+  }
+}

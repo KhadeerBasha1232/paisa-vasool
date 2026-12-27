@@ -22,6 +22,8 @@ Tool = Literal[
     "excuse",
     "repair_demo",
     "emi_trap",
+    "cancel_trap",
+    "evidence",
     "emi",
     "ask",
     "quick",

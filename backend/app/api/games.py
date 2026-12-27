@@ -53,7 +53,8 @@ QUICK = "quick"
 REPAIR_DEMO = "repair_demo"
 EMI_TRAP = "emi_trap"
 PASSPORT = "passport"
-OPEN_LINES = (QUICK, REPAIR_DEMO, EMI_TRAP, PASSPORT)
+CANCEL_TRAP = "cancel_trap"
+OPEN_LINES = (QUICK, REPAIR_DEMO, EMI_TRAP, PASSPORT, CANCEL_TRAP)
 
 # The player and the character can speak different languages. Only pairs that have been tried
 MIXED_LEVELS = ("landlord",)

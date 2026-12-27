@@ -20,6 +20,8 @@ const OfferLetterPage = lazy(() => import("@/pages/protect/offer-letter-page"))
 const QuotesPage = lazy(() => import("@/pages/protect/quotes-page"))
 const EmiPage = lazy(() => import("@/pages/protect/emi-page"))
 const EmiPracticePage = lazy(() => import("@/pages/protect/emi-practice-page"))
+const CancelPracticePage = lazy(() => import("@/pages/protect/cancel-practice-page"))
+const EvidencePage = lazy(() => import("@/pages/protect/evidence-page"))
 const RightsPage = lazy(() => import("@/pages/protect/rights-page"))
 const ExcusePage = lazy(() => import("@/pages/protect/excuse-page"))
 const MessagePage = lazy(() => import("@/pages/protect/message-page"))
@@ -27,6 +29,7 @@ const PromisesPage = lazy(() => import("@/pages/protect/promises-page"))
 const SavingsPage = lazy(() => import("@/pages/protect/savings-page"))
 const CaseListPage = lazy(() => import("@/pages/case/case-list-page"))
 const CasePage = lazy(() => import("@/pages/case/case-page"))
+const NextPage = lazy(() => import("@/pages/case/next-page"))
 const CueCardPage = lazy(() => import("@/pages/case/cue-card-page"))
 const StoryPage = lazy(() => import("@/pages/story/story-page"))
 const FamilyPage = lazy(() => import("@/pages/family/family-page"))
@@ -67,6 +70,8 @@ export const router = createBrowserRouter([
       { path: paths.quotes, element: <QuotesPage /> },
       { path: paths.emi, element: <EmiPage /> },
       { path: paths.emiPractice, element: <EmiPracticePage /> },
+      { path: paths.escape, element: <CancelPracticePage /> },
+      { path: paths.evidence, element: <EvidencePage /> },
       { path: paths.rights, element: <RightsPage /> },
       { path: paths.excuse, element: <ExcusePage /> },
       { path: paths.message, element: <MessagePage /> },
@@ -74,6 +79,7 @@ export const router = createBrowserRouter([
       { path: paths.savings, element: <SavingsPage /> },
       { path: paths.cases, element: <CaseListPage /> },
       { path: paths.case(":id"), element: <CasePage /> },
+      { path: paths.caseNext(":id"), element: <NextPage /> },
       { path: paths.story, element: <StoryPage /> },
       { path: paths.family, element: <FamilyPage /> },
       { path: paths.quick, element: <QuickPage /> },

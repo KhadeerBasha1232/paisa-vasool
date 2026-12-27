@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react"
-import { RiFileList3Line, RiSafe2Line } from "@remixicon/react"
+import { RiArrowRightLine, RiFileList3Line, RiSafe2Line } from "@remixicon/react"
 import { toast } from "sonner"
 
 import { AddToTotal } from "@/components/add-to-total"
@@ -84,6 +84,11 @@ export function DoneStep({ item }: { item: ReadyCase }) {
             <p className="text-sm text-muted-foreground">
               {t(outcome.evidence === "document" ? "evidenceDoc" : "evidenceSelf")}
             </p>
+          )}
+          {kept === 0 && (
+            <PillLink to={paths.caseNext(item.id)} className="h-auto min-h-12 py-2">
+              {t("nextTitle")} <RiArrowRightLine />
+            </PillLink>
           )}
           {kept >= 1 && <AddToTotal key={kept} amount={Math.floor(kept)} />}
           <PillLink to={paths.progress} tone="light">

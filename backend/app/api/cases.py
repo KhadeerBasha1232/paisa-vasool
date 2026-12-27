@@ -5,15 +5,15 @@ from typing import Annotated, Any
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
-from app import briefs
+from app import briefs, steps
 from app.api.games import CurrentPlayer
 from app.api.tools import Language, count_use, tool_failed
-from app.api.uploads import read_audio
+from app.api.uploads import read_audio, read_picture
 from app.config import settings
 from app.game.custom import MAX_AMOUNT, MAX_FACTS, Role, is_amount
 from app.game.research import PROBLEMS
 from app.game.text import hide_long_numbers
-from app.sarvam import cases, client
+from app.sarvam import cases, client, evidence
 from app.sarvam.client import SarvamError
 
 router = APIRouter(prefix="/cases", tags=["cases"])
@@ -43,6 +43,37 @@ async def understand(
         raise HTTPException(409, "We can only help with money conversations.") from error
     except SarvamError as error:
         raise tool_failed(error) from error
+
+
+@router.post("/evidence")
+async def read_evidence(
+    player: CurrentPlayer,
+    language: Annotated[Language, Form()],
+    text: Annotated[str, Form(max_length=MAX_STORY)] = "",
+    audio: Annotated[UploadFile | None, File()] = None,
+    picture: Annotated[UploadFile | None, File()] = None,
+) -> dict[str, Any]:
+    """What was offered, agreed, promised or paid, with the words it came from. One input at a time."""
+    recording = await read_audio(audio) if audio else None
+    screenshot = await read_picture(picture) if picture else None
+    if not recording and not screenshot and not text.strip():
+        raise HTTPException(422, "Please add a message, a note or a screenshot.")
+    await count_use("evidence", player)
+    with steps.collect() as used:
+        try:
+            if screenshot:
+                said = await evidence.read_screenshot(screenshot)
+            else:
+                heard = await client.transcribe(*recording, language) if recording else text
+                said = hide_long_numbers(" ".join(heard.split()))
+            if not said:
+                raise HTTPException(422, "We couldn't read anything in that.")
+            claims = await evidence.find(said)
+        except SarvamError as error:
+            if error.status == 422:
+                raise HTTPException(422, "We couldn't read anything in that.") from error
+            raise tool_failed(error) from error
+    return {"said": said, "claims": claims, "steps": used}
 
 
 Amount = Annotated[int, Field(ge=0, le=MAX_AMOUNT)]

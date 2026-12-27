@@ -51,7 +51,7 @@ function plainName(name: string | null) {
     .slice(0, MAX_NAME)
 }
 
-function isCall(value: string | null): value is DrillCall {
+export function isCall(value: string | null): value is DrillCall {
   return drillCalls.includes(value as DrillCall)
 }
 

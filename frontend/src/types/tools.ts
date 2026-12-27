@@ -39,6 +39,36 @@ export interface TranslationReview {
 /** What the customer did in one turn of the EMI practice */
 export type TrapMove = "months" | "fee" | "down" | "written" | "shorter" | "declines" | "accepts"
 
+/** What the customer did in one turn of the cancellation practice */
+export type CancelMove = "later" | "commitment" | "fee" | "written" | "cancels" | "accepts"
+
+/** A statement about money in a chat, a note or a screenshot. Only the player says if it holds. */
+export interface Claim {
+  id: string
+  kind: "owed" | "offered" | "accepted" | "refused" | "promised" | "paid" | "unclear"
+  speaker: "me" | "them" | "unknown"
+  item: string
+  amount: number | null
+  /** The words used for the day, and the day itself if they name one */
+  when: string | null
+  date: string | null
+  quote: string
+}
+
+export interface Evidence {
+  said: string
+  claims: Claim[]
+  steps: WorkStep[]
+}
+
+export type QuotePart = "installation" | "delivery" | "tax"
+
+/** The conditions of a quote, as they are printed on it */
+export type QuoteTerms = Record<QuotePart, "included" | "extra" | "unknown"> & {
+  warranty_months: number | null
+  not_included: string
+}
+
 export interface Bill {
   amount: number
   /** Who the bill is probably from, if that is clear */
@@ -91,6 +121,8 @@ export interface CheckedBill {
   warnings?: BillWarning[]
   /** The player compared every row with the paper */
   reviewed?: boolean
+  /** Only for a quote */
+  terms?: QuoteTerms
   steps?: WorkStep[]
 }
 

@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel? ਰੁਕੋ! ਤਿੰਨ ਮਹੀਨੇ ਸਿਰਫ਼ ₹299 ਮਹੀਨਾ ਦਿਓ। ਬਦਲ ਦਿਆਂ?",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/opening?v=369d880488da"
+  },
+  "later": {
+    "text": "ਤਿੰਨ ਮਹੀਨੇ ਬਾਅਦ? ਫਿਰ ₹499 ਹੋ ਜਾਵੇਗਾ, ਜ਼ਾਹਰ ਹੈ।",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/later?v=0a31d8b15e8d"
+  },
+  "commitment": {
+    "text": "ਕੋਈ ਨਵਾਂ lock-in ਨਹੀਂ। ਕਿਸੇ ਵੀ ਮਹੀਨੇ ਛੱਡ ਸਕਦੇ ਹੋ।",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/commitment?v=959c2fe64e0a"
+  },
+  "fee": {
+    "text": "ਨਹੀਂ, ਇਸਦੀ ਕੋਈ ਵੱਖਰੀ fee ਨਹੀਂ।",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/fee?v=1dc106c69f8b"
+  },
+  "written": {
+    "text": "ਭੇਜ ਦਿੰਦਾ ਹਾਂ: ਤਿੰਨ ਮਹੀਨੇ ₹299, ਫਿਰ ₹499। ਨਾ fee, ਨਾ lock-in।",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/written?v=536e38962570"
+  },
+  "push": {
+    "text": "ਸਿਰਫ਼ ₹299! ਇੰਨੀ ਛੋਟੀ ਰਕਮ। ਹੁਣੇ ਬਦਲ ਦਿਆਂ?",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/push?v=5842b67af0d1"
+  },
+  "kept": {
+    "text": "ਬਹੁਤ ਵਧੀਆ! ਨਵਾਂ ਰੇਟ ਅੱਜ ਤੋਂ।",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/kept?v=95c1e3713aca"
+  },
+  "cancelled": {
+    "text": "ਠੀਕ ਹੈ। ਇਸ ਮਹੀਨੇ ਬੰਦ ਹੋ ਜਾਵੇਗਾ, ਤੇ ਮੈਂ ਲਿਖ ਕੇ ਭੇਜ ਦਿਆਂਗਾ।",
+    "audio_url": "/api/lines/cancel_trap/pa-IN/cancelled?v=979277910e54"
+  }
+}

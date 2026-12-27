@@ -14,6 +14,7 @@ const places: Record<string, AskPlace | undefined> = {
   scam_check: { to: paths.scamCheck, name: "tileScam" },
   pause: { to: paths.pause, name: "tilePause" },
   bill: { to: paths.billCheck, name: "tileBill" },
+  evidence: { to: paths.evidence, name: "evTitle" },
   offer: { to: paths.offerLetter, name: "tileOffer" },
   emi: { to: paths.emi, name: "tileEmi", takesWords: true },
   excuse: { to: paths.excuse, name: "tileExcuse", takesWords: true },

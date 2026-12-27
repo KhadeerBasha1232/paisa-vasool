@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel? रुकिए! तीन महीने तक बस ₹299 महीना दीजिए। बदल दूँ?",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/opening?v=e2d8a5cb97de"
+  },
+  "later": {
+    "text": "तीन महीने बाद? ज़ाहिर है, फिर ₹499 हो जाएगा।",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/later?v=046d3e33ada0"
+  },
+  "commitment": {
+    "text": "कोई नया lock-in नहीं। आप किसी भी महीने छोड़ सकते हैं।",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/commitment?v=25bafe947829"
+  },
+  "fee": {
+    "text": "नहीं, इसकी कोई अलग fee नहीं है।",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/fee?v=ed5d644f91ec"
+  },
+  "written": {
+    "text": "भेज देता हूँ: तीन महीने ₹299, फिर ₹499। न fee, न lock-in।",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/written?v=e902e0fab605"
+  },
+  "push": {
+    "text": "बस ₹299! इतनी छोटी रकम। अभी बदल दूँ?",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/push?v=acbf2c2d3017"
+  },
+  "kept": {
+    "text": "बहुत बढ़िया! नया दाम आज से शुरू।",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/kept?v=7a1db6dc493c"
+  },
+  "cancelled": {
+    "text": "ठीक है। इस महीने बंद हो जाएगा, और मैं लिखकर भेज दूँगा।",
+    "audio_url": "/api/lines/cancel_trap/hi-IN/cancelled?v=bf556637b967"
+  }
+}

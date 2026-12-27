@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react"
-import { RiAddLine, RiCloseLine } from "@remixicon/react"
+import { RiAddLine, RiArrowRightLine, RiCloseLine } from "@remixicon/react"
 
 import { PillButton } from "@/components/pill-button"
+import { PillLink } from "@/components/pill-link"
 import { RupeeInput } from "@/components/rupee-input"
 import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
@@ -12,6 +13,8 @@ import { useStartCase } from "@/hooks/use-start-case"
 import { formatRupees } from "@/lib/format-rupees"
 import { monthlyCosts, useMonthlyCosts } from "@/lib/monthly-costs"
 import { cn } from "@/lib/utils"
+import { LowerPrice } from "@/pages/protect/components/lower-price"
+import { paths } from "@/routes/paths"
 
 /** What every monthly cost takes in a year. The player decides what they don't need. */
 export default function SavingsPage() {
@@ -58,6 +61,9 @@ export default function SavingsPage() {
             <RiAddLine /> {t("savingsAdd")}
           </PillButton>
         </form>
+        <PillLink to={paths.escape} tone="light" className="h-auto min-h-12 py-2">
+          {t("escTitle")} <RiArrowRightLine />
+        </PillLink>
       </ToolCard>
 
       {costs.length === 0 ? (
@@ -126,6 +132,7 @@ export default function SavingsPage() {
                     {t("savingsTalk")}
                   </button>
                 </div>
+                <LowerPrice cost={cost} />
               </li>
             ))}
           </ul>

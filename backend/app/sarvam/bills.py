@@ -1,6 +1,7 @@
 """Reads photos of bills, quotes and offer letters. The arithmetic is in game/bill_check.py."""
 
 from dataclasses import dataclass
+from typing import Any
 
 from app.game import bill_check, bill_rows
 from app.game.custom import MAX_AMOUNT, MIN_AMOUNT, Role
@@ -83,6 +84,45 @@ _LINES = {
 }
 
 
+def _part(what: str) -> dict[str, Any]:
+    return {
+        "type": "string",
+        "enum": ["included", "extra", "not_mentioned"],
+        "description": f"Whether {what} is included in the price, costs extra, or isn't mentioned. "
+        "Never guess: if the page doesn't say, it is not_mentioned.",
+    }
+
+
+PARTS = ("installation", "delivery", "tax")
+_TERMS = {
+    "type": "object",
+    "properties": {
+        "installation": _part("installation or fitting"),
+        "delivery": _part("delivery or transport"),
+        "tax": _part("GST or tax"),
+        "warranty_months": _amount("Length of the warranty in months, if printed"),
+        "not_included": {
+            "type": "string",
+            "description": "Anything the page says is not included, in its own words",
+        },
+    },
+}
+
+
+def terms(raw: object) -> dict[str, Any]:
+    """The conditions of a quote. Anything it doesn't say stays unknown."""
+    found = raw if isinstance(raw, dict) else {}
+    months = bill_check.clean_number(found.get("warranty_months"))
+    return {
+        **{
+            part: found[part] if found.get(part) in ("included", "extra") else "unknown"
+            for part in PARTS
+        },
+        "warranty_months": round(months) if months and months <= 600 else None,
+        "not_included": " ".join(str(found.get("not_included") or "").split())[:200],
+    }
+
+
 @dataclass(frozen=True)
 class ReadBill:
     rows: list[bill_rows.Row]
@@ -90,11 +130,15 @@ class ReadBill:
     discount: float
     total: float | None
     seller: str
+    terms: dict[str, Any] | None = None
 
 
-async def read_lines(picture: bytes) -> ReadBill:
+async def read_lines(picture: bytes, *, is_quote: bool = False) -> ReadBill:
     """Returns every row of the bill, where it is on the photo, and who it is from."""
-    found = await client.extract_with_places(picture, _LINES)
+    schema: dict[str, Any] = _LINES
+    if is_quote:
+        schema = {**_LINES, "properties": {**_LINES["properties"], "terms": _TERMS}}
+    found = await client.extract_with_places(picture, schema)
     raw = found.fields
     rows = bill_rows.read(raw, found.notes)
     return ReadBill(
@@ -103,6 +147,7 @@ async def read_lines(picture: bytes) -> ReadBill:
         bill_check.clean_number(raw.get("discount")) or 0,
         bill_check.clean_number(raw.get("total")),
         str(raw.get("seller") or "")[:60],
+        terms(raw.get("terms")) if is_quote else None,
     )
 
 

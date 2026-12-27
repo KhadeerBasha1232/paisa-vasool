@@ -8,6 +8,7 @@ import {
 import { ScamSigns } from "@/components/scam-signs"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
+import { ScamPractice } from "@/pages/protect/components/scam-practice"
 import type { Danger, ScamCheck } from "@/types/tools"
 
 export interface ScamResultProps {
@@ -53,6 +54,7 @@ export function ScamResult({ check }: ScamResultProps) {
         </div>
       </div>
       <ScamSigns title={t("signsFound")} found={check.signs} />
+      <ScamPractice signs={check.signs} />
     </div>
   )
 }

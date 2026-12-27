@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel ஆ? இருங்க! மூணு மாசம், மாசம் ₹299 மட்டும் கொடுங்க. மாத்தட்டுமா?",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/opening?v=5380a6ea5891"
+  },
+  "later": {
+    "text": "மூணு மாசத்துக்கு அப்புறமா? மறுபடி ₹499 ஆகும், சகஜம்தானே.",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/later?v=15e26b7334ce"
+  },
+  "commitment": {
+    "text": "புது lock-in இல்லை. எந்த மாசமும் நிறுத்தலாம்.",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/commitment?v=c308f454c3da"
+  },
+  "fee": {
+    "text": "இல்லை, இதுக்குக் கூடுதல் fee கிடையாது.",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/fee?v=45e4e37b5a0b"
+  },
+  "written": {
+    "text": "அனுப்புறேன்: மூணு மாசம் ₹299, அப்புறம் ₹499. fee இல்லை, lock-in இல்லை.",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/written?v=1f6c8a05ef3a"
+  },
+  "push": {
+    "text": "₹299 மட்டும்! இவ்வளவு சின்னத் தொகை. இப்பவே மாத்தட்டுமா?",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/push?v=bc444b6fbb05"
+  },
+  "kept": {
+    "text": "அருமை! புது விலை இன்றிலிருந்து.",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/kept?v=d7a8b542cd5f"
+  },
+  "cancelled": {
+    "text": "சரி. இந்த மாசத்தோட முடியும், எழுத்தில் அனுப்புறேன்.",
+    "audio_url": "/api/lines/cancel_trap/ta-IN/cancelled?v=ba2b0a607dc5"
+  }
+}

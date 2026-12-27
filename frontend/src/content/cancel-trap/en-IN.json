@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel? Wait! Stay for just ₹299 a month for three months. Shall I switch you?",
+    "audio_url": "/api/lines/cancel_trap/en-IN/opening?v=dbde87fc1124"
+  },
+  "later": {
+    "text": "After three months? It goes back to ₹499, of course.",
+    "audio_url": "/api/lines/cancel_trap/en-IN/later?v=278222ac433e"
+  },
+  "commitment": {
+    "text": "No new lock-in. You can still leave any month.",
+    "audio_url": "/api/lines/cancel_trap/en-IN/commitment?v=3033b6a0fadc"
+  },
+  "fee": {
+    "text": "No, there is no extra fee for this.",
+    "audio_url": "/api/lines/cancel_trap/en-IN/fee?v=83ab1a965ca2"
+  },
+  "written": {
+    "text": "I'll send it: ₹299 for three months, then ₹499. No fee, no lock-in.",
+    "audio_url": "/api/lines/cancel_trap/en-IN/written?v=622f6fea7f23"
+  },
+  "push": {
+    "text": "Just ₹299! Such a small amount. Shall I switch you now?",
+    "audio_url": "/api/lines/cancel_trap/en-IN/push?v=e3b3416d1db7"
+  },
+  "kept": {
+    "text": "Wonderful! The new price starts today.",
+    "audio_url": "/api/lines/cancel_trap/en-IN/kept?v=908b0f81407a"
+  },
+  "cancelled": {
+    "text": "All right. It ends this month, and I'll send you that in writing.",
+    "audio_url": "/api/lines/cancel_trap/en-IN/cancelled?v=04a9ae9c59a5"
+  }
+}

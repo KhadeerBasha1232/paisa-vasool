@@ -35,7 +35,8 @@ async def saved(problem: str, language: str) -> dict[str, Any] | None:
             row = await database().briefs.find_one({"_id": key})
         except (DatabaseUnavailable, PyMongoError):
             row = None
-        if row:
+        # Older briefs don't say which page each step came from
+        if row and "step_sources" in row["brief"]:
             _ready[key] = (row["made_at"], row["brief"])
     made_at, brief = _ready.get(key, (oldest, None))
     return brief if made_at > oldest else None

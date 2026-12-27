@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel? দাঁড়ান! তিন মাস মাত্র ₹299 করে দিন। বদলে দিই?",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/opening?v=af1e6ec3b782"
+  },
+  "later": {
+    "text": "তিন মাস পরে? আবার ₹499 হয়ে যাবে, অবশ্যই।",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/later?v=0406d09a7c6f"
+  },
+  "commitment": {
+    "text": "নতুন কোনো lock-in নেই। যেকোনো মাসে ছাড়তে পারেন।",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/commitment?v=394310ab434b"
+  },
+  "fee": {
+    "text": "না, এর জন্য বাড়তি fee নেই।",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/fee?v=a3d81d15adbb"
+  },
+  "written": {
+    "text": "পাঠিয়ে দিচ্ছি: তিন মাস ₹299, তারপর ₹499। fee নেই, lock-in নেই।",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/written?v=72c1d8d3fdfa"
+  },
+  "push": {
+    "text": "মাত্র ₹299! এত কম টাকা। এখনই বদলে দিই?",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/push?v=99e2cbe3b616"
+  },
+  "kept": {
+    "text": "দারুণ! নতুন দাম আজ থেকেই।",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/kept?v=ffccae8a9cad"
+  },
+  "cancelled": {
+    "text": "ঠিক আছে। এই মাসেই বন্ধ হবে, লিখে পাঠিয়ে দেব।",
+    "audio_url": "/api/lines/cancel_trap/bn-IN/cancelled?v=ba75df0f9dc0"
+  }
+}

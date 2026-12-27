@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel ఆ? ఆగండి! మూడు నెలలు నెలకు ₹299 మాత్రమే ఇవ్వండి. మార్చేయనా?",
+    "audio_url": "/api/lines/cancel_trap/te-IN/opening?v=cf9dad84e4a4"
+  },
+  "later": {
+    "text": "మూడు నెలల తర్వాతా? మళ్ళీ ₹499 అవుతుంది, సహజమే కదా.",
+    "audio_url": "/api/lines/cancel_trap/te-IN/later?v=9593b33cce1e"
+  },
+  "commitment": {
+    "text": "కొత్త lock-in లేదు. ఏ నెలైనా మానేయవచ్చు.",
+    "audio_url": "/api/lines/cancel_trap/te-IN/commitment?v=b95f59025565"
+  },
+  "fee": {
+    "text": "లేదు, దీనికి అదనపు fee లేదు.",
+    "audio_url": "/api/lines/cancel_trap/te-IN/fee?v=924ed39dd261"
+  },
+  "written": {
+    "text": "పంపిస్తాను: మూడు నెలలు ₹299, తర్వాత ₹499. fee లేదు, lock-in లేదు.",
+    "audio_url": "/api/lines/cancel_trap/te-IN/written?v=1a633e9565be"
+  },
+  "push": {
+    "text": "₹299 మాత్రమే! ఇంత చిన్న మొత్తం. ఇప్పుడే మార్చేయనా?",
+    "audio_url": "/api/lines/cancel_trap/te-IN/push?v=8280d6812909"
+  },
+  "kept": {
+    "text": "అద్భుతం! కొత్త ధర ఈరోజు నుంచే.",
+    "audio_url": "/api/lines/cancel_trap/te-IN/kept?v=a235940fab99"
+  },
+  "cancelled": {
+    "text": "సరే. ఈ నెలతో ముగుస్తుంది, రాసి పంపిస్తాను.",
+    "audio_url": "/api/lines/cancel_trap/te-IN/cancelled?v=c768004a4019"
+  }
+}

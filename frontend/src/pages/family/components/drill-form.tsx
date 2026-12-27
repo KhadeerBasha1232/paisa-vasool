@@ -1,13 +1,15 @@
 import { useState, type FormEvent } from "react"
 import { RiFileCopyLine, RiLinksLine, RiWhatsappLine } from "@remixicon/react"
 
+import { useSearchParams } from "react-router"
+
 import { PillButton } from "@/components/pill-button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useCopy } from "@/hooks/use-copy"
 import { useLanguage } from "@/hooks/use-language"
 import { useLevels } from "@/hooks/use-levels"
-import { drill, drillCalls, drillLink, type DrillCall, type SentDrill } from "@/lib/drill"
+import { drill, drillCalls, drillLink, isCall, type DrillCall, type SentDrill } from "@/lib/drill"
 import { isLanguage, languages, type LanguageCode } from "@/lib/languages"
 import { pillClass } from "@/lib/pill-class"
 import { whatsAppLink } from "@/lib/share"
@@ -20,10 +22,12 @@ export function DrillForm() {
   const { t, language: mine } = useLanguage()
   const copy = useCopy()
   const levels = useLevels()
+  // Chosen on the scam check page. Only the kind of call is in the address
+  const wanted = useSearchParams()[0].get("call")
   const [name, setName] = useState("")
   const [from, setFrom] = useState("")
   const [language, setLanguage] = useState<LanguageCode>(mine)
-  const [call, setCall] = useState<DrillCall>("relative")
+  const [call, setCall] = useState<DrillCall>(isCall(wanted) ? wanted : "relative")
   const [made, setMade] = useState<SentDrill | null>(null)
   const nameOf = (id: DrillCall) =>
     (Array.isArray(levels) && levels.find((level) => level.id === id)?.name) || id

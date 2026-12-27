@@ -1,129 +1,169 @@
 import { useState } from "react"
-import { RiArrowRightLine, RiCloseLine } from "@remixicon/react"
+import { RiArrowRightLine } from "@remixicon/react"
 
-import { PhotoButton } from "@/components/photo-button"
+import { ChoiceRow } from "@/components/choice-row"
 import { PillButton } from "@/components/pill-button"
 import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { useLanguage } from "@/hooks/use-language"
-import { usePhotoReader } from "@/hooks/use-photo-reader"
 import { useStartCase } from "@/hooks/use-start-case"
 import { toolsApi } from "@/lib/api/tools-api"
-import { compareQuotes, quoteTotal } from "@/lib/compare-quotes"
-import { formatRupees } from "@/lib/format-rupees"
-import { cn } from "@/lib/utils"
-import type { CheckedBill } from "@/types/tools"
+import { compareQuotes } from "@/lib/compare-quotes"
+import { formatExact } from "@/lib/format-rupees"
+import { newId } from "@/lib/new-id"
+import {
+  bestQuote,
+  costOf,
+  missingIn,
+  newQuote,
+  type Missing,
+  type Priority,
+  type QuoteCard,
+} from "@/lib/quote-choice"
+import { BillReader } from "@/pages/protect/components/bill-reader"
+import { NameMatcher } from "@/pages/protect/components/name-matcher"
+import { partNames, QuoteForm } from "@/pages/protect/components/quote-form"
+import { QuoteItems } from "@/pages/protect/components/quote-items"
 
 const MAX_QUOTES = 3
 
-/** Puts two or three quotes side by side and shows where they differ. */
+/** Puts two or three quotes side by side. What matters most is the player's choice. */
 export default function QuotesPage() {
   const { t } = useLanguage()
   const startCase = useStartCase()
-  const [quotes, setQuotes] = useState<CheckedBill[]>([])
-  const { busy, send } = usePhotoReader(
-    toolsApi.checkBill,
-    (quote) => setQuotes((current) => [...current, quote].slice(0, MAX_QUOTES)),
-    "billNoLines"
+  const [quotes, setQuotes] = useState<QuoteCard[]>([])
+  const [priority, setPriority] = useState<Priority | null>(null)
+  const costs = quotes.map(costOf)
+  const nameOf = (place: number) =>
+    quotes[place].bill.seller || t("quotesShop", { count: place + 1 })
+  const items = compareQuotes(
+    quotes.map(({ bill }) => bill),
+    quotes.map(({ same }) => same)
   )
-  const totals = quotes.map(quoteTotal)
-  const lowest = Math.min(...totals)
-  const highest = Math.max(...totals)
-  const items = compareQuotes(quotes)
-  const nameOf = (place: number) => quotes[place].seller || t("quotesShop", { count: place + 1 })
-  const ask = t("quotesAsk", { amount: formatRupees(lowest) })
+  const change = (next: QuoteCard) =>
+    setQuotes(quotes.map((quote) => (quote.id === next.id ? next : quote)))
+
+  const question = (place: number, missing: Missing) => {
+    const name = nameOf(place)
+    if (missing === "warranty") return t("qAskWarranty", { name })
+    if (missing === "days") return t("qAskDays", { name })
+    return t("qAskPart", { name, part: t(partNames[missing]) })
+  }
+  const questions = quotes.flatMap((quote, place) =>
+    missingIn(quote, priority).map((missing) => question(place, missing))
+  )
+  const best = priority && quotes.length > 1 ? bestQuote(quotes, priority) : null
+  // Only full costs are compared, because a missing part can turn the order around
+  const amounts = costs.map(({ amount }) => amount ?? 0)
+  const isFair = quotes.length > 1 && costs.every(({ complete }) => complete)
+  const lowest = Math.min(...amounts)
+  const highest = Math.max(...amounts)
+  const ask = t("quotesAsk", { amount: formatExact(lowest) })
 
   return (
     <ToolPage>
       <ToolCard
         character="repair"
-        mood={quotes.length > 1 ? "hurt" : "warm"}
+        mood={best !== null ? "happy" : "warm"}
         title={t("quotesTitle")}
         text={t("quotesText")}
         privacy={t("billPrivacy")}
       >
         {quotes.length < MAX_QUOTES && (
-          <PhotoButton
-            label={busy ? t("billReading") : t("quotesAdd")}
-            busy={busy}
-            onPhoto={send}
+          <BillReader
+            key={quotes.length}
+            label="quotesAdd"
+            hasBill={false}
+            read={toolsApi.checkQuote}
+            onRead={(bill) => setQuotes([...quotes, newQuote(newId(), bill)])}
           />
         )}
         {quotes.length > 0 && (
-          <ul className="flex w-full flex-col gap-2">
-            {quotes.map((_, place) => (
-              <li key={place} className="flex items-center gap-3 rounded-lg border p-3">
-                <span className="min-w-0 flex-1 truncate font-medium">{nameOf(place)}</span>
-                <span
-                  className={cn(
-                    "font-semibold tabular-nums",
-                    quotes.length > 1 && totals[place] === lowest && "text-gain"
-                  )}
-                >
-                  {formatRupees(totals[place])}
-                </span>
-                <button
-                  type="button"
-                  aria-label={`${t("remove")} ${nameOf(place)}`}
-                  onClick={() => setQuotes(quotes.filter((_, index) => index !== place))}
-                  className="grid size-9 place-items-center rounded-full outline-none hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                  <RiCloseLine className="size-5" />
-                </button>
-              </li>
+          <ul className="flex w-full flex-col gap-3">
+            {quotes.map((quote, place) => (
+              <QuoteForm
+                key={quote.id}
+                quote={quote}
+                name={nameOf(place)}
+                onChange={change}
+                onRemove={() =>
+                  // Matched names point at the first quote, so they go when the list changes
+                  setQuotes(
+                    quotes
+                      .filter(({ id }) => id !== quote.id)
+                      .map((one) => (place === 0 ? { ...one, same: {} } : one))
+                  )
+                }
+              />
             ))}
           </ul>
         )}
         {quotes.length === 1 && <p className="text-muted-foreground">{t("quotesNeed")}</p>}
         {quotes.length > 1 && (
-          <div role="status" className="flex w-full animate-rise-in flex-col gap-4">
-            <p className="text-lg leading-relaxed">
-              {t("quotesGap", { amount: formatRupees(highest - lowest) })}
-            </p>
-            <h3 className="font-semibold">{t("quotesSame")}</h3>
-            <ul className="flex flex-col gap-2">
-              {items.map(({ name, amounts }, index) => {
-                const known = amounts.filter((amount) => amount !== null)
-                return (
-                  <li key={index} className="rounded-lg border p-3">
-                    <p className="font-medium break-words">{name}</p>
-                    {known.length === 1 && (
-                      <p className="text-sm text-muted-foreground">{t("quotesOnly")}</p>
-                    )}
-                    <dl className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                      {amounts.map(
-                        (amount, place) =>
-                          amount !== null && (
-                            <div key={place} className="flex gap-1.5">
-                              <dt className="max-w-32 truncate text-muted-foreground">
-                                {nameOf(place)}
-                              </dt>
-                              <dd className="font-semibold tabular-nums">{formatRupees(amount)}</dd>
-                            </div>
-                          )
-                      )}
-                    </dl>
-                  </li>
-                )
-              })}
-            </ul>
-            <p className="border-s-2 border-gain ps-3 text-lg leading-relaxed">
-              <span className="block text-sm text-muted-foreground">{t("rightsSay")}</span>“{ask}”
-            </p>
-            {highest > lowest && (
-              <PillButton
-                onClick={() =>
-                  startCase({
-                    role: "shopkeeper",
-                    topic: t("quotesTopic"),
-                    offer: Math.round(highest),
-                    target: Math.round(lowest),
-                    facts: [ask],
-                  })
-                }
-              >
-                {t("billToCase")} <RiArrowRightLine />
-              </PillButton>
+          <div className="flex w-full animate-rise-in flex-col gap-5">
+            <ChoiceRow
+              label={t("qPriority")}
+              options={[
+                { value: "low", text: t("qLow") },
+                { value: "long", text: t("qLong") },
+                { value: "fast", text: t("qFast") },
+              ]}
+              value={priority}
+              onChange={setPriority}
+            />
+            {questions.length > 0 && (
+              <section className="rounded-xl border border-saffron/40 bg-[#fff6ec] p-4">
+                <h3 className="font-semibold">{t("qAskFirst")}</h3>
+                <ul className="mt-2 flex list-disc flex-col gap-1.5 ps-5 leading-relaxed">
+                  {questions.map((text) => (
+                    <li key={text} className="break-words">
+                      {text}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {priority && (
+              <p role="status" className="heading text-2xl leading-tight">
+                {best === null ? t("qNoBest") : t("qBest", { name: nameOf(best) })}
+              </p>
+            )}
+            {isFair && (
+              <p className="text-lg leading-relaxed">
+                {t("quotesGap", { amount: formatExact(highest - lowest) })}
+              </p>
+            )}
+            {quotes.slice(1).map((quote) => (
+              <NameMatcher
+                key={quote.id}
+                first={quotes[0].bill}
+                last={quote.bill}
+                same={quote.same}
+                onChange={(same) => change({ ...quote, same })}
+              />
+            ))}
+            {items.length > 0 && <QuoteItems items={items} nameOf={nameOf} />}
+            {isFair && highest > lowest && (
+              <>
+                <p className="border-s-2 border-gain ps-3 text-lg leading-relaxed">
+                  <span className="block text-sm text-muted-foreground">{t("rightsSay")}</span>“
+                  {ask}”
+                </p>
+                <PillButton
+                  className="self-start"
+                  onClick={() =>
+                    startCase({
+                      role: "shopkeeper",
+                      topic: t("quotesTopic"),
+                      offer: Math.round(highest),
+                      target: Math.round(lowest),
+                      facts: [ask],
+                    })
+                  }
+                >
+                  {t("billToCase")} <RiArrowRightLine />
+                </PillButton>
+              </>
             )}
           </div>
         )}

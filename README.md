@@ -57,6 +57,7 @@ No account is needed. Judges with a judge link get their own daily allowance.
 | Coach me | A hint that says how they are avoiding an answer, gives you a line to say and lets you practise it in private first. It uses no turn |
 | Two languages in one call | Speak Telugu while the landlord answers in Hindi, or the other way round. Hints stay in your language |
 | [The smaller EMI](https://paisa-vasool-sarvam.vercel.app/protect/emi/practice) | A salesperson drops ₹2,900 a month to ₹2,400. Ask for how many months and you find it costs ₹8,400 more. Saying no is a win |
+| [Leave or stay?](https://paisa-vasool-sarvam.vercel.app/protect/escape) | You want to cancel a ₹499 plan and they offer ₹299. Ask what happens after three months, about a lock-in and about fees, then see what each choice costs over a year. Cancelling is a win |
 | [On your own](https://paisa-vasool-sarvam.vercel.app/passport) | Shows which skills you used in a new situation without help. Only the first answer to each situation counts, and anything done after a hint is marked as helped |
 | Party room | One big screen, up to eight phones, everyone against the same character |
 | Make a challenge | Build a stubborn character for a friend and share the link |
@@ -66,27 +67,31 @@ No account is needed. Judges with a judge link get their own daily allowance.
 
 Tell it about a real money problem once. It writes a plan from your own facts, lets you rehearse the call, gives you a cue card for the real one, and records what you saved. You check and correct the form before anything is planned. A case that began with a bill keeps it, so you can compare the new bill when it arrives. A case can also close with nothing saved.
 
+If talking didn't settle it, **What can I do next?** puts your facts and dates in order, lists the proof to collect and writes a complaint from your own words, which you can edit and translate. It never files anything for you.
+
 Every real saving has its own line in the money jar, marked as your own word or as two bills you checked. Correcting a case changes its line instead of adding another. Practice money and samples never go in.
 
-**Research my case** sends a Sarvam agent to official Indian websites and returns a short brief: what the rule says, what to do, what to keep ready and the pages it used.
+**Research my case** sends a Sarvam agent to official Indian websites and returns a short brief: what the rule says, what to do, what to keep ready and the pages it used. Each step links to the page it came from. Advice with no page behind it is listed separately and says so.
 
 ### Protect
 
 | Tool | What it does |
 | --- | --- |
-| Scam check | Finds warning signs in a message or screenshot |
+| Scam check | Finds warning signs in a message or screenshot, then offers a made-up practice call with the same trick, for you or someone at home. Only the kind of trick picks the call |
 | Live scam call | A made-up scammer rings and you just talk, with no button to hold. English for now |
 | Pause before you pay | Four questions before you send money. Works without AI |
 | [Proof of Savings](https://paisa-vasool-sarvam.vercel.app/protect/proof) | Upload or type two bills. Check each row next to the photo, then say whether the work was the same. If some of it was dropped, only the difference on the same work counts, and if you're not sure nothing goes in the jar. Renamed items are suggested, even across languages, and joined only when you agree. Share the receipt as a picture with only the totals and the change. The comparison cannot authenticate either bill. |
 | Bill check | Cover private details on your own device, then the bill is read and each row is marked on the photo. Correct a row by typing or saying "the labour is 350, not 850". Plain code adds it up again, and you choose which findings to ask about. Those go into a case |
+| [What did you agree to?](https://paisa-vasool-sarvam.vercel.app/protect/evidence) | Puts the quote, what changed later and the final bill side by side. It reads a chat, voice note or screenshot and shows the words each amount came from. An extra amount counts only when you say you agreed to it, and the rest is called unexplained, never wrong |
 | Offer letter | Splits yearly pay into what is fixed, what depends on targets and what comes once |
-| Compare quotes | Puts two or three quotes for one job side by side |
+| Compare quotes | Reads two or three quotes, with installation, delivery, tax and warranty. You choose what matters most: full cost, warranty or delivery. A quote with something missing shows "at least", can't be called cheapest and gives you the question to ask. Item names can be shown in your language beside the originals |
 | EMI and loan check | Say an offer or fill it in. Plain code shows the total, the extra and the real yearly interest, then you can rehearse asking for less. A fee you weren't told about stays unknown, not ₹0. Filling it in works without AI |
 | Know your rights | 13 short cards, each with the official page it came from |
 | Family scam drill | Sends someone you love a practice scam call in their language |
 | Excuse buster | Gives a calm answer to an excuse, and a question to ask next |
 | Write my message | Turns what you say into a polite message, in their language if you like. The translation is compared with your words: who pays whom, the amount, the date, conditions and any "no". If they may differ, you check it before you can copy it |
-| Promise tracker and savings finder | Keep track of who owes you, and what each monthly cost takes in a year |
+| Promise tracker | Who owes whom, how much and by when. A message, voice note or screenshot can fill it in. A vague date stays empty, a promise never lowers what is owed, and part payments can be added and undone. Money that comes back is shown apart from savings |
+| Savings finder | What each monthly cost takes in a year. If you get a lower price, each month counts only after you check what you really paid |
 
 You can also tap the mic on any page and say what you need. **Ask Paisa** opens the right place.
 
@@ -115,13 +120,13 @@ Files are in `backend/app/sarvam/`.
 | Product | Job here | File | If it fails |
 | --- | --- | --- | --- |
 | Saaras v4 | Speech to text, with word timings for the coach | `client.py` | The player can type |
-| Sarvam 105B | Labels moves, writes replies, plans and excuses, reads EMI offers and routes requests | `prompts.py`, `cases.py`, `excuses.py`, `emi.py`, `router.py` | A written line is used and the turn is free |
+| Sarvam 105B | Labels moves, writes replies, plans and excuses, reads EMI offers, finds agreements and promises in chats, and routes requests | `prompts.py`, `cases.py`, `excuses.py`, `emi.py`, `router.py`, `evidence.py` | A written line is used and the turn is free |
 | Bulbul v4 Pro | Speaks replies with emotion | `client.py` | Flash takes over after 1.6 seconds |
 | Bulbul v4 Flash | Backup voice | `client.py` | Captions stay on screen |
-| Sarvam Prism | Warning signs, scam calls, usernames, shared challenges and the repair shop demo | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py` | 105B judges scam calls. The demo and the other checks ask to try again |
+| Sarvam Prism | Warning signs, scam calls, usernames, shared challenges, the repair shop demo, the short practices, and whether a chat really agrees to something | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py`, `evidence.py` | 105B judges scam calls. The demo and the other checks ask to try again |
 | Token Factory (Clef) | Warning signs in screenshots | `scam_check.py` | Asks to try again |
 | EmbeddingGemma 2 | Finds the right rights card in any language, and suggests renamed items on two bills | `rights_search.py`, `matching.py` | Every card can still be read. Items stay separate |
-| Document AI | Reads bills, quotes and offer letters, with the place of each row | `bills.py` | The player types the amount |
+| Document AI | Reads bills, quotes, offer letters and chat screenshots, with the place of each row on a bill | `bills.py`, `evidence.py` | The player types the amount |
 | Dictate | Turns speech into a finished message | `messages.py` | Asks to try again |
 | Sarvam Translate | Puts that message into another language | `messages.py` | Asks to try again |
 | Voice Cloning | Speaks one of our lines in the player's own voice | `own_voice.py` | Asks to try again |

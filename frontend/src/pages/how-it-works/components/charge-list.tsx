@@ -10,6 +10,12 @@ const choices: { name: TextKey; text: TextKey }[] = [
   { name: "tileWrite", text: "chargeMessage" },
   { name: "trapTitle", text: "chargeTrap" },
   { name: "passTitle", text: "chargePass" },
+  { name: "evTitle", text: "chargeEvidence" },
+  { name: "tilePromises", text: "chargePromise" },
+  { name: "tileQuotes", text: "chargeQuotes" },
+  { name: "nextTitle", text: "chargeNext" },
+  { name: "escTitle", text: "chargeEscape" },
+  { name: "immTitle", text: "chargeFamily" },
 ]
 
 /** The parts that never happen on their own. */

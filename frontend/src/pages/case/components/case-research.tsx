@@ -7,6 +7,7 @@ import { useLanguage } from "@/hooks/use-language"
 import { caseApi } from "@/lib/api/case-api"
 import { cases, type ReadyCase } from "@/lib/cases"
 import { toolErrorKey } from "@/lib/tool-error"
+import { PageNote } from "@/pages/case/components/page-note"
 
 const ASK_AGAIN_MS = 3000
 
@@ -16,6 +17,13 @@ export function CaseResearch({ item }: { item: ReadyCase }) {
   const [busy, setBusy] = useState(false)
   const { id, role, rights, research } = item
   const brief = research?.language === language ? research : null
+  const pageOf = (url?: string | null) => brief?.sources.find((source) => source.url === url)
+  const steps = (brief?.steps ?? []).map((text, place) => ({
+    text,
+    page: pageOf(brief?.step_sources?.[place]),
+  }))
+  const backed = steps.filter(({ page }) => page)
+  const others = steps.filter(({ page }) => !page)
   // Only the kind of problem leaves the device. The closest rights card names it best
   const problem = rights?.[0] ?? `role_${role}`
 
@@ -62,17 +70,36 @@ export function CaseResearch({ item }: { item: ReadyCase }) {
       )}
       {brief && (
         <div className="flex animate-rise-in flex-col gap-5 rounded-xl border bg-card p-4 sm:p-5">
-          <p className="text-lg leading-relaxed break-words">{brief.summary}</p>
           <div>
-            <h3 className="font-semibold">{t("researchSteps")}</h3>
-            <ol className="mt-2 flex list-decimal flex-col gap-2 ps-5 leading-relaxed marker:text-[#b84a00]">
-              {brief.steps.map((step) => (
-                <li key={step} className="break-words">
-                  {step}
-                </li>
-              ))}
-            </ol>
+            <p className="text-lg leading-relaxed break-words">{brief.summary}</p>
+            <PageNote page={pageOf(brief.summary_source)} />
           </div>
+          {backed.length > 0 && (
+            <div>
+              <h3 className="font-semibold">{t("researchSteps")}</h3>
+              <ol className="mt-2 flex list-decimal flex-col gap-3 ps-5 leading-relaxed marker:text-[#b84a00]">
+                {backed.map(({ text, page }) => (
+                  <li key={text} className="break-words">
+                    {text}
+                    <PageNote page={page} />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {others.length > 0 && (
+            <div className="rounded-lg bg-secondary p-4">
+              <h3 className="font-semibold">{t("researchOther")}</h3>
+              <ul className="mt-2 flex list-disc flex-col gap-2 ps-5 leading-relaxed">
+                {others.map(({ text }) => (
+                  <li key={text} className="break-words">
+                    {text}
+                  </li>
+                ))}
+              </ul>
+              <PageNote />
+            </div>
+          )}
           {brief.papers.length > 0 && (
             <div>
               <h3 className="font-semibold">{t("researchPapers")}</h3>

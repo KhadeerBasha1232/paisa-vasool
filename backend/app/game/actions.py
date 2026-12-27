@@ -6,6 +6,8 @@ ACTIONS: dict[str, str] = {
     "scam_check": "They got a message, link or screenshot and want to know if it is a scam",
     "pause": "They are about to send money or are being asked to pay right now",
     "bill": "They want a bill, quote or receipt checked",
+    "evidence": "A final bill or price is higher than the one they agreed to, and they want to "
+    "compare a quote, messages and the bill",
     "offer": "They want a job offer letter or salary breakup explained",
     "emi": "They were offered an EMI or a loan and want to know what it really costs",
     "excuse": "Someone gave them an excuse and they want to know what to say back",

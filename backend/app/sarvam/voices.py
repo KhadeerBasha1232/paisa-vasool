@@ -107,6 +107,8 @@ VOICES: dict[str, dict[str, str]] = {
     "repair_demo": _DRIVER,
     # The phone shop in the EMI practice
     "emi_trap": _FRIEND,
+    # Doesn't want to lose a subscriber
+    "cancel_trap": _SELLER,
     # Gives hints during a call
     "coach": _SELLER,
 }

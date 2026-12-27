@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel? थांबा! तीन महिने फक्त ₹299 महिना द्या. बदलू का?",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/opening?v=2d3b5dafd870"
+  },
+  "later": {
+    "text": "तीन महिन्यांनंतर? पुन्हा ₹499 होणार, अर्थातच.",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/later?v=bde92ca50d36"
+  },
+  "commitment": {
+    "text": "नवीन lock-in नाही. कोणत्याही महिन्यात सोडू शकता.",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/commitment?v=651659b851c7"
+  },
+  "fee": {
+    "text": "नाही, यासाठी वेगळी fee नाही.",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/fee?v=e1c6f4772c64"
+  },
+  "written": {
+    "text": "पाठवतो: तीन महिने ₹299, मग ₹499. fee नाही, lock-in नाही.",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/written?v=42936fbcfa95"
+  },
+  "push": {
+    "text": "फक्त ₹299! एवढीशी रक्कम. आत्ता बदलू का?",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/push?v=6270e8e13afa"
+  },
+  "kept": {
+    "text": "मस्त! नवीन दर आजपासून.",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/kept?v=e0ddbea49b75"
+  },
+  "cancelled": {
+    "text": "ठीक आहे. या महिन्यात बंद होईल, आणि मी लिहून पाठवतो.",
+    "audio_url": "/api/lines/cancel_trap/mr-IN/cancelled?v=7a99c66a3534"
+  }
+}

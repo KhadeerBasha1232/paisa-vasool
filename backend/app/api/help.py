@@ -142,22 +142,43 @@ _TRAP_QUESTIONS = {
 _TRAP_SURE = 0.6
 
 
-@router.post("/emi-trap")
-async def emi_trap(words: SaidWords, player: CurrentPlayer) -> dict[str, Any]:
+async def _name_moves(words: Words, questions: dict[str, str]) -> dict[str, Any]:
     """Says what the customer asked or decided. Refusing and asking never count as agreeing."""
-    await _count("emi_trap", player)
     with steps.collect() as used:
         try:
             said = await words.read()
             chances = await client.decide(
-                {"customer": said}, _TRAP_QUESTIONS, model=settings.decision_model
+                {"customer": said}, questions, model=settings.decision_model
             )
         except SarvamError as error:
             raise tool_failed(error) from error
-    moves = [name for name in _TRAP_QUESTIONS if chances[name] >= _TRAP_SURE]
+    moves = [name for name in questions if chances[name] >= _TRAP_SURE]
     if len(moves) > 1:
         moves = [name for name in moves if name != "accepts"]
     return {"said": said, "moves": moves, "steps": used}
+
+
+@router.post("/emi-trap")
+async def emi_trap(words: SaidWords, player: CurrentPlayer) -> dict[str, Any]:
+    await _count("emi_trap", player)
+    return await _name_moves(words, _TRAP_QUESTIONS)
+
+
+_CANCEL_QUESTIONS = {
+    "later": "Does the customer ask what the price will be later, after the offer ends, or how long "
+    "the low price lasts?",
+    "commitment": "Does the customer ask about a lock-in, a contract or a minimum time?",
+    "fee": "Does the customer ask about a fee, extra charges or hidden costs?",
+    "written": "Does the customer ask to get the offer or its terms in writing?",
+    "cancels": "Does the customer say they want to cancel, stop or leave, or refuse the offer?",
+    "accepts": "Does the customer clearly agree to take the ₹299 offer now?",
+}
+
+
+@router.post("/cancel-trap")
+async def cancel_trap(words: SaidWords, player: CurrentPlayer) -> dict[str, Any]:
+    await _count("cancel_trap", player)
+    return await _name_moves(words, _CANCEL_QUESTIONS)
 
 
 @router.post("/emi")

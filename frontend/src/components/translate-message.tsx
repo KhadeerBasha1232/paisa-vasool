@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useId, useState } from "react"
 import { RiLoader4Line, RiTranslate2 } from "@remixicon/react"
 import { toast } from "sonner"
 
@@ -20,6 +20,7 @@ export interface TranslateMessageProps {
 /** Puts a finished message into the other person's language, then checks it says the same. */
 export function TranslateMessage({ text, source }: TranslateMessageProps) {
   const { t } = useLanguage()
+  const id = useId()
   const [target, setTarget] = useState<LanguageCode | null>(null)
   const [answer, setAnswer] = useState<{ from: string; translation: Translation } | null>(null)
   const [busy, setBusy] = useState(false)
@@ -43,11 +44,11 @@ export function TranslateMessage({ text, source }: TranslateMessageProps) {
   return (
     <>
       <div className="flex w-full flex-wrap items-center gap-2 border-t pt-4">
-        <Label htmlFor="their-language" className="w-full">
+        <Label htmlFor={id} className="w-full">
           {t("theirLanguage")}
         </Label>
         <select
-          id="their-language"
+          id={id}
           value={target ?? ""}
           onChange={(event) => {
             setTarget(isLanguage(event.target.value) ? event.target.value : null)

@@ -7,6 +7,7 @@ import type { WorkStep } from "@/types/steps"
 import type {
   Bill,
   BillRow,
+  CancelMove,
   CheckedBill,
   Directions,
   EmiFigures,
@@ -65,6 +66,10 @@ export const toolsApi = {
   checkBill: (picture: Blob) =>
     api.post<CheckedBill>(endpoints.billCheck, { body: form({ picture }) }),
 
+  /** A quote is read like a bill, together with what its price includes */
+  checkQuote: (picture: Blob) =>
+    api.post<CheckedBill>(endpoints.billCheck, { body: form({ picture, is_quote: "true" }) }),
+
   /** Checks the arithmetic again after a correction */
   reviewBill: ({ rows = [], discount, total }: CheckedBill) =>
     api.post<Pick<CheckedBill, "findings">>(endpoints.billReview, {
@@ -97,6 +102,10 @@ export const toolsApi = {
   matchNames: (first: string[], last: string[]) =>
     api.post<{ first: string; last: string }[]>(endpoints.matchNames, { body: { first, last } }),
 
+  /** The names in the player's language. Null where one couldn't be kept exact. */
+  namesIn: (names: string[], language: LanguageCode) =>
+    api.post<(string | null)[]>(endpoints.namesIn, { body: { names, language } }),
+
   readOffer: (picture: Blob) => api.post<Offer>(endpoints.offer, { body: form({ picture }) }),
 
   findRights: (question: string | Blob, language: LanguageCode) =>
@@ -117,6 +126,12 @@ export const toolsApi = {
 
   emiTrap: (answer: string | Blob, language: LanguageCode, signal: AbortSignal) =>
     api.post<{ said: string; moves: TrapMove[]; steps: WorkStep[] }>(endpoints.emiTrap, {
+      body: form({ ...words(answer), language }),
+      signal,
+    }),
+
+  cancelTrap: (answer: string | Blob, language: LanguageCode, signal: AbortSignal) =>
+    api.post<{ said: string; moves: CancelMove[]; steps: WorkStep[] }>(endpoints.cancelTrap, {
       body: form({ ...words(answer), language }),
       signal,
     }),

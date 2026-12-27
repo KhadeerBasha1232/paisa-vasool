@@ -29,6 +29,9 @@ and write a short brief in that language and its own script. Keep common English
 - summary: what the official rule says, in two or three short, plain sentences.
 - steps: what to do, in order, five at most. One sentence of up to 20 words each, in simple and polite everyday words.
 - papers: what to keep or collect as proof. A few words each.
+- summary_source: the exact address of the one page that says what the summary says, or "".
+- step_sources: for each step, in the same order, the exact address of the page that says so. Use ""
+  for a step that is only common sense and that no page says.
 - sources: the official pages you opened and used, with their exact addresses.
 
 Rules:
@@ -40,6 +43,7 @@ Rules:
 
 # Roomy limits: an answer that breaks one is sent back and paid for again
 _LINES = {"type": "string", "maxLength": 600}
+_ADDRESS = {"type": "string", "maxLength": 500}
 SETTINGS: dict[str, Any] = {
     "version": 1,
     "temperature": 0.2,
@@ -60,6 +64,8 @@ SETTINGS: dict[str, Any] = {
             "summary": {"type": "string", "maxLength": 2000},
             "steps": {"type": "array", "items": _LINES, "maxItems": 5},
             "papers": {"type": "array", "items": _LINES, "maxItems": 6},
+            "summary_source": _ADDRESS,
+            "step_sources": {"type": "array", "items": _ADDRESS, "maxItems": 5},
             "sources": {
                 "type": "array",
                 "maxItems": 4,
@@ -68,13 +74,20 @@ SETTINGS: dict[str, Any] = {
                     "additionalProperties": False,
                     "properties": {
                         "title": {"type": "string", "maxLength": 400},
-                        "url": {"type": "string", "maxLength": 500},
+                        "url": _ADDRESS,
                     },
                     "required": ["title", "url"],
                 },
             },
         },
-        "required": ["summary", "steps", "papers", "sources"],
+        "required": [
+            "summary",
+            "steps",
+            "papers",
+            "summary_source",
+            "step_sources",
+            "sources",
+        ],
     },
 }
 

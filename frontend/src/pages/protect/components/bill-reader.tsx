@@ -42,12 +42,19 @@ export interface BillReaderProps {
   /** The button's text before anything was read */
   label?: TextKey
   hasBill: boolean
+  /** How the photo is read, as a bill unless told otherwise */
+  read?: (picture: Blob) => Promise<CheckedBill>
   /** `picture` is the covered photo, or null for a bill that was typed in */
   onRead: (bill: CheckedBill, picture: Blob | null) => void
 }
 
 /** Takes a photo, lets the player cover private parts, and only then has it read. */
-export function BillReader({ label = "billCheckPhoto", hasBill, onRead }: BillReaderProps) {
+export function BillReader({
+  label = "billCheckPhoto",
+  hasBill,
+  read = toolsApi.checkBill,
+  onRead,
+}: BillReaderProps) {
   const { t } = useLanguage()
   const [photo, setPhoto] = useState<Blob | null>(null)
   const [busy, setBusy] = useState(false)
@@ -60,10 +67,10 @@ export function BillReader({ label = "billCheckPhoto", hasBill, onRead }: BillRe
     }
   }
 
-  async function read(covered: Blob) {
+  async function send(covered: Blob) {
     setBusy(true)
     try {
-      onRead(await toolsApi.checkBill(covered), covered)
+      onRead(await read(covered), covered)
       setPhoto(null)
     } catch (error) {
       // The photo stays open, so it can be sent again without covering it a second time
@@ -75,7 +82,7 @@ export function BillReader({ label = "billCheckPhoto", hasBill, onRead }: BillRe
 
   if (photo && !busy) {
     return (
-      <RedactPhoto photo={photo} onDone={(it) => void read(it)} onCancel={() => setPhoto(null)} />
+      <RedactPhoto photo={photo} onDone={(it) => void send(it)} onCancel={() => setPhoto(null)} />
     )
   }
   return (

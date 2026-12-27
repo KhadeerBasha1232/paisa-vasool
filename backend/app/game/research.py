@@ -47,6 +47,25 @@ def _lines(values: Any) -> list[str]:
     return [line for line in lines if line and not mentions_money(line)]
 
 
+def _known(url: Any, links: set[str]) -> str | None:
+    return url if isinstance(url, str) and url in links else None
+
+
+def _with_sources(answer: dict[str, Any], links: set[str]) -> tuple[list[str], list[str | None]]:
+    """The usable steps, and the shown page that each one came from."""
+    steps, sources = answer.get("steps"), answer.get("step_sources")
+    if not isinstance(steps, list):
+        return [], []
+    # Lists of different lengths can't be matched up, so no step gets a page
+    fits = isinstance(sources, list) and len(sources) == len(steps)
+    pairs = [
+        (line, _known(sources[place], links) if fits else None)
+        for place, step in enumerate(steps)
+        for line in _lines([step])
+    ][:5]
+    return [line for line, _ in pairs], [url for _, url in pairs]
+
+
 def checked(answer: Any, found: dict[str, str]) -> dict[str, Any] | None:
     """The brief with only official links, or None when it can't be trusted.
 
@@ -62,13 +81,17 @@ def checked(answer: Any, found: dict[str, str]) -> dict[str, Any] | None:
         url = source.get("url") if isinstance(source, dict) else None
         if isinstance(url, str) and url in found and is_official(url):
             links.setdefault(url, str(source.get("title") or found[url]).strip() or url)
-    steps = _lines(answer.get("steps"))
+    links = dict(list(links.items())[:4])
+    steps, step_sources = _with_sources(answer, set(links))
     # Advice without an official page behind it is worth nothing here
     if not links or not steps:
         return None
     return {
         "summary": summary,
-        "steps": steps[:5],
+        "steps": steps,
+        # Null where no page was named, so the player can see which advice has nothing behind it
+        "step_sources": step_sources,
+        "summary_source": _known(answer.get("summary_source"), set(links)),
         "papers": _lines(answer.get("papers"))[:6],
-        "sources": [{"url": url, "title": title[:160]} for url, title in list(links.items())[:4]],
+        "sources": [{"url": url, "title": title[:160]} for url, title in links.items()],
     }

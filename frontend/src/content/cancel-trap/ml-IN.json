@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel ചെയ്യാനോ? നിൽക്കൂ! മൂന്ന് മാസം മാസം ₹299 മാത്രം. മാറ്റട്ടെ?",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/opening?v=c8ee43431639"
+  },
+  "later": {
+    "text": "മൂന്ന് മാസം കഴിഞ്ഞോ? വീണ്ടും ₹499 ആകും, സ്വാഭാവികം.",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/later?v=ef69248e2ccc"
+  },
+  "commitment": {
+    "text": "പുതിയ lock-in ഇല്ല. ഏത് മാസവും നിർത്താം.",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/commitment?v=e921b57ecadb"
+  },
+  "fee": {
+    "text": "ഇല്ല, ഇതിന് അധിക fee ഇല്ല.",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/fee?v=61859cdf2225"
+  },
+  "written": {
+    "text": "അയയ്ക്കാം: മൂന്ന് മാസം ₹299, പിന്നെ ₹499. fee ഇല്ല, lock-in ഇല്ല.",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/written?v=75ea59f65c30"
+  },
+  "push": {
+    "text": "₹299 മാത്രം! ഇത്ര ചെറിയ തുക. ഇപ്പോൾ മാറ്റട്ടെ?",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/push?v=0562b121ac1e"
+  },
+  "kept": {
+    "text": "ഉഗ്രൻ! പുതിയ വില ഇന്നു മുതൽ.",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/kept?v=750a159f7798"
+  },
+  "cancelled": {
+    "text": "ശരി. ഈ മാസം തീരും, എഴുതി അയയ്ക്കാം.",
+    "audio_url": "/api/lines/cancel_trap/ml-IN/cancelled?v=07013dd9d2e6"
+  }
+}

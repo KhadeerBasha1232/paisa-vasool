@@ -138,14 +138,16 @@ async def read_bill(
 
 @router.post("/bill-check")
 async def check_bill(
-    player: CurrentPlayer, picture: Annotated[UploadFile, File()]
+    player: CurrentPlayer,
+    picture: Annotated[UploadFile, File()],
+    is_quote: Annotated[bool, Form()] = False,
 ) -> dict[str, Any]:
-    """Reads every line of a bill or quote and checks the arithmetic."""
+    """Reads every line of a bill or quote and checks the arithmetic. A quote also has terms."""
     data = await read_picture(picture)
     await count_use("bill_check", player)
     with steps.collect() as used:
         try:
-            read = await bills.read_lines(data)
+            read = await bills.read_lines(data, is_quote=is_quote)
         except SarvamError as error:
             if error.status != 422:
                 raise tool_failed(error) from error
@@ -160,6 +162,7 @@ async def check_bill(
         "rows": [asdict(row) for row in read.rows],
         "warnings": read.warnings,
         "steps": used,
+        **({"terms": read.terms} if read.terms else {}),
     }
 
 
@@ -242,6 +245,21 @@ async def match_names(body: Names, player: CurrentPlayer) -> list[dict[str, str]
     await count_use("match", player)
     try:
         return await matching.likely_pairs(body.first, body.last)
+    except SarvamError as error:
+        raise tool_failed(error) from error
+
+
+class NamesToRead(BaseModel):
+    names: list[Name] = Field(min_length=1, max_length=bill_check.MAX_ITEMS)
+    language: Language
+
+
+@router.post("/names-in")
+async def names_in(body: NamesToRead, player: CurrentPlayer) -> list[str | None]:
+    """The names on a quote in the player's language. The page keeps showing the original too."""
+    await count_use("match", player)
+    try:
+        return await matching.readable(body.names, body.language)
     except SarvamError as error:
         raise tool_failed(error) from error
 

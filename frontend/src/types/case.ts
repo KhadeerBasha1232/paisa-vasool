@@ -28,6 +28,9 @@ export interface ResearchBrief {
   summary: string
   steps: string[]
   papers: string[]
+  /** The page behind each step, or null. Missing in briefs saved before this was kept. */
+  step_sources?: (string | null)[]
+  summary_source?: string | null
   sources: { url: string; title: string }[]
   /** YYYY-MM-DD, the day the pages were read */
   checked: string
@@ -47,6 +50,12 @@ export interface MoneyCase extends CaseDraft {
   rehearsed: number | null
   /** What they agreed on in the end */
   final: number | null
+  /** What happened and when, added by the player */
+  events?: { id: string; day: string; text: string }[]
+  /** Proof they have ready, by the text's name */
+  ready?: string[]
+  /** The complaint, once they have changed it */
+  letter?: string
   /** The first bill, once the player has reviewed it */
   bill?: CheckedBill
   /** Goes up when the facts or amounts change */

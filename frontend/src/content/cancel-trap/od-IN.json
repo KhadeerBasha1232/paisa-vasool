@@ -1,0 +1,34 @@
+{
+  "opening": {
+    "text": "Cancel? ରୁହନ୍ତୁ! ତିନି ମାସ ମାସକୁ କେବଳ ₹299 ଦିଅନ୍ତୁ। ବଦଳାଇଦେବି?",
+    "audio_url": "/api/lines/cancel_trap/od-IN/opening?v=24a45912ad44"
+  },
+  "later": {
+    "text": "ତିନି ମାସ ପରେ? ପୁଣି ₹499 ହୋଇଯିବ, ନିଶ୍ଚୟ।",
+    "audio_url": "/api/lines/cancel_trap/od-IN/later?v=572cb73dc88b"
+  },
+  "commitment": {
+    "text": "ନୂଆ lock-in ନାହିଁ। ଯେକୌଣସି ମାସରେ ଛାଡ଼ିପାରିବେ।",
+    "audio_url": "/api/lines/cancel_trap/od-IN/commitment?v=36d8fc03a5ce"
+  },
+  "fee": {
+    "text": "ନା, ଏଥିପାଇଁ ଅଧିକା fee ନାହିଁ।",
+    "audio_url": "/api/lines/cancel_trap/od-IN/fee?v=4beb4645ef24"
+  },
+  "written": {
+    "text": "ପଠାଉଛି: ତିନି ମାସ ₹299, ତାପରେ ₹499। fee ନାହିଁ, lock-in ନାହିଁ।",
+    "audio_url": "/api/lines/cancel_trap/od-IN/written?v=77e92dee2429"
+  },
+  "push": {
+    "text": "କେବଳ ₹299! ଏତେ କମ୍ ଟଙ୍କା। ଏବେ ବଦଳାଇଦେବି?",
+    "audio_url": "/api/lines/cancel_trap/od-IN/push?v=214824205edf"
+  },
+  "kept": {
+    "text": "ବଢ଼ିଆ! ନୂଆ ଦାମ ଆଜିଠୁ।",
+    "audio_url": "/api/lines/cancel_trap/od-IN/kept?v=0b2b1cc6dc98"
+  },
+  "cancelled": {
+    "text": "ଠିକ୍ ଅଛି। ଏହି ମାସରେ ବନ୍ଦ ହେବ, ଲେଖି ପଠାଇଦେବି।",
+    "audio_url": "/api/lines/cancel_trap/od-IN/cancelled?v=7025722c372a"
+  }
+}
