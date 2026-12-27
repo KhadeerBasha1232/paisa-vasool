@@ -6,6 +6,8 @@ import { CharacterAvatar } from "@/components/characters/character-avatar"
 import { PillButton } from "@/components/pill-button"
 import { useLanguage } from "@/hooks/use-language"
 import { useProgress } from "@/hooks/use-progress"
+import type { LanguageCode } from "@/lib/languages"
+import { MIXED_LEVEL } from "@/lib/mixed-languages"
 import { hardModeOpen } from "@/lib/scoring"
 import { cn } from "@/lib/utils"
 import { CaseBriefing } from "@/pages/play/components/case-briefing"
@@ -16,6 +18,7 @@ import { FactList } from "@/pages/play/components/fact-list"
 import { HardModeSwitch } from "@/pages/play/components/hard-mode-switch"
 import { MadeBriefing } from "@/pages/play/components/made-briefing"
 import { OwnSituationForm } from "@/pages/play/components/own-situation-form"
+import { TheirLanguage } from "@/pages/play/components/their-language"
 import { UnknownCaller } from "@/pages/play/components/unknown-caller"
 import { useCallLimits } from "@/pages/play/hooks/use-call-limits"
 import { useGame } from "@/pages/play/hooks/use-game"
@@ -24,12 +27,13 @@ import { useWayBack } from "@/pages/play/hooks/use-way-back"
 import type { Briefing } from "@/types/game"
 
 function Negotiation({ briefing }: { briefing: Briefing }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const { duel, setDuel, challenger, made, moneyCase, room } = useGame()
   const { connecting, start } = useStartCall()
   const limits = useCallLimits(briefing.id)
   const { best } = useProgress()
   const [hard, setHard] = useState(false)
+  const [theirs, setTheirs] = useState<LanguageCode | null>(null)
   const isOwn = briefing.kind === "own"
   const { character, partner } = briefing
   const people = partner ? [character, partner] : [character]
@@ -70,7 +74,7 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
               <PillButton
                 className="h-12 w-full text-lg lg:h-14"
                 disabled={connecting || (!room && limits?.calls_left === 0)}
-                onClick={() => void start({ hard })}
+                onClick={() => void start({ hard, theirs: theirs && theirs !== language ? theirs : undefined })}
               >
                 <RiPhoneFill className={connecting ? "animate-ring" : undefined} />
                 {connecting ? t("connecting") : t("startCall")}
@@ -122,6 +126,9 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
         )}
         {!isOwn && !room && (
           <section className="flex flex-col gap-3">
+            {briefing.id === MIXED_LEVEL && !duel && (
+              <TheirLanguage value={theirs} onChange={setTheirs} />
+            )}
             <HardModeSwitch on={hard} open={hardModeOpen(best[briefing.id])} onChange={setHard} />
             <DuelSetup duel={duel} onChange={setDuel} />
           </section>

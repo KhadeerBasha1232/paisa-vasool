@@ -1,0 +1,13 @@
+{
+  "lines": {
+    "opening": "This phone is ₹30,000. Or pay just ₹2,900 a month for 12 months. The fee is ₹999, and nothing today.",
+    "switch": "Too much? Only for you, ₹2,400 a month! Same ₹999 fee, nothing today. Shall I pack it?",
+    "months": "Oh, that? It's 18 months. But look how small it is!",
+    "terms": "The fee is ₹999 and nothing today, same as before.",
+    "written": "Fine, I'll write it. ₹2,400 a month, 18 months, ₹999 fee.",
+    "push": "Only ₹2,400 a month! Everyone is taking it. Shall I pack it?",
+    "shorter": "Okay, okay. ₹2,900 a month for 12 months, as I said first.",
+    "bye": "No problem. Think about it and come back any time.",
+    "packed": "Great choice! Packing it now. Just sign here."
+  }
+}

@@ -1,6 +1,8 @@
 """Runs a call: joins the rules, the written lines and the Sarvam models together."""
 
 import asyncio
+import base64
+import contextlib
 import logging
 import random
 import time
@@ -8,7 +10,7 @@ from typing import Any
 
 from app import steps
 from app.config import settings
-from app.game import content, engine, scam, speaking, style
+from app.game import checkpoints, content, engine, scam, speaking, style
 from app.game.reply import LiveReply
 from app.game.sessions import MAX_REQUESTS_PER_GAME, LimitReached, Session
 from app.game.text import (
@@ -29,6 +31,10 @@ TURN_WAIT_SECONDS = 40
 MAX_PLAYER_CHARACTERS = 500
 # A second try takes about half a second and usually beats repeating a written line
 REPLY_ATTEMPTS = 2
+# Calls where a moment can be tried again with another sentence
+REPLAY_LEVELS = ("landlord",)
+# Tries at a suggested line in one call
+MAX_PRACTICE = 6
 
 _MOODS: dict[engine.Event, voices.Mood] = {
     "opening": "warm",
@@ -69,7 +75,7 @@ def _worst_slip(session: Session) -> dict[str, str] | None:
 
 def _move_text(session: Session) -> dict[str, dict[str, str]]:
     """What each move is called and how to say it. The player's own facts come first."""
-    written = content.load(session.level.id, session.language).get("moves", {})
+    written = content.load(session.level.id, session.player_language).get("moves", {})
     return {**written, **session.level.move_text}
 
 
@@ -266,19 +272,162 @@ async def reply_to(session: Session, turn_id: str) -> LiveReply | None:
     return session.reply
 
 
-async def hint(session: Session) -> dict[str, Any]:
-    """Something the player could say next, in exchange for part of the score."""
+async def hint(
+    session: Session, request_id: str = "", coach_language: str = "", *, spoken: bool = False
+) -> dict[str, Any]:
+    """Something the player could say next, in exchange for part of the score.
+
+    The same request gives the same hint again and never costs twice, so a lost answer or a replay
+    is free. The line comes from the rules. The models only say what is in the way, and read it out.
+    """
     async with session.lock:
         if session.level.kind == "scam":
             raise engine.InvalidAction("There are no hints on this call.")
-        session.state, move = engine.use_hint(session.state, session.level)
-        return {"text": _move_text(session)[move]["better"], "state": state_view(session)}
+        answer = session.hints.get(request_id) if request_id else None
+        is_new = answer is None
+        if answer is None:
+            session.state, move = engine.use_hint(session.state, session.level)
+            session.hinted = move
+            answer = {
+                "text": _line_to_say(session, move, session.player_language),
+                "meaning": None,
+                "skill": session.level.skills.get(move),
+                "barrier": None,
+                "audio": None,
+            }
+            if coach_language and coach_language != session.player_language:
+                answer["meaning"] = _line_to_say(session, move, coach_language)
+            if request_id:
+                session.hints[request_id] = answer
+        last_line = session.last_line
+    if is_new and request_id:
+        with contextlib.suppress(client.SarvamError):
+            answer["barrier"] = await prompts.find_barrier(last_line)
+    if spoken and answer["audio"] is None:
+        # The words are on the screen, so a silent coach still helps
+        with contextlib.suppress(client.SarvamError):
+            sound = await voices.speak(
+                answer["text"], voice="coach", language=session.player_language, mood="calm"
+            )
+            answer["audio"] = base64.b64encode(sound).decode()
+    return {**answer, "state": state_view(session)}
+
+
+def _line_to_say(session: Session, move: str, language: str) -> str:
+    """The player's own facts have one text. Written lines exist in every language."""
+    if move in session.level.move_text:
+        return session.level.move_text[move]["better"]
+    written = content.load(session.level.id, language).get("moves", {})
+    return written[move]["better"]
+
+
+async def practise(
+    session: Session, *, audio: bytes | None, content_type: str, text: str
+) -> dict[str, Any]:
+    """Tries the suggested line in private. The character never hears it and nothing changes."""
+    move, state = session.hinted, session.state
+    if move is None or state.status != "active":
+        raise engine.InvalidAction("There is nothing to practise right now.")
+    if session.practised >= MAX_PRACTICE:
+        raise LimitReached("You've practised enough. Say it for real now.")
+    session.practised += 1
+    if audio is not None:
+        text = await client.transcribe(
+            audio, content_type, session.player_language, session.level.keyterms
+        )
+    said = hide_long_numbers(" ".join(text.split())[:MAX_PLAYER_CHARACTERS])
+    if not said:
+        return {"said": "", "worked": None}
+    label = await prompts.label_turn(session.level, state, session.last_line, said)
+    if label.unclear:
+        return {"said": said, "worked": None}
+    return {"said": said, "worked": move in label.moves and not label.abusive}
+
+
+def _public_line(session: Session) -> str:
+    """What the character said last, as we wrote it. The real reply could repeat the player."""
+    event = session.state.event
+    text = content.load(session.level.id, session.language)
+    line = text["lines"].get(event) or text["fallback"].get(event) or text["lines"]["opening"]
+    return line.replace(OFFER_TOKEN, rupees(session.state.offer))
+
+
+def _checkpoint(session: Session) -> checkpoints.Checkpoint | None:
+    """How things stand now, in the calls that can be tried again."""
+    level = session.level
+    if level.id not in REPLAY_LEVELS or level.hard or session.in_room:
+        return None
+    return checkpoints.Checkpoint(
+        session.id,
+        session.owner,
+        level,
+        session.language,
+        session.player_language,
+        session.state,
+        _public_line(session),
+        session.twist,
+    )
+
+
+async def replay(
+    checkpoint: checkpoints.Checkpoint, *, audio: bytes | None, content_type: str, text: str
+) -> dict[str, Any] | None:
+    """The same moment with another sentence, by the same rules. None if it wasn't clear.
+
+    It runs on its own copy, which is thrown away afterwards.
+    """
+    copy = Session(
+        checkpoint.level,
+        checkpoint.language,
+        checkpoint.state,
+        checkpoint.last_line,
+        player_language=checkpoint.player_language,
+        twist=checkpoint.twist,
+    )
+    with steps.collect() as used:
+        said = await _hear(copy, audio, content_type, text)
+        copy.state = await _apply(copy, said)
+        steps.note("rules")
+        if copy.state.event == "repeat_please":
+            return None
+        if copy.state.event in _PREPARED:
+            line = _prepared_reply(copy)["text"]
+        else:
+            line = await _write(copy, said, is_partner=False)
+        sound = b""
+        with contextlib.suppress(client.SarvamError):
+            sound = await voices.speak(
+                line, voice=copy.level.id, language=copy.language, mood=_MOODS[copy.state.event]
+            )
+    return {
+        "said": said,
+        "before": checkpoint.state.offer,
+        "original": checkpoint.original,
+        "alternate": _outcome(copy),
+        "reaction": line,
+        "audio": base64.b64encode(sound).decode() or None,
+        "steps": used,
+    }
+
+
+def _outcome(session: Session) -> dict[str, Any]:
+    """What one turn did, without what was said."""
+    state, moves = session.state, _move_text(session)
+    return {
+        "offer": state.offer,
+        "event": state.event,
+        "patience": state.patience,
+        "moves": [
+            {"id": move, "label": moves[move]["label"], "effect": session.level.moves[move].effect}
+            for move in state.fresh
+        ],
+    }
 
 
 async def _hear(session: Session, audio: bytes | None, content_type: str, text: str) -> str:
     if audio is not None:
         text, words = await client.transcribe_with_times(
-            audio, content_type, session.language, session.level.keyterms
+            audio, content_type, session.player_language, session.level.keyterms
         )
         if speech := speaking.measure(speaking.read_words(words)):
             session.speech.append(speech)
@@ -322,6 +471,7 @@ async def play_turn(
         if session.reply:
             await session.reply.wait()
 
+        moment = _checkpoint(session)
         with steps.collect() as used:
             with timed("hear"):
                 transcript = await _hear(session, audio, content_type, text)
@@ -350,6 +500,11 @@ async def play_turn(
             "result": None,
             "steps": used,
         }
+        if moment and session.state.event != "repeat_please":
+            moment.original = _outcome(session)
+            response["checkpoint"] = checkpoints.keep(moment)
+        # The hint was for this turn
+        session.hinted = None
         session.reply = None
         if session.state.event in _PREPARED:
             response["reply"] = _prepared_reply(session)

@@ -6,11 +6,12 @@ from typing import Annotated, Any, Literal
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from app import steps
-from app.api.games import QUICK, CurrentPlayer
+from app.api.games import EMI_TRAP, PASSPORT, QUICK, CurrentPlayer
 from app.api.tools import Language, count_use, tool_failed
 from app.api.uploads import read_audio
 from app.config import settings
 from app.game import content, quick
+from app.game.levels import Skill
 from app.game.text import hide_long_numbers
 from app.sarvam import client, emi, excuses, rights_search, router as front_desk
 from app.sarvam.client import SarvamError
@@ -128,6 +129,37 @@ async def answer_excuse(words: SaidWords, player: CurrentPlayer) -> dict[str, st
     return {"said": said, **lines}
 
 
+_TRAP_QUESTIONS = {
+    "months": "Does the customer ask how many months or how long they pay, or what it adds up to?",
+    "fee": "Does the customer ask about a processing fee, extra charges or other costs?",
+    "down": "Does the customer ask about a down payment, or what they pay today?",
+    "written": "Does the customer ask to get the offer or its terms in writing?",
+    "shorter": "Does the customer ask for the 12-month plan, the first offer or fewer months instead?",
+    "declines": "Does the customer refuse, say no to the offer, or say they will leave, pay in full or "
+    "think about it?",
+    "accepts": "Does the customer clearly agree to buy the phone on the new offer now?",
+}
+_TRAP_SURE = 0.6
+
+
+@router.post("/emi-trap")
+async def emi_trap(words: SaidWords, player: CurrentPlayer) -> dict[str, Any]:
+    """Says what the customer asked or decided. Refusing and asking never count as agreeing."""
+    await _count("emi_trap", player)
+    with steps.collect() as used:
+        try:
+            said = await words.read()
+            chances = await client.decide(
+                {"customer": said}, _TRAP_QUESTIONS, model=settings.decision_model
+            )
+        except SarvamError as error:
+            raise tool_failed(error) from error
+    moves = [name for name in _TRAP_QUESTIONS if chances[name] >= _TRAP_SURE]
+    if len(moves) > 1:
+        moves = [name for name in moves if name != "accepts"]
+    return {"said": said, "moves": moves, "steps": used}
+
+
 @router.post("/emi")
 async def read_emi(words: SaidWords, player: CurrentPlayer) -> dict[str, Any]:
     """The figures of an EMI or loan offer. The page works out the real cost with plain code."""
@@ -154,9 +186,38 @@ async def ask(words: SaidWords, player: CurrentPlayer) -> dict[str, str | None]:
     return {"said": said, "action": action, "character": character}
 
 
+def _start_exercise(language: str, skill: Skill, seen: list[str]) -> dict[str, Any]:
+    """One situation the player hasn't had yet, if there is one. The better answer stays here
+    until they have tried."""
+    text = content.load(PASSPORT, language)
+    keys = [key for key, shows in quick.EXERCISES.items() if shows == skill]
+    key = next((key for key in keys if key not in seen), keys[0])
+    name = quick.start_exercise(key)
+    return {
+        "id": name,
+        "lines": [
+            {
+                "key": key,
+                "character": key.split("_")[0],
+                "situation": text["situations"][key],
+                "text": text["lines"][key],
+                "audio_url": content.audio_url(PASSPORT, language, key),
+            }
+        ],
+    }
+
+
 @router.post("/quick")
-async def start_quick(player: CurrentPlayer, language: Annotated[Language, Form()]) -> dict:
-    """Six lines to answer. One round counts as one use."""
+async def start_quick(
+    player: CurrentPlayer,
+    language: Annotated[Language, Form()],
+    exercise: Annotated[Skill | None, Form()] = None,
+    seen: Annotated[str, Form(max_length=200)] = "",
+) -> dict:
+    """Six lines to answer, or one new situation for a skill. Either counts as one use."""
+    if exercise:
+        await _count("quick", player)
+        return _start_exercise(language, exercise, seen.split(","))
     if language not in content.available().get(QUICK, ()):
         raise HTTPException(404, "This isn't available in that language yet.")
     await _count("quick", player)
@@ -180,15 +241,25 @@ async def start_quick(player: CurrentPlayer, language: Annotated[Language, Form(
 @router.post("/quick/{round_id}/answers")
 async def answer_quick(
     round_id: str, key: Annotated[str, Form(max_length=40)], words: SaidWords
-) -> dict[str, str | None]:
+) -> dict[str, Any]:
     if not quick.use(round_id, key):
         raise HTTPException(409, "This round is over. Please start a new one.")
-    line = content.load(QUICK, words.language)["lines"].get(key, "")
+    exercise = quick.EXERCISES.get(key)
+    text = content.load(PASSPORT if exercise else QUICK, words.language)
+    line = text["lines"].get(key, "")
     try:
         said = await words.read()
         chances = await client.decide(
-            {"they_said": line, "answer": said}, quick.QUESTIONS, model=settings.decision_model
+            {"they_said": line, "answer": said},
+            {**quick.QUESTIONS, **quick.UNCLEAR} if exercise else quick.QUESTIONS,
+            model=settings.decision_model,
         )
     except SarvamError as error:
         raise tool_failed(error) from error
+    if exercise:
+        if chances["unclear"] >= quick.SURE:
+            # Noise says nothing about the skill, so they can try the same one again
+            raise HTTPException(422, "We couldn't hear that. Please try again.")
+        shown = quick.shows(exercise, chances)
+        return {"said": said, "skill": exercise if shown else None, "better": text["better"][key]}
     return {"said": said, "skill": quick.skill_shown(chances)}

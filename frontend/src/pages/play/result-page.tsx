@@ -35,6 +35,7 @@ import { ResultMoves } from "@/pages/play/components/result-moves"
 import { SavePrompt } from "@/pages/play/components/save-prompt"
 import { ScamLesson } from "@/pages/play/components/scam-lesson"
 import { StyleReport } from "@/pages/play/components/style-report"
+import { TimeMachine } from "@/pages/play/components/time-machine"
 import { Thoughts } from "@/pages/play/components/thoughts"
 import { useGame } from "@/pages/play/hooks/use-game"
 import { paths } from "@/routes/paths"
@@ -65,7 +66,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
   const { t } = useLanguage()
   const navigate = useNavigate()
   const { account, loading } = useAuth()
-  const { challenger, duel, inStory, made, messages, moneyCase, room, setDuel } = useGame()
+  const { challenger, duel, inStory, made, messages, moneyCase, room, setDuel, turns } = useGame()
   const isScam = briefing.kind === "scam"
   const isDeal = result.outcome === "deal"
   const gained = useCountUp(result.gained, 0)
@@ -247,6 +248,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
           {result.lesson && <ScamLesson lesson={result.lesson} signs={result.signs ?? []} />}
           <ResultMoves result={result} />
           {!isScam && <CoachReport level={briefing.id} result={result} />}
+          {!duel && <TimeMachine level={briefing.id} turns={turns} />}
           {!isScam && briefing.kind !== "own" && <Thoughts briefing={briefing} result={result} />}
           {/* On phones, what the player learnt comes before the sign-up box */}
           {canSave && <SavePrompt className="lg:hidden" />}

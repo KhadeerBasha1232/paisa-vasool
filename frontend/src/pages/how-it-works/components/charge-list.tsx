@@ -5,6 +5,11 @@ const choices: { name: TextKey; text: TextKey }[] = [
   { name: "tileBill", text: "chargeBill" },
   { name: "proofTitle", text: "chargeProof" },
   { name: "jarTitle", text: "chargeJar" },
+  { name: "timeTitle", text: "chargeReplay" },
+  { name: "coachMe", text: "chargeCoach" },
+  { name: "tileWrite", text: "chargeMessage" },
+  { name: "trapTitle", text: "chargeTrap" },
+  { name: "passTitle", text: "chargePass" },
 ]
 
 /** The parts that never happen on their own. */

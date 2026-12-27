@@ -8,6 +8,7 @@ import { useLanguage } from "@/hooks/use-language"
 import { ApiError } from "@/lib/api/api-error"
 import { gameApi, type PlayerTurn } from "@/lib/api/game-api"
 import { audioPlayer } from "@/lib/audio-player"
+import { passport } from "@/lib/passport"
 import { readChallenge } from "@/lib/beat-link"
 import { callHistory } from "@/lib/call-history"
 import { cases, isReady, useCases } from "@/lib/cases"
@@ -31,7 +32,7 @@ import {
 } from "@/pages/play/hooks/use-game"
 import { fetchReply } from "@/pages/play/lib/live-reply"
 import { paths } from "@/routes/paths"
-import type { GameResult, GameState, GoodMove, Speaker } from "@/types/game"
+import type { GameResult, GameState, GoodMove, Hint, Skill, Speaker } from "@/types/game"
 import type { WorkStep } from "@/types/steps"
 
 export interface GameProviderProps {
@@ -66,7 +67,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const [result, setResult] = useState<GameResult | null>(null)
   const [failedTurn, setFailedTurn] = useState<PlayerTurn | null>(null)
   const [micReady, setMicReady] = useState(false)
-  const [hint, setHint] = useState<string | null>(null)
+  const [hint, setHint] = useState<Hint | null>(null)
   const [asking, setAsking] = useState(false)
   const [steps, setSteps] = useState<WorkStep[]>([])
   const [duel, setDuel] = useState<Duel | null>(null)
@@ -82,6 +83,9 @@ export function GameProvider({ level, children }: GameProviderProps) {
   const moneyCase = savedCase && isReady(savedCase) ? savedCase : null
 
   const gameId = useRef("")
+  /** Kept when an answer is lost, so asking again can't cost a second hint */
+  const hintId = useRef("")
+  const hintSkill = useRef<Skill | null>(null)
   const fillers = useRef<string[]>([])
   const streams = useRef(false)
   const turnCount = useRef(0)
@@ -120,7 +124,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
   }, [])
 
   const startCall = useCallback(
-    async ({ hard, own }: CallOptions = {}) => {
+    async ({ hard, own, theirs }: CallOptions = {}) => {
       audioPlayer.unlock()
       const call = ++callNumber.current
       setPhase("connecting")
@@ -131,6 +135,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setTurns([])
       setSteps([])
       setHint(null)
+      hintId.current = ""
       turnCount.current = 0
       knownTwist.current = false
       try {
@@ -150,7 +155,8 @@ export function GameProvider({ level, children }: GameProviderProps) {
         const game = await gameApi.start({
           level,
           // Everyone in a room plays in the same language
-          language: room?.language ?? language,
+          language: room?.language ?? theirs ?? language,
+          player_language: theirs && !room ? language : undefined,
           hard,
           own,
           met: callHistory.lastMeeting(level),
@@ -242,9 +248,18 @@ export function GameProvider({ level, children }: GameProviderProps) {
         const heard = response.transcript
         if (heard) setMessages((current) => [...current, { from: "player", text: heard }])
         const { event, twist } = response.state
+        // The hint's own skill, right after the hint, was done with help
+        const helped = hintSkill.current
+        hintSkill.current = null
+        if (helped && response.good_moves.some(({ skill }) => skill === helped)) {
+          passport.add({ skill: helped, scenario: level, passed: true, assisted: true })
+        }
         if (event !== "repeat_please") {
           const skill = response.good_moves[0]?.skill ?? null
-          setTurns((current) => [...current, { said: heard, event, skill }])
+          setTurns((current) => [
+            ...current,
+            { said: heard, event, skill, checkpoint: response.checkpoint },
+          ])
         }
         if (twist && !knownTwist.current) {
           knownTwist.current = true
@@ -254,6 +269,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
         setSteps(response.steps ?? [])
         setGoodMoves(response.good_moves)
         setHint(null)
+        hintId.current = ""
         if (response.good_moves.length) {
           audioPlayer.chime()
           navigator.vibrate?.([40, 40, 80])
@@ -345,18 +361,33 @@ export function GameProvider({ level, children }: GameProviderProps) {
 
   const askHint = useCallback(async () => {
     const call = callNumber.current
+    // The character stops talking, and the call waits for the player anyway
+    audioPlayer.stop()
+    hintId.current ||= newTurnId()
     setAsking(true)
     try {
-      const answer = await gameApi.hint(gameId.current)
+      const answer = await gameApi.hint(gameId.current, { id: hintId.current, coach: language })
       if (call !== callNumber.current) return
-      setHint(answer.text)
+      setHint(answer)
+      hintSkill.current = answer.skill
       setState((current) => current && { ...current, hints_left: answer.state.hints_left })
     } catch (error) {
       if (call === callNumber.current) toast.error(t(errorKey(error)))
     } finally {
       setAsking(false)
     }
-  }, [t])
+  }, [language, t])
+
+  const hearHint = useCallback(async () => {
+    const request = { id: hintId.current, coach: language, spoken: true }
+    const answer = await gameApi.hint(gameId.current, request).catch(() => null)
+    return answer?.audio ?? null
+  }, [language])
+
+  const practise = useCallback(
+    async (words: string) => (await gameApi.practise(gameId.current, words)).worked,
+    []
+  )
 
   const value = useMemo<GameContextValue>(
     () => ({
@@ -373,6 +404,9 @@ export function GameProvider({ level, children }: GameProviderProps) {
       hint,
       askingHint: asking,
       askHint: () => void askHint(),
+      hideHint: () => setHint(null),
+      hearHint,
+      practise,
       steps,
       challenger,
       moneyCase,
@@ -405,6 +439,8 @@ export function GameProvider({ level, children }: GameProviderProps) {
       hint,
       asking,
       askHint,
+      hearHint,
+      practise,
       steps,
       challenger,
       moneyCase,

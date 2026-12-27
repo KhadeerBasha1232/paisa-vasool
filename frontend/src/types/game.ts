@@ -120,7 +120,34 @@ export interface LiveReplyPart {
 
 export interface Hint {
   text: string
+  /** The same line in the player's language, when the character speaks another one */
+  meaning: string | null
+  skill: Skill | null
+  /** How the character is avoiding an answer, if that is clear */
+  barrier: "no_proof" | "fixed" | "delay" | "guilt" | "pressure" | null
+  /** Base64 MP3 in the coach's voice, once it was asked for */
+  audio: string | null
   state: GameState
+}
+
+/** What one turn did */
+export interface ReplayOutcome {
+  offer: number
+  event: GameEvent
+  patience: number
+  moves: { id: string; label: string; effect: number }[]
+}
+
+/** One moment played again, next to what really happened */
+export interface Replay {
+  said: string
+  /** The offer just before that moment */
+  before: number
+  original: ReplayOutcome
+  alternate: ReplayOutcome
+  reaction: string
+  audio: string | null
+  steps: WorkStep[]
 }
 
 /** The four ways to win an argument */
@@ -198,6 +225,8 @@ export interface TurnResponse {
   reply: PreparedReply | null
   result: GameResult | null
   steps?: WorkStep[]
+  /** Opens this moment again for a few minutes. Only in some levels. */
+  checkpoint?: string
 }
 
 export interface FinishResponse {

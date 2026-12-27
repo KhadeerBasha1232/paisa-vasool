@@ -1,0 +1,23 @@
+{
+  "lines": {
+    "gym_cancel": "Cancel? Sorry, হবে না। এটাই আমাদের শর্ত!",
+    "caterer_extra": "আমরা বাড়তি খাবার বানিয়েছি। আরও পাঁচ হাজার দিন।",
+    "broker_rent": "ভাড়া পঁচিশ হাজার। এর কমে কেউ দেবে না।",
+    "friend_late": "আমার কাছে টাকা চাইছ? ভাবলাম আমরা বন্ধু!",
+    "care_refund": "আপনার refund process-এ আছে। অপেক্ষা করুন।"
+  },
+  "situations": {
+    "gym_cancel": "আপনি gym-এর membership বন্ধ করতে চান।",
+    "caterer_extra": "Party-র পরে caterer আরও টাকা চাইছেন।",
+    "broker_rent": "flat পছন্দ, কিন্তু ভাড়া বেশি।",
+    "friend_late": "বন্ধু মাস কয়েক আগে ধার নিয়েছিল। আপনি কথাটা তুললেন।",
+    "care_refund": "Refund আসেনি, তাই আপনি call করলেন।"
+  },
+  "better": {
+    "gym_cancel": "আমার sign করা cancellation-এর শর্তগুলো দেখাবেন?",
+    "caterer_extra": "কী কী বাড়তি ছিল, তার bill-টা দেখান।",
+    "broker_rent": "পাশের গলিতে এমন flat বাইশ হাজারে আছে। ওই দামে দেবেন?",
+    "friend_late": "বন্ধু বলেই সত্যিটা বলছি। এই সপ্তাহে ভাড়ার জন্য দরকার।",
+    "care_refund": "কোন তারিখে পাব? আমাকে লিখে পাঠান।"
+  }
+}

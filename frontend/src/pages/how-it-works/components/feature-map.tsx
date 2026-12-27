@@ -26,6 +26,11 @@ const areas: Area[] = [
       { name: "quickTitle", to: paths.quick },
       { name: "dailyTitle", to: paths.leaderboard },
       { name: "levelsTitle", to: paths.levels },
+      { name: "timeTitle", to: paths.briefing("landlord") },
+      { name: "coachMe", to: paths.levels },
+      { name: "theySpeak", to: paths.briefing("landlord") },
+      { name: "trapTitle", to: paths.emiPractice },
+      { name: "passTitle", to: paths.passport },
     ],
   },
   {

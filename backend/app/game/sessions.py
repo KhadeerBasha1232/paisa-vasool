@@ -8,7 +8,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 from app.config import settings
-from app.game import calendar, engine, twists
+from app.game import calendar, checkpoints, engine, twists
 from app.game.levels import Level
 from app.game.reply import LiveReply
 from app.game.speaking import Speech
@@ -81,6 +81,19 @@ class Session:
     twist: tuple[engine.Twist, int] | None = None
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     touched: float = field(default_factory=time.monotonic)
+    # Who started it, so only they can try a moment of it again
+    owner: str = ""
+    in_room: bool = False
+    # What the player speaks. It can differ from the character's language
+    player_language: str = ""
+    # Hints by request, so asking for the same one again is free
+    hints: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # The move of the last hint, until the next turn
+    hinted: str | None = None
+    practised: int = 0
+
+    def __post_init__(self) -> None:
+        self.player_language = self.player_language or self.language
 
     def forget_conversation(self) -> None:
         """Deletes what the player said once the game is over."""
@@ -88,6 +101,8 @@ class Session:
         self.quotes.clear()
         self.slips.clear()
         self.speech.clear()
+        self.hints.clear()
+        self.hinted = None
         self.level = replace(self.level, topic="", excuses=(), case_facts={}, move_text={})
 
 
@@ -156,14 +171,28 @@ class SessionStore:
                 session.reply.cancel()
 
     def create(
-        self, level: Level, language: str, opening: str, player: Player, *, in_room: bool = False
+        self,
+        level: Level,
+        language: str,
+        opening: str,
+        player: Player,
+        *,
+        in_room: bool = False,
+        player_language: str = "",
     ) -> Session:
         self._drop_idle()
         # A room was counted when it was opened, and has at most eight calls
         if not in_room:
             self._count_game(player)
+        checkpoints.forget(player.key)
         session = Session(
-            level, language, engine.start(level), last_line=opening
+            level,
+            language,
+            engine.start(level),
+            last_line=opening,
+            owner=player.key,
+            in_room=in_room,
+            player_language=player_language,
         )
         # Surprises would make a room unfair
         if not in_room:

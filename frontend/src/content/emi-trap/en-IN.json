@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "This phone is ₹30,000. Or pay just ₹2,900 a month for 12 months. The fee is ₹999, and nothing today.",
+    "audio_url": "/api/lines/emi_trap/en-IN/opening?v=0859192ac54b"
+  },
+  "switch": {
+    "text": "Too much? Only for you, ₹2,400 a month! Same ₹999 fee, nothing today. Shall I pack it?",
+    "audio_url": "/api/lines/emi_trap/en-IN/switch?v=1518dc7b1c2d"
+  },
+  "months": {
+    "text": "Oh, that? It's 18 months. But look how small it is!",
+    "audio_url": "/api/lines/emi_trap/en-IN/months?v=0995887774c5"
+  },
+  "terms": {
+    "text": "The fee is ₹999 and nothing today, same as before.",
+    "audio_url": "/api/lines/emi_trap/en-IN/terms?v=ecc468694b48"
+  },
+  "written": {
+    "text": "Fine, I'll write it. ₹2,400 a month, 18 months, ₹999 fee.",
+    "audio_url": "/api/lines/emi_trap/en-IN/written?v=38eafe31c17a"
+  },
+  "push": {
+    "text": "Only ₹2,400 a month! Everyone is taking it. Shall I pack it?",
+    "audio_url": "/api/lines/emi_trap/en-IN/push?v=fe7978312069"
+  },
+  "shorter": {
+    "text": "Okay, okay. ₹2,900 a month for 12 months, as I said first.",
+    "audio_url": "/api/lines/emi_trap/en-IN/shorter?v=44beedc0cd39"
+  },
+  "bye": {
+    "text": "No problem. Think about it and come back any time.",
+    "audio_url": "/api/lines/emi_trap/en-IN/bye?v=32f66ce89752"
+  },
+  "packed": {
+    "text": "Great choice! Packing it now. Just sign here.",
+    "audio_url": "/api/lines/emi_trap/en-IN/packed?v=67a3570b646a"
+  }
+}

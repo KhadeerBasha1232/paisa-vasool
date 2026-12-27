@@ -19,7 +19,7 @@ export function HintButton({ disabled, onAsk }: HintButtonProps) {
       className="flex items-center gap-1.5 rounded-full py-1 text-sm text-muted-foreground transition outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:opacity-50"
     >
       <RiLightbulbFlashLine className="size-4 text-saffron" />
-      {t("hint")} (−{HINT_COST}%)
+      {t("coachMe")} (−{HINT_COST}%)
     </button>
   )
 }

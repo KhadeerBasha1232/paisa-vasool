@@ -9,11 +9,11 @@ import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatRupees } from "@/lib/format-rupees"
 import { CallStage } from "@/pages/play/components/call-stage"
 import { CallTimer } from "@/pages/play/components/call-timer"
+import { CoachPanel } from "@/pages/play/components/coach-panel"
 import { Conversation } from "@/pages/play/components/conversation"
 import { FactChips } from "@/pages/play/components/fact-chips"
 import { HangUpButton } from "@/pages/play/components/hang-up-button"
 import { HintButton } from "@/pages/play/components/hint-button"
-import { HintLine } from "@/pages/play/components/hint-line"
 import { OfferDisplay } from "@/pages/play/components/offer-display"
 import { PatienceBar } from "@/pages/play/components/patience-bar"
 import { TalkButton } from "@/pages/play/components/talk-button"
@@ -154,7 +154,9 @@ export default function CallPage() {
             </div>
           ) : (
             <>
-              {game.hint && <HintLine hint={game.hint} />}
+              {game.hint && (
+                <CoachPanel key={game.hint.text} hint={game.hint} onClose={game.hideHint} />
+              )}
               {typing ? (
                 <TextTurnForm
                   placeholder={t("typeHere")}

@@ -1,4 +1,4 @@
-"""Writes the level list, every briefing and the demo's lines to files, so they open while the
+"""Writes the level list, every briefing and the short practices' lines to files, so they open while the
 server sleeps.
 
 Run it after changing a level or its text: npm run pages. `--check` only says if that was forgotten.
@@ -11,11 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.api.games import REPAIR_DEMO, briefing, levels  # noqa: E402
+from app.api.games import EMI_TRAP, REPAIR_DEMO, briefing, levels  # noqa: E402
 from app.game import content  # noqa: E402
 
 FOLDER = ROOT / "frontend" / "public" / "data"
-DEMO_FOLDER = ROOT / "frontend" / "src" / "content" / "repair-demo"
+LINES_FOLDER = ROOT / "frontend" / "src" / "content"
 
 
 def pages(language: str) -> str:
@@ -29,20 +29,24 @@ def pages(language: str) -> str:
     )
 
 
-def demo(language: str) -> str:
-    """What the mechanic says, and where to hear it."""
-    lines = {
-        key: {"text": text, "audio_url": content.audio_url(REPAIR_DEMO, language, key)}
-        for key, text in content.spoken_lines(REPAIR_DEMO, language).items()
+def lines(topic: str, language: str) -> str:
+    """What the character of a short practice says, and where to hear it."""
+    spoken = {
+        key: {"text": text, "audio_url": content.audio_url(topic, language, key)}
+        for key, text in content.spoken_lines(topic, language).items()
     }
-    return json.dumps(lines, ensure_ascii=False, indent=2) + "\n"
+    return json.dumps(spoken, ensure_ascii=False, indent=2) + "\n"
 
 
 def main() -> None:
     only_check = "--check" in sys.argv
     old = []
     for language in content.available()["landlord"]:
-        for folder, text in ((FOLDER, pages(language)), (DEMO_FOLDER, demo(language))):
+        for folder, text in (
+            (FOLDER, pages(language)),
+            (LINES_FOLDER / "repair-demo", lines(REPAIR_DEMO, language)),
+            (LINES_FOLDER / "emi-trap", lines(EMI_TRAP, language)),
+        ):
             file = folder / f"{language}.json"
             if file.is_file() and file.read_text(encoding="utf-8") == text:
                 continue

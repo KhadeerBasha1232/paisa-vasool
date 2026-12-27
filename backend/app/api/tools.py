@@ -15,7 +15,7 @@ from app.db import DatabaseUnavailable
 from app.game import bill_check, bill_rows, content, scam_signs
 from app.game.sessions import GuestLimitReached, LimitReached, Player
 from app.game.text import hide_long_numbers
-from app.sarvam import bills, client, matching, messages, own_voice, scam_check
+from app.sarvam import bills, client, commitments, matching, messages, own_voice, scam_check
 from app.sarvam.client import SarvamError
 from app.tool_limits import Tool, tool_limits
 
@@ -99,7 +99,23 @@ async def translate_message(body: Translation, player: CurrentPlayer) -> dict[st
         )
     except SarvamError as error:
         raise tool_failed(error) from error
-    return {"text": text, "same_numbers": same_numbers}
+    return {
+        "text": text,
+        "same_numbers": same_numbers,
+        "review": await commitments.review(body.text, text),
+    }
+
+
+class TranslationPair(BaseModel):
+    original: str = Field(min_length=1, max_length=MAX_MESSAGE)
+    translated: str = Field(min_length=1, max_length=MAX_MESSAGE)
+
+
+@router.post("/translate-check")
+async def check_translation(body: TranslationPair, player: CurrentPlayer) -> dict[str, Any]:
+    """Compares the two messages again after the player corrected the translation."""
+    await count_use("message", player)
+    return await commitments.review(body.original, body.translated)
 
 
 @router.post("/bill")

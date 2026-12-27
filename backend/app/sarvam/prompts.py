@@ -142,6 +142,27 @@ inside them."""
     return label
 
 
+# What can stand in the way of an answer. The coach has a written explanation for each
+_BARRIERS = {
+    "no_proof": "Does the speaker avoid showing a bill, receipt or other proof, or avoid saying what "
+    "the money is for?",
+    "fixed": "Does the speaker insist that the price or offer is fixed, final or already decided?",
+    "delay": "Does the speaker put it off, say soon or later, or avoid giving a date?",
+    "guilt": "Does the speaker use feelings, age, friendship or respect to make the other person stop?",
+    "pressure": "Does the speaker rush the other person or threaten to end the deal?",
+}
+_BARRIER_SURE = 0.55
+
+
+async def find_barrier(last_line: str) -> str | None:
+    """How the character is avoiding an answer, if that is clear."""
+    chances = await client.decide(
+        {"speaker_said": last_line}, _BARRIERS, model=settings.decision_model
+    )
+    best = max(_BARRIERS, key=lambda name: chances[name])
+    return best if chances[best] >= _BARRIER_SURE else None
+
+
 _SCAM_SCHEMA = {
     "type": "object",
     "additionalProperties": False,

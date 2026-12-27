@@ -26,6 +26,17 @@ QUESTIONS: dict[str, str] = {
     "gives_in": "Does the answer simply agree or give up without asking for anything?",
     "rude": "Is the answer insulting or threatening?",
 }
+UNCLEAR = {"unclear": "Is the answer only noise or broken words with no meaning?"}
+
+# Situations for showing a skill without help, and the skill each one needs. None of them is used
+# to teach, so the player hasn't seen an answer to it
+EXERCISES: dict[str, Skill] = {
+    "gym_cancel": "proof",
+    "caterer_extra": "proof",
+    "broker_rent": "leverage",
+    "friend_late": "people",
+    "care_refund": "plan",
+}
 SKILLS: tuple[Skill, ...] = ("proof", "leverage", "people", "plan")
 
 
@@ -48,6 +59,12 @@ def start(keys: list[str]) -> tuple[str, Round]:
     return name, _rounds[name]
 
 
+def start_exercise(key: str) -> str:
+    """A round with one line. An answer that wasn't clear may be tried again."""
+    name, _ = start([key])
+    return name
+
+
 def use(name: str, key: str) -> bool:
     """Takes one answer from the round. False if the round is over or never had this line."""
     found = _rounds.get(name)
@@ -57,6 +74,13 @@ def use(name: str, key: str) -> bool:
         return False
     found.answers_left -= 1
     return True
+
+
+def shows(skill: Skill, chances: dict[str, float]) -> bool:
+    """Whether the answer used this skill. Others may be in it too."""
+    if chances["rude"] >= SURE or chances["gives_in"] >= SURE:
+        return False
+    return chances[skill] >= SURE
 
 
 def skill_shown(chances: dict[str, float]) -> Skill | None:

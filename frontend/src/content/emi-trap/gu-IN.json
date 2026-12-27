@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "આ phone ₹30,000 નો છે. અથવા 12 મહિના સુધી મહિને ફક્ત ₹2,900 આપો. Fee ₹999, અને આજે કંઈ નહીં.",
+    "audio_url": "/api/lines/emi_trap/gu-IN/opening?v=126c800943b5"
+  },
+  "switch": {
+    "text": "વધારે લાગે છે? ફક્ત તમારા માટે, મહિને ₹2,400! એ જ ₹999 fee, આજે કંઈ નહીં. Pack કરી દઉં?",
+    "audio_url": "/api/lines/emi_trap/gu-IN/switch?v=71faec3dcc04"
+  },
+  "months": {
+    "text": "અરે, એ? 18 મહિના છે. પણ જુઓ, કેટલી નાની રકમ છે!",
+    "audio_url": "/api/lines/emi_trap/gu-IN/months?v=741054200ad9"
+  },
+  "terms": {
+    "text": "Fee ₹999 છે અને આજે કંઈ નહીં, પહેલાં જેવું જ.",
+    "audio_url": "/api/lines/emi_trap/gu-IN/terms?v=cb99adec04f9"
+  },
+  "written": {
+    "text": "ઠીક છે, લખી આપું છું. મહિને ₹2,400, 18 મહિના, ₹999 fee.",
+    "audio_url": "/api/lines/emi_trap/gu-IN/written?v=c309fdc6d6bf"
+  },
+  "push": {
+    "text": "ફક્ત ₹2,400 મહિને! બધા લે છે. Pack કરી દઉં?",
+    "audio_url": "/api/lines/emi_trap/gu-IN/push?v=a56b83cf184c"
+  },
+  "shorter": {
+    "text": "સારું, સારું. 12 મહિના સુધી મહિને ₹2,900, જેમ પહેલાં કહ્યું હતું.",
+    "audio_url": "/api/lines/emi_trap/gu-IN/shorter?v=906e50653f35"
+  },
+  "bye": {
+    "text": "કંઈ વાંધો નહીં. વિચારીને ગમે ત્યારે આવો.",
+    "audio_url": "/api/lines/emi_trap/gu-IN/bye?v=3e639e7ae2b6"
+  },
+  "packed": {
+    "text": "સરસ! હમણાં pack કરું છું. બસ અહીં sign કરો.",
+    "audio_url": "/api/lines/emi_trap/gu-IN/packed?v=bfc4e2ccbf58"
+  }
+}

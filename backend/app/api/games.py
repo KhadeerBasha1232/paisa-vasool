@@ -51,7 +51,13 @@ SAMPLE_LEVEL = "auto"
 # Each has a dozen lines or fewer, so anyone may ask for them and it still costs very little
 QUICK = "quick"
 REPAIR_DEMO = "repair_demo"
-OPEN_LINES = (QUICK, REPAIR_DEMO)
+EMI_TRAP = "emi_trap"
+PASSPORT = "passport"
+OPEN_LINES = (QUICK, REPAIR_DEMO, EMI_TRAP, PASSPORT)
+
+# The player and the character can speak different languages. Only pairs that have been tried
+MIXED_LEVELS = ("landlord",)
+MIXED_PAIRS = (("te-IN", "hi-IN"), ("hi-IN", "te-IN"))
 
 
 class OwnFact(BaseModel):
@@ -82,6 +88,8 @@ class NewGame(BaseModel):
     # Only in a party room
     room: str = Field(default="", max_length=12)
     room_player: str = Field(default="", max_length=64)
+    # What the player speaks, when the character speaks another language
+    player_language: str = Field(default="", max_length=5)
     # Only for the rehearsal level
     own: OwnSituation | None = None
 
@@ -102,6 +110,26 @@ def _level(body: NewGame) -> Level:
         facts = [custom.CaseFact(fact.text, fact.line) for fact in body.own.facts]
         return custom.with_facts(own, body.own.topic, facts)
     return harder(level) if body.hard and level.kind == "negotiation" else level
+
+
+class HintRequest(BaseModel):
+    """The same ID asks for the same hint again."""
+
+    request_id: str = Field(default="", max_length=64)
+    coach_language: Literal[
+        "hi-IN",
+        "en-IN",
+        "bn-IN",
+        "gu-IN",
+        "kn-IN",
+        "ml-IN",
+        "mr-IN",
+        "od-IN",
+        "pa-IN",
+        "ta-IN",
+        "te-IN",
+    ] | None = None
+    spoken: bool = False
 
 
 class Finish(BaseModel):
@@ -304,11 +332,23 @@ async def start_game(body: NewGame, player: CurrentPlayer, user: CurrentUser) ->
     opening = text["lines"]["opening"]
     guest = _room_guest(body)
     level = _level(body)
+    is_mixed = body.player_language not in ("", body.language)
+    if is_mixed and (
+        level.id not in MIXED_LEVELS
+        or guest
+        or (body.player_language, body.language) not in MIXED_PAIRS
+    ):
+        raise HTTPException(422, "These two languages can't be mixed here yet.")
     if body.own and body.own.temper:
         await _check_challenge(body.own)
     try:
         session = store.create(
-            level, body.language, opening, player, in_room=guest is not None
+            level,
+            body.language,
+            opening,
+            player,
+            in_room=guest is not None,
+            player_language=body.player_language,
         )
     except GuestLimitReached as error:
         raise HTTPException(403, str(error)) from error
@@ -404,12 +444,36 @@ async def streamed_reply(
 
 
 @router.post("/games/{game_id}/hint")
-async def hint(session: CurrentSession) -> dict[str, Any]:
-    """Suggests a line to say. Each hint lowers the final percentage."""
+async def hint(session: CurrentSession, body: HintRequest | None = None) -> dict[str, Any]:
+    """Suggests a line to say. Each hint lowers the final percentage, and a repeat is free."""
+    body = body or HintRequest()
     try:
-        return await service.hint(session)
+        return await service.hint(
+            session, body.request_id, body.coach_language or "", spoken=body.spoken
+        )
     except engine.InvalidAction as error:
         raise HTTPException(409, str(error)) from error
+
+
+@router.post("/games/{game_id}/practise")
+async def practise(
+    session: CurrentSession,
+    text: Annotated[str, Form(max_length=500)] = "",
+    audio: Annotated[UploadFile | None, File()] = None,
+) -> dict[str, Any]:
+    """Tries the suggested line in private, before saying it on the call."""
+    data, content_type = await read_audio(audio) if audio else (None, "")
+    try:
+        answer = await service.practise(session, audio=data, content_type=content_type, text=text)
+    except engine.InvalidAction as error:
+        raise HTTPException(409, str(error)) from error
+    except LimitReached as error:
+        raise HTTPException(429, str(error)) from error
+    except SarvamError as error:
+        raise HTTPException(424, "The line is bad right now. Please say that again.") from error
+    if answer["worked"] is None:
+        raise HTTPException(422, "We couldn't hear that. Please try again.")
+    return answer
 
 
 @router.post("/games/{game_id}/finish")

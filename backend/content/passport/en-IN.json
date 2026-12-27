@@ -1,0 +1,23 @@
+{
+  "lines": {
+    "gym_cancel": "Cancel it? Sorry, that's not allowed. Those are the terms!",
+    "caterer_extra": "We made extra food. Please pay five thousand more.",
+    "broker_rent": "Twenty-five thousand is the rent. Nobody will give you less.",
+    "friend_late": "You're asking me for money? I thought we were friends!",
+    "care_refund": "Your refund is in process. Please wait."
+  },
+  "situations": {
+    "gym_cancel": "You want to cancel your gym membership.",
+    "caterer_extra": "After the party, the caterer asks for more money.",
+    "broker_rent": "You like a flat, but the rent is high.",
+    "friend_late": "A friend borrowed from you months ago. You bring it up.",
+    "care_refund": "You call about a refund that hasn't come."
+  },
+  "better": {
+    "gym_cancel": "Could you show me the signed cancellation terms?",
+    "caterer_extra": "Please show me what was extra, with the bill for it.",
+    "broker_rent": "A similar flat in the next lane is twenty-two thousand. Can you match that?",
+    "friend_late": "We are friends, so I'm being honest. I need it for my rent this week.",
+    "care_refund": "Which date will it reach me? Please send me that in writing."
+  }
+}

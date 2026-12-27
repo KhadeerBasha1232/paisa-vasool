@@ -19,6 +19,7 @@ const BillCheckPage = lazy(() => import("@/pages/protect/bill-check-page"))
 const OfferLetterPage = lazy(() => import("@/pages/protect/offer-letter-page"))
 const QuotesPage = lazy(() => import("@/pages/protect/quotes-page"))
 const EmiPage = lazy(() => import("@/pages/protect/emi-page"))
+const EmiPracticePage = lazy(() => import("@/pages/protect/emi-practice-page"))
 const RightsPage = lazy(() => import("@/pages/protect/rights-page"))
 const ExcusePage = lazy(() => import("@/pages/protect/excuse-page"))
 const MessagePage = lazy(() => import("@/pages/protect/message-page"))
@@ -31,6 +32,7 @@ const StoryPage = lazy(() => import("@/pages/story/story-page"))
 const FamilyPage = lazy(() => import("@/pages/family/family-page"))
 const DrillPage = lazy(() => import("@/pages/drill/drill-page"))
 const QuickPage = lazy(() => import("@/pages/quick/quick-page"))
+const PassportPage = lazy(() => import("@/pages/passport/passport-page"))
 const HabitPage = lazy(() => import("@/pages/habit/habit-page"))
 const PaisaStoryPage = lazy(() => import("@/pages/paisa-story/paisa-story-page"))
 const PartyPage = lazy(() => import("@/pages/party/party-page"))
@@ -64,6 +66,7 @@ export const router = createBrowserRouter([
       { path: paths.offerLetter, element: <OfferLetterPage /> },
       { path: paths.quotes, element: <QuotesPage /> },
       { path: paths.emi, element: <EmiPage /> },
+      { path: paths.emiPractice, element: <EmiPracticePage /> },
       { path: paths.rights, element: <RightsPage /> },
       { path: paths.excuse, element: <ExcusePage /> },
       { path: paths.message, element: <MessagePage /> },
@@ -74,6 +77,7 @@ export const router = createBrowserRouter([
       { path: paths.story, element: <StoryPage /> },
       { path: paths.family, element: <FamilyPage /> },
       { path: paths.quick, element: <QuickPage /> },
+      { path: paths.passport, element: <PassportPage /> },
       { path: paths.habit, element: <HabitPage /> },
       { path: paths.paisaStory, element: <PaisaStoryPage /> },
       { path: paths.party, element: <PartyPage /> },

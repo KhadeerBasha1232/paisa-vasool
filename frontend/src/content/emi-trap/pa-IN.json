@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "ਇਹ phone ₹30,000 ਦਾ ਹੈ। ਜਾਂ 12 ਮਹੀਨੇ ਤੱਕ ਸਿਰਫ਼ ₹2,900 ਮਹੀਨਾ ਦਿਓ। Fee ₹999, ਤੇ ਅੱਜ ਕੁਝ ਨਹੀਂ।",
+    "audio_url": "/api/lines/emi_trap/pa-IN/opening?v=804adff95c98"
+  },
+  "switch": {
+    "text": "ਜ਼ਿਆਦਾ ਲੱਗਦਾ? ਸਿਰਫ਼ ਤੁਹਾਡੇ ਲਈ, ₹2,400 ਮਹੀਨਾ! ਉਹੀ ₹999 fee, ਅੱਜ ਕੁਝ ਨਹੀਂ। Pack ਕਰ ਦਿਆਂ?",
+    "audio_url": "/api/lines/emi_trap/pa-IN/switch?v=fa438a12fc55"
+  },
+  "months": {
+    "text": "ਅੱਛਾ, ਉਹ? 18 ਮਹੀਨੇ ਨੇ। ਪਰ ਵੇਖੋ, ਕਿੰਨੀ ਛੋਟੀ ਰਕਮ ਹੈ!",
+    "audio_url": "/api/lines/emi_trap/pa-IN/months?v=8454689284b6"
+  },
+  "terms": {
+    "text": "Fee ₹999 ਹੈ ਤੇ ਅੱਜ ਕੁਝ ਨਹੀਂ, ਪਹਿਲਾਂ ਵਾਂਗ ਹੀ।",
+    "audio_url": "/api/lines/emi_trap/pa-IN/terms?v=bcecccda9f89"
+  },
+  "written": {
+    "text": "ਠੀਕ ਹੈ, ਲਿਖ ਦਿੰਦਾ ਹਾਂ। ₹2,400 ਮਹੀਨਾ, 18 ਮਹੀਨੇ, ₹999 fee।",
+    "audio_url": "/api/lines/emi_trap/pa-IN/written?v=dc0ef5913937"
+  },
+  "push": {
+    "text": "ਸਿਰਫ਼ ₹2,400 ਮਹੀਨਾ! ਸਾਰੇ ਲੈ ਰਹੇ ਨੇ। Pack ਕਰ ਦਿਆਂ?",
+    "audio_url": "/api/lines/emi_trap/pa-IN/push?v=b32505b9d63c"
+  },
+  "shorter": {
+    "text": "ਠੀਕ ਹੈ, ਠੀਕ ਹੈ। 12 ਮਹੀਨੇ ₹2,900 ਮਹੀਨਾ, ਜਿਵੇਂ ਪਹਿਲਾਂ ਕਿਹਾ ਸੀ।",
+    "audio_url": "/api/lines/emi_trap/pa-IN/shorter?v=44d166bd617c"
+  },
+  "bye": {
+    "text": "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਸੋਚ ਕੇ ਕਦੇ ਵੀ ਆਓ।",
+    "audio_url": "/api/lines/emi_trap/pa-IN/bye?v=682c40b924c2"
+  },
+  "packed": {
+    "text": "ਵਧੀਆ! ਹੁਣੇ pack ਕਰਦਾ ਹਾਂ। ਬੱਸ ਇੱਥੇ sign ਕਰ ਦਿਓ।",
+    "audio_url": "/api/lines/emi_trap/pa-IN/packed?v=170758d8a2f9"
+  }
+}

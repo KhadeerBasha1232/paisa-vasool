@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "இந்த phone ₹30,000. இல்லையென்றால் 12 மாதம், மாதம் ₹2,900 மட்டும். Fee ₹999, இன்று எதுவும் வேண்டாம்.",
+    "audio_url": "/api/lines/emi_trap/ta-IN/opening?v=2bb3b16b7a04"
+  },
+  "switch": {
+    "text": "அதிகமா இருக்கா? உங்களுக்கு மட்டும், மாதம் ₹2,400! அதே ₹999 fee, இன்று எதுவும் வேண்டாம். Pack பண்ணட்டுமா?",
+    "audio_url": "/api/lines/emi_trap/ta-IN/switch?v=08d67c4481ed"
+  },
+  "months": {
+    "text": "ஓ, அதுவா? 18 மாதம். ஆனா பாருங்க, எவ்வளவு சின்னத் தொகை!",
+    "audio_url": "/api/lines/emi_trap/ta-IN/months?v=f36f378296fc"
+  },
+  "terms": {
+    "text": "Fee ₹999, இன்று எதுவும் வேண்டாம், முன்பு போலவே.",
+    "audio_url": "/api/lines/emi_trap/ta-IN/terms?v=30bdc92d0af5"
+  },
+  "written": {
+    "text": "சரி, எழுதித் தர்றேன். மாதம் ₹2,400, 18 மாதம், ₹999 fee.",
+    "audio_url": "/api/lines/emi_trap/ta-IN/written?v=8428a8141086"
+  },
+  "push": {
+    "text": "மாதம் ₹2,400 மட்டும்! எல்லாரும் வாங்குறாங்க. Pack பண்ணட்டுமா?",
+    "audio_url": "/api/lines/emi_trap/ta-IN/push?v=4d12d60034fd"
+  },
+  "shorter": {
+    "text": "சரி, சரி. 12 மாதம், மாதம் ₹2,900, முதல்ல சொன்ன மாதிரி.",
+    "audio_url": "/api/lines/emi_trap/ta-IN/shorter?v=ee794512a73b"
+  },
+  "bye": {
+    "text": "பரவாயில்ல. யோசிச்சிட்டு எப்ப வேணும்னாலும் வாங்க.",
+    "audio_url": "/api/lines/emi_trap/ta-IN/bye?v=7f74ce552ec3"
+  },
+  "packed": {
+    "text": "அருமை! இப்பவே pack பண்றேன். இங்க sign பண்ணுங்க போதும்.",
+    "audio_url": "/api/lines/emi_trap/ta-IN/packed?v=ea66ed5c3f66"
+  }
+}

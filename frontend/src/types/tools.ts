@@ -16,7 +16,28 @@ export interface Translation {
   text: string
   /** False when an amount may have changed on the way */
   same_numbers: boolean
+  review: TranslationReview
 }
+
+type Party = "writer" | "reader" | "other" | "none"
+
+/** Whether a translated message still promises the same thing */
+export interface TranslationReview {
+  /** "unchecked" when the comparison itself failed */
+  status: "same" | "different" | "unchecked"
+  changed: ("amount" | "payer" | "date" | "condition" | "refusal")[]
+  /** What the original says. Null when it couldn't be read. */
+  terms: {
+    pays: Party
+    receives: Party
+    date: string | null
+    conditional: boolean
+    refuses: boolean
+  } | null
+}
+
+/** What the customer did in one turn of the EMI practice */
+export type TrapMove = "months" | "fee" | "down" | "written" | "shorter" | "declines" | "accepts"
 
 export interface Bill {
   amount: number
@@ -114,6 +135,9 @@ export interface QuickLine {
   audio_url: string
 }
 
+/** A new situation for one skill. The better answer comes only after the player's own. */
+export type Exercise = Omit<QuickLine, "better"> & { situation: string }
+
 export interface QuickRound {
   id: string
   lines: QuickLine[]
@@ -122,4 +146,6 @@ export interface QuickRound {
 export interface QuickAnswer {
   said: string
   skill: Skill | null
+  /** Only for an exercise */
+  better?: string
 }

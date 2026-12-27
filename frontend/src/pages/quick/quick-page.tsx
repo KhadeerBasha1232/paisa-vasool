@@ -3,6 +3,7 @@ import { RiArrowRightLine, RiLoader4Line, RiTimerFlashLine } from "@remixicon/re
 import { toast } from "sonner"
 
 import { CharacterAvatar } from "@/components/characters/character-avatar"
+import { PassportCard } from "@/components/passport-card"
 import { PillButton } from "@/components/pill-button"
 import { SkillMap } from "@/components/skill-map"
 import { useLanguage } from "@/hooks/use-language"
@@ -103,6 +104,7 @@ export default function QuickPage() {
             {t(round ? "quickAgain" : "quickStart")} <RiArrowRightLine />
           </PillButton>
           <SkillMap />
+          <PassportCard />
           <p className="text-center text-sm text-muted-foreground">{t("privacy")}</p>
         </>
       )}

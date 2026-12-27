@@ -18,7 +18,9 @@ export function EmiResult({ figures }: { figures: EmiFigures }) {
   if (!cost || !figures.price || !figures.monthly || !figures.months) return null
 
   const { total, extra, rate, waitMonths } = cost
-  const { price, monthly, months, fee } = figures
+  const { price, monthly, months, fee, down } = figures
+  // Not said is not the same as nothing to pay
+  const unknown = [fee === null && t("emiFee"), down === null && t("emiDown")].filter(Boolean)
   const costsMore = extra >= MIN_EXTRA
   const questions = [
     t("emiAskCash"),
@@ -29,6 +31,11 @@ export function EmiResult({ figures }: { figures: EmiFigures }) {
 
   return (
     <div role="status" className="flex w-full animate-rise-in flex-col gap-5">
+      {unknown.length > 0 && (
+        <p className="rounded-xl border border-saffron/40 bg-[#fff6ec] p-4 leading-relaxed">
+          {t("emiUnknown", { names: unknown.join(", ") })}
+        </p>
+      )}
       {costsMore ? (
         <section className="rounded-xl bg-primary p-5 text-primary-foreground sm:p-6">
           <p className="heading text-5xl tabular-nums">{formatRupees(extra)}</p>

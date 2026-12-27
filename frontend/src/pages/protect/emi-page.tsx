@@ -1,6 +1,8 @@
 import { useState } from "react"
+import { RiArrowRightLine } from "@remixicon/react"
 import { toast } from "sonner"
 
+import { PillLink } from "@/components/pill-link"
 import { RupeeInput } from "@/components/rupee-input"
 import { SpeakOrType } from "@/components/speak-or-type"
 import { ToolCard } from "@/components/tool-card"
@@ -12,6 +14,7 @@ import { useSaidWords } from "@/hooks/use-said-words"
 import { toolsApi } from "@/lib/api/tools-api"
 import { toolErrorKey } from "@/lib/tool-error"
 import { EmiResult } from "@/pages/protect/components/emi-result"
+import { paths } from "@/routes/paths"
 import type { EmiFigures } from "@/types/tools"
 
 /** The same limit as the backend, 30 years */
@@ -91,16 +94,37 @@ export default function EmiPage() {
               className="h-11 text-base tabular-nums"
             />
           </div>
-          <div className="flex flex-col justify-end gap-2">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="emi-fee" className="leading-snug">{t("emiFee")}</Label>
             <RupeeInput id="emi-fee" value={figures.fee} onChange={(fee) => set({ fee })} />
+            {figures.fee === null && (
+              <button
+                type="button"
+                className="w-fit text-start text-sm font-medium underline underline-offset-4"
+                onClick={() => set({ fee: 0 })}
+              >
+                {t("emiIsNone")}
+              </button>
+            )}
           </div>
-          <div className="flex flex-col justify-end gap-2">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="emi-down" className="leading-snug">{t("emiDown")}</Label>
             <RupeeInput id="emi-down" value={figures.down} onChange={(down) => set({ down })} />
+            {figures.down === null && (
+              <button
+                type="button"
+                className="w-fit text-start text-sm font-medium underline underline-offset-4"
+                onClick={() => set({ down: 0 })}
+              >
+                {t("emiIsNone")}
+              </button>
+            )}
           </div>
         </fieldset>
         <EmiResult figures={figures} />
+        <PillLink tone="light" to={paths.emiPractice} className="h-auto min-h-12 py-2">
+          {t("trapTitle")} <RiArrowRightLine />
+        </PillLink>
       </ToolCard>
     </ToolPage>
   )

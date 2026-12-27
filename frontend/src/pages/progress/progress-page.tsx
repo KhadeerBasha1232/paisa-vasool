@@ -3,6 +3,7 @@ import { RiArrowRightLine } from "@remixicon/react"
 import { BadgeShelf } from "@/components/badge-shelf"
 import { BeforeAfter } from "@/components/before-after"
 import { Ornament } from "@/components/ornament"
+import { PassportCard } from "@/components/passport-card"
 import { PillLink } from "@/components/pill-link"
 import { PlayerSummary } from "@/components/player-summary"
 import { SharedTotal } from "@/components/shared-total"
@@ -46,6 +47,7 @@ export default function ProgressPage() {
       <SharedTotal />
       <BeforeAfter />
       <SkillMap />
+      <PassportCard />
       <PaisaStoryBanner />
 
       <section className="flex flex-col gap-5">

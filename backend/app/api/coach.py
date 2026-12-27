@@ -8,13 +8,51 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from app.api.games import CurrentPlayer
 from app.api.tools import Language, count_use, tool_failed
 from app.api.uploads import read_audio
-from app.game import content, engine
+from app.game import checkpoints, content, engine, service
 from app.game.levels import LEVELS
 from app.game.text import OFFER_TOKEN, hide_long_numbers, rupees
 from app.sarvam import client, prompts, voices
 from app.sarvam.client import SarvamError
 
 router = APIRouter(prefix="/coach", tags=["coach"])
+
+
+@router.post("/replay")
+async def replay(
+    player: CurrentPlayer,
+    checkpoint: Annotated[str, Form(max_length=64)],
+    branch: Annotated[str, Form(min_length=8, max_length=64)],
+    text: Annotated[str, Form(max_length=500)] = "",
+    audio: Annotated[UploadFile | None, File()] = None,
+) -> dict[str, Any]:
+    """Plays one moment of a practice call again. The real call and its score stay as they were."""
+    data, content_type = await read_audio(audio) if audio else (None, "")
+    if data is None and not text.strip():
+        raise HTTPException(422, "Please say or type something.")
+    try:
+        moment = checkpoints.find(checkpoint, player.key)
+        attempt, is_new = checkpoints.open_branch(moment, branch, data or text.encode())
+    except checkpoints.CheckpointGone as error:
+        raise HTTPException(410, "This moment has expired. Play the call again.") from error
+    except checkpoints.BranchConflict as error:
+        raise HTTPException(409, "Please start another try.") from error
+    if attempt.answer:
+        return attempt.answer
+    if is_new:
+        try:
+            await count_use("again", player)
+        except HTTPException:
+            del moment.branches[branch]
+            raise
+    attempt.tries += 1
+    try:
+        answer = await service.replay(moment, audio=data, content_type=content_type, text=text)
+    except SarvamError as error:
+        raise tool_failed(error) from error
+    if answer is None:
+        raise HTTPException(422, "We couldn't hear that. Please try again.")
+    attempt.answer = answer
+    return answer
 
 
 @router.post("/again")

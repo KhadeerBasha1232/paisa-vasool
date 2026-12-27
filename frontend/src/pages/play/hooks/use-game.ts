@@ -2,6 +2,7 @@ import { createContext, use } from "react"
 
 import type { Challenger } from "@/lib/beat-link"
 import type { ReadyCase } from "@/lib/cases"
+import type { LanguageCode } from "@/lib/languages"
 import type { MadeChallenge } from "@/lib/made-challenge"
 import type { RoomSeat } from "@/lib/room-seat"
 import type {
@@ -10,6 +11,7 @@ import type {
   GameResult,
   GameState,
   GoodMove,
+  Hint,
   OwnSituation,
   Skill,
   Speaker,
@@ -29,6 +31,8 @@ export interface CallOptions {
   hard?: boolean
   /** Only for the rehearsal level */
   own?: OwnSituation
+  /** The character's language, when it isn't the player's */
+  theirs?: LanguageCode
 }
 
 /** Two people playing the same level one after the other on one phone */
@@ -43,6 +47,8 @@ export interface PlayedTurn {
   said: string
   event: GameEvent
   skill: Skill | null
+  /** Opens this moment again on the result page */
+  checkpoint?: string
 }
 
 export interface GameContextValue {
@@ -58,10 +64,15 @@ export interface GameContextValue {
   /** A turn that didn't get through and can be sent again */
   canRetry: boolean
   micReady: boolean
-  /** A line the player could say next, until their next turn */
-  hint: string | null
+  /** Help with the next turn. It goes away after that turn. */
+  hint: Hint | null
   askingHint: boolean
   askHint: () => void
+  hideHint: () => void
+  /** The hint's line in the coach's voice. Null when there is no sound. */
+  hearHint: () => Promise<string | null>
+  /** Whether a private try at the hint has its main point */
+  practise: (words: string) => Promise<boolean>
   /** What did the work in the last turn */
   steps: WorkStep[]
   /** The friend whose link opened this level */

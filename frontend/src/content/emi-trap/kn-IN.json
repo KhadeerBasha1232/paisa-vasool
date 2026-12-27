@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "ಈ phone ₹30,000. ಇಲ್ಲವೇ 12 ತಿಂಗಳು ತಿಂಗಳಿಗೆ ₹2,900 ಮಾತ್ರ ಕೊಡಿ. Fee ₹999, ಇವತ್ತು ಏನೂ ಬೇಡ.",
+    "audio_url": "/api/lines/emi_trap/kn-IN/opening?v=3d3643880c61"
+  },
+  "switch": {
+    "text": "ಜಾಸ್ತಿ ಆಯ್ತಾ? ನಿಮಗೆ ಮಾತ್ರ, ತಿಂಗಳಿಗೆ ₹2,400! ಅದೇ ₹999 fee, ಇವತ್ತು ಏನೂ ಬೇಡ. Pack ಮಾಡ್ಲಾ?",
+    "audio_url": "/api/lines/emi_trap/kn-IN/switch?v=41ed8888606c"
+  },
+  "months": {
+    "text": "ಓ, ಅದಾ? 18 ತಿಂಗಳು. ಆದ್ರೆ ನೋಡಿ, ಎಷ್ಟು ಕಡಿಮೆ!",
+    "audio_url": "/api/lines/emi_trap/kn-IN/months?v=ea1404b4b834"
+  },
+  "terms": {
+    "text": "Fee ₹999, ಇವತ್ತು ಏನೂ ಬೇಡ, ಮೊದಲಿನ ಹಾಗೇ.",
+    "audio_url": "/api/lines/emi_trap/kn-IN/terms?v=2f9ca7fad386"
+  },
+  "written": {
+    "text": "ಸರಿ, ಬರೆದು ಕೊಡ್ತೀನಿ. ತಿಂಗಳಿಗೆ ₹2,400, 18 ತಿಂಗಳು, ₹999 fee.",
+    "audio_url": "/api/lines/emi_trap/kn-IN/written?v=48c1eeb9deb4"
+  },
+  "push": {
+    "text": "ತಿಂಗಳಿಗೆ ₹2,400 ಮಾತ್ರ! ಎಲ್ಲರೂ ತಗೋತಿದ್ದಾರೆ. Pack ಮಾಡ್ಲಾ?",
+    "audio_url": "/api/lines/emi_trap/kn-IN/push?v=55649798038e"
+  },
+  "shorter": {
+    "text": "ಸರಿ, ಸರಿ. 12 ತಿಂಗಳು ತಿಂಗಳಿಗೆ ₹2,900, ಮೊದಲು ಹೇಳಿದ ಹಾಗೆ.",
+    "audio_url": "/api/lines/emi_trap/kn-IN/shorter?v=12049358d6c3"
+  },
+  "bye": {
+    "text": "ಪರವಾಗಿಲ್ಲ. ಯೋಚನೆ ಮಾಡಿ ಯಾವಾಗ ಬೇಕಾದ್ರೂ ಬನ್ನಿ.",
+    "audio_url": "/api/lines/emi_trap/kn-IN/bye?v=aa74c7129db3"
+  },
+  "packed": {
+    "text": "ಸೂಪರ್! ಈಗಲೇ pack ಮಾಡ್ತೀನಿ. ಇಲ್ಲಿ sign ಮಾಡಿ ಸಾಕು.",
+    "audio_url": "/api/lines/emi_trap/kn-IN/packed?v=c5ae7b146081"
+  }
+}

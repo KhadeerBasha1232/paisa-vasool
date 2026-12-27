@@ -53,6 +53,11 @@ No account is needed. Judges with a judge link get their own daily allowance.
 | First Year in the City | A year of money moments on one wallet. Your calls decide how it ends |
 | [One-minute gym](https://paisa-vasool-sarvam.vercel.app/quick) | Six lines, ten seconds each, with a skill map that grows |
 | Coach | Shows your turning point and how you spoke, and lets you say a missed line again |
+| Go back to one moment | After a call with the landlord, pick one of your last three turns and say something else. Both results are shown side by side. It runs on a copy, so your score stays the same |
+| Coach me | A hint that says how they are avoiding an answer, gives you a line to say and lets you practise it in private first. It uses no turn |
+| Two languages in one call | Speak Telugu while the landlord answers in Hindi, or the other way round. Hints stay in your language |
+| [The smaller EMI](https://paisa-vasool-sarvam.vercel.app/protect/emi/practice) | A salesperson drops ₹2,900 a month to ₹2,400. Ask for how many months and you find it costs ₹8,400 more. Saying no is a win |
+| [On your own](https://paisa-vasool-sarvam.vercel.app/passport) | Shows which skills you used in a new situation without help. Only the first answer to each situation counts, and anything done after a hint is marked as helped |
 | Party room | One big screen, up to eight phones, everyone against the same character |
 | Make a challenge | Build a stubborn character for a friend and share the link |
 | [31-day challenge](https://paisa-vasool-sarvam.vercel.app/31-days) | One small money task a day |
@@ -76,11 +81,11 @@ Every real saving has its own line in the money jar, marked as your own word or 
 | Bill check | Cover private details on your own device, then the bill is read and each row is marked on the photo. Correct a row by typing or saying "the labour is 350, not 850". Plain code adds it up again, and you choose which findings to ask about. Those go into a case |
 | Offer letter | Splits yearly pay into what is fixed, what depends on targets and what comes once |
 | Compare quotes | Puts two or three quotes for one job side by side |
-| EMI and loan check | Say an offer or fill it in. Plain code shows the total, the extra and the real yearly interest, then you can rehearse asking for less. Filling it in works without AI |
+| EMI and loan check | Say an offer or fill it in. Plain code shows the total, the extra and the real yearly interest, then you can rehearse asking for less. A fee you weren't told about stays unknown, not ₹0. Filling it in works without AI |
 | Know your rights | 13 short cards, each with the official page it came from |
 | Family scam drill | Sends someone you love a practice scam call in their language |
 | Excuse buster | Gives a calm answer to an excuse, and a question to ask next |
-| Write my message | Turns what you say into a polite message, in their language if you like |
+| Write my message | Turns what you say into a polite message, in their language if you like. The translation is compared with your words: who pays whom, the amount, the date, conditions and any "no". If they may differ, you check it before you can copy it |
 | Promise tracker and savings finder | Keep track of who owes you, and what each monthly cost takes in a year |
 
 You can also tap the mic on any page and say what you need. **Ask Paisa** opens the right place.
@@ -151,6 +156,7 @@ Every language except English and Hindi is marked beta until a fluent speaker ha
 - Practice scam calls always say they are practice, never name a real agency and never ask for real details.
 - The scam check never says a message is safe.
 - Voice cloning works only after you read a permission line aloud, and only for lines we wrote.
+- To replay a moment, the server keeps the offer and patience before your last three turns for up to 10 minutes, but not what you said. Words you try in a replay go when those moments do. Starting another call deletes both.
 - The coach never judges accent, gender or feelings.
 - Rights cards are general information, not legal advice. Claims we couldn't confirm on an official page were left out.
 - Passwords are stored only as salted hashes.
@@ -260,7 +266,7 @@ flowchart TD
 
 ### Hints, surprises and hard mode
 
-- **Hints:** ask for up to 2 per call. Each suggests a line to say and takes 10 off your percentage.
+- **Hints:** ask for up to 2 per call. Each suggests a line to say and takes 10 off your percentage. Hearing it, or practising it in private, costs nothing more.
 - **Surprises:** one arrives partway through most negotiations. Good news adds a patience point, someone at the door leaves you fewer turns, and a kind word means one mistake is forgiven.
 - **Hard mode:** get 3 stars on a level to unlock it. You get 3 patience points and 8 turns.
 
@@ -338,6 +344,7 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `GET /api/games/{id}/reply` | Waits for the character's spoken reply |
 | `GET /api/games/{id}/reply/stream` | Sends the same reply in pieces as it is made |
 | `POST /api/games/{id}/hint` | Suggests a line to say, for 10% of the score |
+| `POST /api/games/{id}/practise` | Checks a private try at the hint. The call doesn't move |
 | `POST /api/games/{id}/finish` | Accepts the offer or hangs up |
 | `POST /api/games/{id}/claim` | Saves a guest's score after they sign up |
 | `POST /api/judge` | Turns on a judge's own allowance |
@@ -345,15 +352,18 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `POST /api/cases/research` | Starts the research, then returns the brief once it is ready |
 | `POST /api/live-calls`, `/live-calls/{id}/finish` | Starts a live scam call, then judges it |
 | `POST /api/coach/again` | Judges a repeated line after a call, without changing the score |
+| `POST /api/coach/replay` | Plays one recent moment again on a copy |
+| `POST /api/emi-trap` | Names what the customer asked or decided in the EMI practice |
 | `POST /api/rights/find` | Finds the closest rights cards |
 | `POST /api/excuse` | Answers an excuse and suggests a question |
 | `POST /api/emi` | Reads the amounts in an EMI or loan offer |
 | `POST /api/ask` | Chooses the page that fits a request |
-| `POST /api/quick`, `/quick/{id}/answers` | Runs a one-minute round |
+| `POST /api/quick`, `/quick/{id}/answers` | Runs a one-minute round, or one new situation for a skill |
 | `POST /api/rooms`, `/rooms/{code}/join`, `/start`, `GET /api/rooms/{code}` | Runs a party room |
 | `POST /api/tools/scam-check` | Finds the warning signs in a message or screenshot |
 | `POST /api/tools/message` | Turns speech into a message to send |
-| `POST /api/tools/translate` | Translates that message |
+| `POST /api/tools/translate` | Translates that message and compares the two |
+| `POST /api/tools/translate-check` | Compares them again after the translation is edited |
 | `POST /api/tools/bill` | Reads the total from a photo of a bill |
 | `POST /api/tools/bill-check` | Reads every line of a bill and checks the maths |
 | `POST /api/tools/bill-review` | Checks the maths again after a correction. Uses no AI |

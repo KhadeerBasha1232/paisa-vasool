@@ -2,7 +2,7 @@ import { api } from "@/lib/api/api-client"
 import { endpoints } from "@/lib/api/endpoints"
 import type { LanguageCode } from "@/lib/languages"
 import type { DemoMove } from "@/lib/repair-demo"
-import type { SecondTry } from "@/types/game"
+import type { SecondTry, Skill } from "@/types/game"
 import type { WorkStep } from "@/types/steps"
 import type {
   Bill,
@@ -10,12 +10,15 @@ import type {
   CheckedBill,
   Directions,
   EmiFigures,
+  Exercise,
   ExcuseAnswer,
   Offer,
   QuickAnswer,
   QuickRound,
   ScamCheck,
   Translation,
+  TranslationReview,
+  TrapMove,
 } from "@/types/tools"
 
 export interface VoiceRequest {
@@ -51,6 +54,10 @@ export const toolsApi = {
 
   translate: (text: string, source: LanguageCode, target: LanguageCode) =>
     api.post<Translation>(endpoints.translate, { body: { text, source, target } }),
+
+  /** Compares the two again after the translation was corrected by hand */
+  checkTranslation: (original: string, translated: string) =>
+    api.post<TranslationReview>(endpoints.translateCheck, { body: { original, translated } }),
 
   readBill: (picture: Blob) => api.post<Bill>(endpoints.bill, { body: form({ picture }) }),
 
@@ -108,6 +115,12 @@ export const toolsApi = {
       signal,
     }),
 
+  emiTrap: (answer: string | Blob, language: LanguageCode, signal: AbortSignal) =>
+    api.post<{ said: string; moves: TrapMove[]; steps: WorkStep[] }>(endpoints.emiTrap, {
+      body: form({ ...words(answer), language }),
+      signal,
+    }),
+
   answerExcuse: (excuse: string | Blob, language: LanguageCode) =>
     api.post<ExcuseAnswer>(endpoints.excuse, { body: form({ ...words(excuse), language }) }),
 
@@ -123,6 +136,12 @@ export const toolsApi = {
 
   startQuick: (language: LanguageCode) =>
     api.post<QuickRound>(endpoints.quick, { body: form({ language }) }),
+
+  /** A situation for one skill, new to the player if there is one left */
+  startExercise: (skill: Skill, seen: string[], language: LanguageCode) =>
+    api.post<{ id: string; lines: [Exercise] }>(endpoints.quick, {
+      body: form({ language, exercise: skill, seen: seen.join(",") }),
+    }),
 
   answerQuick: (roundId: string, key: string, answer: string | Blob, language: LanguageCode) =>
     api.post<QuickAnswer>(endpoints.quickAnswer(roundId), {

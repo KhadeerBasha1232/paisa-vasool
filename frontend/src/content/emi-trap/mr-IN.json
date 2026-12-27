@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "हा phone ₹30,000 चा आहे. नाहीतर 12 महिने महिन्याला फक्त ₹2,900 द्या. Fee ₹999, आणि आज काहीच नाही.",
+    "audio_url": "/api/lines/emi_trap/mr-IN/opening?v=ea590441dd3b"
+  },
+  "switch": {
+    "text": "जास्त वाटतंय? फक्त तुमच्यासाठी, महिन्याला ₹2,400! तीच ₹999 fee, आज काही नाही. Pack करू?",
+    "audio_url": "/api/lines/emi_trap/mr-IN/switch?v=bdcda02d81fc"
+  },
+  "months": {
+    "text": "अरे, ते? 18 महिने आहेत. पण बघा, किती छोटी रक्कम!",
+    "audio_url": "/api/lines/emi_trap/mr-IN/months?v=29d3117c65a5"
+  },
+  "terms": {
+    "text": "Fee ₹999 आणि आज काही नाही, आधीसारखंच.",
+    "audio_url": "/api/lines/emi_trap/mr-IN/terms?v=b40cca1a3ba8"
+  },
+  "written": {
+    "text": "ठीक आहे, लिहून देतो. महिन्याला ₹2,400, 18 महिने, ₹999 fee.",
+    "audio_url": "/api/lines/emi_trap/mr-IN/written?v=4ba2c83d1d9f"
+  },
+  "push": {
+    "text": "फक्त ₹2,400 महिना! सगळे घेतायत. Pack करू?",
+    "audio_url": "/api/lines/emi_trap/mr-IN/push?v=96c30a41c5fb"
+  },
+  "shorter": {
+    "text": "बरं, बरं. 12 महिने महिन्याला ₹2,900, आधी सांगितल्याप्रमाणे.",
+    "audio_url": "/api/lines/emi_trap/mr-IN/shorter?v=1d212553ba97"
+  },
+  "bye": {
+    "text": "हरकत नाही. विचार करून कधीही या.",
+    "audio_url": "/api/lines/emi_trap/mr-IN/bye?v=3f95662e388b"
+  },
+  "packed": {
+    "text": "मस्त! आत्ता pack करतो. फक्त इथे sign करा.",
+    "audio_url": "/api/lines/emi_trap/mr-IN/packed?v=d31b5b0669c5"
+  }
+}

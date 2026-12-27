@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "ଏହି phone ₹30,000। ନହେଲେ 12 ମାସ ଧରି ମାସକୁ କେବଳ ₹2,900 ଦିଅନ୍ତୁ। Fee ₹999, ଆଜି କିଛି ନୁହେଁ।",
+    "audio_url": "/api/lines/emi_trap/od-IN/opening?v=c9f3a1f15925"
+  },
+  "switch": {
+    "text": "ଅଧିକ ଲାଗୁଛି? କେବଳ ଆପଣଙ୍କ ପାଇଁ, ମାସକୁ ₹2,400! ସେହି ₹999 fee, ଆଜି କିଛି ନୁହେଁ। Pack କରିଦେବି?",
+    "audio_url": "/api/lines/emi_trap/od-IN/switch?v=b3640f40dc1f"
+  },
+  "months": {
+    "text": "ଓ, ସେଇଟା? 18 ମାସ। କିନ୍ତୁ ଦେଖନ୍ତୁ କେତେ କମ୍!",
+    "audio_url": "/api/lines/emi_trap/od-IN/months?v=517882e4d939"
+  },
+  "terms": {
+    "text": "Fee ₹999 ଓ ଆଜି କିଛି ନୁହେଁ, ଆଗ ପରି।",
+    "audio_url": "/api/lines/emi_trap/od-IN/terms?v=54c42e3c8b54"
+  },
+  "written": {
+    "text": "ଠିକ୍ ଅଛି, ଲେଖିଦେଉଛି। ମାସକୁ ₹2,400, 18 ମାସ, ₹999 fee।",
+    "audio_url": "/api/lines/emi_trap/od-IN/written?v=9512620dd6f2"
+  },
+  "push": {
+    "text": "ମାସକୁ କେବଳ ₹2,400! ସମସ୍ତେ ନେଉଛନ୍ତି। Pack କରିଦେବି?",
+    "audio_url": "/api/lines/emi_trap/od-IN/push?v=b6f922d334ea"
+  },
+  "shorter": {
+    "text": "ହଉ, ହଉ। 12 ମାସ ଧରି ମାସକୁ ₹2,900, ଯେମିତି ଆଗରୁ କହିଥିଲି।",
+    "audio_url": "/api/lines/emi_trap/od-IN/shorter?v=202d2f667130"
+  },
+  "bye": {
+    "text": "କିଛି ଅସୁବିଧା ନାହିଁ। ଭାବିକି ଯେବେ ଇଚ୍ଛା ଆସନ୍ତୁ।",
+    "audio_url": "/api/lines/emi_trap/od-IN/bye?v=b24a6f79bdb3"
+  },
+  "packed": {
+    "text": "ବଢ଼ିଆ! ଏବେ pack କରୁଛି। ଖାଲି ଏଠି sign କରନ୍ତୁ।",
+    "audio_url": "/api/lines/emi_trap/od-IN/packed?v=47d6c4ffaff0"
+  }
+}

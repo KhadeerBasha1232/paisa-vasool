@@ -12,6 +12,7 @@ import {
   RiPriceTag3Line,
   RiScales3Line,
   RiSeedlingLine,
+  RiShoppingBag3Line,
   RiTimerLine,
   type RemixiconComponentType,
 } from "@remixicon/react"
@@ -50,6 +51,7 @@ const groups: { title: TextKey; tiles: Tile[] }[] = [
     title: "groupKnow",
     tiles: [
       { to: paths.rights, icon: RiScales3Line, title: "tileRights", text: "tileRightsText" },
+      { to: paths.emiPractice, icon: RiShoppingBag3Line, title: "trapTitle", text: "trapText" },
       { to: paths.liveCall, icon: RiPhoneLine, title: "tileLive", text: "tileLiveText" },
       { to: paths.family, icon: RiParentLine, title: "tileFamily", text: "tileFamilyText" },
     ],

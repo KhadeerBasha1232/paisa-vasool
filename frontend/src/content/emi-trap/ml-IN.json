@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "ഈ phone-ന് ₹30,000. അല്ലെങ്കിൽ 12 മാസം മാസം ₹2,900 മാത്രം. Fee ₹999, ഇന്ന് ഒന്നും വേണ്ട.",
+    "audio_url": "/api/lines/emi_trap/ml-IN/opening?v=f45616434839"
+  },
+  "switch": {
+    "text": "കൂടുതലാണോ? നിങ്ങൾക്ക് മാത്രം, മാസം ₹2,400! അതേ ₹999 fee, ഇന്ന് ഒന്നും വേണ്ട. Pack ചെയ്യട്ടെ?",
+    "audio_url": "/api/lines/emi_trap/ml-IN/switch?v=ce03732e36d3"
+  },
+  "months": {
+    "text": "ഓ, അതോ? 18 മാസം. പക്ഷേ നോക്കൂ, എത്ര ചെറിയ തുക!",
+    "audio_url": "/api/lines/emi_trap/ml-IN/months?v=1e8115adbe0b"
+  },
+  "terms": {
+    "text": "Fee ₹999, ഇന്ന് ഒന്നും വേണ്ട, നേരത്തെ പോലെ തന്നെ.",
+    "audio_url": "/api/lines/emi_trap/ml-IN/terms?v=714ade9b6a06"
+  },
+  "written": {
+    "text": "ശരി, എഴുതിത്തരാം. മാസം ₹2,400, 18 മാസം, ₹999 fee.",
+    "audio_url": "/api/lines/emi_trap/ml-IN/written?v=95311d56eb28"
+  },
+  "push": {
+    "text": "മാസം ₹2,400 മാത്രം! എല്ലാവരും എടുക്കുന്നു. Pack ചെയ്യട്ടെ?",
+    "audio_url": "/api/lines/emi_trap/ml-IN/push?v=3511d177f1f0"
+  },
+  "shorter": {
+    "text": "ശരി, ശരി. 12 മാസം മാസം ₹2,900, ആദ്യം പറഞ്ഞതുപോലെ.",
+    "audio_url": "/api/lines/emi_trap/ml-IN/shorter?v=ac1306b193d0"
+  },
+  "bye": {
+    "text": "സാരമില്ല. ആലോചിച്ചിട്ട് എപ്പോൾ വേണമെങ്കിലും വരൂ.",
+    "audio_url": "/api/lines/emi_trap/ml-IN/bye?v=8a7b9deb9ba3"
+  },
+  "packed": {
+    "text": "നന്നായി! ഇപ്പോൾ pack ചെയ്യാം. ഇവിടെ sign ചെയ്താൽ മതി.",
+    "audio_url": "/api/lines/emi_trap/ml-IN/packed?v=38c75e51d42a"
+  }
+}

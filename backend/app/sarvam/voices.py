@@ -105,6 +105,10 @@ VOICES: dict[str, dict[str, str]] = {
     "relative": _FRIEND,
     # The mechanic in the 60-second demo
     "repair_demo": _DRIVER,
+    # The phone shop in the EMI practice
+    "emi_trap": _FRIEND,
+    # Gives hints during a call
+    "coach": _SELLER,
 }
 SCAM_CALLERS = ("scam", "power", "job", "refund", "relative")
 
@@ -228,8 +232,8 @@ async def record(text: str, *, level_id: str, language: str, key: str) -> bytes:
     is_scam = level_id in SCAM_CALLERS
     moods = _SCAM_MOODS if is_scam else _LINE_MOODS
     default: Mood = "angry" if is_scam else "annoyed"
-    # Quick rounds borrow everyone's voice, and their keys start with the character
-    voice = key.split("_")[0] if level_id == "quick" else level_id
+    # Quick rounds and skill checks borrow everyone's voice, and their keys start with the character
+    voice = key.split("_")[0] if level_id in ("quick", "passport") else level_id
     return await speak(
         text,
         voice=voice,

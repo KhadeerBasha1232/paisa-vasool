@@ -10,6 +10,7 @@ import {
 import { PillButton } from "@/components/pill-button"
 import { PillLink } from "@/components/pill-link"
 import { RupeeInput } from "@/components/rupee-input"
+import { TranslateMessage } from "@/components/translate-message"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -24,7 +25,7 @@ import { paths } from "@/routes/paths"
 
 /** Everything for the real conversation: a cue card, a message and a reminder. */
 export function DoStep({ item }: { item: ReadyCase }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const copy = useCopy()
   const [message, setMessage] = useState(
     () => item.plan?.message || t("messagePlain", { amount: formatRupees(item.target) })
@@ -74,6 +75,7 @@ export function DoStep({ item }: { item: ReadyCase }) {
             <RiFileCopyLine /> {t("copy")}
           </PillButton>
         </div>
+        <TranslateMessage key={language} text={message} source={language} />
       </section>
 
       <section className="flex flex-col items-start gap-3 rounded-xl border bg-card p-5">

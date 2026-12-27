@@ -1,0 +1,38 @@
+{
+  "opening": {
+    "text": "ఈ phone ₹30,000. లేదంటే 12 నెలలు నెలకు ₹2,900 మాత్రమే. Fee ₹999, ఈరోజు ఏమీ వద్దు.",
+    "audio_url": "/api/lines/emi_trap/te-IN/opening?v=691c24cb5e8e"
+  },
+  "switch": {
+    "text": "ఎక్కువ అనిపిస్తోందా? మీకోసమే, నెలకు ₹2,400! అదే ₹999 fee, ఈరోజు ఏమీ వద్దు. Pack చేయనా?",
+    "audio_url": "/api/lines/emi_trap/te-IN/switch?v=dfa275f9fc68"
+  },
+  "months": {
+    "text": "ఓ, అదా? 18 నెలలు. కానీ చూడండి, ఎంత చిన్న మొత్తమో!",
+    "audio_url": "/api/lines/emi_trap/te-IN/months?v=d034187a0b6b"
+  },
+  "terms": {
+    "text": "Fee ₹999, ఈరోజు ఏమీ వద్దు, ముందులాగే.",
+    "audio_url": "/api/lines/emi_trap/te-IN/terms?v=e4e8ed01c9de"
+  },
+  "written": {
+    "text": "సరే, రాసిస్తాను. నెలకు ₹2,400, 18 నెలలు, ₹999 fee.",
+    "audio_url": "/api/lines/emi_trap/te-IN/written?v=b8b398649d48"
+  },
+  "push": {
+    "text": "నెలకు ₹2,400 మాత్రమే! అందరూ తీసుకుంటున్నారు. Pack చేయనా?",
+    "audio_url": "/api/lines/emi_trap/te-IN/push?v=fd13086a76ad"
+  },
+  "shorter": {
+    "text": "సరే, సరే. 12 నెలలు నెలకు ₹2,900, మొదట చెప్పినట్టే.",
+    "audio_url": "/api/lines/emi_trap/te-IN/shorter?v=7dd8782bcc9f"
+  },
+  "bye": {
+    "text": "పర్వాలేదు. ఆలోచించి ఎప్పుడైనా రండి.",
+    "audio_url": "/api/lines/emi_trap/te-IN/bye?v=6babe83dd367"
+  },
+  "packed": {
+    "text": "బాగుంది! ఇప్పుడే pack చేస్తాను. ఇక్కడ sign చేయండి చాలు.",
+    "audio_url": "/api/lines/emi_trap/te-IN/packed?v=59fa35ea187b"
+  }
+}
