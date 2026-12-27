@@ -40,11 +40,11 @@ No account is needed. Judges with a judge link get their own daily allowance.
 | --- | --- |
 | 17 characters | Negotiations, a boss fight, a swapped-sides level, five practice scam calls and your own situation |
 | First Year in the City | A year of money moments on one wallet. Your calls decide how it ends |
-| One-minute gym | Six lines, ten seconds each, with a skill map that grows |
+| [One-minute gym](https://paisa-vasool-sarvam.vercel.app/quick) | Six lines, ten seconds each, with a skill map that grows |
 | Coach | Shows your turning point and how you spoke, and lets you say a missed line again |
 | Party room | One big screen, up to eight phones, everyone against the same character |
 | Make a challenge | Build a stubborn character for a friend and share the link |
-| 31-day challenge | One small money task a day |
+| [31-day challenge](https://paisa-vasool-sarvam.vercel.app/31-days) | One small money task a day |
 
 ### My Case
 
