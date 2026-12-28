@@ -20,11 +20,11 @@ import { useLanguage } from "@/hooks/use-language"
 import { usePlayLine } from "@/hooks/use-play-line"
 import { toolsApi } from "@/lib/api/tools-api"
 import { audioPlayer } from "@/lib/audio-player"
-import { formatRupees } from "@/lib/format-rupees"
 import { languages, pageLanguage } from "@/lib/languages"
 import { useOtherLanguage } from "@/lib/other-language"
 import { toolErrorKey } from "@/lib/tool-error"
 import { cn } from "@/lib/utils"
+import { BargainResult } from "@/pages/protect/components/bargain-result"
 import { NextOffer } from "@/pages/protect/components/next-offer"
 import { PriceLimit } from "@/pages/protect/components/price-limit"
 import { useBargain } from "@/pages/protect/hooks/use-bargain"
@@ -155,13 +155,18 @@ export default function TalkPage() {
             bargain.used()
           }}
         />
-        {bargain.settled !== null && bargain.first !== null && (
-          <p className="w-full rounded-xl bg-secondary/60 p-4 text-lg font-medium" role="status">
-            {t("bargDone", {
-              amount: formatRupees(bargain.settled),
-              first: formatRupees(bargain.first),
-            })}
-          </p>
+        {bargain.first !== null && (
+          <BargainResult
+            id={bargain.id}
+            first={bargain.first}
+            settled={bargain.settled}
+            onSettle={bargain.settle}
+            onRestart={() => {
+              setTurns([])
+              setSide("me")
+              bargain.restart()
+            }}
+          />
         )}
 
         <ChoiceRow
@@ -174,6 +179,7 @@ export default function TalkPage() {
           onChange={setSide}
         />
         <SpeakOrType
+ handsFree
           key={`${turns.length}-${side}`}
           label={t(side === "me" ? "talkSayMe" : "talkSayThem")}
           placeholder={side === "me" ? t("talkExample") : (lines?.how_much.text ?? "")}

@@ -11,15 +11,17 @@ export interface RecordButtonProps {
   busyText: string | null
   onRecorded: (clip: Blob) => void
   type?: "button"
+  /** Sends the clip when the player stops talking. Leave it out where people pause to think. */
+  handsFree?: boolean
   className?: string
 }
 
 /** Tap to speak, tap again to stop. */
-export function RecordButton({ busyText, onRecorded, type, className }: RecordButtonProps) {
+export function RecordButton({ busyText, onRecorded, type, handsFree, className }: RecordButtonProps) {
   const { t } = useLanguage()
-  const { recording, toggle } = useVoiceNote(onRecorded)
+  const { recording, toggle } = useVoiceNote(onRecorded, handsFree)
   const Icon = busyText ? RiLoader4Line : recording ? RiStopFill : RiMicFill
-  return (
+  const button = (
     <PillButton
       tone={recording ? "danger" : "dark"}
       type={type}
@@ -31,5 +33,16 @@ export function RecordButton({ busyText, onRecorded, type, className }: RecordBu
       {busyText ?? (recording ? t("stopSpeaking") : t("startSpeaking"))}
       {recording && <SoundWave active className="h-4" />}
     </PillButton>
+  )
+  if (!handsFree) return button
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      {button}
+      {recording && (
+        <p className="text-sm text-muted-foreground" role="status">
+          {t("micSends")}
+        </p>
+      )}
+    </div>
   )
 }

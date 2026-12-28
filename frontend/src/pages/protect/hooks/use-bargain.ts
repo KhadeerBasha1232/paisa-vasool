@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api/api-error"
 import { toolsApi } from "@/lib/api/tools-api"
 import type { LanguageCode } from "@/lib/languages"
 import { toolErrorKey } from "@/lib/tool-error"
+import { newId } from "@/lib/new-id"
 import type { BargainStep } from "@/types/tools"
 
 /** One real bargain: the secret limit, the player's last offer and the next line to say. */
@@ -18,6 +19,8 @@ export function useBargain(theirs: LanguageCode) {
   const [first, setFirst] = useState<number | null>(null)
   const [step, setStep] = useState<BargainStep | null>(null)
   const [settled, setSettled] = useState<number | null>(null)
+  /** One bargain is one entry in the money jar */
+  const [id, setId] = useState(newId)
   const [busy, setBusy] = useState(false)
   /** Their words, when no price was heard in them and the player has to type it */
   const [unclear, setUnclear] = useState<string | null>(null)
@@ -52,7 +55,14 @@ export function useBargain(theirs: LanguageCode) {
     unclear,
     first,
     settled,
+    id,
     answer,
+    /** The player and the seller agreed on a price in their own words */
+    settle(price: number) {
+      setSettled(price)
+      setStep(null)
+      setUnclear(null)
+    },
     /** The player said the suggested line */
     used() {
       if (step) setBefore(step.line)
@@ -66,6 +76,7 @@ export function useBargain(theirs: LanguageCode) {
       setUnclear(null)
     },
     restart() {
+      setId(newId())
       setOffered(null)
       setBefore("")
       setFirst(null)

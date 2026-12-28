@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { RiKeyboardLine, RiMicLine, RiRefreshLine } from "@remixicon/react"
+import { RiKeyboardLine, RiMicLine, RiRefreshLine, RiVoiceprintLine } from "@remixicon/react"
 import { Navigate } from "react-router"
 
 import { preloadPortraits } from "@/components/characters/looks"
@@ -7,6 +7,8 @@ import { PillButton } from "@/components/pill-button"
 import { UnderTheHood } from "@/components/under-the-hood"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatRupees } from "@/lib/format-rupees"
+import { useHandsFree } from "@/lib/hands-free"
+import { cn } from "@/lib/utils"
 import { CallStage } from "@/pages/play/components/call-stage"
 import { CallTimer } from "@/pages/play/components/call-timer"
 import { CoachPanel } from "@/pages/play/components/coach-panel"
@@ -37,7 +39,10 @@ export default function CallPage() {
   const { t } = useLanguage()
   const game = useGame()
   const [typing, setTyping] = useState(!game.micReady)
-  const { briefing, level, phase, state } = game
+  const [handsFree, setHandsFree] = useHandsFree()
+  /** Nobody spoke, so the microphone waits for a tap before it opens again */
+  const [resting, setResting] = useState(false)
+  const { briefing, level, phase, state, startTalking } = game
   const isScam = briefing?.kind === "scam"
   const partner = briefing?.partner
 
@@ -45,6 +50,23 @@ export default function CallPage() {
     preloadPortraits(level)
     if (partner) preloadPortraits("partner")
   }, [level, partner])
+
+  // A lost turn or an open hint needs the player's eyes first, so listening waits for a tap
+  const listensNext =
+    handsFree &&
+    !typing &&
+    !resting &&
+    !game.canRetry &&
+    !game.hint &&
+    !game.askingHint &&
+    phase === "your_turn" &&
+    state?.status === "active"
+  useEffect(() => {
+    if (!listensNext) return
+    // The end of the character's voice is still in the room
+    const timer = setTimeout(() => startTalking(() => setResting(true)), 300)
+    return () => clearTimeout(timer)
+  }, [listensNext, startTalking])
 
   if (game.result) return <Navigate to={paths.result(level)} replace />
   if (!state || phase === "idle") return <Navigate to={paths.briefing(level)} replace />
@@ -59,7 +81,18 @@ export default function CallPage() {
   )
   const speaker = lastLine?.from === "partner" ? "partner" : "main"
   const speakerName = speaker === "partner" ? partner?.name : briefing?.character.name
-  const canFinish = phase === "your_turn" || phase === "speaking"
+  const isOpenMic = handsFree && phase === "recording"
+  const canFinish = phase === "your_turn" || phase === "speaking" || isOpenMic
+  const tapToTalk = () => {
+    setResting(false)
+    if (phase === "recording") game.stopTalking()
+    else startTalking(() => setResting(true))
+  }
+  /** With an open microphone, what was half said is dropped first */
+  const instead = (action: () => void) => () => {
+    if (isOpenMic) game.cancelTalking()
+    action()
+  }
 
   return (
     <main className="mx-auto grid h-svh w-full max-w-6xl animate-page grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-4 overflow-hidden px-5 py-4 lg:grid-cols-2 lg:grid-rows-1 lg:gap-10 lg:p-8">
@@ -80,7 +113,7 @@ export default function CallPage() {
           <HangUpButton
             disabled={!canFinish}
             confirm={!isScam}
-            onHangUp={() => game.finish("hang_up")}
+            onHangUp={instead(() => game.finish("hang_up"))}
           />
         </header>
 
@@ -166,22 +199,44 @@ export default function CallPage() {
                 />
               ) : (
                 <TalkButton
-                  label={phase === "recording" ? t("release") : t("hold")}
+                  label={
+                    handsFree
+                      ? t(phase === "recording" ? "micSends" : "tapTalk")
+                      : t(phase === "recording" ? "release" : "hold")
+                  }
                   recording={phase === "recording"}
                   disabled={!canTalk}
-                  onStart={game.startTalking}
-                  onStop={game.stopTalking}
+                  onStart={handsFree ? tapToTalk : () => startTalking()}
+                  onStop={handsFree ? undefined : game.stopTalking}
                 />
               )}
               <div className="flex flex-wrap items-center justify-center gap-x-6">
                 {!isScam && !game.hint && state.hints_left > 0 && (
-                  <HintButton disabled={!canFinish || game.askingHint} onAsk={game.askHint} />
+                  <HintButton disabled={!canFinish || game.askingHint} onAsk={instead(game.askHint)} />
+                )}
+                {game.micReady && !typing && (
+                  <button
+                    type="button"
+                    aria-pressed={handsFree}
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition active:scale-95",
+                      handsFree
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                    onClick={instead(() => {
+                      setResting(false)
+                      setHandsFree(!handsFree)
+                    })}
+                  >
+                    <RiVoiceprintLine className="size-4" /> {t("handsFree")}
+                  </button>
                 )}
                 {game.micReady && (
                   <button
                     type="button"
                     className="flex items-center gap-1.5 py-1 text-sm text-muted-foreground transition hover:text-foreground active:scale-95"
-                    onClick={() => setTyping(!typing)}
+                    onClick={instead(() => setTyping(!typing))}
                   >
                     {typing ? (
                       <RiMicLine className="size-4" />

@@ -329,13 +329,26 @@ export function GameProvider({ level, children }: GameProviderProps) {
     })
   }, [sendTurn])
 
-  const startTalking = useCallback(() => {
+  const cancelTalking = useCallback(() => {
+    voiceRecorder.discard()
+    setPhase((current) => (current === "recording" ? "your_turn" : current))
+  }, [])
+
+  const startTalking = useCallback((onNobody?: () => void) => {
     if (!voiceRecorder.ready || state?.status !== "active") return
     if (phase !== "your_turn" && phase !== "speaking") return
     audioPlayer.stop()
-    voiceRecorder.start(() => void stopTalking())
+    voiceRecorder.start(
+      () => void stopTalking(),
+      onNobody &&
+        ((spoke) => {
+          if (spoke) return void stopTalking()
+          cancelTalking()
+          onNobody()
+        })
+    )
     setPhase("recording")
-  }, [phase, state, stopTalking])
+  }, [cancelTalking, phase, state, stopTalking])
 
   const finish = useCallback(
     async (action: "accept" | "hang_up") => {
@@ -420,6 +433,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       setDuel,
       startCall,
       startTalking,
+      cancelTalking,
       stopTalking: () => void stopTalking(),
       sendText: (text) => void sendTurn({ id: newTurnId(), text }),
       retry: () => {
@@ -453,6 +467,7 @@ export function GameProvider({ level, children }: GameProviderProps) {
       duel,
       startCall,
       startTalking,
+      cancelTalking,
       stopTalking,
       sendTurn,
       finish,

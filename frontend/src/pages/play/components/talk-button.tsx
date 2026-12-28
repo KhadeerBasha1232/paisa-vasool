@@ -8,10 +8,11 @@ export interface TalkButtonProps {
   recording: boolean
   disabled: boolean
   onStart: () => void
-  onStop: () => void
+  /** Left out when one tap starts and the turn ends by itself */
+  onStop?: () => void
 }
 
-/** Hold with a finger, a mouse or the space bar. */
+/** Hold with a finger, a mouse or the space bar, or tap once in hands-free. */
 export function TalkButton({ label, recording, disabled, onStart, onStop }: TalkButtonProps) {
   useEffect(() => {
     const isSpace = (event: KeyboardEvent) =>
@@ -24,7 +25,7 @@ export function TalkButton({ label, recording, disabled, onStart, onStop }: Talk
     const up = (event: KeyboardEvent) => {
       if (!isSpace(event)) return
       event.preventDefault()
-      if (recording) onStop()
+      if (recording) onStop?.()
     }
     window.addEventListener("keydown", down)
     window.addEventListener("keyup", up)

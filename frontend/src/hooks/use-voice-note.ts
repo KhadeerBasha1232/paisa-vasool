@@ -5,8 +5,11 @@ import { useLanguage } from "@/hooks/use-language"
 import { audioPlayer } from "@/lib/audio-player"
 import { voiceRecorder } from "@/lib/voice-recorder"
 
-/** Records one clip outside a call: tap to start, tap again to stop. */
-export function useVoiceNote(onRecorded: (clip: Blob) => void) {
+/**
+ * Records one clip outside a call: tap to start, tap again to stop. With `handsFree` it also stops
+ * when the player has finished talking.
+ */
+export function useVoiceNote(onRecorded: (clip: Blob) => void, handsFree = false) {
   const { t } = useLanguage()
   const [recording, setRecording] = useState(false)
   // "asking" covers the time the browser's permission question is open
@@ -35,6 +38,15 @@ export function useVoiceNote(onRecorded: (clip: Blob) => void) {
     else toast.error(latest.current.t("notHeard"))
   }, [])
 
+  /** Nobody spoke, so nothing is sent */
+  const giveUp = useCallback(() => {
+    if (status.current !== "recording") return
+    status.current = "idle"
+    setRecording(false)
+    voiceRecorder.close()
+    toast.error(latest.current.t("notHeard"))
+  }, [])
+
   const start = async () => {
     // The page has one microphone, and another button may be using it
     if (status.current !== "idle" || voiceRecorder.ready) return
@@ -55,7 +67,10 @@ export function useVoiceNote(onRecorded: (clip: Blob) => void) {
       return
     }
     status.current = "recording"
-    voiceRecorder.start(() => void stop())
+    voiceRecorder.start(
+      () => void stop(),
+      handsFree ? (spoke) => (spoke ? void stop() : giveUp()) : undefined
+    )
     setRecording(true)
   }
 

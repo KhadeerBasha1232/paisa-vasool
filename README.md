@@ -12,11 +12,11 @@ Paisa Vasool is a voice app in 11 languages that trains exactly that. You argue 
 
 ## Judge this in 2 minutes
 
-Open the **[60-second demo](https://paisa-vasool-sarvam.vercel.app/demo)**. Speak or type.
+Open the **[60-second demo](https://paisa-vasool-sarvam.vercel.app/demo)**. Tap to speak and it sends itself when you stop, or type.
 
 | Do this | What it shows |
 | --- | --- |
-| 1. Tap **Rehearse this call** and ask for a discount | Nothing changes. He wants a reason |
+| 1. Tap **Start the call**. He speaks first. Ask him for a discount | Nothing changes. He wants a reason |
 | 2. Ask why labour is on the ₹4,500 bill twice | Prism understands your own words and he checks both charges |
 | 3. Say only one job was done, then tap **Revised bill** | One charge comes off, but a ₹300 fee appears. The bill is ₹3,500, so you save ₹1,000 |
 | 4. Change the fee to ₹800 | The receipt changes to ₹500 saved. Plain code does the maths |
@@ -43,9 +43,9 @@ Pictures from the live site, 28 December 2026.
 
 | Part | What you can do |
 | --- | --- |
-| **Practise** | Argue with 17 characters, live a year in a new city, do one-minute drills, or play with friends. A coach shows your turning point, and you can replay one moment or compare two tries at the same call |
+| **Practise** | Argue with 17 characters, hands-free if you like, live a year in a new city, do one-minute drills, or play with friends. A coach shows your turning point, and you can replay one moment or compare two tries at the same call |
 | **My Case** | Describe a real problem once. Get a plan from your own facts, rehearse the call, take a cue card into the real one and record what you saved |
-| **At the shop** | Bargain with someone who speaks another language: you talk, the phone says it to them and back. Set your highest price in secret, and after each price they name you get your next offer and the words for it. Code picks every offer, so it never passes your limit. Play a ready line in 11 languages, check if the big pack is really cheaper, and put the deal in writing in both languages |
+| **At the shop** | Bargain with someone who speaks another language: you talk, the phone says it to them and back. Set your highest price in secret, and after each price they name you get your next offer and the words for it. Code picks every offer, so it never passes your limit. When you've paid, the difference goes in your money jar. Play a ready line in 11 languages, check if the big pack is really cheaper, and put the deal in writing in both languages |
 | **Protect** | Check a scam message, a bill, an EMI, an offer letter, the small print or two or three quotes. Send your family a practice scam call in their language |
 | **Progress** | A money jar with only real savings, a spending list you fill by talking, and a weekly money report that can be read aloud |
 
@@ -108,6 +108,15 @@ Three calls on the live site on 28 December 2026: 15 spoken turns in English, Hi
 
 Moves were labelled correctly on 36 of our own 36 example lines on 26 December (`backend/evals/run_labels.py`).
 
+The bargaining helper was tested in all 11 languages on 28 December (`backend/evals/run_bargains.py`), with four things a seller might say in each: a price in digits, a price in words, an old price with a new one, and no price.
+
+| What | First run | After fixing what it found |
+| --- | --- | --- |
+| Seller's price read right | 36 of 44 | 44 of 44 |
+| Suggested lines that passed the amount and script checks | 11 of 11 | 11 of 11 |
+
+All 8 misses were prices said in words, such as সাতশো (700), which our own check didn't know. The first run also wrote a Gujarati line that passed the checks but meant the wrong thing, so the instructions were changed too. The second run used the same sentences, so new ones may do worse.
+
 It is a small sample and the player's lines were spoken by a computer voice, so expect different times on your phone. The first call after a quiet spell can be slower.
 
 Every language except English and Hindi is marked beta until a fluent speaker has checked it.
@@ -130,7 +139,7 @@ If you get a real scam call in India, hang up and report it on **1930** or at [c
 
 ## Run it yourself
 
-You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.14 and a [Sarvam API key](https://indus.sarvam.ai). Other recent versions may work but haven't been tested.
+You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.12 or 3.14 and a [Sarvam API key](https://indus.sarvam.ai). Other recent versions may work but haven't been tested.
 
 1. Get the code and install everything:
 

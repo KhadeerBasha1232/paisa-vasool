@@ -12,9 +12,24 @@ _AMOUNT_WORDS = {
         "हज़ार हजार लाख सौ करोड़ వేలు వేల వెయ్యి లక్ష లక్షలు వంద వందలు "
         "হাজার লাখ শো একশো હજાર લાખ સો शंभर ಸಾವಿರ ಲಕ್ಷ ನೂರು ലക്ഷം നൂറ് "
         "ஆயிரம் லட்சம் நூறு ହଜାର ଲକ୍ଷ ଶହ ਹਜ਼ਾਰ ਹਜਾਰ ਲੱਖ ਸੌ "
-        "thousand thousands hundred lakh lakhs crore hazaar hazar velu k"
+        "వందల వందలకు వందకు వందకి వేలకు ଶହେ ଶହରେ "
+        "thousand thousands hundred hundreds lakh lakhs crore hazaar hazar velu k"
     ).split()
 }
+
+# Hundreds are often one word, and an ending such as "for" can be joined to it
+_AMOUNT_STARTS = tuple(
+    unicodedata.normalize("NFD", start)
+    for start in (
+        "একশো দুশো দুইশো তিনশো চারশো পাঁচশো ছশো ছয়শো সাতশো আটশো নশো নয়শো হাজার "
+        "એકસો બસો ત્રણસો ચારસો પાંચસો છસો સાતસો આઠસો નવસો હજાર "
+        "शंभर दोनशे तीनशे चारशे पाचशे सहाशे सातशे आठशे नऊशे हजार हज़ार "
+        "ನೂರಕ್ಕೆ ಇನ್ನೂರ ಮುನ್ನೂರ ನಾನೂರ ಐನೂರ ಆರುನೂರ ಏಳುನೂರ ಎಂಟುನೂರ ಒಂಬೈನೂರ ಒಂಬತ್ತುನೂರ ಸಾವಿರ "
+        "നൂറിന ഇരുനൂറ മുന്നൂറ നാനൂറ അഞ്ഞൂറ അറുനൂറ എഴുനൂറ എഴുന്നൂറ എണ്ണൂറ "
+        "நூற்று இருநூ முன்னூ நானூ ஐநூ ஐந்நூ அறுநூ எழுநூ எண்ணூ ஆயிர "
+        "ਹਜ਼ਾਰ ਹਜਾਰ ହଜାର"
+    ).split()
+)
 
 # Malayalam and Tamil join the number to the word for thousand
 _THOUSAND_ENDINGS = tuple(
@@ -78,7 +93,12 @@ def numbers_in(text: str) -> list[str]:
 
 def _has_amount_word(text: str) -> bool:
     words = re.split(r"[\s,.!?…।:;\"'()-]+", unicodedata.normalize("NFD", text.lower()))
-    return any(word in _AMOUNT_WORDS or word.endswith(_THOUSAND_ENDINGS) for word in words)
+    return any(
+        word in _AMOUNT_WORDS
+        or word.startswith(_AMOUNT_STARTS)
+        or word.endswith(_THOUSAND_ENDINGS)
+        for word in words
+    )
 
 
 def _names_an_amount(text: str) -> bool:

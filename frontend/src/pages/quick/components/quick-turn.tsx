@@ -61,7 +61,7 @@ export function QuickTurn({ roundId, line, onDone }: QuickTurnProps) {
       setStep("answering")
     }
   }
-  const { recording, toggle } = useVoiceNote((clip) => void send(clip))
+  const { recording, toggle } = useVoiceNote((clip) => void send(clip), true)
 
   useEffect(() => {
     let gone = false

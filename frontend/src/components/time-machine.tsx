@@ -103,6 +103,7 @@ export function TimeMachine({
         ))}
       </fieldset>
       <SpeakOrType
+ handsFree
         label={t("timeSay")}
         placeholder={t("typeHere")}
         submitText={t("passTry")}

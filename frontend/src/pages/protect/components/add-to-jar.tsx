@@ -8,7 +8,7 @@ import { PillLink } from "@/components/pill-link"
 import { useLanguage } from "@/hooks/use-language"
 import { audioPlayer } from "@/lib/audio-player"
 import { formatExact } from "@/lib/format-rupees"
-import { outcomes, useOutcomes } from "@/lib/outcomes"
+import { outcomes, useOutcomes, type Outcome } from "@/lib/outcomes"
 import { toPaise } from "@/lib/paise"
 import { paths } from "@/routes/paths"
 
@@ -20,6 +20,8 @@ export interface AddToJarProps {
   after: number
   /** The saving for the same work, in rupees. It can be zero or less. */
   saved: number
+  /** "self" when no bill was compared, only the player's word */
+  evidence?: Outcome["evidence"]
   /** Closing a case with nothing saved is a result too */
   canClose?: boolean
   onSaved?: () => void
@@ -32,6 +34,7 @@ export function AddToJar({
   before,
   after,
   saved,
+  evidence = "document",
   canClose = false,
   onSaved,
 }: AddToJarProps) {
@@ -43,7 +46,7 @@ export function AddToJar({
   const paise = Math.max(0, toPaise(saved))
   const totals: [number, number] = [toPaise(before), toPaise(after)]
   const isDone =
-    old?.paise === paise && old.evidence === "document" && old.totals?.join() === totals.join()
+    old?.paise === paise && old.evidence === evidence && old.totals?.join() === totals.join()
 
   if (isDone) {
     return (
@@ -62,7 +65,7 @@ export function AddToJar({
   if (paise === 0 && !old && !canClose) return null
 
   const add = () => {
-    if (!outcomes.put({ id, label, evidence: "document", paise, totals })) {
+    if (!outcomes.put({ id, label, evidence, paise, totals })) {
       toast.warning(t("storageFailed"))
     }
     if (paise > 0) {

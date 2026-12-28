@@ -5,10 +5,8 @@ export interface MicLevel {
   close: () => void
 }
 
-export async function openMicLevel(): Promise<MicLevel> {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
-  })
+/** Reads the loudness of a microphone that is already open, and leaves it open. */
+export function levelOf(stream: MediaStream): MicLevel {
   const context = new AudioContext()
   const analyser = context.createAnalyser()
   analyser.fftSize = 1024
@@ -22,9 +20,20 @@ export async function openMicLevel(): Promise<MicLevel> {
       for (const sample of samples) total += ((sample - 128) / 128) ** 2
       return Math.min(1, Math.sqrt(total / samples.length) * 4)
     },
+    close: () => void context.close(),
+  }
+}
+
+export async function openMicLevel(): Promise<MicLevel> {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+  })
+  const level = levelOf(stream)
+  return {
+    read: level.read,
     close: () => {
       stream.getTracks().forEach((track) => track.stop())
-      void context.close()
+      level.close()
     },
   }
 }

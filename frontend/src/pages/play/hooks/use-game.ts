@@ -91,7 +91,10 @@ export interface GameContextValue {
   setDuel: (duel: Duel | null) => void
   /** Resolves to true once the call has started */
   startCall: (options?: CallOptions) => Promise<boolean>
-  startTalking: () => void
+  /** Hands-free sends the turn when the player stops. onNobody runs if they never spoke. */
+  startTalking: (onNobody?: () => void) => void
+  /** Lets go of a turn that hasn't been sent */
+  cancelTalking: () => void
   stopTalking: () => void
   sendText: (text: string) => void
   retry: () => void

@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react"
-import { RiArrowRightLine, RiRefreshLine, RiRestartLine, RiShuffleLine } from "@remixicon/react"
+import {
+  RiArrowRightLine,
+  RiPhoneLine,
+  RiRefreshLine,
+  RiRestartLine,
+  RiShuffleLine,
+  RiVolumeUpLine,
+} from "@remixicon/react"
+import { useLocation } from "react-router"
 import { toast } from "sonner"
 
 import { PillButton } from "@/components/pill-button"
@@ -40,7 +48,8 @@ import type { WorkStep } from "@/types/steps"
 type LineName = "opening" | "push" | "ask" | "fee" | "stands" | "stop"
 type Lines = Record<LineName, { text: string; audio_url: string }>
 
-const stages: DemoStage[] = ["bill", "talk", "count", "reply", "receipt"]
+/** The bill is on screen while he talks, so both are the first step */
+const stages: DemoStage[] = ["talk", "count", "reply", "receipt"]
 const button = "h-auto min-h-12 py-2"
 const SAMPLE: WorkStep = { service: "sample", ms: null, ok: true }
 const RULES: WorkStep = { service: "rules", ms: null, ok: true }
@@ -51,7 +60,9 @@ export default function DemoPage() {
   const { say, hush, heard } = usePreparedVoice()
   const face = useVoiceLevel<HTMLDivElement>()
   const answerBox = useRef<HTMLDivElement>(null)
-  const [stage, setStage] = useState<DemoStage>("bill")
+  // The button on the homepage was already a tap, so he can start talking at once
+  const starts = Boolean((useLocation().state as { start?: boolean } | null)?.start)
+  const [stage, setStage] = useState<DemoStage>(starts ? "talk" : "bill")
   const [repair, setRepair] = useState<Repair>("one_job")
   const [line, setLine] = useState<LineName>("opening")
   const [cards, setCards] = useState(false)
@@ -68,8 +79,14 @@ export default function DemoPage() {
   // Wakes the server while the player reads the bill, so the first line is ready to play
   const openingUrl = lines?.opening.audio_url
   useEffect(() => {
-    if (openingUrl) void fetch(openingUrl).catch(() => {})
-  }, [openingUrl])
+    if (openingUrl && !starts) void fetch(openingUrl).catch(() => {})
+  }, [openingUrl, starts])
+  const greeted = useRef(false)
+  useEffect(() => {
+    if (!starts || !openingUrl || greeted.current) return
+    greeted.current = true
+    void say(openingUrl)
+  }, [openingUrl, say, starts])
 
   const names = { parts: t("proofParts"), labour: t("proofLabour"), fee: t("demoFee") }
   const first = firstBill(names.parts, names.labour)
@@ -131,8 +148,8 @@ export default function DemoPage() {
     setLost(null)
     try {
       const limit = AbortSignal.timeout(12_000)
-      const step = stage === "talk" ? "question" : "count"
-      const result = await toolsApi.repairDemo(words, step, language, limit)
+      const question = stage === "talk" ? "question" : "count"
+      const result = await toolsApi.repairDemo(words, question, language, limit)
       setScripted(false)
       setSaid(result.said)
       answer(result.move, result.steps)
@@ -162,6 +179,21 @@ export default function DemoPage() {
     setStage("bill")
   }
 
+  const step = Math.max(0, stages.indexOf(stage))
+  const bill = (
+    <div className="w-full divide-y rounded-xl border px-4 text-sm sm:text-base">
+      {first.items.map((row, index) => (
+        <div key={index} className="flex justify-between gap-2 py-1">
+          <span>{row.name}</span>
+          <span>{formatExact(row.amount)}</span>
+        </div>
+      ))}
+      <div className="flex justify-between gap-2 py-1 font-semibold">
+        {t("billTotal")}
+        <span>{formatExact(first.total)}</span>
+      </div>
+    </div>
+  )
   const jobCards = cards && (
     <ul className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
       {jobs.map((job, index) => (
@@ -186,14 +218,14 @@ export default function DemoPage() {
           privacy={isTalking || stage === "receipt" ? t("writePrivacy") : undefined}
         >
           <div className="flex w-full items-center gap-3 text-sm font-medium">
-            {t("stepOf", { step: stages.indexOf(stage) + 1, total: stages.length })}
+            {t("stepOf", { step: step + 1, total: stages.length })}
             <div aria-hidden className="flex flex-1 gap-1">
-              {stages.map((step, index) => (
+              {stages.map((name, index) => (
                 <span
-                  key={step}
+                  key={name}
                   className={
                     "h-1.5 flex-1 rounded-full " +
-                    (index <= stages.indexOf(stage) ? "bg-saffron" : "bg-secondary")
+                    (index <= step ? "bg-saffron" : "bg-secondary")
                   }
                 />
               ))}
@@ -202,26 +234,15 @@ export default function DemoPage() {
 
           {stage === "bill" && (
             <>
-              <div className="w-full divide-y rounded-xl border px-4">
-                {first.items.map((row, index) => (
-                  <div key={index} className="flex justify-between gap-2 py-3">
-                    <span>{row.name}</span>
-                    <span>{formatExact(row.amount)}</span>
-                  </div>
-                ))}
-                <div className="flex justify-between gap-2 py-3 font-semibold">
-                  {t("billTotal")}
-                  <span>{formatExact(first.total)}</span>
-                </div>
-              </div>
+              <p className="rounded-xl bg-secondary p-4 text-lg">{lines?.opening.text}</p>
+              <PillButton className={button} disabled={!lines} onClick={start}>
+                <RiPhoneLine /> {t("startCall")}
+              </PillButton>
+              {bill}
               <h2 className="font-semibold">{t("billFindings", { count: 1 })}</h2>
               <ul className="w-full">
                 <FindingCard finding={first.findings[0]} />
               </ul>
-              <PillButton className={button} disabled={!lines} onClick={start}>
-                {t("rehearseCall")}
-                <RiArrowRightLine />
-              </PillButton>
             </>
           )}
 
@@ -230,9 +251,22 @@ export default function DemoPage() {
               {said && (
                 <p className="max-w-full self-end rounded-xl border p-3 wrap-anywhere">{said}</p>
               )}
-              <p role="status" className="rounded-xl bg-secondary p-4 text-lg">
-                {lines?.[line].text}
-              </p>
+              <div className="flex flex-col items-start gap-1 rounded-xl bg-secondary p-4">
+                <p role="status" className="text-lg">
+                  {lines?.[line].text}
+                </p>
+                <button
+                  type="button"
+                  className="flex items-center gap-1.5 rounded-sm py-1 text-sm font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+                  onClick={() => {
+                    audioPlayer.unlock()
+                    speak(line)
+                  }}
+                >
+                  <RiVolumeUpLine className="size-4.5" /> {t("coachHear")}
+                </button>
+              </div>
+              {stage === "talk" && bill}
               {stage === "count" && (
                 <>
                   <ul className="w-full divide-y rounded-xl border border-saffron/40 bg-[#fff6ec] px-4">
@@ -291,6 +325,7 @@ export default function DemoPage() {
               )}
               <div ref={answerBox} className="w-full">
                 <SpeakOrType
+ handsFree
                   key={stage + said}
                   label={t("typeHere")}
                   placeholder={stage === "talk" ? suggestion : t("demoOne")}

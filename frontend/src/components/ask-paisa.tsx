@@ -74,6 +74,7 @@ export function AskPaisa({ trigger }: AskPaisaProps) {
         <DialogTitle className="heading text-3xl">{t("askTitle")}</DialogTitle>
         <DialogDescription className="text-base leading-relaxed">{t("askText")}</DialogDescription>
         <SpeakOrType
+ handsFree
           label={t("askTitle")}
           hideLabel
           placeholder={t("askPlaceholder")}

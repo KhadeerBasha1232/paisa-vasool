@@ -8,6 +8,7 @@ The short version is in the [README](../README.md). This page lists every featur
 | --- | --- |
 | 17 characters | Negotiations, a boss fight, a swapped-sides level, five practice scam calls and your own situation |
 | First Year in the City | A year of money moments on one wallet. Your calls decide how it ends |
+| Hands-free calls | A switch on the call screen. The microphone opens when the character finishes and sends your turn when you stop talking. The phone measures the loudness itself. Short answers elsewhere, such as the demo, also send themselves |
 | [One-minute gym](https://paisa-vasool-sarvam.vercel.app/quick) | Six lines, ten seconds each, with a skill map that grows |
 | Coach | Shows your turning point and how you spoke, and lets you say a missed line again |
 | Go back to one moment | After a negotiation, pick one of your last three turns and say something else. Both results are shown side by side. It runs on a copy, so your score stays the same |
@@ -54,7 +55,7 @@ Every real saving has its own line in the money jar, marked as your own word or 
 | Write my message | Turns what you say into a polite message, in their language if you like. The translation is compared with your words: who pays whom, the amount, the date, conditions and any "no". If they may differ, you check it before you can copy it |
 | Promise tracker | Who owes whom, how much and by when. A message, voice note or screenshot can fill it in. A vague date stays empty, a promise never lowers what is owed, and part payments can be added and undone. Money that comes back is shown apart from savings |
 | Savings finder | What each monthly cost takes in a year. If you get a lower price, each month counts only after you check what you really paid |
-| [Know what to say next](https://paisa-vasool-sarvam.vercel.app/protect/talk) | Inside Talk across two languages. Hide your highest price, and after each price they name you get the next offer and a line for it. Every step is smaller than the last, never above your limit, and it tells you when to take the price or walk away |
+| [Know what to say next](https://paisa-vasool-sarvam.vercel.app/protect/talk) | Inside Talk across two languages. Hide your highest price, and after each price they name you get the next offer and a line for it. Every step is smaller than the last, never above your limit, and it tells you when to take the price or walk away. Once you say you paid, the difference goes in the money jar |
 | [Talk across two languages](https://paisa-vasool-sarvam.vercel.app/protect/talk) | You speak, the phone says it in the other person's language, and back again. Code compares the numbers, and a line where one may have changed is shown with a warning instead of spoken |
 | [Pocket lines](https://paisa-vasool-sarvam.vercel.app/protect/lines) | Nine money lines in 11 languages, such as "please go by the meter". Tap one and the phone says it |
 | [Read the small print](https://paisa-vasool-sarvam.vercel.app/protect/small-print) | Finds lines in an agreement that can cost money later, such as a lock-in or a renewal, with a question for each. A line is shown only if those exact words are in the text. It never says an agreement is fine |

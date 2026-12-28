@@ -16,11 +16,12 @@ _ASKED = json_object({"price": {"type": "number"}})
 _LINES = json_object({"mine": {"type": "string"}, "theirs": {"type": "string"}})
 
 _READ = """A seller in India says this while bargaining. Which price do they want now for the thing, in rupees?
-Write it as digits. If they name an old price and a new one, use the new one. Use 0 if they name no price.
+Write it as digits. If they name an old price and a new one, use the new one.
+A price they won't go below is the price they want: "not less than seven hundred" is 700. Use 0 if they name no price.
 Never add up, split or guess a price."""
 
 _SAY = {
-    "offer": "React in a few words to what the seller said, then ask if they will take {amount}.",
+    "offer": "React in a few words to what the seller said, then ask the seller to give it for {amount}.",
     "hold": "Say that {amount} is the last price from your side, and that otherwise it can wait for another day.",
     "accept": "Agree to {amount} and ask them to confirm that nothing will be added to it.",
 }
@@ -52,7 +53,7 @@ async def asked_price(said: str) -> int | None:
     return None if written and price < min(written) else price
 
 
-def _written_line(step: Step, language: str) -> str:
+def written_line(step: Step, language: str) -> str:
     lines = json.loads((CONTENT_DIR / "bargain" / f"{language}.json").read_text(encoding="utf-8"))
     return finish_reply(lines[step.move], step.amount, must_name_offer=True) or ""
 
@@ -85,7 +86,7 @@ async def lines(
 mine: in {plain_language(mine)}.
 theirs: the same sentence as a person would naturally say it in {plain_language(theirs)}, politely.
 {_SAY[step.move].format(amount=amount)}
-{amount} is the full price for the thing, not a discount. Write {amount} exactly like that, in digits and
+The buyer pays {amount} in all and is asking for that price. Never call it a discount or an offer. Write {amount} exactly like that, in digits and
 only once in each. Name no other number, price or amount.
 One or two short, friendly, spoken sentences, up to 25 words in all.
 Write each line only in its own language and script, never English letters for Indian words.
@@ -100,4 +101,4 @@ you_said_before is the buyer's last line. Start differently and use other words.
     other = _checked(str(answer.get("theirs") or ""), step, theirs)
     if own and other:
         return own, other
-    return _written_line(step, mine), _written_line(step, theirs)
+    return written_line(step, mine), written_line(step, theirs)

@@ -40,6 +40,7 @@ export function PracticeAnswer<Move extends string>({
         </div>
       )}
       <SpeakOrType
+ handsFree
         key={turn}
         label={t("typeHere")}
         placeholder=""

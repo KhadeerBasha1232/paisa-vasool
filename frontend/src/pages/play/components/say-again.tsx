@@ -55,6 +55,7 @@ export function SayAgain({ level, move }: SayAgainProps) {
         <span className="block text-sm text-muted-foreground">{t("againHint")}</span>“{move.better}”
       </p>
       <RecordButton
+ handsFree
         busyText={busy ? t("listening") : null}
         onRecorded={(clip) => void send(clip)}
       />

@@ -197,6 +197,7 @@ export function LiveRound() {
             </div>
           )}
           <SpeakOrType
+ handsFree
             key={turns.length}
             label={t("typeHere")}
             hideLabel
