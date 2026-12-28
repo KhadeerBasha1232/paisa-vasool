@@ -10,8 +10,9 @@ from app.api.games import CurrentPlayer
 from app.api.help import SaidWords
 from app.api.tools import Language, count_use, tool_failed
 from app.api.uploads import read_picture
+from app.game.bargain import next_step
 from app.game.text import hide_long_numbers
-from app.sarvam import emi, messages, small_print, spending, voices
+from app.sarvam import bargain, emi, messages, small_print, spending, voices
 from app.sarvam.client import SarvamError
 
 router = APIRouter(tags=["everyday"])
@@ -19,6 +20,15 @@ router = APIRouter(tags=["everyday"])
 # One spoken turn. Bulbul v4 Pro takes 500 characters, and a translation can be longer
 MAX_SPOKEN = 300
 MAX_VOICED = 480
+
+
+async def _spoken(text: str, language: str) -> str | None:
+    """The sound of a line, or None. They can still show the words on the screen."""
+    try:
+        sound = await voices.speak(text, voice="coach", language=language, mood="calm")
+    except SarvamError:
+        return None
+    return base64.b64encode(sound).decode()
 
 
 @router.post("/talk")
@@ -38,18 +48,51 @@ async def talk(
         except SarvamError as error:
             raise tool_failed(error) from error
         steps.note("rules")
-        sound = b""
+        sound = None
         if same_numbers and len(text) <= MAX_VOICED:
-            try:
-                sound = await voices.speak(text, voice="coach", language=target, mood="calm")
-            except SarvamError:
-                # They can still show the words on the screen
-                sound = b""
+            sound = await _spoken(text, target)
     return {
         "said": said,
         "text": text,
         "same_numbers": same_numbers,
-        "audio": base64.b64encode(sound).decode() or None,
+        "audio": sound,
+        "steps": used,
+    }
+
+
+@router.post("/talk/next")
+async def next_line(
+    words: SaidWords,
+    player: CurrentPlayer,
+    target: Annotated[Language, Form()],
+    limit: Annotated[int, Form(ge=1, le=bargain.MAX_PRICE)],
+    offered: Annotated[int | None, Form(ge=1, le=bargain.MAX_PRICE)] = None,
+    asked: Annotated[int | None, Form(ge=1, le=bargain.MAX_PRICE)] = None,
+    before: Annotated[str, Form(max_length=300)] = "",
+) -> dict[str, Any]:
+    """What to say next in a real bargain. Code picks the amount, never above the player's limit."""
+    await count_use("talk", player)
+    with steps.collect() as used:
+        try:
+            said = await words.read(emi.hide_private_numbers)
+            asked = asked or await bargain.asked_price(said)
+            if not asked:
+                raise HTTPException(422, "We couldn't find their price.")
+            steps.note("rules")
+            step = next_step(asked, limit, offered)
+            line, theirs = await bargain.lines(
+                step, said, mine=words.language, theirs=target, before=before
+            )
+            audio = await _spoken(theirs, target)
+        except SarvamError as error:
+            raise tool_failed(error) from error
+    return {
+        "asked": asked,
+        "move": step.move,
+        "amount": step.amount,
+        "line": line,
+        "theirs": theirs,
+        "audio": audio,
         "steps": used,
     }
 

@@ -1486,5 +1486,19 @@
   "chargeSpent": "The model splits your sentence into things and amounts. Code drops any amount you didn't say, and nothing is kept until you agree.",
   "chargeRepeats": "No model is used. Code on your device matches the same name and amount across months.",
   "chargeWait": "Money you chose not to spend is shown on its own and never counted as a saving.",
-  "smallAsk": "Ask"
+  "smallAsk": "Ask",
+  "bargTitle": "Know what to say next",
+  "bargText": "Set your highest price in secret. When they name a price, you get your next offer and the words for it.",
+  "bargLimit": "The most you will pay",
+  "bargStart": "Hide it and start",
+  "bargHidden": "Your highest price is set and hidden.",
+  "bargChange": "Change it",
+  "bargNext": "Say this next",
+  "bargOffer": "They want {asked}. Offer {amount} now.",
+  "bargHold": "They want {asked}. Stop at {amount} and be ready to walk away.",
+  "bargAccept": "{asked} fits your plan. Take it.",
+  "bargAsked": "What price are they asking?",
+  "bargFind": "What should I say?",
+  "bargDone": "You settled at {amount}. Their first price was {first}.",
+  "chargeBarg": "Code picks every offer, and it can never pass your highest price. The model only puts it into words, and a line with any other amount is thrown away."
 }

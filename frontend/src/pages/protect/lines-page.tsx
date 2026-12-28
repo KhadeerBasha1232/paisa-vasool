@@ -8,6 +8,7 @@ import { ToolPage } from "@/components/tool-page"
 import { useContent, useContentIn } from "@/hooks/use-content"
 import { useLanguage } from "@/hooks/use-language"
 import { usePlayLine } from "@/hooks/use-play-line"
+import { pageLanguage } from "@/lib/languages"
 import { useOtherLanguage } from "@/lib/other-language"
 import { cn } from "@/lib/utils"
 import { paths } from "@/routes/paths"
@@ -58,14 +59,16 @@ export default function LinesPage() {
                   }}
                   className={cn(
                     "flex w-full items-start gap-3 rounded-xl border p-4 text-start transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                    open === key ? "border-saffron/40 bg-[#fff8f0]" : "bg-card hover:border-primary/25"
+                    open === key
+                      ? "border-saffron/40 bg-[#fff8f0]"
+                      : "bg-card hover:border-primary/25"
                   )}
                 >
                   <RiVolumeUpLine className="mt-0.5 size-5.5 shrink-0 text-saffron" />
                   <span className="min-w-0">
                     <span className="block text-lg leading-snug font-medium">{mine[key].text}</span>
                     <span
-                      lang={theirs}
+                      lang={pageLanguage(theirs)}
                       className={cn(
                         "mt-1.5 block leading-snug break-words",
                         open === key ? "heading text-3xl" : "text-muted-foreground"

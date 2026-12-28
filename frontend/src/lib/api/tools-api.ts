@@ -20,6 +20,7 @@ import type {
   SpentItem,
   SpokenSummaryAnswer,
   SpokenTurn,
+  BargainStep,
   SummaryFigures,
   ScamCheck,
   Translation,
@@ -157,6 +158,24 @@ export const toolsApi = {
   /** What one person said, in the other person's language and aloud */
   talk: (said: string | Blob, language: LanguageCode, target: LanguageCode) =>
     api.post<SpokenTurn>(endpoints.talk, { body: form({ ...words(said), language, target }) }),
+
+  /** The next offer and a line for it, never above the limit */
+  nextOffer: (
+    theirWords: string,
+    language: LanguageCode,
+    target: LanguageCode,
+    soFar: { limit: number; offered: number | null; asked?: number; before: string }
+  ) => {
+    const known = Object.entries(soFar).filter(([, value]) => value)
+    return api.post<BargainStep>(endpoints.nextOffer, {
+      body: form({
+        text: theirWords,
+        language,
+        target,
+        ...Object.fromEntries(known.map(([name, value]) => [name, String(value)])),
+      }),
+    })
+  },
 
   /** What was bought. The player checks it before anything is added. */
   readSpending: (said: string | Blob, language: LanguageCode) =>

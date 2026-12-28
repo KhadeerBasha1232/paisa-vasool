@@ -19,6 +19,7 @@ const choices: { name: TextKey; text: TextKey }[] = [
   { name: "escTitle", text: "chargeEscape" },
   { name: "immTitle", text: "chargeFamily" },
   { name: "talkTitle", text: "chargeTalk" },
+  { name: "bargTitle", text: "chargeBarg" },
   { name: "smallTitle", text: "chargeSmall" },
   { name: "quietTitle", text: "chargeQuiet" },
   { name: "spentTitle", text: "chargeSpent" },

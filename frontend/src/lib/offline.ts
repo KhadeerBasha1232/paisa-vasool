@@ -1,3 +1,4 @@
+import { languages, pageLanguage } from "@/lib/languages"
 import { savedPages } from "@/lib/saved-pages"
 
 /** Loads what must open without internet, so the service worker keeps a copy. */
@@ -19,7 +20,14 @@ export function startOffline() {
       .then(() => navigator.serviceWorker.ready)
       .then(() => {
         // After the first page has settled, so it doesn't compete for a slow connection
-        setTimeout(() => keepForOffline(document.documentElement.lang || "en-IN"), 5000)
+        setTimeout(
+          () =>
+            keepForOffline(
+              languages.find((one) => pageLanguage(one.code) === document.documentElement.lang)
+                ?.code ?? "en-IN"
+            ),
+          5000
+        )
       })
       .catch(() => {})
   })

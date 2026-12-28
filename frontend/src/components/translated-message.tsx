@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useCopy } from "@/hooks/use-copy"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { toolsApi } from "@/lib/api/tools-api"
-import type { LanguageCode } from "@/lib/languages"
+import { pageLanguage, type LanguageCode } from "@/lib/languages"
 import { pillClass } from "@/lib/pill-class"
 import { whatsAppLink } from "@/lib/share"
 import { toolErrorKey } from "@/lib/tool-error"
@@ -83,7 +83,7 @@ export function TranslatedMessage({ original, target, translation }: TranslatedM
       </Label>
       <Textarea
         id="translated"
-        lang={target}
+        lang={pageLanguage(target)}
         value={text}
         maxLength={2000}
         onChange={(event) => {

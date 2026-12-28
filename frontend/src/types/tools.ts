@@ -231,6 +231,18 @@ export interface SpokenTurn {
   steps: WorkStep[]
 }
 
+/** What to say next in a real bargain. Code picked the amount. */
+export interface BargainStep {
+  asked: number
+  move: "offer" | "hold" | "accept"
+  amount: number
+  line: string
+  /** The same line in the other person's language, with its sound */
+  theirs: string
+  audio: string | null
+  steps: WorkStep[]
+}
+
 export type SpentKind = "food" | "travel" | "home" | "shopping" | "health" | "fun" | "other"
 
 export interface SpentItem {

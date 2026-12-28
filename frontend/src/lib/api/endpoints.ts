@@ -37,6 +37,7 @@ export const endpoints = {
   excuse: "/excuse",
   emi: "/emi",
   talk: "/talk",
+  nextOffer: "/talk/next",
   spent: "/spent",
   smallPrint: "/small-print",
   emiTrap: "/emi-trap",

@@ -30,8 +30,9 @@ import {
   RiGroupLine,
   type RemixiconComponentType,
 } from "@remixicon/react"
-import { Link } from "react-router"
+import { Link, useSearchParams } from "react-router"
 
+import { ChoiceRow } from "@/components/choice-row"
 import { Ornament } from "@/components/ornament"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { paths } from "@/routes/paths"
@@ -105,9 +106,11 @@ const groups: { title: TextKey; tiles: Tile[] }[] = [
   },
 ]
 
-/** Every tool for real life, in groups. */
+/** Every tool for real life, one group at a time. The tool gets the group too, so its way back leads here. */
 export default function ProtectPage() {
   const { t } = useLanguage()
+  const [search, setSearch] = useSearchParams()
+  const shown = groups.find(({ title }) => title === search.get("group")) ?? groups[0]
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pt-4 pb-16 lg:px-8 lg:pt-10">
       <header className="flex animate-rise-in flex-col items-center gap-3 text-center">
@@ -115,32 +118,39 @@ export default function ProtectPage() {
         <h1 className="heading text-4xl sm:text-5xl">{t("protectTitle")}</h1>
         <p className="max-w-xl text-lg leading-relaxed text-balance">{t("protectText")}</p>
       </header>
-      {groups.map(({ title, tiles }) => (
-        <section key={title} className="flex flex-col gap-3">
-          <h2 className="font-semibold">{t(title)}</h2>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {tiles.map(({ to, icon: Icon, title: name, text }, index) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  style={{ "--delay": `${index * 60}ms` } as CSSProperties}
-                  className="group flex h-full animate-rise-in items-start gap-3.5 rounded-xl border bg-card p-4 transition-colors outline-none hover:border-primary/25 focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-saffron/10 text-[#b84a00] transition-transform group-hover:scale-105">
-                    <Icon className="size-6" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-lg leading-snug font-semibold">{t(name)}</span>
-                    <span className="mt-0.5 block leading-snug text-muted-foreground">
-                      {t(text)}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ChoiceRow
+        label={t("protectText")}
+        hideLabel
+        options={groups.map(({ title, tiles }) => ({
+          value: title,
+          text: `${t(title)} · ${tiles.length}`,
+        }))}
+        value={shown.title}
+        onChange={(group) => setSearch({ group }, { replace: true })}
+      />
+      <section key={shown.title} className="flex flex-col gap-3">
+        <h2 className="font-semibold">{t(shown.title)}</h2>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.tiles.map(({ to, icon: Icon, title: name, text }, index) => (
+            <li key={to}>
+              <Link
+                to={to}
+                state={{ group: shown.title }}
+                style={{ "--delay": `${index * 60}ms` } as CSSProperties}
+                className="group flex h-full animate-rise-in items-start gap-3.5 rounded-xl border bg-card p-4 transition-colors outline-none hover:border-primary/25 focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-saffron/10 text-[#b84a00] transition-transform group-hover:scale-105">
+                  <Icon className="size-6" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-lg leading-snug font-semibold">{t(name)}</span>
+                  <span className="mt-0.5 block leading-snug text-muted-foreground">{t(text)}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   )
 }

@@ -79,6 +79,7 @@ export default function PaisaStoryPage() {
         <>
           <ol
             ref={row}
+            tabIndex={0}
             onScroll={(event) => {
               const list = event.currentTarget
               const width = list.scrollWidth / cards.length

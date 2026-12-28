@@ -60,7 +60,7 @@ export default function RightsPage() {
         />
       </ToolCard>
       <section className="flex flex-col gap-3">
-        <h2 className="heading text-2xl" role="status">
+        <h2 className="heading text-2xl" aria-live="polite">
           {matches ? t("rightsBest") : found ? t("rightsNoMatch") : t("rightsAll")}
         </h2>
         {!texts && <div className="h-40 animate-pulse rounded-xl border bg-secondary/60" />}

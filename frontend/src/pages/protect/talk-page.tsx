@@ -20,10 +20,14 @@ import { useLanguage } from "@/hooks/use-language"
 import { usePlayLine } from "@/hooks/use-play-line"
 import { toolsApi } from "@/lib/api/tools-api"
 import { audioPlayer } from "@/lib/audio-player"
-import { languages } from "@/lib/languages"
+import { formatRupees } from "@/lib/format-rupees"
+import { languages, pageLanguage } from "@/lib/languages"
 import { useOtherLanguage } from "@/lib/other-language"
 import { toolErrorKey } from "@/lib/tool-error"
 import { cn } from "@/lib/utils"
+import { NextOffer } from "@/pages/protect/components/next-offer"
+import { PriceLimit } from "@/pages/protect/components/price-limit"
+import { useBargain } from "@/pages/protect/hooks/use-bargain"
 import { paths } from "@/routes/paths"
 import type { PreparedLine, SpokenTurn } from "@/types/tools"
 
@@ -35,6 +39,7 @@ export default function TalkPage() {
   const [theirs, setTheirs] = useOtherLanguage(language)
   const lines = useContentIn<Record<string, PreparedLine>>("pocket", theirs)
   const say = usePlayLine()
+  const bargain = useBargain(theirs)
   const [side, setSide] = useState<Side>("me")
   const [busy, setBusy] = useState(false)
   const [turns, setTurns] = useState<(SpokenTurn & { side: Side })[]>([])
@@ -43,16 +48,19 @@ export default function TalkPage() {
 
   const play = (audio: string) => void audioPlayer.playBase64(audio).catch(() => {})
 
-  async function send(said: string | Blob) {
+  /** Says one person's words to the other. */
+  async function send(said: string | Blob, by: Side) {
     if (!said) return
     audioPlayer.unlock()
     setBusy(true)
-    const [from, to] = side === "me" ? [language, theirs] : [theirs, language]
+    const [from, to] = by === "me" ? [language, theirs] : [theirs, language]
     try {
       const turn = await toolsApi.talk(said, from, to)
-      setTurns((all) => [...all, { ...turn, side }])
-      setSide(side === "me" ? "them" : "me")
+      setTurns((all) => [...all, { ...turn, side: by }])
+      setSide(by === "me" ? "them" : "me")
       if (turn.audio) play(turn.audio)
+      if (by === "me") bargain.skip()
+      else void bargain.answer(turn.said)
     } catch (error) {
       toast.error(t(toolErrorKey(error, "notHeard")))
     } finally {
@@ -76,12 +84,14 @@ export default function TalkPage() {
           onChange={(next) => {
             setTheirs(next)
             setTurns([])
+            bargain.restart()
           }}
         />
+        <PriceLimit limit={bargain.limit} onChange={bargain.setLimit} />
         {lines && (
           <div className="flex w-full flex-col items-start gap-3 rounded-xl bg-secondary/60 p-4">
             <p className="font-medium">{t("talkAsk")}</p>
-            <p className="text-lg leading-relaxed" lang={theirs}>
+            <p className="text-lg leading-relaxed" lang={pageLanguage(theirs)}>
               {lines.consent.text}
             </p>
             <PillButton
@@ -107,7 +117,7 @@ export default function TalkPage() {
                 <span className="text-sm break-words text-muted-foreground">{turn.said}</span>
                 <span
                   className="text-xl leading-snug break-words"
-                  lang={turn.side === "me" ? theirs : language}
+                  lang={pageLanguage(turn.side === "me" ? theirs : language)}
                 >
                   {turn.text}
                 </span>
@@ -130,6 +140,30 @@ export default function TalkPage() {
           </ol>
         )}
 
+        <NextOffer
+          key={turns.length}
+          step={bargain.step}
+          busy={bargain.busy}
+          askPrice={bargain.unclear !== null}
+          onPrice={(asked) => void bargain.answer(bargain.unclear ?? "", asked)}
+          onSay={(step) => {
+            audioPlayer.unlock()
+            const { line: said, theirs: text, audio, steps } = step
+            setTurns((all) => [...all, { said, text, audio, steps, same_numbers: true, side: "me" }])
+            setSide("them")
+            if (audio) play(audio)
+            bargain.used()
+          }}
+        />
+        {bargain.settled !== null && bargain.first !== null && (
+          <p className="w-full rounded-xl bg-secondary/60 p-4 text-lg font-medium" role="status">
+            {t("bargDone", {
+              amount: formatRupees(bargain.settled),
+              first: formatRupees(bargain.first),
+            })}
+          </p>
+        )}
+
         <ChoiceRow
           label={t("talkWho")}
           options={[
@@ -146,12 +180,17 @@ export default function TalkPage() {
           submitText={t("talkSend")}
           busyText={busy ? t("thinking") : null}
           maxLength={300}
-          onSend={(said) => void send(said)}
+          onSend={(said) => void send(said, side)}
         />
         {turns.length > 0 && (
           <>
             <UnderTheHood steps={turns[turns.length - 1].steps} />
-            <PillLink to={paths.deal} tone="light" className="h-auto min-h-12 py-2">
+            <PillLink
+              to={paths.deal}
+              state={{ price: bargain.settled }}
+              tone="light"
+              className="h-auto min-h-12 py-2"
+            >
               {t("dealTitle")} <RiArrowRightLine />
             </PillLink>
           </>

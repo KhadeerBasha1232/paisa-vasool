@@ -1,5 +1,6 @@
 import { useRef, useState } from "react"
 import { RiCheckLine, RiDownloadLine, RiShareLine } from "@remixicon/react"
+import { useLocation } from "react-router"
 import { toast } from "sonner"
 
 import { ExactInput } from "@/components/exact-input"
@@ -13,6 +14,7 @@ import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { useTextsIn } from "@/hooks/use-texts-in"
 import { dealPicture } from "@/lib/deal-picture"
 import { formatExact } from "@/lib/format-rupees"
+import { pageLanguage } from "@/lib/languages"
 import { useOtherLanguage } from "@/lib/other-language"
 import { toPaise, toRupees } from "@/lib/paise"
 import { dayFromNow, promises } from "@/lib/promises"
@@ -32,7 +34,9 @@ export default function DealPage() {
   const title = useRef<HTMLHeadingElement>(null)
   const [work, setWork] = useState("")
   const [who, setWho] = useState("")
-  const [price, setPrice] = useState<number | null>(null)
+  // The price just agreed in Talk across two languages
+  const agreed = (useLocation().state as { price?: number | null } | null)?.price ?? null
+  const [price, setPrice] = useState<number | null>(agreed)
   const [paid, setPaid] = useState<number | null>(null)
   const [day, setDay] = useState(() => dayFromNow(7))
   const [included, setIncluded] = useState("")
@@ -92,7 +96,13 @@ export default function DealPage() {
   const words = [
     { id: "deal-work", label: "dealWork", value: work, set: setWork, example: "dealExample" },
     { id: "deal-who", label: "dealWho", value: who, set: setWho },
-  ] as const satisfies { id: string; label: TextKey; value: string; set: unknown; example?: TextKey }[]
+  ] as const satisfies {
+    id: string
+    label: TextKey
+    value: string
+    set: unknown
+    example?: TextKey
+  }[]
 
   return (
     <ToolPage>
@@ -169,7 +179,7 @@ export default function DealPage() {
               <div key={label} className="py-3">
                 <dt className="text-sm text-muted-foreground">
                   {t(label)}
-                  {other?.[label] && <span lang={theirs}> · {other[label]}</span>}
+                  {other?.[label] && <span lang={pageLanguage(theirs)}> · {other[label]}</span>}
                 </dt>
                 <dd className="text-lg font-semibold break-words">{value}</dd>
               </div>
@@ -184,7 +194,12 @@ export default function DealPage() {
               <RiDownloadLine /> {t("proofPicture")}
             </PillButton>
             {rest > 0 && (
-              <PillButton tone="light" className="h-auto min-h-12 py-2" disabled={saved} onClick={keep}>
+              <PillButton
+                tone="light"
+                className="h-auto min-h-12 py-2"
+                disabled={saved}
+                onClick={keep}
+              >
                 {saved && <RiCheckLine />} {t("dealKeep", { amount: formatExact(rest) })}
               </PillButton>
             )}

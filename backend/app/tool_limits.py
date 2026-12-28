@@ -40,8 +40,8 @@ Tool = Literal[
 
 # Judges may try the live call a few more times than players
 LIVE_CALLS_PER_JUDGE = 6
-# One talk between two people takes several turns
-TURNS_IN_A_TALK = 3
+# One talk between two people takes several turns, and so does the next line to say
+TURNS_IN_A_TALK = 4
 
 
 class ToolLimits:
@@ -72,15 +72,15 @@ class ToolLimits:
                 raise LimitReached("Today's live calls are used up. Please try again tomorrow.")
             if self._uses[own] >= most:
                 raise LimitReached("You've used today's live calls. Come back tomorrow!")
+        times = TURNS_IN_A_TALK if tool == "talk" else 1
         if player.judge:
             if (
-                self._uses[own] >= settings.tool_uses_per_judge
+                self._uses[own] >= settings.tool_uses_per_judge * times
                 or self._uses[everyone] >= settings.judge_tool_uses_per_day
             ):
                 raise LimitReached("The judges' allowance for this tool is used up for today.")
             self._uses.update((own, everyone))
             return
-        times = TURNS_IN_A_TALK if tool == "talk" else 1
         if self._uses[everyone] >= settings.tool_uses_per_day * times:
             raise LimitReached("This tool has reached today's limit. Please try again tomorrow.")
         if player.member:

@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { useLanguage } from "@/hooks/use-language"
 import { toolsApi } from "@/lib/api/tools-api"
-import type { LanguageCode } from "@/lib/languages"
+import { pageLanguage, type LanguageCode } from "@/lib/languages"
 import { toolErrorKey } from "@/lib/tool-error"
 
 const MAX_CHARACTERS = 2000
@@ -57,17 +57,14 @@ export function MessageWriter({ under }: { under?: boolean }) {
       privacy={t("writePrivacy")}
     >
       {!text && <MessageSteps />}
-      <RecordButton
-        busyText={busy ? t("writing") : null}
-        onRecorded={(clip) => void write(clip)}
-      />
+      <RecordButton busyText={busy ? t("writing") : null} onRecorded={(clip) => void write(clip)} />
 
       {text && (
         <div className="flex w-full animate-rise-in flex-col items-start gap-3">
           <Label htmlFor="my-message">{t("yourMessage")}</Label>
           <Textarea
             id="my-message"
-            lang={source}
+            lang={pageLanguage(source)}
             value={text}
             maxLength={MAX_CHARACTERS}
             onChange={(event) => setText(event.target.value)}

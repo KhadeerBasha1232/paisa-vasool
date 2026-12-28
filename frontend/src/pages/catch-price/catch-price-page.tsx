@@ -9,6 +9,7 @@ import { useContentIn } from "@/hooks/use-content"
 import { useLanguage } from "@/hooks/use-language"
 import { usePlayLine } from "@/hooks/use-play-line"
 import { formatRupees } from "@/lib/format-rupees"
+import { pageLanguage } from "@/lib/languages"
 import { useOtherLanguage } from "@/lib/other-language"
 import { newEarRound } from "@/lib/price-ear"
 import { cn } from "@/lib/utils"
@@ -75,7 +76,9 @@ export default function CatchPricePage() {
                   }}
                   className={cn(
                     "min-h-14 rounded-xl border bg-card text-xl font-semibold tabular-nums transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:border-primary/25",
-                    picked !== null && choice === question.amount && "border-gain bg-gain/10 text-gain",
+                    picked !== null &&
+                      choice === question.amount &&
+                      "border-gain bg-gain/10 text-gain",
                     picked === choice &&
                       choice !== question.amount &&
                       "border-destructive bg-destructive/10 text-destructive"
@@ -92,7 +95,7 @@ export default function CatchPricePage() {
                     amount: formatRupees(question.amount),
                   })}
                 </p>
-                <p className="heading text-3xl" lang={theirs}>
+                <p className="heading text-3xl" lang={pageLanguage(theirs)}>
                   “{lines[question.key].text}”
                 </p>
                 <PillButton onClick={next}>

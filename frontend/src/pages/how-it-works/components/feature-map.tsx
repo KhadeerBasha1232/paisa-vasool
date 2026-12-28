@@ -69,6 +69,7 @@ const areas: Area[] = [
       { name: "tileRights", to: paths.rights },
       { name: "tileFamily", to: paths.family },
       { name: "talkTitle", to: paths.talk },
+      { name: "bargTitle", to: paths.talk },
       { name: "linesTitle", to: paths.lines },
       { name: "smallTitle", to: paths.smallPrint },
       { name: "priceTitle", to: paths.price },

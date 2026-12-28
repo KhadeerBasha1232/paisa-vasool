@@ -1,0 +1,5 @@
+{
+  "offer": "That's more than I planned. Will you take {OFFER}?",
+  "hold": "{OFFER} is the most I can pay. If that doesn't work, I'll leave it today.",
+  "accept": "Okay, {OFFER} it is. Nothing will be added to that, right?"
+}

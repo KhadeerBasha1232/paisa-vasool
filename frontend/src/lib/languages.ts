@@ -27,6 +27,11 @@ export function isBeta(language: Language): boolean {
 
 export type LanguageCode = (typeof languages)[number]["code"]
 
+/** The code browsers and screen readers know. Sarvam calls Odia "od", the standard is "or". */
+export function pageLanguage(code: LanguageCode): string {
+  return code === "od-IN" ? "or-IN" : code
+}
+
 export function isLanguage(code: string | null): code is LanguageCode {
   return languages.some((item) => item.code === code)
 }

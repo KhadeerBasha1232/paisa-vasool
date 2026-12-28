@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { toast } from "sonner"
 
 import { LanguageContext, type LanguageContextValue, type TextKey } from "@/hooks/use-language"
-import { isLanguage, type LanguageCode } from "@/lib/languages"
+import { isLanguage, pageLanguage, type LanguageCode } from "@/lib/languages"
 import english from "@/locales/en-IN.json"
 
 const STORAGE_KEY = "paisa-vasool-language"
@@ -40,7 +40,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [wanted])
 
   useEffect(() => {
-    if (current) document.documentElement.lang = current.language
+    if (current) document.documentElement.lang = pageLanguage(current.language)
   }, [current])
 
   const setLanguage = useCallback((next: LanguageCode) => {

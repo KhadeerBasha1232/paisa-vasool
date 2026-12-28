@@ -1,5 +1,5 @@
 import { useLanguage } from "@/hooks/use-language"
-import { isBeta, languages } from "@/lib/languages"
+import { isBeta, languages, pageLanguage } from "@/lib/languages"
 import { cn } from "@/lib/utils"
 
 export function LanguagePicker() {
@@ -14,7 +14,7 @@ export function LanguagePicker() {
         <li key={item.code} className="shrink-0">
           <button
             type="button"
-            lang={item.code}
+            lang={pageLanguage(item.code)}
             title={item.english}
             aria-pressed={language === item.code}
             onClick={() => setLanguage(item.code)}
@@ -25,7 +25,7 @@ export function LanguagePicker() {
           >
             {item.name}
             {isBeta(item) && (
-              <span lang="en" className="ms-1.5 text-[0.65rem] font-medium opacity-60">
+              <span lang="en" className="ms-1.5 text-[0.65rem] font-medium opacity-70">
                 Beta
               </span>
             )}
