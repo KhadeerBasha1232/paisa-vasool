@@ -1,11 +1,11 @@
 import { useLanguage, type TextKey } from "@/hooks/use-language"
 
-/** Measured on 26 December 2026. The README says how. */
+/** Measured on 26 and 28 December 2026. The README says how. */
 const numbers: { value: string; text: TextKey }[] = [
-  { value: "0.4 s", text: "measure1" },
-  { value: "2.3 s", text: "measure2" },
+  { value: "0.9 s", text: "measure1" },
+  { value: "1.3 s", text: "measure2" },
   { value: "36 / 36", text: "measure3" },
-  { value: "11", text: "measure4" },
+  { value: "6 / 6", text: "measure4" },
 ]
 
 /** Real numbers instead of promises. */

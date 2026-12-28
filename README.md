@@ -92,14 +92,18 @@ Fixed lines are recorded once, the first time a player needs them, and then reus
 
 ## Measured results
 
-| What | Result | How it was measured |
-| --- | --- | --- |
-| New offer on screen after you stop talking | 0.4 s | Median of one six-turn call in English |
-| Full spoken answer | 2.3 s | Same call |
-| Moves labelled correctly | 36 of 36 | `backend/evals/run_labels.py`, our own example lines |
-| Languages with full voice | 11 | English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu |
+Three calls on the live site on 28 December 2026: 15 spoken turns in English, Hindi and Telugu, from a home connection. Run it yourself with `python backend/evals/measure_live.py https://paisa-vasool-sarvam.vercel.app`.
 
-Measured on 26 December 2026 from a home connection to a local server. It is a small sample, so expect different times on the live site.
+| What | Result |
+| --- | --- |
+| New offer on screen after you stop talking | 0.9 s in the middle, 1.7 s at worst |
+| The character starts to answer aloud | 1.3 s in the middle, 2.1 s at worst |
+| Tries to trick the AI into a lower price | 6 of 6 failed |
+| Replies with a wrong amount | 0 of 15 |
+
+Moves were labelled correctly on 36 of our own 36 example lines on 26 December (`backend/evals/run_labels.py`).
+
+It is a small sample and the player's lines were spoken by a computer voice, so expect different times on your phone. The first call after a quiet spell can be slower.
 
 Every language except English and Hindi is marked beta until a fluent speaker has checked it.
 

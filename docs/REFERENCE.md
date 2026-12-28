@@ -94,6 +94,7 @@ Everyone also shares a daily limit, because calls and tools use paid credits. Ju
 | `npm run build` | Builds the frontend for production |
 | `npm run pages` | Saves level text again after you change it, so pages open while the server sleeps |
 | `python frontend/scripts/characters/render.py` | Draws the character pictures again (slow) |
+| `python backend/evals/measure_live.py <site>` | Times three spoken calls on a running site and tries to trick the AI (uses credits) |
 | `python backend/evals/run_labels.py` | Checks move labelling on the real model (uses credits) |
 
 ## Deploy
