@@ -1,5 +1,4 @@
 import { useEffect, useState, type CSSProperties } from "react"
-import { RiMicFill, RiVolumeUpFill } from "@remixicon/react"
 
 import { CharacterAvatar } from "@/components/characters/character-avatar"
 import { backgrounds } from "@/components/characters/looks"
@@ -7,8 +6,8 @@ import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatRupees } from "@/lib/format-rupees"
 import { cn } from "@/lib/utils"
 import { RollingOffer } from "@/components/rolling-offer"
-import { SoundWave } from "@/components/sound-wave"
 import { TypingDots } from "@/components/typing-dots"
+import { HearSample } from "@/pages/landing/components/hear-sample"
 import type { Mood } from "@/types/game"
 
 interface Scene {
@@ -57,14 +56,21 @@ const SCENE_MS = STEP_MS.reduce((total, ms) => total + ms, 0)
 
 const bubble = "w-fit max-w-[90%] rounded-xl px-4 py-2.5 transition duration-500"
 
+/** With animations turned off, one finished call stays on screen */
+const isStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
 /** Short calls that play one after another, to show what the game is at a glance. */
 export function CallPreview() {
   const { t } = useLanguage()
-  const [{ index, step }, setPlace] = useState({ index: 0, step: 0 })
+  const [{ index, step }, setPlace] = useState(() => ({
+    index: 0,
+    step: isStill() ? 2 : 0,
+  }))
   const scene = scenes[index]
   const improved = step === 2
 
   useEffect(() => {
+    if (isStill()) return
     const timer = setTimeout(() => {
       setPlace(
         step < 2 ? { index, step: step + 1 } : { index: (index + 1) % scenes.length, step: 0 }
@@ -146,16 +152,8 @@ export function CallPreview() {
           })}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t pt-4 short:pt-3">
-          <div
-            className={cn(
-              "flex items-center gap-2.5 transition-colors duration-300",
-              step === 0 ? "text-saffron" : improved ? "text-gain" : "text-muted-foreground"
-            )}
-          >
-            {improved ? <RiVolumeUpFill className="size-5" /> : <RiMicFill className="size-5" />}
-            <SoundWave active={step !== 1} />
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4 short:pt-3">
+          <HearSample />
           <div className="flex gap-2">
             {scenes.map((item, place) => (
               <button
@@ -163,7 +161,7 @@ export function CallPreview() {
                 type="button"
                 aria-label={t(item.name)}
                 aria-pressed={place === index}
-                onClick={() => setPlace({ index: place, step: 0 })}
+                onClick={() => setPlace({ index: place, step: isStill() ? 2 : 0 })}
                 className={cn(
                   "group flex flex-col items-center gap-1.5 rounded-sm transition duration-200 outline-none hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90",
                   place !== index && "opacity-50"

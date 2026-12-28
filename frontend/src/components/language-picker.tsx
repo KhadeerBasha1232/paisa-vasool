@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils"
 export function LanguagePicker() {
   const { language, setLanguage, t } = useLanguage()
   return (
-    // One row that reaches the screen edges on phones and scrolls sideways when it doesn't fit
+    // On phones, one row that reaches the screen edges and scrolls sideways when it doesn't fit
     <ul
-      className="-mx-5 flex max-w-[calc(100%+2.5rem)] [scrollbar-width:none] gap-1.5 overflow-x-auto mask-x-from-[calc(100%-1.25rem)] px-5 py-1 sm:gap-2 lg:gap-1.5 [&::-webkit-scrollbar]:hidden"
+      className="-mx-5 flex max-w-[calc(100%+2.5rem)] [scrollbar-width:none] gap-1.5 overflow-x-auto mask-x-from-[calc(100%-1.25rem)] px-5 py-1 sm:gap-2 lg:mx-0 lg:max-w-full lg:flex-wrap lg:justify-center lg:mask-none [&::-webkit-scrollbar]:hidden"
       aria-label={t("chooseLanguage")}
     >
       {languages.map((item) => (

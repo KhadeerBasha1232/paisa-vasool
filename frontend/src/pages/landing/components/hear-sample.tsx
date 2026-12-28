@@ -46,9 +46,11 @@ export function HearSample() {
         type="button"
         disabled={state === "loading"}
         onClick={() => void play()}
-        className="flex items-center gap-1.5 rounded-sm py-1.5 font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex min-w-0 flex-1 items-center gap-1.5 rounded-sm py-1.5 text-start text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <Icon className={cn("size-4.5 text-saffron", state === "loading" && "animate-spin")} />
+        <Icon
+          className={cn("size-5 shrink-0 text-saffron", state === "loading" && "animate-spin")}
+        />
         {t("hearSample", { name: t("demoAutoName") })}
       </button>
       {caption && (
