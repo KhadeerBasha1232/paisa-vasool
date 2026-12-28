@@ -76,7 +76,7 @@ class ToolLimits:
         if player.judge:
             if (
                 self._uses[own] >= settings.tool_uses_per_judge * times
-                or self._uses[everyone] >= settings.judge_tool_uses_per_day
+                or self._uses[everyone] >= settings.judge_tool_uses_per_day * times
             ):
                 raise LimitReached("The judges' allowance for this tool is used up for today.")
             self._uses.update((own, everyone))
