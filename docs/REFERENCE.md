@@ -158,7 +158,7 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `POST /api/games` | Starts a call |
 | `POST /api/games/{id}/turns` | Sends speech or text and returns the new offer |
 | `GET /api/games/{id}/reply` | Waits for the character's spoken reply |
-| `GET /api/games/{id}/reply/stream` | Sends the same reply in pieces as it is made |
+| `GET /api/games/{id}/reply/stream` | The same reply in pieces as it is made: the words, the voice, then which services made it. The app uses this one unless `STREAM_VOICE` is `off` |
 | `POST /api/games/{id}/hint` | Suggests a line to say, for 10% of the score |
 | `POST /api/games/{id}/practise` | Checks a private try at the hint. The call doesn't move |
 | `POST /api/games/{id}/finish` | Accepts the offer or hangs up |

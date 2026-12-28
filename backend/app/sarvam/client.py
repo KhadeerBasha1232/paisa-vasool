@@ -4,6 +4,7 @@ import asyncio
 import base64
 import json
 import logging
+import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Any
@@ -299,8 +300,8 @@ async def speak_as(recording: bytes, text: str, *, language: str) -> bytes:
 
 
 # Streamed sound is raw 16-bit mono, which browsers can play piece by piece
-STREAM_SAMPLE_RATE = 24_000
-_STREAM_PIECE_BYTES = 9_600
+STREAM_SAMPLE_RATE = 16_000
+_STREAM_PIECE_BYTES = 6_400
 
 
 async def stream_speech(
@@ -316,10 +317,16 @@ async def stream_speech(
         "speech_sample_rate": STREAM_SAMPLE_RATE,
     }
     path = "/text-to-speech/stream"
+    service = "bulbul_pro" if "pro" in model else "bulbul_flash"
+    started, is_first = time.perf_counter(), True
     try:
         async with _http().stream("POST", path, json=payload) as response:
             response.raise_for_status()
             async for piece in response.aiter_bytes(_STREAM_PIECE_BYTES):
+                if is_first:
+                    # The player hears it from here on, so this is the wait that counts
+                    steps.note(service, ms=round((time.perf_counter() - started) * 1000))
+                    is_first = False
                 yield piece
     except httpx.HTTPStatusError as error:
         logger.warning("Sarvam %s returned %s", path, error.response.status_code)

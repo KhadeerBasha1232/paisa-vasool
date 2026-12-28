@@ -5,7 +5,7 @@ export interface VoicePiece {
 }
 
 // What the server streams: 16-bit mono
-const STREAM_RATE = 24_000
+const STREAM_RATE = 16_000
 
 function fromBase64(data: string) {
   return Uint8Array.from(atob(data), (char) => char.charCodeAt(0))

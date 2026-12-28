@@ -28,7 +28,14 @@ _LAST_WORD = re.compile(
     re.IGNORECASE,
 )
 
-_TAGS = re.compile(r"<[^>]*>|\[[^\]]*\]|\*+")
+# Stage directions such as [sighs], (laughs) and *shrugs* are never read out
+_TAGS = re.compile(r"<[^>]*>|\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|\*+")
+# The same thing written as a sentence, which nobody says on the phone
+_ACTION = re.compile(
+    r"\bI (?:just |slowly |only )?(?:shake|nod|sigh|scratch|shrug|smile|smirk|chuckle|grin|frown|wipe|lean"
+    r"|roll) (?:my|at|and|in|with|back)\b",
+    re.IGNORECASE,
+)
 _LONG_NUMBER = re.compile(r"\d(?:[\s,.-]*\d){7,}")
 
 
@@ -117,7 +124,7 @@ def finish_reply(raw: str, offer: int, *, must_name_offer: bool) -> str | None:
     without_offer = text.replace(OFFER_TOKEN, " ")
     if not text or len(text) > 260 or "{" in without_offer or "}" in without_offer:
         return None
-    if _names_an_amount(without_offer):
+    if _names_an_amount(without_offer) or _ACTION.search(text):
         return None
     if must_name_offer and OFFER_TOKEN not in text:
         return None

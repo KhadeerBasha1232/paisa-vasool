@@ -3,3 +3,5 @@
 import os
 
 os.environ["MONGODB_URI"] = ""
+# A streamed voice would go around the fake one
+os.environ["STREAM_VOICE"] = "off"

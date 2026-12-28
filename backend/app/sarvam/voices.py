@@ -145,10 +145,6 @@ _flash_only = {
 }
 
 
-# Models that turned down a streaming request, so it isn't tried on every turn
-_no_stream: set[str] = set()
-
-
 async def _speak_pro(text: str, language: str, speaker: str, mood: Mood) -> bytes:
     try:
         return await client.speak(
@@ -205,28 +201,28 @@ async def speak(
 async def stream(text: str, *, voice: str, language: str, mood: Mood) -> AsyncIterator[bytes]:
     """Speaks a line piece by piece. Raises SarvamError if it can't start quickly."""
     speaker = VOICES[voice][language]
-    is_flash = speaker in _flash_only
-    model = settings.tts_live_model if is_flash else settings.tts_prepared_model
-    if model in _no_stream:
-        raise client.SarvamError("This model doesn't stream")
-    pieces = client.stream_speech(
-        text if is_flash else _PERFORMANCE[mood] + text,
-        language=language,
-        speaker=speaker,
-        model=model,
-    )
-    try:
-        async with asyncio.timeout(FLASH_STARTS_AFTER_SECONDS):
-            first = await anext(pieces)
-    except client.SarvamError as error:
-        if error.refused:
-            _no_stream.add(model)
-        raise
-    except (TimeoutError, StopAsyncIteration) as error:
-        raise client.SarvamError("The voice was too slow to start") from error
-    yield first
-    async for piece in pieces:
-        yield piece
+    choices = [(settings.tts_live_model, text)]
+    if speaker not in _flash_only:
+        choices.insert(0, (settings.tts_prepared_model, _PERFORMANCE[mood] + text))
+    pro_refused = False
+    for model, line in choices:
+        pieces = client.stream_speech(line, language=language, speaker=speaker, model=model)
+        try:
+            async with asyncio.timeout(FLASH_STARTS_AFTER_SECONDS):
+                first = await anext(pieces)
+        except client.SarvamError as error:
+            pro_refused = error.refused
+            continue
+        except (TimeoutError, StopAsyncIteration):
+            continue
+        if pro_refused:
+            # Flash took the same request, so it is Pro that doesn't have this voice
+            _flash_only.add(speaker)
+        yield first
+        async for piece in pieces:
+            yield piece
+        return
+    raise client.SarvamError("No voice could start the line")
 
 
 async def record(text: str, *, level_id: str, language: str, key: str) -> bytes:

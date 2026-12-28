@@ -1271,5 +1271,6 @@
   "roundAgainTitle": "This call, before and after",
   "roundLiveStart": "Start arguing",
   "roundLiveText": "He wants ₹6,000 to fix a cracked phone screen. The bill talk above used written lines. Here he hears you and makes up his own answers. You get {count} turns.",
-  "roundLiveTitle": "Now argue with him live"
+  "roundLiveTitle": "Now argue with him live",
+  "demoNext": "Now try the hardest one"
 }

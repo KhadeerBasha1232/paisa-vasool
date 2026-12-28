@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react"
-import { RiArrowRightLine, RiLoader4Line } from "@remixicon/react"
+import { RiArrowRightLine, RiLoader4Line, RiPhoneLine } from "@remixicon/react"
 import { useNavigate } from "react-router"
 import { toast } from "sonner"
 
 import { PillButton } from "@/components/pill-button"
+import { PillLink } from "@/components/pill-link"
 import { SpeakOrType } from "@/components/speak-or-type"
 import { TimeMachine } from "@/components/time-machine"
 import { UnderTheHood } from "@/components/under-the-hood"
@@ -11,6 +12,7 @@ import { useBriefing } from "@/hooks/use-briefing"
 import { useLanguage } from "@/hooks/use-language"
 import { ApiError } from "@/lib/api/api-error"
 import { gameApi } from "@/lib/api/game-api"
+import { fetchReply } from "@/lib/live-reply"
 import { audioPlayer } from "@/lib/audio-player"
 import { errorKey } from "@/lib/error-key"
 import { formatRupees } from "@/lib/format-rupees"
@@ -44,6 +46,7 @@ export function LiveRound() {
   /** The same words sent again after a lost answer must not count as another turn */
   const lost = useRef<{ words: string | Blob; id: string } | null>(null)
   const here = useRef(true)
+  const streams = useRef(false)
 
   function hangUp() {
     if (!open.current) return
@@ -67,6 +70,7 @@ export function LiveRound() {
     try {
       const game = await gameApi.start({ level: LEVEL, language })
       open.current = game.id
+      streams.current = game.streams
       if (!here.current) return hangUp()
       setState(game.state)
       setReply(game.reply.text)
@@ -90,27 +94,36 @@ export function LiveRound() {
     setBusy(true)
     try {
       const game = open.current
+      // Asked for together with the turn, so the voice starts sooner
+      const waiting = new AbortController()
+      const askForReply = () => fetchReply(game, id, streams.current, waiting.signal)
+      const early = askForReply().catch(() => null)
       const turn = await gameApi.playTurn(
         game,
         typeof words === "string" ? { id, text: words } : { id, audio: words }
       )
-      const answer = turn.reply ? null : await gameApi.reply(game, id)
+      const answer = turn.reply ? null : ((await early) ?? (await askForReply()))
+      if (!answer) waiting.abort()
       if (!here.current) return
       lost.current = null
       setReply(turn.reply?.text ?? answer?.text ?? "")
       setState(turn.state)
-      setSteps([...(turn.steps ?? []), ...(answer?.steps ?? [])])
+      setSteps(turn.steps ?? [])
+      void answer?.steps.then((made) => {
+        if (here.current) setSteps((current) => [...current, ...made])
+      })
       if (turn.good_moves.length) audioPlayer.chime()
       const url = turn.reply?.audio_url
-      if (answer?.audio) void audioPlayer.playBase64(answer.audio).catch(() => {})
-      else if (url) void audioPlayer.playUrl(url).catch(() => {})
+      const playing = answer?.play?.() ?? (url ? audioPlayer.playUrl(url) : Promise.resolve())
+      const heard = playing.catch(() => {})
       // Unclear speech costs nothing here either
       if (turn.state.event === "repeat_please") return
       const played = [...turns, { said: turn.transcript, checkpoint: turn.checkpoint }]
       setTurns(played)
       if (turn.result) open.current = ""
       if (turn.result || played.length >= TURNS || turn.state.status !== "active") {
-        hangUp()
+        // Ending the call would cut off a voice that is still arriving
+        void heard.then(hangUp)
         setDone(true)
       }
     } catch (error) {
@@ -204,6 +217,14 @@ export function LiveRound() {
             {less > 0 ? t("liveWon", { amount: formatRupees(less) }) : t("liveSame")}
           </p>
           <TimeMachine level={LEVEL} turns={turns} />
+          <aside className="flex flex-col gap-2 rounded-xl border bg-card p-5">
+            <p className="text-sm font-medium text-muted-foreground">{t("demoNext")}</p>
+            <h3 className="heading text-2xl leading-tight">{t("liveTitle")}</h3>
+            <p className="leading-relaxed">{t("liveText")}</p>
+            <PillLink to={paths.liveCall} className="mt-1 h-auto min-h-12 self-start py-2">
+              <RiPhoneLine /> {t("liveStart")}
+            </PillLink>
+          </aside>
         </>
       )}
     </section>

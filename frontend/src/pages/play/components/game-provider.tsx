@@ -15,6 +15,7 @@ import { cases, isReady, useCases } from "@/lib/cases"
 import { deviceProgress } from "@/lib/device-progress"
 import { drill } from "@/lib/drill"
 import { errorKey } from "@/lib/error-key"
+import { fetchReply } from "@/lib/live-reply"
 import { madeChallenge } from "@/lib/made-challenge"
 import { pendingScore } from "@/lib/pending-score"
 import { roomSeat } from "@/lib/room-seat"
@@ -30,7 +31,6 @@ import {
   type Phase,
   type PlayedTurn,
 } from "@/pages/play/hooks/use-game"
-import { fetchReply } from "@/pages/play/lib/live-reply"
 import { paths } from "@/routes/paths"
 import type { GameResult, GameState, GoodMove, Hint, Skill, Speaker } from "@/types/game"
 import type { WorkStep } from "@/types/steps"
@@ -292,7 +292,9 @@ export function GameProvider({ level, children }: GameProviderProps) {
           clearTimeout(fillerTimer)
           await fillerDone
           if (!isCurrent()) return
-          setSteps((current) => [...current, ...reply.steps])
+          void reply.steps.then((made) => {
+            if (isCurrent()) setSteps((current) => [...current, ...made])
+          })
           await say(reply.text, reply.play, reply.speaker)
         }
         if (!isCurrent()) return

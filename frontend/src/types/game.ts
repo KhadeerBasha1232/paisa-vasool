@@ -116,6 +116,8 @@ export interface LiveReplyPart {
   speaker?: Speaker
   sound?: string
   mp3?: string
+  /** Comes last */
+  steps?: WorkStep[]
 }
 
 export interface Hint {

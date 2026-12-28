@@ -47,7 +47,7 @@ class LiveReply:
             await asyncio.shield(self.task)
 
     async def follow(self) -> AsyncIterator[dict[str, Any]]:
-        """Yields the caption, then each piece of sound, then a whole MP3 if there is one."""
+        """Yields the caption, then each piece of sound, then a whole MP3 if there is one, then the steps."""
         sent_text, sent = False, 0
         while True:
             async with self._changed:
@@ -65,4 +65,5 @@ class LiveReply:
             if self.finished and sent == len(self.pieces):
                 if self.audio:
                     yield {"mp3": self.audio}
+                yield {"steps": self.steps}
                 return
