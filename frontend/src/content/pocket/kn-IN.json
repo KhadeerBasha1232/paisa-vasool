@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "ಈ ಫೋನ್ ನಮ್ಮ ಮಾತನ್ನು ಒಬ್ಬರಿಂದ ಒಬ್ಬರಿಗೆ ಅವರ ಭಾಷೆಯಲ್ಲಿ ಹೇಳುತ್ತದೆ. ಸರಿನಾ?",
+    "audio_url": "/api/lines/pocket/kn-IN/consent?v=d2f9a7614f95"
+  },
+  "how_much": {
+    "text": "ಎಲ್ಲಾ ಸೇರಿ ಇದಕ್ಕೆ ಒಟ್ಟು ಎಷ್ಟು?",
+    "audio_url": "/api/lines/pocket/kn-IN/how_much?v=d3d6cac662b0"
+  },
+  "too_much": {
+    "text": "ಇದು ನನ್ನ ಬಜೆಟ್‌ಗಿಂತ ಜಾಸ್ತಿ. ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡುತ್ತೀರಾ?",
+    "audio_url": "/api/lines/pocket/kn-IN/too_much?v=62848d8f2d2a"
+  },
+  "other_shop": {
+    "text": "ಬೇರೆ ಅಂಗಡಿಯಲ್ಲಿ ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಹೇಳಿದ್ದಾರೆ. ನೀವು ಆ ಬೆಲೆಗೆ ಕೊಡುತ್ತೀರಾ?",
+    "audio_url": "/api/lines/pocket/kn-IN/other_shop?v=2eb5da06e02f"
+  },
+  "included": {
+    "text": "ಈ ಬೆಲೆಯಲ್ಲಿ ಏನೇನು ಸೇರಿದೆ? ಬೇರೆ ಏನಾದರೂ ಕೊಡಬೇಕಾ?",
+    "audio_url": "/api/lines/pocket/kn-IN/included?v=f269971498d8"
+  },
+  "bill": {
+    "text": "ನನಗೆ ಸರಿಯಾದ ಬಿಲ್ ಕೊಡಿ.",
+    "audio_url": "/api/lines/pocket/kn-IN/bill?v=3dbdc514dc1a"
+  },
+  "charge": {
+    "text": "ಈ ಹಣ ಯಾವುದಕ್ಕೆ? ಮೊದಲು ಯಾರೂ ಹೇಳಲಿಲ್ಲ.",
+    "audio_url": "/api/lines/pocket/kn-IN/charge?v=979a1baf625b"
+  },
+  "writing": {
+    "text": "ಬೆಲೆ ಮತ್ತು ದಿನಾಂಕವನ್ನು ಬರೆದು ಕೊಡಿ.",
+    "audio_url": "/api/lines/pocket/kn-IN/writing?v=4b8b5429a3f2"
+  },
+  "meter": {
+    "text": "ಮೀಟರ್ ಪ್ರಕಾರ ಬನ್ನಿ.",
+    "audio_url": "/api/lines/pocket/kn-IN/meter?v=6fc9ca052b34"
+  },
+  "think": {
+    "text": "ಯೋಚಿಸಿ ಮತ್ತೆ ಬರುತ್ತೇನೆ.",
+    "audio_url": "/api/lines/pocket/kn-IN/think?v=b75cfd0d5c9a"
+  }
+}

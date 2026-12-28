@@ -18,7 +18,7 @@ import { audioPlayer } from "@/lib/audio-player"
 import { addQuickAnswer, skills } from "@/lib/skills"
 import { toolErrorKey } from "@/lib/tool-error"
 import { TextTurnForm } from "@/pages/play/components/text-turn-form"
-import { TimeRing } from "@/pages/quick/components/time-ring"
+import { TimeRing } from "@/components/time-ring"
 import type { Skill } from "@/types/game"
 import type { QuickLine } from "@/types/tools"
 

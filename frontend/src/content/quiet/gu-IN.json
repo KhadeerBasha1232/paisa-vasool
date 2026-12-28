@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "આ લેમ્પ ₹2,000 નો છે. દુકાનનો સૌથી સરસ પીસ! તમે કેટલામાં લેશો?",
+    "audio_url": "/api/lines/quiet/gu-IN/open?v=e6d2a9809435"
+  },
+  "drop_1": {
+    "text": "₹1,300? મજાક કરો છો! સારું, સારું, ₹1,800.",
+    "audio_url": "/api/lines/quiet/gu-IN/drop_1?v=8604f627a4e3"
+  },
+  "drop_2": {
+    "text": "હેલો? સાંભળ્યું? ઠીક છે, ₹1,650. ઘરે મને ઠપકો મળશે.",
+    "audio_url": "/api/lines/quiet/gu-IN/drop_2?v=ae85af2bb239"
+  },
+  "drop_3": {
+    "text": "આમ કેમ જુઓ છો? કંઈક તો બોલો! ₹1,450!",
+    "audio_url": "/api/lines/quiet/gu-IN/drop_3?v=fb7b0277f1b4"
+  },
+  "drop_4": {
+    "text": "બસ! આ ચુપકીદી મારાથી સહન નથી થતી. ₹1,300, લેમ્પ લો અને જાઓ!",
+    "audio_url": "/api/lines/quiet/gu-IN/drop_4?v=1b62558da0ff"
+  }
+}

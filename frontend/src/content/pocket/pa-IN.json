@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "ਇਹ ਫ਼ੋਨ ਸਾਡੀ ਗੱਲ ਇੱਕ-ਦੂਜੇ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਦੱਸੇਗਾ। ਠੀਕ ਹੈ?",
+    "audio_url": "/api/lines/pocket/pa-IN/consent?v=49f09a64698d"
+  },
+  "how_much": {
+    "text": "ਸਭ ਮਿਲਾ ਕੇ ਇਹ ਕੁੱਲ ਕਿੰਨੇ ਦਾ ਹੈ?",
+    "audio_url": "/api/lines/pocket/pa-IN/how_much?v=c3a96338a892"
+  },
+  "too_much": {
+    "text": "ਇਹ ਮੇਰੇ ਬਜਟ ਤੋਂ ਵੱਧ ਹੈ। ਥੋੜ੍ਹਾ ਘਟਾ ਦਿਓਗੇ?",
+    "audio_url": "/api/lines/pocket/pa-IN/too_much?v=2ac3aa739c9c"
+  },
+  "other_shop": {
+    "text": "ਦੂਜੀ ਦੁਕਾਨ 'ਤੇ ਇਸ ਤੋਂ ਘੱਟ ਮੁੱਲ ਮਿਲਿਆ ਹੈ। ਤੁਸੀਂ ਉਸ ਮੁੱਲ 'ਤੇ ਦਿਓਗੇ?",
+    "audio_url": "/api/lines/pocket/pa-IN/other_shop?v=4027cec69c70"
+  },
+  "included": {
+    "text": "ਇਸ ਮੁੱਲ ਵਿੱਚ ਕੀ-ਕੀ ਸ਼ਾਮਲ ਹੈ? ਵੱਖਰਾ ਕੁਝ ਲੱਗੇਗਾ?",
+    "audio_url": "/api/lines/pocket/pa-IN/included?v=acafd16653a9"
+  },
+  "bill": {
+    "text": "ਮੈਨੂੰ ਪੱਕਾ ਬਿੱਲ ਦਿਓ।",
+    "audio_url": "/api/lines/pocket/pa-IN/bill?v=d41591ebf672"
+  },
+  "charge": {
+    "text": "ਇਹ ਪੈਸੇ ਕਿਸ ਚੀਜ਼ ਦੇ ਹਨ? ਪਹਿਲਾਂ ਕਿਸੇ ਨੇ ਨਹੀਂ ਦੱਸਿਆ।",
+    "audio_url": "/api/lines/pocket/pa-IN/charge?v=984bc9682547"
+  },
+  "writing": {
+    "text": "ਮੁੱਲ ਤੇ ਤਰੀਕ ਲਿਖ ਕੇ ਦੇ ਦਿਓ।",
+    "audio_url": "/api/lines/pocket/pa-IN/writing?v=d24567f300e0"
+  },
+  "meter": {
+    "text": "ਮੀਟਰ ਨਾਲ ਚੱਲੋ।",
+    "audio_url": "/api/lines/pocket/pa-IN/meter?v=5c05cf1901c6"
+  },
+  "think": {
+    "text": "ਸੋਚ ਕੇ ਫਿਰ ਆਵਾਂਗੇ।",
+    "audio_url": "/api/lines/pocket/pa-IN/think?v=93e9fcde9bf4"
+  }
+}

@@ -54,7 +54,20 @@ REPAIR_DEMO = "repair_demo"
 EMI_TRAP = "emi_trap"
 PASSPORT = "passport"
 CANCEL_TRAP = "cancel_trap"
-OPEN_LINES = (QUICK, REPAIR_DEMO, EMI_TRAP, PASSPORT, CANCEL_TRAP)
+# Lines to say in a shop, a seller who can't stand silence, and prices to catch by ear
+POCKET = "pocket"
+QUIET = "quiet"
+PRICES = "prices"
+OPEN_LINES = (
+    QUICK,
+    REPAIR_DEMO,
+    EMI_TRAP,
+    PASSPORT,
+    CANCEL_TRAP,
+    POCKET,
+    QUIET,
+    PRICES,
+)
 
 # The player and the character can speak different languages. Only pairs that have been tried
 MIXED_LEVELS = ("landlord",)

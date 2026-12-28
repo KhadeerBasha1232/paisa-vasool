@@ -9,6 +9,7 @@ from app.api import (
     auth,
     cases,
     coach,
+    everyday,
     games,
     health,
     help,
@@ -38,6 +39,7 @@ app.include_router(auth.router, prefix="/api")
 app.include_router(games.router, prefix="/api")
 app.include_router(cases.router, prefix="/api")
 app.include_router(coach.router, prefix="/api")
+app.include_router(everyday.router, prefix="/api")
 app.include_router(help.router, prefix="/api")
 app.include_router(leaderboard.router, prefix="/api")
 app.include_router(live_calls.router, prefix="/api")

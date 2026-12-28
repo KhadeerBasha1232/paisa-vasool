@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "ఈ ఫోన్ మన మాటలను ఒకరి భాషలోంచి మరొకరి భాషలోకి చెబుతుంది. సరేనా?",
+    "audio_url": "/api/lines/pocket/te-IN/consent?v=e5c3861a3e0f"
+  },
+  "how_much": {
+    "text": "అన్నీ కలిపి దీని మొత్తం ఎంత?",
+    "audio_url": "/api/lines/pocket/te-IN/how_much?v=4e87dd1d4176"
+  },
+  "too_much": {
+    "text": "ఇది నా బడ్జెట్ కంటే ఎక్కువ. కొంచెం తగ్గిస్తారా?",
+    "audio_url": "/api/lines/pocket/te-IN/too_much?v=7c7ccbbafe86"
+  },
+  "other_shop": {
+    "text": "వేరే షాపులో దీనికంటే తక్కువ ధర చెప్పారు. మీరు ఆ ధరకు ఇస్తారా?",
+    "audio_url": "/api/lines/pocket/te-IN/other_shop?v=bd1381ba2da1"
+  },
+  "included": {
+    "text": "ఈ ధరలో ఏమేమి ఉన్నాయి? విడిగా ఇంకేమైనా ఇవ్వాలా?",
+    "audio_url": "/api/lines/pocket/te-IN/included?v=7e6de81a513e"
+  },
+  "bill": {
+    "text": "నాకు సరైన బిల్లు ఇవ్వండి.",
+    "audio_url": "/api/lines/pocket/te-IN/bill?v=40460969ec49"
+  },
+  "charge": {
+    "text": "ఈ డబ్బు దేనికి? ముందు ఎవరూ చెప్పలేదు.",
+    "audio_url": "/api/lines/pocket/te-IN/charge?v=53da80ff9e5c"
+  },
+  "writing": {
+    "text": "ధర, తేదీ రాసి ఇవ్వండి.",
+    "audio_url": "/api/lines/pocket/te-IN/writing?v=8753b7d99019"
+  },
+  "meter": {
+    "text": "మీటర్ ప్రకారం వెళ్దాం.",
+    "audio_url": "/api/lines/pocket/te-IN/meter?v=6eb583849496"
+  },
+  "think": {
+    "text": "ఆలోచించి మళ్ళీ వస్తాను.",
+    "audio_url": "/api/lines/pocket/te-IN/think?v=8e54a9dc3485"
+  }
+}

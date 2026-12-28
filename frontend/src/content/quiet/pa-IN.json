@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "ਇਹ ਲੈਂਪ ₹2,000 ਦਾ ਹੈ। ਦੁਕਾਨ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਪੀਸ! ਤੁਸੀਂ ਕਿੰਨੇ ਵਿੱਚ ਲਓਗੇ?",
+    "audio_url": "/api/lines/quiet/pa-IN/open?v=706c1c993b7a"
+  },
+  "drop_1": {
+    "text": "₹1,300? ਮਜ਼ਾਕ ਕਰਦੇ ਹੋ! ਚੰਗਾ, ਚੰਗਾ, ₹1,800.",
+    "audio_url": "/api/lines/quiet/pa-IN/drop_1?v=14a74498d031"
+  },
+  "drop_2": {
+    "text": "ਹੈਲੋ? ਸੁਣਿਆ? ਠੀਕ ਹੈ, ₹1,650. ਘਰ ਮੈਨੂੰ ਝਿੜਕਾਂ ਪੈਣਗੀਆਂ।",
+    "audio_url": "/api/lines/quiet/pa-IN/drop_2?v=4cfedf28a3cc"
+  },
+  "drop_3": {
+    "text": "ਇੰਜ ਕਿਉਂ ਦੇਖ ਰਹੇ ਹੋ? ਕੁਝ ਤਾਂ ਬੋਲੋ! ₹1,450!",
+    "audio_url": "/api/lines/quiet/pa-IN/drop_3?v=9a7937d097a1"
+  },
+  "drop_4": {
+    "text": "ਬੱਸ! ਇਹ ਚੁੱਪ ਮੇਰੇ ਤੋਂ ਸਹੀ ਨਹੀਂ ਜਾਂਦੀ। ₹1,300, ਲੈਂਪ ਲਓ ਤੇ ਜਾਓ!",
+    "audio_url": "/api/lines/quiet/pa-IN/drop_4?v=43ba4250b8ac"
+  }
+}

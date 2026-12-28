@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "हा फोन आपलं बोलणं एकमेकांच्या भाषेत सांगेल. चालेल का?",
+    "audio_url": "/api/lines/pocket/mr-IN/consent?v=9e7d900fa10a"
+  },
+  "how_much": {
+    "text": "सगळं मिळून याचे एकूण किती होतात?",
+    "audio_url": "/api/lines/pocket/mr-IN/how_much?v=832240dc540f"
+  },
+  "too_much": {
+    "text": "हे माझ्या बजेटपेक्षा जास्त आहे. थोडं कमी कराल का?",
+    "audio_url": "/api/lines/pocket/mr-IN/too_much?v=84908447eed4"
+  },
+  "other_shop": {
+    "text": "दुसऱ्या दुकानात यापेक्षा कमी भाव मिळाला आहे. तुम्ही त्या भावात द्याल का?",
+    "audio_url": "/api/lines/pocket/mr-IN/other_shop?v=766c850fe844"
+  },
+  "included": {
+    "text": "या किमतीत काय काय येतं? वेगळं काही लागेल का?",
+    "audio_url": "/api/lines/pocket/mr-IN/included?v=da77aa0fca72"
+  },
+  "bill": {
+    "text": "मला पक्कं बिल द्या.",
+    "audio_url": "/api/lines/pocket/mr-IN/bill?v=bb95f5e2c3cc"
+  },
+  "charge": {
+    "text": "हे पैसे कशाचे आहेत? आधी कोणी सांगितलं नाही.",
+    "audio_url": "/api/lines/pocket/mr-IN/charge?v=72e810db1cd7"
+  },
+  "writing": {
+    "text": "किंमत आणि तारीख लिहून द्या.",
+    "audio_url": "/api/lines/pocket/mr-IN/writing?v=60cf75298560"
+  },
+  "meter": {
+    "text": "मीटरने चला.",
+    "audio_url": "/api/lines/pocket/mr-IN/meter?v=2d97c1bf60cc"
+  },
+  "think": {
+    "text": "विचार करून सांगेन, धन्यवाद.",
+    "audio_url": "/api/lines/pocket/mr-IN/think?v=dd5a1f1b8272"
+  }
+}

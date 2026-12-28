@@ -173,6 +173,27 @@ export default function LandingPage() {
           />
         </section>
 
+        <section className="reveal grid grid-cols-1 items-center gap-6 overflow-hidden rounded-xl border bg-card sm:grid-cols-[auto_1fr]">
+          <CharacterAvatar
+            character="auto"
+            mood="happy"
+            bare
+            className="size-44 self-end justify-self-center max-sm:order-last sm:ms-8 sm:size-60"
+          />
+          <div className="flex min-w-0 flex-col items-start gap-3 p-6 sm:p-10">
+            <h2 className="heading text-3xl sm:text-4xl">{t("talkTitle")}</h2>
+            <p className="max-w-xl text-lg leading-relaxed">{t("talkText")}</p>
+            <div className="mt-1 flex flex-wrap gap-3">
+              <PillLink to={paths.talk}>
+                {t("talkOpen")} <RiArrowRightLine />
+              </PillLink>
+              <PillLink to={paths.lines} tone="light">
+                {t("linesTitle")}
+              </PillLink>
+            </div>
+          </div>
+        </section>
+
         <section className="reveal flex flex-col items-start gap-6 rounded-xl border bg-card p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <h2 className="heading text-3xl sm:text-4xl">{t("protectTitle")}</h2>

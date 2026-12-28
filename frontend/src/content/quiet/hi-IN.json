@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "यह लैंप ₹2,000 का है। दुकान का सबसे बढ़िया पीस! आप कितने में लेंगे?",
+    "audio_url": "/api/lines/quiet/hi-IN/open?v=da2ada7f1e8b"
+  },
+  "drop_1": {
+    "text": "₹1,300? मज़ाक कर रहे हैं! अच्छा, चलिए, ₹1,800.",
+    "audio_url": "/api/lines/quiet/hi-IN/drop_1?v=261060d5a516"
+  },
+  "drop_2": {
+    "text": "हैलो? सुना आपने? ठीक है, ₹1,650. घर पर डाँट पड़ेगी मुझे।",
+    "audio_url": "/api/lines/quiet/hi-IN/drop_2?v=e3b17e4b3fe6"
+  },
+  "drop_3": {
+    "text": "ऐसे क्यों देख रहे हैं? कुछ तो बोलिए! ₹1,450!",
+    "audio_url": "/api/lines/quiet/hi-IN/drop_3?v=4f1cc6d36ad5"
+  },
+  "drop_4": {
+    "text": "बस! यह चुप्पी मुझसे सही नहीं जाती। ₹1,300, लैंप लीजिए और जाइए!",
+    "audio_url": "/api/lines/quiet/hi-IN/drop_4?v=16da6a305ecc"
+  }
+}

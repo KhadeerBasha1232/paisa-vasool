@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "இந்த போன் நாம் பேசுவதை ஒருவர் மொழியில் இருந்து மற்றவர் மொழிக்கு மாற்றிச் சொல்லும். சரியா?",
+    "audio_url": "/api/lines/pocket/ta-IN/consent?v=41d27e5dac55"
+  },
+  "how_much": {
+    "text": "எல்லாம் சேர்த்து இதன் மொத்த விலை எவ்வளவு?",
+    "audio_url": "/api/lines/pocket/ta-IN/how_much?v=6b30bc43f0b8"
+  },
+  "too_much": {
+    "text": "இது என் பட்ஜெட்டை விட அதிகம். கொஞ்சம் குறைக்க முடியுமா?",
+    "audio_url": "/api/lines/pocket/ta-IN/too_much?v=d67235055671"
+  },
+  "other_shop": {
+    "text": "வேறு கடையில் இதைவிடக் குறைந்த விலை சொன்னார்கள். அந்த விலைக்குத் தருவீர்களா?",
+    "audio_url": "/api/lines/pocket/ta-IN/other_shop?v=19dec4092ed9"
+  },
+  "included": {
+    "text": "இந்த விலையில் என்னென்ன அடங்கும்? தனியாக ஏதாவது கொடுக்க வேண்டுமா?",
+    "audio_url": "/api/lines/pocket/ta-IN/included?v=9bbc9dcff63e"
+  },
+  "bill": {
+    "text": "எனக்கு முறையான பில் கொடுங்கள்.",
+    "audio_url": "/api/lines/pocket/ta-IN/bill?v=f56e3dc4002f"
+  },
+  "charge": {
+    "text": "இந்தப் பணம் எதற்கு? முன்பே யாரும் சொல்லவில்லை.",
+    "audio_url": "/api/lines/pocket/ta-IN/charge?v=71b93f703838"
+  },
+  "writing": {
+    "text": "விலையையும் தேதியையும் எழுதிக் கொடுங்கள்.",
+    "audio_url": "/api/lines/pocket/ta-IN/writing?v=92f9b73b4f7d"
+  },
+  "meter": {
+    "text": "மீட்டர் போட்டுப் போங்கள்.",
+    "audio_url": "/api/lines/pocket/ta-IN/meter?v=fc74b05e7a62"
+  },
+  "think": {
+    "text": "யோசித்துவிட்டு மீண்டும் வருகிறேன்.",
+    "audio_url": "/api/lines/pocket/ta-IN/think?v=649b562cc33e"
+  }
+}

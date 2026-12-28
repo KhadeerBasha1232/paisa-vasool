@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "ଏହି ଫୋନ୍ ଆମ କଥା ପରସ୍ପରର ଭାଷାରେ କହିବ। ଠିକ୍ ଅଛି?",
+    "audio_url": "/api/lines/pocket/od-IN/consent?v=0db93f95e599"
+  },
+  "how_much": {
+    "text": "ସବୁ ମିଶାଇ ଏହାର ମୋଟ ଦାମ୍ କେତେ?",
+    "audio_url": "/api/lines/pocket/od-IN/how_much?v=30292d8e206e"
+  },
+  "too_much": {
+    "text": "ଏହା ମୋ ବଜେଟରୁ ଅଧିକ। ଟିକେ କମାଇବେ କି?",
+    "audio_url": "/api/lines/pocket/od-IN/too_much?v=6f1f89e463d1"
+  },
+  "other_shop": {
+    "text": "ଅନ୍ୟ ଦୋକାନରେ ଏହାଠାରୁ କମ୍ ଦାମ୍ କହିଛନ୍ତି। ଆପଣ ସେହି ଦାମରେ ଦେବେ କି?",
+    "audio_url": "/api/lines/pocket/od-IN/other_shop?v=c7ca2fc39fc6"
+  },
+  "included": {
+    "text": "ଏହି ଦାମରେ କଣ କଣ ଅଛି? ଅଲଗା କିଛି ଲାଗିବ କି?",
+    "audio_url": "/api/lines/pocket/od-IN/included?v=d75cba93c08c"
+  },
+  "bill": {
+    "text": "ମୋତେ ପକ୍କା ବିଲ୍ ଦିଅନ୍ତୁ।",
+    "audio_url": "/api/lines/pocket/od-IN/bill?v=d6588e2954dd"
+  },
+  "charge": {
+    "text": "ଏହି ଟଙ୍କା କାହିଁକି? ଆଗରୁ କେହି କହିନଥିଲେ।",
+    "audio_url": "/api/lines/pocket/od-IN/charge?v=73bdff04f1a5"
+  },
+  "writing": {
+    "text": "ଦାମ୍ ଓ ତାରିଖ ଲେଖି ଦିଅନ୍ତୁ।",
+    "audio_url": "/api/lines/pocket/od-IN/writing?v=f8eaf72dc609"
+  },
+  "meter": {
+    "text": "ମିଟର ହିସାବରେ ଚାଲନ୍ତୁ।",
+    "audio_url": "/api/lines/pocket/od-IN/meter?v=5e2f68b404e4"
+  },
+  "think": {
+    "text": "ଭାବିକି ପୁଣି ଆସିବି।",
+    "audio_url": "/api/lines/pocket/od-IN/think?v=cde3637f55b6"
+  }
+}

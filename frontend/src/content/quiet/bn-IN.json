@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "এই ল্যাম্পটা ₹2,000। দোকানের সেরা জিনিস! আপনি কত দেবেন?",
+    "audio_url": "/api/lines/quiet/bn-IN/open?v=057966ee9a93"
+  },
+  "drop_1": {
+    "text": "₹1,300? মজা করছেন! আচ্ছা, আচ্ছা, ₹1,800.",
+    "audio_url": "/api/lines/quiet/bn-IN/drop_1?v=285313aedd16"
+  },
+  "drop_2": {
+    "text": "হ্যালো? শুনলেন? ঠিক আছে, ₹1,650. বাড়িতে বকা খাব আমি।",
+    "audio_url": "/api/lines/quiet/bn-IN/drop_2?v=9a88d149a90f"
+  },
+  "drop_3": {
+    "text": "ওভাবে তাকিয়ে আছেন কেন? কিছু তো বলুন! ₹1,450!",
+    "audio_url": "/api/lines/quiet/bn-IN/drop_3?v=c597cee367b6"
+  },
+  "drop_4": {
+    "text": "ব্যস! এই চুপ থাকা আমি আর সহ্য করতে পারছি না। ₹1,300, ল্যাম্প নিয়ে যান!",
+    "audio_url": "/api/lines/quiet/bn-IN/drop_4?v=74b63c9b186a"
+  }
+}

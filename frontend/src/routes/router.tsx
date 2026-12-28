@@ -27,6 +27,19 @@ const ExcusePage = lazy(() => import("@/pages/protect/excuse-page"))
 const MessagePage = lazy(() => import("@/pages/protect/message-page"))
 const PromisesPage = lazy(() => import("@/pages/protect/promises-page"))
 const SavingsPage = lazy(() => import("@/pages/protect/savings-page"))
+const TalkPage = lazy(() => import("@/pages/protect/talk-page"))
+const LinesPage = lazy(() => import("@/pages/protect/lines-page"))
+const SmallPrintPage = lazy(() => import("@/pages/protect/small-print-page"))
+const PricePage = lazy(() => import("@/pages/protect/price-page"))
+const WaitPage = lazy(() => import("@/pages/protect/wait-page"))
+const SpentPage = lazy(() => import("@/pages/protect/spent-page"))
+const RepeatsPage = lazy(() => import("@/pages/protect/repeats-page"))
+const DatesPage = lazy(() => import("@/pages/protect/dates-page"))
+const SplitPage = lazy(() => import("@/pages/protect/split-page"))
+const DealPage = lazy(() => import("@/pages/protect/deal-page"))
+const QuietPage = lazy(() => import("@/pages/quiet/quiet-page"))
+const CatchPricePage = lazy(() => import("@/pages/catch-price/catch-price-page"))
+const MyDataPage = lazy(() => import("@/pages/my-data/my-data-page"))
 const CaseListPage = lazy(() => import("@/pages/case/case-list-page"))
 const CasePage = lazy(() => import("@/pages/case/case-page"))
 const NextPage = lazy(() => import("@/pages/case/next-page"))
@@ -77,6 +90,19 @@ export const router = createBrowserRouter([
       { path: paths.message, element: <MessagePage /> },
       { path: paths.promises, element: <PromisesPage /> },
       { path: paths.savings, element: <SavingsPage /> },
+      { path: paths.talk, element: <TalkPage /> },
+      { path: paths.lines, element: <LinesPage /> },
+      { path: paths.smallPrint, element: <SmallPrintPage /> },
+      { path: paths.price, element: <PricePage /> },
+      { path: paths.wait, element: <WaitPage /> },
+      { path: paths.spent, element: <SpentPage /> },
+      { path: paths.repeats, element: <RepeatsPage /> },
+      { path: paths.dates, element: <DatesPage /> },
+      { path: paths.split, element: <SplitPage /> },
+      { path: paths.deal, element: <DealPage /> },
+      { path: paths.quiet, element: <QuietPage /> },
+      { path: paths.catchPrice, element: <CatchPricePage /> },
+      { path: paths.myData, element: <MyDataPage /> },
       { path: paths.cases, element: <CaseListPage /> },
       { path: paths.case(":id"), element: <CasePage /> },
       { path: paths.caseNext(":id"), element: <NextPage /> },

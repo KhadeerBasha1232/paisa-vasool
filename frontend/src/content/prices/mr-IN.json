@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "दीडशे रुपये.",
+    "audio_url": "/api/lines/prices/mr-IN/n150?v=0c939791d81f"
+  },
+  "n350": {
+    "text": "साडेतीनशे रुपये.",
+    "audio_url": "/api/lines/prices/mr-IN/n350?v=0a3aa445c3dc"
+  },
+  "n175": {
+    "text": "पावणेदोनशे रुपये.",
+    "audio_url": "/api/lines/prices/mr-IN/n175?v=353d7da23a1c"
+  },
+  "n1250": {
+    "text": "साडेबाराशे रुपये.",
+    "audio_url": "/api/lines/prices/mr-IN/n1250?v=a3bedc920eca"
+  },
+  "n2500": {
+    "text": "अडीच हजार रुपये.",
+    "audio_url": "/api/lines/prices/mr-IN/n2500?v=93901c211349"
+  },
+  "n4500": {
+    "text": "साडेचार हजार रुपये.",
+    "audio_url": "/api/lines/prices/mr-IN/n4500?v=68c62c81ba80"
+  }
+}

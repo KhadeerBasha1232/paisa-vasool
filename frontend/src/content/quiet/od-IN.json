@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "ଏହି ଲ୍ୟାମ୍ପ ₹2,000। ଦୋକାନର ସବୁଠାରୁ ଭଲ ପିସ୍! ଆପଣ କେତେ ଦେବେ?",
+    "audio_url": "/api/lines/quiet/od-IN/open?v=0ecf1f15f4e1"
+  },
+  "drop_1": {
+    "text": "₹1,300? ମଜା କରୁଛନ୍ତି! ହଉ, ହଉ, ₹1,800.",
+    "audio_url": "/api/lines/quiet/od-IN/drop_1?v=5b4386509139"
+  },
+  "drop_2": {
+    "text": "ହେଲୋ? ଶୁଣିଲେ? ଠିକ୍ ଅଛି, ₹1,650. ଘରେ ମୋତେ ଗାଳି ପଡ଼ିବ।",
+    "audio_url": "/api/lines/quiet/od-IN/drop_2?v=27b11040bd23"
+  },
+  "drop_3": {
+    "text": "ଏମିତି କାହିଁକି ଚାହୁଁଛନ୍ତି? କିଛି ତ କୁହନ୍ତୁ! ₹1,450!",
+    "audio_url": "/api/lines/quiet/od-IN/drop_3?v=32ed1aa70cfd"
+  },
+  "drop_4": {
+    "text": "ବାସ୍! ଏହି ଚୁପଚାପ ମୁଁ ସହିପାରୁନି। ₹1,300, ଲ୍ୟାମ୍ପ ନେଇ ଯାଆନ୍ତୁ!",
+    "audio_url": "/api/lines/quiet/od-IN/drop_4?v=a26d6feedd38"
+  }
+}

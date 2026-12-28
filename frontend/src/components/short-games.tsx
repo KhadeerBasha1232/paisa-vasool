@@ -1,4 +1,10 @@
-import { RiArrowRightLine, RiCalendarCheckLine, RiTimerFlashLine } from "@remixicon/react"
+import {
+  RiArrowRightLine,
+  RiCalendarCheckLine,
+  RiHeadphoneLine,
+  RiTimerFlashLine,
+  RiVolumeMuteLine,
+} from "@remixicon/react"
 import { Link } from "react-router"
 
 import coralPetals from "@/assets/coral-petals.svg"
@@ -40,6 +46,26 @@ export function ShortGames({ illustrated = false }: { illustrated?: boolean }) {
       ink: "text-[#f26254]",
       title: t("homeHabit"),
       text: t("homeHabitText"),
+    },
+    {
+      to: paths.quiet,
+      icon: RiVolumeMuteLine,
+      character: "broker",
+      petals: coralPetals,
+      accent: "hover:border-[#ffb6ac]",
+      ink: "text-[#f26254]",
+      title: t("quietTitle"),
+      text: t("quietText"),
+    },
+    {
+      to: paths.catchPrice,
+      icon: RiHeadphoneLine,
+      character: "auto",
+      petals: periwinklePetals,
+      accent: "hover:border-periwinkle",
+      ink: "text-[#717dec]",
+      title: t("earTitle"),
+      text: t("earText"),
     },
   ]
   return (

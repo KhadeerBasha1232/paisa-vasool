@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "ഈ വിളക്കിന് ₹2,000. കടയിലെ ഏറ്റവും നല്ല പീസ്! നിങ്ങൾ എത്ര തരും?",
+    "audio_url": "/api/lines/quiet/ml-IN/open?v=91b3c68c814f"
+  },
+  "drop_1": {
+    "text": "₹1,300? തമാശയാണോ! ശരി, ശരി, ₹1,800.",
+    "audio_url": "/api/lines/quiet/ml-IN/drop_1?v=7437b2a2773f"
+  },
+  "drop_2": {
+    "text": "ഹലോ? കേട്ടോ? ശരി, ₹1,650. വീട്ടിൽ എനിക്ക് വഴക്ക് കിട്ടും.",
+    "audio_url": "/api/lines/quiet/ml-IN/drop_2?v=92d6996726ee"
+  },
+  "drop_3": {
+    "text": "എന്താ ഇങ്ങനെ നോക്കുന്നത്? എന്തെങ്കിലും പറയൂ! ₹1,450!",
+    "audio_url": "/api/lines/quiet/ml-IN/drop_3?v=e47c06e6e2a0"
+  },
+  "drop_4": {
+    "text": "മതി! ഈ മൗനം എനിക്ക് താങ്ങാൻ വയ്യ. ₹1,300, വിളക്ക് എടുത്തോളൂ!",
+    "audio_url": "/api/lines/quiet/ml-IN/drop_4?v=c682ec690759"
+  }
+}

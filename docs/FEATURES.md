@@ -20,6 +20,8 @@ The short version is in the [README](../README.md). This page lists every featur
 | Party room | One big screen, up to eight phones, everyone against the same character |
 | Make a challenge | Build a stubborn character for a friend and share the link |
 | [31-day challenge](https://paisa-vasool-sarvam.vercel.app/31-days) | One small money task a day |
+| [Stay quiet](https://paisa-vasool-sarvam.vercel.app/stay-quiet) | Name your price once, then say nothing. The shopkeeper drops from ₹2,000 to ₹1,300 if you can keep quiet for longer and longer. The device measures only how loud it is, and nothing is recorded |
+| [Catch the price](https://paisa-vasool-sarvam.vercel.app/catch-the-price) | Hear a price in another language, the way people really say it, and pick the number |
 
 ## My Case
 
@@ -52,5 +54,16 @@ Every real saving has its own line in the money jar, marked as your own word or 
 | Write my message | Turns what you say into a polite message, in their language if you like. The translation is compared with your words: who pays whom, the amount, the date, conditions and any "no". If they may differ, you check it before you can copy it |
 | Promise tracker | Who owes whom, how much and by when. A message, voice note or screenshot can fill it in. A vague date stays empty, a promise never lowers what is owed, and part payments can be added and undone. Money that comes back is shown apart from savings |
 | Savings finder | What each monthly cost takes in a year. If you get a lower price, each month counts only after you check what you really paid |
+| [Talk across two languages](https://paisa-vasool-sarvam.vercel.app/protect/talk) | You speak, the phone says it in the other person's language, and back again. Code compares the numbers, and a line where one may have changed is shown with a warning instead of spoken |
+| [Pocket lines](https://paisa-vasool-sarvam.vercel.app/protect/lines) | Nine money lines in 11 languages, such as "please go by the meter". Tap one and the phone says it |
+| [Read the small print](https://paisa-vasool-sarvam.vercel.app/protect/small-print) | Finds lines in an agreement that can cost money later, such as a lock-in or a renewal, with a question for each. A line is shown only if those exact words are in the text. It never says an agreement is fine |
+| [Is it really cheaper?](https://paisa-vasool-sarvam.vercel.app/protect/price) | Compares packs by weight, volume or count, and works out what a sale price saves after stacked discounts and fees. No AI |
+| [Agree it in writing](https://paisa-vasool-sarvam.vercel.app/protect/deal) | One slip in two languages with the price, the advance, what is left and the finish date. Share it as a picture or keep the rest as a promise. No AI |
+| [Say what you spent](https://paisa-vasool-sarvam.vercel.app/protect/spent) | Turns one sentence into a list you check first, then shows the month by kind. An amount that can't be matched to your words is left empty. It also says what you paid for something last time |
+| [Repeating charges](https://paisa-vasool-sarvam.vercel.app/protect/repeats) | Paste bank messages and see what leaves every month. Worked out on your device, and the messages aren't sent or saved |
+| [Sleep on it](https://paisa-vasool-sarvam.vercel.app/protect/wait) | Makes a purchase wait 1, 7 or 30 days and shows it in hours of your work. Money you didn't spend is shown apart and never counted as a saving |
+| [Last dates](https://paisa-vasool-sarvam.vercel.app/protect/dates) | Return dates, free trials and warranties, with calendar reminders |
+| [Split a bill](https://paisa-vasool-sarvam.vercel.app/protect/split) | Shares a bill to the last paisa, writes a polite message for each person and can keep each share as a promise |
+| [My data](https://paisa-vasool-sarvam.vercel.app/my-data) | Saves everything this browser holds as one file, brings it back on another phone, or deletes it all |
 
 You can also tap the mic on any page and say what you need. **Ask Paisa** opens the right place.

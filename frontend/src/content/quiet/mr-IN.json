@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "हा लॅम्प ₹2,000 चा आहे. दुकानातला सगळ्यात भारी पीस! तुम्ही कितीला घ्याल?",
+    "audio_url": "/api/lines/quiet/mr-IN/open?v=f88d34f26ddd"
+  },
+  "drop_1": {
+    "text": "₹1,300? चेष्टा करताय का! बरं, बरं, ₹1,800.",
+    "audio_url": "/api/lines/quiet/mr-IN/drop_1?v=c72d9a2e0648"
+  },
+  "drop_2": {
+    "text": "हॅलो? ऐकलंत का? ठीक आहे, ₹1,650. घरी मला ओरडा बसेल.",
+    "audio_url": "/api/lines/quiet/mr-IN/drop_2?v=a1e3b57935cc"
+  },
+  "drop_3": {
+    "text": "असं काय बघताय? काहीतरी बोला! ₹1,450!",
+    "audio_url": "/api/lines/quiet/mr-IN/drop_3?v=b02f5a1723a4"
+  },
+  "drop_4": {
+    "text": "बस! ही शांतता मला सहन होत नाही. ₹1,300, लॅम्प घ्या आणि जा!",
+    "audio_url": "/api/lines/quiet/mr-IN/drop_4?v=b11b0afc6527"
+  }
+}

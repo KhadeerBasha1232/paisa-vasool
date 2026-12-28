@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "One fifty.",
+    "audio_url": "/api/lines/prices/en-IN/n150?v=db6f8335d715"
+  },
+  "n350": {
+    "text": "Three fifty.",
+    "audio_url": "/api/lines/prices/en-IN/n350?v=47ffe19e643a"
+  },
+  "n175": {
+    "text": "One seventy-five.",
+    "audio_url": "/api/lines/prices/en-IN/n175?v=7d2f9d446be1"
+  },
+  "n1250": {
+    "text": "Twelve fifty.",
+    "audio_url": "/api/lines/prices/en-IN/n1250?v=eae8226330eb"
+  },
+  "n2500": {
+    "text": "Two and a half thousand.",
+    "audio_url": "/api/lines/prices/en-IN/n2500?v=a94665ea4c5d"
+  },
+  "n4500": {
+    "text": "Four and a half thousand.",
+    "audio_url": "/api/lines/prices/en-IN/n4500?v=b5355e81c6a2"
+  }
+}

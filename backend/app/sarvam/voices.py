@@ -109,9 +109,16 @@ VOICES: dict[str, dict[str, str]] = {
     "emi_trap": _FRIEND,
     # Doesn't want to lose a subscriber
     "cancel_trap": _SELLER,
+    # Says our lines for you in a shop, and prices to catch by ear
+    "pocket": _MANAGER,
+    "prices": _SELLER,
+    # The shopkeeper who can't stand silence
+    "quiet": _ELDER,
     # Gives hints during a call
     "coach": _SELLER,
 }
+# Lines the player uses themselves, so they are said politely
+CALM_TOPICS = ("pocket", "prices")
 SCAM_CALLERS = ("scam", "power", "job", "refund", "relative")
 
 # How to perform the lines that never change. Fillers and anything else are "annoyed"
@@ -230,6 +237,8 @@ async def record(text: str, *, level_id: str, language: str, key: str) -> bytes:
     is_scam = level_id in SCAM_CALLERS
     moods = _SCAM_MOODS if is_scam else _LINE_MOODS
     default: Mood = "angry" if is_scam else "annoyed"
+    if level_id in CALM_TOPICS:
+        default = "calm"
     # Quick rounds and skill checks borrow everyone's voice, and their keys start with the character
     voice = key.split("_")[0] if level_id in ("quick", "passport") else level_id
     return await speak(

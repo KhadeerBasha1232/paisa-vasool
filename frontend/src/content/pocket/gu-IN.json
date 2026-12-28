@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "આ ફોન આપણી વાત એકબીજાની ભાષામાં કહેશે. બરાબર છે?",
+    "audio_url": "/api/lines/pocket/gu-IN/consent?v=bc10b10e2184"
+  },
+  "how_much": {
+    "text": "બધું મળીને આના કુલ કેટલા થાય?",
+    "audio_url": "/api/lines/pocket/gu-IN/how_much?v=1008c635af39"
+  },
+  "too_much": {
+    "text": "આ મારા બજેટથી વધારે છે. થોડું ઓછું કરશો?",
+    "audio_url": "/api/lines/pocket/gu-IN/too_much?v=308c9e64e457"
+  },
+  "other_shop": {
+    "text": "બીજી દુકાને આનાથી ઓછો ભાવ આપ્યો છે. તમે એ ભાવે આપશો?",
+    "audio_url": "/api/lines/pocket/gu-IN/other_shop?v=6bb11721b667"
+  },
+  "included": {
+    "text": "આ ભાવમાં શું શું આવે છે? અલગથી કંઈ લાગશે?",
+    "audio_url": "/api/lines/pocket/gu-IN/included?v=0a1f481ac2d1"
+  },
+  "bill": {
+    "text": "મને પાકું બિલ આપો.",
+    "audio_url": "/api/lines/pocket/gu-IN/bill?v=00e931614201"
+  },
+  "charge": {
+    "text": "આ પૈસા શેના છે? પહેલાં કોઈએ કહ્યું નહોતું.",
+    "audio_url": "/api/lines/pocket/gu-IN/charge?v=b78364cedaf5"
+  },
+  "writing": {
+    "text": "ભાવ અને તારીખ લખીને આપો.",
+    "audio_url": "/api/lines/pocket/gu-IN/writing?v=523dbcc7081e"
+  },
+  "meter": {
+    "text": "મીટરથી ચાલો.",
+    "audio_url": "/api/lines/pocket/gu-IN/meter?v=7280d0594932"
+  },
+  "think": {
+    "text": "વિચારીને કહીશ, આભાર.",
+    "audio_url": "/api/lines/pocket/gu-IN/think?v=2d818afff535"
+  }
+}

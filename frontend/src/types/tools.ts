@@ -214,3 +214,45 @@ export interface SpokenSummaryAnswer {
   audio: string | null
   steps: WorkStep[]
 }
+
+/** One of our written lines, and where to hear it */
+export interface PreparedLine {
+  text: string
+  audio_url: string
+}
+
+/** One person's words in the other person's language */
+export interface SpokenTurn {
+  said: string
+  text: string
+  /** False when an amount changed, and then there is no sound */
+  same_numbers: boolean
+  audio: string | null
+  steps: WorkStep[]
+}
+
+export type SpentKind = "food" | "travel" | "home" | "shopping" | "health" | "fun" | "other"
+
+export interface SpentItem {
+  name: string
+  /** Null when no amount was heard for sure, so the player fills it in */
+  amount: number | null
+  kind: SpentKind
+}
+
+/** The kinds come from backend/app/sarvam/small_print.py */
+export type ClauseKind =
+  | "renews"
+  | "locked_in"
+  | "price_rise"
+  | "late_fee"
+  | "exit_fee"
+  | "no_refund"
+  | "deposit"
+  | "extra_fee"
+  | "can_change"
+
+export interface SmallPrint {
+  clauses: { kind: ClauseKind; quote: string }[]
+  steps: WorkStep[]
+}

@@ -16,7 +16,10 @@ import type {
   Offer,
   QuickAnswer,
   QuickRound,
+  SmallPrint,
+  SpentItem,
   SpokenSummaryAnswer,
+  SpokenTurn,
   SummaryFigures,
   ScamCheck,
   Translation,
@@ -150,6 +153,20 @@ export const toolsApi = {
     api.post<EmiFigures & { said: string }>(endpoints.emi, {
       body: form({ ...words(offer), language }),
     }),
+
+  /** What one person said, in the other person's language and aloud */
+  talk: (said: string | Blob, language: LanguageCode, target: LanguageCode) =>
+    api.post<SpokenTurn>(endpoints.talk, { body: form({ ...words(said), language, target }) }),
+
+  /** What was bought. The player checks it before anything is added. */
+  readSpending: (said: string | Blob, language: LanguageCode) =>
+    api.post<{ said: string; items: SpentItem[] }>(endpoints.spent, {
+      body: form({ ...words(said), language }),
+    }),
+
+  /** Sentences in an agreement that can cost money later */
+  readSmallPrint: (agreement: { text: string } | { picture: Blob }) =>
+    api.post<SmallPrint>(endpoints.smallPrint, { body: form({ ...agreement }) }),
 
   /** Which part of the app fits. Nothing opens until the player agrees. */
   ask: (wish: string | Blob, language: LanguageCode) =>

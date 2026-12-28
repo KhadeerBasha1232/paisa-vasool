@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "ഈ ഫോൺ നമ്മുടെ വാക്കുകൾ പരസ്പരം ഭാഷയിലേക്ക് മാറ്റിപ്പറയും. ശരിയല്ലേ?",
+    "audio_url": "/api/lines/pocket/ml-IN/consent?v=82b8a1657b0d"
+  },
+  "how_much": {
+    "text": "എല്ലാം ചേർത്ത് ഇതിന് ആകെ എത്രയാണ്?",
+    "audio_url": "/api/lines/pocket/ml-IN/how_much?v=d6347ac70b91"
+  },
+  "too_much": {
+    "text": "ഇത് എന്റെ ബജറ്റിലും കൂടുതലാണ്. കുറച്ച് കുറയ്ക്കാമോ?",
+    "audio_url": "/api/lines/pocket/ml-IN/too_much?v=e81cfd66bb42"
+  },
+  "other_shop": {
+    "text": "വേറെ കടയിൽ ഇതിലും കുറഞ്ഞ വില പറഞ്ഞു. ആ വിലയ്ക്ക് തരാമോ?",
+    "audio_url": "/api/lines/pocket/ml-IN/other_shop?v=067e78862220"
+  },
+  "included": {
+    "text": "ഈ വിലയിൽ എന്തൊക്കെ ഉൾപ്പെടും? വേറെ എന്തെങ്കിലും കൊടുക്കണോ?",
+    "audio_url": "/api/lines/pocket/ml-IN/included?v=84d144ef9780"
+  },
+  "bill": {
+    "text": "എനിക്ക് ശരിയായ ബിൽ തരൂ.",
+    "audio_url": "/api/lines/pocket/ml-IN/bill?v=7e54b2e9b171"
+  },
+  "charge": {
+    "text": "ഈ പണം എന്തിനാണ്? നേരത്തേ ആരും പറഞ്ഞില്ല.",
+    "audio_url": "/api/lines/pocket/ml-IN/charge?v=56679d0cd3e4"
+  },
+  "writing": {
+    "text": "വിലയും തീയതിയും എഴുതിത്തരൂ.",
+    "audio_url": "/api/lines/pocket/ml-IN/writing?v=ca4c618ac8ef"
+  },
+  "meter": {
+    "text": "മീറ്റർ ഇട്ട് പോകൂ.",
+    "audio_url": "/api/lines/pocket/ml-IN/meter?v=606a46ee8902"
+  },
+  "think": {
+    "text": "ആലോചിച്ചിട്ട് വീണ്ടും വരാം.",
+    "audio_url": "/api/lines/pocket/ml-IN/think?v=33107eeec3b6"
+  }
+}

@@ -73,6 +73,30 @@ const flows: Flow[] = [
     ],
   },
   {
+    icon: RiTranslate2,
+    title: "talkTitle",
+    text: "talkText",
+    privacy: "talkPrivacy",
+    nodes: [
+      { icon: RiHeadphoneLine, by: "Saaras v4", text: "modelSaaras" },
+      { icon: RiTranslate2, by: "Sarvam Translate", text: "modelTranslate" },
+      { icon: RiCheckDoubleLine, by: "code", text: "nodeAmounts" },
+      { icon: RiVolumeUpLine, by: "Bulbul v4", text: "flow7" },
+    ],
+  },
+  {
+    icon: RiFileSearchLine,
+    title: "smallTitle",
+    text: "smallText",
+    privacy: "smallPrivacy",
+    nodes: [
+      { icon: RiCameraLine, by: "Document AI", text: "smallNodeRead" },
+      { icon: RiMessage2Line, by: "105B", text: "smallNodeFind" },
+      { icon: RiCheckDoubleLine, by: "code", text: "smallNodeCheck" },
+      { icon: RiScales3Line, by: "you", text: "smallNodeAsk" },
+    ],
+  },
+  {
     icon: RiBillLine,
     title: "billTitle",
     text: "billText",

@@ -68,7 +68,7 @@ function update(id: string, change: (promise: MoneyPromise) => MoneyPromise) {
 /** Promises kept only on this device, the most urgent first. */
 export const promises = {
   add: (promise: Omit<MoneyPromise, "id" | "payments">) =>
-    store.set([...store.get(), { ...promise, id: Date.now().toString(36) }].sort(order)),
+    store.set([...store.get(), { ...promise, id: newId() }].sort(order)),
   setDue: (id: string, due: string) => update(id, (promise) => ({ ...promise, due })),
   /** Records a payment. The same one sent twice counts once. */
   pay: (id: string, amount: number, paymentId = newId()) =>

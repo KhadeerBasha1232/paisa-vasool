@@ -41,8 +41,9 @@ Pictures from the live site, 28 December 2026.
 | --- | --- |
 | **Practise** | Argue with 17 characters, live a year in a new city, do one-minute drills, or play with friends. A coach shows your turning point, and you can replay one moment or compare two tries at the same call |
 | **My Case** | Describe a real problem once. Get a plan from your own facts, rehearse the call, take a cue card into the real one and record what you saved |
-| **Protect** | Check a scam message, a bill, an EMI, an offer letter or two or three quotes. Send your family a practice scam call in their language |
-| **Progress** | A money jar with only real savings, and a weekly money report that can be read aloud |
+| **At the shop** | Bargain with someone who speaks another language: you talk, the phone says it to them and back. Play a ready line in 11 languages, check if the big pack is really cheaper, and put the deal in writing in both languages |
+| **Protect** | Check a scam message, a bill, an EMI, an offer letter, the small print or two or three quotes. Send your family a practice scam call in their language |
+| **Progress** | A money jar with only real savings, a spending list you fill by talking, and a weekly money report that can be read aloud |
 
 Say what you need to **Ask Paisa** on any page, and it opens the right place. [See every feature](docs/FEATURES.md).
 
@@ -71,15 +72,15 @@ Files are in `backend/app/sarvam/`.
 | Product | Job here | File | If it fails |
 | --- | --- | --- | --- |
 | Saaras v4 | Speech to text, with word timings for the coach | `client.py` | The player can type |
-| Sarvam 105B | Labels moves, writes replies, plans and excuses, reads EMI offers, finds agreements and promises in chats, and routes requests | `prompts.py`, `cases.py`, `excuses.py`, `emi.py`, `router.py`, `evidence.py` | A written line is used and the turn is free |
+| Sarvam 105B | Labels moves, writes replies, plans and excuses, reads EMI offers, finds agreements and promises in chats, points at costly small print, reads spending, and routes requests | `prompts.py`, `cases.py`, `excuses.py`, `emi.py`, `router.py`, `evidence.py`, `small_print.py`, `spending.py` | A written line is used and the turn is free |
 | Bulbul v4 Pro | Speaks replies with emotion, and reads summaries aloud | `client.py` | Flash takes over after 1.6 seconds |
 | Bulbul v4 Flash | Backup voice | `client.py` | Captions stay on screen |
 | Sarvam Prism | Warning signs, scam calls, usernames, shared challenges, the repair shop demo, the short practices, and whether a chat really agrees to something | `scam_check.py`, `prompts.py`, `moderation.py`, `cases.py`, `evidence.py` | 105B judges scam calls. The demo and the other checks ask to try again |
 | Token Factory (Clef) | Warning signs in screenshots | `scam_check.py` | Asks to try again |
 | EmbeddingGemma 2 | Finds the right rights card in any language, and suggests renamed items on two bills | `rights_search.py`, `matching.py` | Every card can still be read. Items stay separate |
-| Document AI | Reads bills, quotes, offer letters and chat screenshots, with the place of each row on a bill | `bills.py`, `evidence.py` | The player types the amount |
+| Document AI | Reads bills, quotes, offer letters, agreements and chat screenshots, with the place of each row on a bill | `bills.py`, `evidence.py`, `small_print.py` | The player types it in |
 | Dictate | Turns speech into a finished message | `messages.py` | Asks to try again |
-| Sarvam Translate | Puts that message into another language | `messages.py` | Asks to try again |
+| Sarvam Translate | Puts that message into another language, and carries a conversation between two people | `messages.py` | Asks to try again |
 | Content Studio (instant voice cloning) | Speaks one of our lines in the player's own voice | `own_voice.py` | Asks to try again |
 | Voice Agents | Plays the scammer in the live scam call | `live_call.py` | The practice calls in the game still work |
 | Managed Agents (the agent system that Sarvam's no-code Cowork also makes agents for) | Researches a kind of money problem on official websites | `researcher.py` | The plan and rights cards still work |
@@ -112,7 +113,7 @@ Every language except English and Hindi is marked beta until a fluent speaker ha
 - Recordings and photos are never saved by us. What you said in a call is deleted when it ends.
 - Audio, messages and photos are sent to Sarvam to be understood. The app says so first. Document AI can keep photos for up to 45 days, so bill check lets you black them out on your device before the photo is sent. Other tools ask you to cover them.
 - Live scam calls run on Sarvam's servers, and Sarvam may keep a recording. The app says so before the call.
-- Cases, story, promises, costs and family drills stay on your device. Names in a drill link sit in a part of the link that never reaches our server.
+- Cases, story, promises, costs, spending, dates and family drills stay on your device. You can save, move or delete all of it on the My data page. Names in a drill link sit in a part of the link that never reaches our server.
 - Practice scam calls always say they are practice, never name a real agency and never ask for real details.
 - The scam check never says a message is safe.
 - Voice cloning works only after you read a permission line aloud, and only for lines we wrote.

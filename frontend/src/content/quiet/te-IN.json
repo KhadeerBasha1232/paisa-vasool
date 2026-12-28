@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "ఈ ల్యాంప్ ₹2,000. షాపులోనే బెస్ట్ పీస్! మీరు ఎంతకు తీసుకుంటారు?",
+    "audio_url": "/api/lines/quiet/te-IN/open?v=a4a1b2dfbfc6"
+  },
+  "drop_1": {
+    "text": "₹1,300? జోక్ చేస్తున్నారా! సరే, సరే, ₹1,800.",
+    "audio_url": "/api/lines/quiet/te-IN/drop_1?v=cb55b91bd995"
+  },
+  "drop_2": {
+    "text": "హలో? వినిపించిందా? సరే, ₹1,650. ఇంట్లో నాకు తిట్లు పడతాయి.",
+    "audio_url": "/api/lines/quiet/te-IN/drop_2?v=02f44f3035f7"
+  },
+  "drop_3": {
+    "text": "అలా ఎందుకు చూస్తున్నారు? ఏదైనా మాట్లాడండి! ₹1,450!",
+    "audio_url": "/api/lines/quiet/te-IN/drop_3?v=92d412016c9d"
+  },
+  "drop_4": {
+    "text": "చాలు! ఈ మౌనం నా వల్ల కాదు. ₹1,300, ల్యాంప్ తీసుకుని వెళ్ళండి!",
+    "audio_url": "/api/lines/quiet/te-IN/drop_4?v=b73692e02b42"
+  }
+}

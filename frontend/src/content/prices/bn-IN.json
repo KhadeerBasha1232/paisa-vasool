@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "দেড়শো টাকা।",
+    "audio_url": "/api/lines/prices/bn-IN/n150?v=4cbcf326dfb2"
+  },
+  "n350": {
+    "text": "সাড়ে তিনশো টাকা।",
+    "audio_url": "/api/lines/prices/bn-IN/n350?v=9ec145e9bd03"
+  },
+  "n175": {
+    "text": "পৌনে দুশো টাকা।",
+    "audio_url": "/api/lines/prices/bn-IN/n175?v=995da3c96087"
+  },
+  "n1250": {
+    "text": "সাড়ে বারোশো টাকা।",
+    "audio_url": "/api/lines/prices/bn-IN/n1250?v=992f7f313bc6"
+  },
+  "n2500": {
+    "text": "আড়াই হাজার টাকা।",
+    "audio_url": "/api/lines/prices/bn-IN/n2500?v=a4e251e3aeb5"
+  },
+  "n4500": {
+    "text": "সাড়ে চার হাজার টাকা।",
+    "audio_url": "/api/lines/prices/bn-IN/n4500?v=2198dee2cedc"
+  }
+}

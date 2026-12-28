@@ -33,6 +33,8 @@ const areas: Area[] = [
       { name: "trapTitle", to: paths.emiPractice },
       { name: "escTitle", to: paths.escape },
       { name: "passTitle", to: paths.passport },
+      { name: "quietTitle", to: paths.quiet },
+      { name: "earTitle", to: paths.catchPrice },
     ],
   },
   {
@@ -44,6 +46,8 @@ const areas: Area[] = [
       { name: "tileExcuse", to: paths.excuse },
       { name: "tileWrite", to: paths.message },
       { name: "tilePromises", to: paths.promises },
+      { name: "splitTitle", to: paths.split },
+      { name: "dealTitle", to: paths.deal },
     ],
   },
   {
@@ -64,6 +68,10 @@ const areas: Area[] = [
       { name: "tileOffer", to: paths.offerLetter },
       { name: "tileRights", to: paths.rights },
       { name: "tileFamily", to: paths.family },
+      { name: "talkTitle", to: paths.talk },
+      { name: "linesTitle", to: paths.lines },
+      { name: "smallTitle", to: paths.smallPrint },
+      { name: "priceTitle", to: paths.price },
     ],
   },
   {
@@ -83,6 +91,12 @@ const areas: Area[] = [
       { name: "habitTitle", to: paths.habit },
       { name: "wrapTitle", to: paths.paisaStory },
       { name: "tileSavings", to: paths.savings },
+      { name: "spentTitle", to: paths.spent },
+      { name: "lastTitle", to: paths.spent },
+      { name: "repTitle", to: paths.repeats },
+      { name: "waitTitle", to: paths.wait },
+      { name: "datesTitle", to: paths.dates },
+      { name: "dataTitle", to: paths.myData },
     ],
   },
 ]

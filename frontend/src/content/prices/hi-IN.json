@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "डेढ़ सौ रुपये।",
+    "audio_url": "/api/lines/prices/hi-IN/n150?v=19fed8e69982"
+  },
+  "n350": {
+    "text": "साढ़े तीन सौ रुपये।",
+    "audio_url": "/api/lines/prices/hi-IN/n350?v=866d15844cf9"
+  },
+  "n175": {
+    "text": "पौने दो सौ रुपये।",
+    "audio_url": "/api/lines/prices/hi-IN/n175?v=c558b5c56dc9"
+  },
+  "n1250": {
+    "text": "साढ़े बारह सौ रुपये।",
+    "audio_url": "/api/lines/prices/hi-IN/n1250?v=d9c265c1871f"
+  },
+  "n2500": {
+    "text": "ढाई हज़ार रुपये।",
+    "audio_url": "/api/lines/prices/hi-IN/n2500?v=c90e6142eb74"
+  },
+  "n4500": {
+    "text": "साढ़े चार हज़ार रुपये।",
+    "audio_url": "/api/lines/prices/hi-IN/n4500?v=4e3f8e2d40c5"
+  }
+}

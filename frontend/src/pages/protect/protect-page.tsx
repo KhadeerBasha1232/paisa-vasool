@@ -1,10 +1,15 @@
 import type { CSSProperties } from "react"
 import {
   RiAlarmWarningLine,
+  RiCalendarCheckLine,
   RiBillLine,
   RiChatQuoteLine,
   RiChatVoiceLine,
   RiFileList3Line,
+  RiFileSearchLine,
+  RiHandCoinLine,
+  RiHeadphoneLine,
+  RiHourglassLine,
   RiLogoutBoxRLine,
   RiParentLine,
   RiPauseCircleLine,
@@ -12,10 +17,17 @@ import {
   RiPhoneLine,
   RiPriceTag3Line,
   RiQuestionAnswerLine,
+  RiRepeatLine,
   RiScales3Line,
   RiSeedlingLine,
   RiShoppingBag3Line,
+  RiShoppingBasketLine,
+  RiSpeakLine,
   RiTimerLine,
+  RiTranslate2,
+  RiVolumeMuteLine,
+  RiWallet3Line,
+  RiGroupLine,
   type RemixiconComponentType,
 } from "@remixicon/react"
 import { Link } from "react-router"
@@ -46,8 +58,20 @@ const groups: { title: TextKey; tiles: Tile[] }[] = [
       { to: paths.proof, icon: RiFileList3Line, title: "proofTitle", text: "proofText" },
       { to: paths.evidence, icon: RiQuestionAnswerLine, title: "evTitle", text: "evText" },
       { to: paths.offerLetter, icon: RiFileList3Line, title: "tileOffer", text: "tileOfferText" },
+      { to: paths.smallPrint, icon: RiFileSearchLine, title: "smallTitle", text: "smallText" },
       { to: paths.quotes, icon: RiPriceTag3Line, title: "tileQuotes", text: "tileQuotesText" },
       { to: paths.emi, icon: RiPercentLine, title: "tileEmi", text: "tileEmiText" },
+    ],
+  },
+  {
+    title: "groupShop",
+    tiles: [
+      { to: paths.talk, icon: RiTranslate2, title: "talkTitle", text: "talkText" },
+      { to: paths.lines, icon: RiSpeakLine, title: "linesTitle", text: "linesText" },
+      { to: paths.catchPrice, icon: RiHeadphoneLine, title: "earTitle", text: "earText" },
+      { to: paths.price, icon: RiShoppingBasketLine, title: "priceTitle", text: "priceText" },
+      { to: paths.quiet, icon: RiVolumeMuteLine, title: "quietTitle", text: "quietText" },
+      { to: paths.deal, icon: RiHandCoinLine, title: "dealTitle", text: "dealText" },
     ],
   },
   {
@@ -72,11 +96,16 @@ const groups: { title: TextKey; tiles: Tile[] }[] = [
     tiles: [
       { to: paths.promises, icon: RiTimerLine, title: "tilePromises", text: "tilePromisesText" },
       { to: paths.savings, icon: RiSeedlingLine, title: "tileSavings", text: "tileSavingsText" },
+      { to: paths.spent, icon: RiWallet3Line, title: "spentTitle", text: "spentText" },
+      { to: paths.repeats, icon: RiRepeatLine, title: "repTitle", text: "repText" },
+      { to: paths.wait, icon: RiHourglassLine, title: "waitTitle", text: "waitText" },
+      { to: paths.dates, icon: RiCalendarCheckLine, title: "datesTitle", text: "datesText" },
+      { to: paths.split, icon: RiGroupLine, title: "splitTitle", text: "splitText" },
     ],
   },
 ]
 
-/** Every tool for real life, in four groups. */
+/** Every tool for real life, in groups. */
 export default function ProtectPage() {
   const { t } = useLanguage()
   return (

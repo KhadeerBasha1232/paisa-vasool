@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "consent": "This phone will put our words into each other's language. Is that okay?",
+    "how_much": "How much is this in total, with everything?",
+    "too_much": "That's more than I can pay. Can you bring it down a little?",
+    "other_shop": "Another shop gave me a lower price. Can you match it?",
+    "included": "What does this price include? Is anything extra?",
+    "bill": "Please give me a proper bill.",
+    "charge": "What is this charge for? Nobody told me about it before.",
+    "writing": "Please write the price and the date down for me.",
+    "meter": "Please go by the meter.",
+    "think": "I'll think about it and come back."
+  }
+}

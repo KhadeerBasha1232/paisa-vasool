@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "এই ফোন আমাদের কথা একে অপরের ভাষায় বলে দেবে। ঠিক আছে?",
+    "audio_url": "/api/lines/pocket/bn-IN/consent?v=2cc7f5f2ad88"
+  },
+  "how_much": {
+    "text": "সব মিলিয়ে এটার মোট দাম কত?",
+    "audio_url": "/api/lines/pocket/bn-IN/how_much?v=e460194e14f8"
+  },
+  "too_much": {
+    "text": "এটা আমার বাজেটের বেশি। একটু কমাবেন?",
+    "audio_url": "/api/lines/pocket/bn-IN/too_much?v=03c6790f64a1"
+  },
+  "other_shop": {
+    "text": "অন্য দোকানে এর চেয়ে কম দাম বলেছে। আপনি সেই দামে দেবেন?",
+    "audio_url": "/api/lines/pocket/bn-IN/other_shop?v=9c5f6a1191dd"
+  },
+  "included": {
+    "text": "এই দামে কী কী আছে? আলাদা কিছু লাগবে?",
+    "audio_url": "/api/lines/pocket/bn-IN/included?v=928b32e388a3"
+  },
+  "bill": {
+    "text": "আমাকে পাকা বিল দিন।",
+    "audio_url": "/api/lines/pocket/bn-IN/bill?v=09aca7f75caf"
+  },
+  "charge": {
+    "text": "এই টাকাটা কিসের? আগে কেউ বলেনি।",
+    "audio_url": "/api/lines/pocket/bn-IN/charge?v=6afd6e05ca81"
+  },
+  "writing": {
+    "text": "দাম আর তারিখটা লিখে দিন।",
+    "audio_url": "/api/lines/pocket/bn-IN/writing?v=98f3664fb684"
+  },
+  "meter": {
+    "text": "মিটারে চলুন।",
+    "audio_url": "/api/lines/pocket/bn-IN/meter?v=290c6f64b0f8"
+  },
+  "think": {
+    "text": "একটু ভেবে আবার আসব।",
+    "audio_url": "/api/lines/pocket/bn-IN/think?v=7f47a7da11e2"
+  }
+}

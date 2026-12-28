@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "నూట యాభై రూపాయలు.",
+    "audio_url": "/api/lines/prices/te-IN/n150?v=61c52f1f31dc"
+  },
+  "n350": {
+    "text": "మూడు వందల యాభై రూపాయలు.",
+    "audio_url": "/api/lines/prices/te-IN/n350?v=5ea59be6fcf5"
+  },
+  "n175": {
+    "text": "నూట డెబ్బై ఐదు రూపాయలు.",
+    "audio_url": "/api/lines/prices/te-IN/n175?v=2c437209d930"
+  },
+  "n1250": {
+    "text": "పన్నెండు వందల యాభై రూపాయలు.",
+    "audio_url": "/api/lines/prices/te-IN/n1250?v=e4dd6313e212"
+  },
+  "n2500": {
+    "text": "రెండున్నర వేల రూపాయలు.",
+    "audio_url": "/api/lines/prices/te-IN/n2500?v=4223f45a596d"
+  },
+  "n4500": {
+    "text": "నాలుగున్నర వేల రూపాయలు.",
+    "audio_url": "/api/lines/prices/te-IN/n4500?v=d5ef0511a90b"
+  }
+}

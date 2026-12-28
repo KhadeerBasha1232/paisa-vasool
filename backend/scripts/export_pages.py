@@ -11,7 +11,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.api.games import CANCEL_TRAP, EMI_TRAP, REPAIR_DEMO, briefing, levels  # noqa: E402
+from app.api.games import (  # noqa: E402
+    CANCEL_TRAP,
+    EMI_TRAP,
+    POCKET,
+    PRICES,
+    QUIET,
+    REPAIR_DEMO,
+    briefing,
+    levels,
+)
 from app.game import content  # noqa: E402
 
 FOLDER = ROOT / "frontend" / "public" / "data"
@@ -47,6 +56,9 @@ def main() -> None:
             (LINES_FOLDER / "repair-demo", lines(REPAIR_DEMO, language)),
             (LINES_FOLDER / "emi-trap", lines(EMI_TRAP, language)),
             (LINES_FOLDER / "cancel-trap", lines(CANCEL_TRAP, language)),
+            (LINES_FOLDER / "pocket", lines(POCKET, language)),
+            (LINES_FOLDER / "quiet", lines(QUIET, language)),
+            (LINES_FOLDER / "prices", lines(PRICES, language)),
         ):
             file = folder / f"{language}.json"
             if file.is_file() and file.read_text(encoding="utf-8") == text:

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import {
   RiBriefcase4Line,
   RiCloseLine,
+  RiDatabase2Line,
   RiLightbulbLine,
   RiMenuLine,
   RiMicFill,
@@ -41,6 +42,7 @@ export function SiteHeader() {
     { to: paths.progress, text: t("navProgress"), icon: RiSafe2Line, main: true },
     { to: paths.leaderboard, text: t("navBoard"), icon: RiTrophyLine },
     { to: paths.howItWorks, text: t("navHow"), icon: RiLightbulbLine },
+    { to: paths.myData, text: t("dataTitle"), icon: RiDatabase2Line },
   ]
 
   useEffect(() => {

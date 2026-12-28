@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "ಈ ಲ್ಯಾಂಪ್ ₹2,000. ಅಂಗಡಿಯ ಬೆಸ್ಟ್ ಪೀಸ್! ನೀವು ಎಷ್ಟಕ್ಕೆ ತಗೊಳ್ತೀರಾ?",
+    "audio_url": "/api/lines/quiet/kn-IN/open?v=03b7667c86c0"
+  },
+  "drop_1": {
+    "text": "₹1,300? ತಮಾಷೆ ಮಾಡ್ತಿದ್ದೀರಾ! ಸರಿ, ಸರಿ, ₹1,800.",
+    "audio_url": "/api/lines/quiet/kn-IN/drop_1?v=b1e1ef4b8d7c"
+  },
+  "drop_2": {
+    "text": "ಹಲೋ? ಕೇಳಿಸ್ತಾ? ಸರಿ, ₹1,650. ಮನೆಯಲ್ಲಿ ನನಗೆ ಬೈಗುಳ ಗ್ಯಾರಂಟಿ.",
+    "audio_url": "/api/lines/quiet/kn-IN/drop_2?v=3cb255b00080"
+  },
+  "drop_3": {
+    "text": "ಹಾಗೆ ಯಾಕೆ ನೋಡ್ತಿದ್ದೀರಾ? ಏನಾದರೂ ಹೇಳಿ! ₹1,450!",
+    "audio_url": "/api/lines/quiet/kn-IN/drop_3?v=8d5de36f6125"
+  },
+  "drop_4": {
+    "text": "ಸಾಕು! ಈ ಮೌನ ನನ್ನಿಂದ ತಡೆಯೋಕೆ ಆಗಲ್ಲ. ₹1,300, ಲ್ಯಾಂಪ್ ತಗೊಂಡು ಹೋಗಿ!",
+    "audio_url": "/api/lines/quiet/kn-IN/drop_4?v=2c0df2412376"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "This lamp is ₹2,000. Best piece in the shop! You want it for how much?",
+    "audio_url": "/api/lines/quiet/en-IN/open?v=2fcdf46e0b86"
+  },
+  "drop_1": {
+    "text": "₹1,300? Are you joking! Okay, okay, ₹1,800.",
+    "audio_url": "/api/lines/quiet/en-IN/drop_1?v=3d63087bf81c"
+  },
+  "drop_2": {
+    "text": "Hello? Did you hear me? Fine, ₹1,650. I'll get scolded at home for this.",
+    "audio_url": "/api/lines/quiet/en-IN/drop_2?v=7942d3b2ee71"
+  },
+  "drop_3": {
+    "text": "Why are you looking at me like that? Say something! ₹1,450!",
+    "audio_url": "/api/lines/quiet/en-IN/drop_3?v=3591b31010e7"
+  },
+  "drop_4": {
+    "text": "Enough! I can't take this silence. ₹1,300, take the lamp and go!",
+    "audio_url": "/api/lines/quiet/en-IN/drop_4?v=3e4e6f09d5ee"
+  }
+}

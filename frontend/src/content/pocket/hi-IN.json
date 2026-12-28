@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "यह फ़ोन हमारी बातें एक-दूसरे की भाषा में बताएगा। ठीक है?",
+    "audio_url": "/api/lines/pocket/hi-IN/consent?v=1e14ddf8adc9"
+  },
+  "how_much": {
+    "text": "सब मिलाकर यह कुल कितने का है?",
+    "audio_url": "/api/lines/pocket/hi-IN/how_much?v=6abfdd96426e"
+  },
+  "too_much": {
+    "text": "यह मेरे बजट से ज़्यादा है। थोड़ा कम कर देंगे?",
+    "audio_url": "/api/lines/pocket/hi-IN/too_much?v=cde023ee889a"
+  },
+  "other_shop": {
+    "text": "दूसरी दुकान पर इससे कम दाम मिला है। आप उतने में देंगे?",
+    "audio_url": "/api/lines/pocket/hi-IN/other_shop?v=d6fe58a2b7cc"
+  },
+  "included": {
+    "text": "इस दाम में क्या-क्या शामिल है? अलग से कुछ लगेगा?",
+    "audio_url": "/api/lines/pocket/hi-IN/included?v=61fb2a3ace3c"
+  },
+  "bill": {
+    "text": "मुझे पक्का बिल दीजिए।",
+    "audio_url": "/api/lines/pocket/hi-IN/bill?v=474b289261bc"
+  },
+  "charge": {
+    "text": "यह पैसा किस चीज़ का है? पहले किसी ने नहीं बताया।",
+    "audio_url": "/api/lines/pocket/hi-IN/charge?v=a54f7387c687"
+  },
+  "writing": {
+    "text": "दाम और तारीख लिखकर दे दीजिए।",
+    "audio_url": "/api/lines/pocket/hi-IN/writing?v=67ceda3d0db9"
+  },
+  "meter": {
+    "text": "मीटर से चलिए।",
+    "audio_url": "/api/lines/pocket/hi-IN/meter?v=d0af317971a1"
+  },
+  "think": {
+    "text": "सोचकर बताते हैं, शुक्रिया।",
+    "audio_url": "/api/lines/pocket/hi-IN/think?v=58b12ee4ec3e"
+  }
+}

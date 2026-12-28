@@ -79,6 +79,7 @@ Percentage = amount gained ÷ possible gain × 100, minus 10 for each hint.
 | --- | --- | --- | --- |
 | Calls | 5 | 8 | 30 |
 | Uses of each tool | 4 | 12 | 30 |
+| Lines in Talk across two languages | 12 | 36 | 90 |
 | Live scam calls | 2 | 2 | 6 |
 
 Everyone also shares a daily limit, because calls and tools use paid credits. Judges have a separate one. All limits can be changed in `backend/.env`.
@@ -194,5 +195,8 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `GET`, `POST /api/tools/together` | Shows or adds to the total saved by everyone |
 | `GET /api/tools/voice` | Returns the permission line to read aloud |
 | `POST /api/tools/voice` | Speaks one of our lines in the player's voice |
+| `POST /api/talk` | Says one person's words in the other person's language. A line with a changed number has no sound |
+| `POST /api/spent` | Reads what was bought and for how much |
+| `POST /api/small-print` | Finds the costly lines in an agreement or a photo of one |
 
 With the backend running, interactive API docs are at http://localhost:8000/docs.

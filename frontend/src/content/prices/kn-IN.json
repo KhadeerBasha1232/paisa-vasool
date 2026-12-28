@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "ನೂರ ಐವತ್ತು ರೂಪಾಯಿ.",
+    "audio_url": "/api/lines/prices/kn-IN/n150?v=f34627303dc4"
+  },
+  "n350": {
+    "text": "ಮುನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ.",
+    "audio_url": "/api/lines/prices/kn-IN/n350?v=5abe13bbf344"
+  },
+  "n175": {
+    "text": "ನೂರ ಎಪ್ಪತ್ತೈದು ರೂಪಾಯಿ.",
+    "audio_url": "/api/lines/prices/kn-IN/n175?v=4a02e284946d"
+  },
+  "n1250": {
+    "text": "ಸಾವಿರದ ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ.",
+    "audio_url": "/api/lines/prices/kn-IN/n1250?v=c5fbf6102f1b"
+  },
+  "n2500": {
+    "text": "ಎರಡೂವರೆ ಸಾವಿರ ರೂಪಾಯಿ.",
+    "audio_url": "/api/lines/prices/kn-IN/n2500?v=7b413bed7d69"
+  },
+  "n4500": {
+    "text": "ನಾಲ್ಕೂವರೆ ಸಾವಿರ ರೂಪಾಯಿ.",
+    "audio_url": "/api/lines/prices/kn-IN/n4500?v=a008550cefe9"
+  }
+}

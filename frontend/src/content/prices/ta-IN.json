@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "நூற்று ஐம்பது ரூபாய்.",
+    "audio_url": "/api/lines/prices/ta-IN/n150?v=9b7cd39427b5"
+  },
+  "n350": {
+    "text": "முன்னூற்று ஐம்பது ரூபாய்.",
+    "audio_url": "/api/lines/prices/ta-IN/n350?v=cb46e8fd43f0"
+  },
+  "n175": {
+    "text": "நூற்று எழுபத்தைந்து ரூபாய்.",
+    "audio_url": "/api/lines/prices/ta-IN/n175?v=0136c8689a1b"
+  },
+  "n1250": {
+    "text": "ஆயிரத்து இருநூற்று ஐம்பது ரூபாய்.",
+    "audio_url": "/api/lines/prices/ta-IN/n1250?v=c6a01de776fc"
+  },
+  "n2500": {
+    "text": "இரண்டாயிரத்து ஐநூறு ரூபாய்.",
+    "audio_url": "/api/lines/prices/ta-IN/n2500?v=385789b95b1b"
+  },
+  "n4500": {
+    "text": "நாலாயிரத்து ஐநூறு ரூபாய்.",
+    "audio_url": "/api/lines/prices/ta-IN/n4500?v=4e820059f3e3"
+  }
+}

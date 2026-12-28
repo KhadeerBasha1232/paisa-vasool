@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "ଦେଢ଼ଶହ ଟଙ୍କା।",
+    "audio_url": "/api/lines/prices/od-IN/n150?v=30c75e51efc5"
+  },
+  "n350": {
+    "text": "ସାଢ଼େ ତିନିଶହ ଟଙ୍କା।",
+    "audio_url": "/api/lines/prices/od-IN/n350?v=5063ccef7e7c"
+  },
+  "n175": {
+    "text": "ପଉଣେ ଦୁଇଶହ ଟଙ୍କା।",
+    "audio_url": "/api/lines/prices/od-IN/n175?v=4d3c79d25ed1"
+  },
+  "n1250": {
+    "text": "ସାଢ଼େ ବାରଶହ ଟଙ୍କା।",
+    "audio_url": "/api/lines/prices/od-IN/n1250?v=14c6ad210bde"
+  },
+  "n2500": {
+    "text": "ଅଢ଼େଇ ହଜାର ଟଙ୍କା।",
+    "audio_url": "/api/lines/prices/od-IN/n2500?v=1de6480ff6ce"
+  },
+  "n4500": {
+    "text": "ସାଢ଼େ ଚାରି ହଜାର ଟଙ୍କା।",
+    "audio_url": "/api/lines/prices/od-IN/n4500?v=2a37ecf24d2c"
+  }
+}

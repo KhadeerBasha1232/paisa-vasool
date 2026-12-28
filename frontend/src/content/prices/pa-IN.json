@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "ਡੇਢ ਸੌ ਰੁਪਏ।",
+    "audio_url": "/api/lines/prices/pa-IN/n150?v=f5b5c9f42163"
+  },
+  "n350": {
+    "text": "ਸਾਢੇ ਤਿੰਨ ਸੌ ਰੁਪਏ।",
+    "audio_url": "/api/lines/prices/pa-IN/n350?v=288892a2d33e"
+  },
+  "n175": {
+    "text": "ਪੌਣੇ ਦੋ ਸੌ ਰੁਪਏ।",
+    "audio_url": "/api/lines/prices/pa-IN/n175?v=e6afa61c1cd5"
+  },
+  "n1250": {
+    "text": "ਸਾਢੇ ਬਾਰਾਂ ਸੌ ਰੁਪਏ।",
+    "audio_url": "/api/lines/prices/pa-IN/n1250?v=bbe066b48622"
+  },
+  "n2500": {
+    "text": "ਢਾਈ ਹਜ਼ਾਰ ਰੁਪਏ।",
+    "audio_url": "/api/lines/prices/pa-IN/n2500?v=244f0ef49f95"
+  },
+  "n4500": {
+    "text": "ਸਾਢੇ ਚਾਰ ਹਜ਼ਾਰ ਰੁਪਏ।",
+    "audio_url": "/api/lines/prices/pa-IN/n4500?v=0acb68833405"
+  }
+}

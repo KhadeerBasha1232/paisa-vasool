@@ -1,0 +1,42 @@
+{
+  "consent": {
+    "text": "This phone will put our words into each other's language. Is that okay?",
+    "audio_url": "/api/lines/pocket/en-IN/consent?v=4393de3bc3fd"
+  },
+  "how_much": {
+    "text": "How much is this in total, with everything?",
+    "audio_url": "/api/lines/pocket/en-IN/how_much?v=15e89283c92e"
+  },
+  "too_much": {
+    "text": "That's more than I can pay. Can you bring it down a little?",
+    "audio_url": "/api/lines/pocket/en-IN/too_much?v=aac33b06d369"
+  },
+  "other_shop": {
+    "text": "Another shop gave me a lower price. Can you match it?",
+    "audio_url": "/api/lines/pocket/en-IN/other_shop?v=c975e0abe2c9"
+  },
+  "included": {
+    "text": "What does this price include? Is anything extra?",
+    "audio_url": "/api/lines/pocket/en-IN/included?v=5a89875d1385"
+  },
+  "bill": {
+    "text": "Please give me a proper bill.",
+    "audio_url": "/api/lines/pocket/en-IN/bill?v=5c55cc997b0f"
+  },
+  "charge": {
+    "text": "What is this charge for? Nobody told me about it before.",
+    "audio_url": "/api/lines/pocket/en-IN/charge?v=5b57c416a1b5"
+  },
+  "writing": {
+    "text": "Please write the price and the date down for me.",
+    "audio_url": "/api/lines/pocket/en-IN/writing?v=43e3ce076618"
+  },
+  "meter": {
+    "text": "Please go by the meter.",
+    "audio_url": "/api/lines/pocket/en-IN/meter?v=7349e34da475"
+  },
+  "think": {
+    "text": "I'll think about it and come back.",
+    "audio_url": "/api/lines/pocket/en-IN/think?v=ae8b61e9b518"
+  }
+}

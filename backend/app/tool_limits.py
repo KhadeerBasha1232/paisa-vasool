@@ -32,11 +32,16 @@ Tool = Literal[
     "together",
     "research",
     "live",
+    "talk",
+    "spent",
+    "small_print",
 ]
 
 
 # Judges may try the live call a few more times than players
 LIVE_CALLS_PER_JUDGE = 6
+# One talk between two people takes several turns
+TURNS_IN_A_TALK = 3
 
 
 class ToolLimits:
@@ -75,14 +80,15 @@ class ToolLimits:
                 raise LimitReached("The judges' allowance for this tool is used up for today.")
             self._uses.update((own, everyone))
             return
-        if self._uses[everyone] >= settings.tool_uses_per_day:
+        times = TURNS_IN_A_TALK if tool == "talk" else 1
+        if self._uses[everyone] >= settings.tool_uses_per_day * times:
             raise LimitReached("This tool has reached today's limit. Please try again tomorrow.")
         if player.member:
-            if self._uses[own] >= settings.tool_uses_per_member:
+            if self._uses[own] >= settings.tool_uses_per_member * times:
                 raise LimitReached("You've used this enough for today. Come back tomorrow!")
         elif (
-            self._uses[own] >= settings.tool_uses_per_guest
-            or self._uses[address] >= settings.guest_tool_uses_per_address
+            self._uses[own] >= settings.tool_uses_per_guest * times
+            or self._uses[address] >= settings.guest_tool_uses_per_address * times
         ):
             raise GuestLimitReached("You've used today's free tries. Sign up to get more.")
         self._uses.update((own, everyone))

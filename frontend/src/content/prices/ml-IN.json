@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "നൂറ്റി അമ്പത് രൂപ.",
+    "audio_url": "/api/lines/prices/ml-IN/n150?v=bbdb3d5a5a93"
+  },
+  "n350": {
+    "text": "മുന്നൂറ്റി അമ്പത് രൂപ.",
+    "audio_url": "/api/lines/prices/ml-IN/n350?v=564e72bb0dcb"
+  },
+  "n175": {
+    "text": "നൂറ്റി എഴുപത്തിയഞ്ച് രൂപ.",
+    "audio_url": "/api/lines/prices/ml-IN/n175?v=56a633e31ac5"
+  },
+  "n1250": {
+    "text": "ആയിരത്തി ഇരുന്നൂറ്റി അമ്പത് രൂപ.",
+    "audio_url": "/api/lines/prices/ml-IN/n1250?v=130bd066899d"
+  },
+  "n2500": {
+    "text": "രണ്ടായിരത്തി അഞ്ഞൂറ് രൂപ.",
+    "audio_url": "/api/lines/prices/ml-IN/n2500?v=63e89383d880"
+  },
+  "n4500": {
+    "text": "നാലായിരത്തി അഞ്ഞൂറ് രൂപ.",
+    "audio_url": "/api/lines/prices/ml-IN/n4500?v=6fd71dab8762"
+  }
+}

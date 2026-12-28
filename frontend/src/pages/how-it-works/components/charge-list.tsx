@@ -18,6 +18,12 @@ const choices: { name: TextKey; text: TextKey }[] = [
   { name: "nextTitle", text: "chargeNext" },
   { name: "escTitle", text: "chargeEscape" },
   { name: "immTitle", text: "chargeFamily" },
+  { name: "talkTitle", text: "chargeTalk" },
+  { name: "smallTitle", text: "chargeSmall" },
+  { name: "quietTitle", text: "chargeQuiet" },
+  { name: "spentTitle", text: "chargeSpent" },
+  { name: "repTitle", text: "chargeRepeats" },
+  { name: "waitTitle", text: "chargeWait" },
 ]
 
 /** The parts that never happen on their own. */

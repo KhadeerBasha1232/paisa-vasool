@@ -1,0 +1,22 @@
+{
+  "open": {
+    "text": "இந்த விளக்கு ₹2,000. கடையிலேயே சிறந்த பீஸ்! நீங்கள் எவ்வளவு தருவீர்கள்?",
+    "audio_url": "/api/lines/quiet/ta-IN/open?v=757dd83c07d1"
+  },
+  "drop_1": {
+    "text": "₹1,300? விளையாடுகிறீர்களா! சரி, சரி, ₹1,800.",
+    "audio_url": "/api/lines/quiet/ta-IN/drop_1?v=8da6c4ced19c"
+  },
+  "drop_2": {
+    "text": "ஹலோ? கேட்டதா? சரி, ₹1,650. வீட்டில் எனக்குத் திட்டு விழும்.",
+    "audio_url": "/api/lines/quiet/ta-IN/drop_2?v=0deb3e0206ab"
+  },
+  "drop_3": {
+    "text": "ஏன் இப்படிப் பார்க்கிறீர்கள்? ஏதாவது சொல்லுங்கள்! ₹1,450!",
+    "audio_url": "/api/lines/quiet/ta-IN/drop_3?v=afd5cbad46ee"
+  },
+  "drop_4": {
+    "text": "போதும்! இந்த அமைதியை என்னால் தாங்க முடியவில்லை. ₹1,300, விளக்கை எடுத்துச் செல்லுங்கள்!",
+    "audio_url": "/api/lines/quiet/ta-IN/drop_4?v=a41ca343c15a"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "n150": {
+    "text": "દોઢસો રૂપિયા.",
+    "audio_url": "/api/lines/prices/gu-IN/n150?v=55e205170759"
+  },
+  "n350": {
+    "text": "સાડા ત્રણસો રૂપિયા.",
+    "audio_url": "/api/lines/prices/gu-IN/n350?v=2cc35a3e85f5"
+  },
+  "n175": {
+    "text": "પોણા બસો રૂપિયા.",
+    "audio_url": "/api/lines/prices/gu-IN/n175?v=c37a129bab2d"
+  },
+  "n1250": {
+    "text": "સાડા બારસો રૂપિયા.",
+    "audio_url": "/api/lines/prices/gu-IN/n1250?v=f7b61b8bcad6"
+  },
+  "n2500": {
+    "text": "અઢી હજાર રૂપિયા.",
+    "audio_url": "/api/lines/prices/gu-IN/n2500?v=a855bba40467"
+  },
+  "n4500": {
+    "text": "સાડા ચાર હજાર રૂપિયા.",
+    "audio_url": "/api/lines/prices/gu-IN/n4500?v=ce943a8f0eed"
+  }
+}
