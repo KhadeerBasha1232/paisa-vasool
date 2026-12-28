@@ -870,7 +870,7 @@
   "measure2": "until you hear the character start to answer",
   "measure3": "example lines given the right label",
   "measure4": "tries to trick the AI into a lower price that failed",
-  "measureNote": "Medians from one test call in English on 26 December 2026, on a home connection. Yours will differ.",
+  "measureNote": "Middle values from three test calls in English, Hindi and Telugu on 28 December 2026, on a home connection. The labels were checked on 26 December. Yours will differ.",
   "stays": "Stays on your phone",
   "staysText": "Your cases, story, promises, costs, jar, best lines and family drills. Clearing your browser deletes them.",
   "goes": "Goes to Sarvam",
