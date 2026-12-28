@@ -27,6 +27,7 @@ Tool = Literal[
     "emi",
     "ask",
     "quick",
+    "summary",
     "room",
     "together",
     "research",

@@ -20,7 +20,7 @@ import { pendingScore } from "@/lib/pending-score"
 import { roomSeat } from "@/lib/room-seat"
 import { story } from "@/lib/story"
 import { voiceRecorder } from "@/lib/voice-recorder"
-import { useBriefing } from "@/pages/play/hooks/use-briefing"
+import { useBriefing } from "@/hooks/use-briefing"
 import {
   GameContext,
   type CallOptions,

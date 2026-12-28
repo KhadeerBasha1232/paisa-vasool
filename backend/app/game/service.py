@@ -31,8 +31,6 @@ TURN_WAIT_SECONDS = 40
 MAX_PLAYER_CHARACTERS = 500
 # A second try takes about half a second and usually beats repeating a written line
 REPLY_ATTEMPTS = 2
-# Calls where a moment can be tried again with another sentence
-REPLAY_LEVELS = ("landlord",)
 # Tries at a suggested line in one call
 MAX_PRACTICE = 6
 
@@ -355,7 +353,8 @@ def _public_line(session: Session) -> str:
 def _checkpoint(session: Session) -> checkpoints.Checkpoint | None:
     """How things stand now, in the calls that can be tried again."""
     level = session.level
-    if level.id not in REPLAY_LEVELS or level.hard or session.in_room:
+    # Rehearsals hold the player's own facts, so nothing of theirs is kept
+    if level.kind != "negotiation" or level.partner or level.hard or session.in_room:
         return None
     return checkpoints.Checkpoint(
         session.id,

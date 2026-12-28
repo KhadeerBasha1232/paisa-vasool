@@ -30,6 +30,7 @@ import {
 } from "@/lib/repair-demo"
 import { toolErrorKey } from "@/lib/tool-error"
 import { FindingCard } from "@/pages/protect/components/finding-card"
+import { LiveRound } from "@/pages/protect/components/live-round"
 import { SavingsReceipt } from "@/pages/protect/components/savings-receipt"
 import { usePreparedVoice } from "@/pages/protect/hooks/use-prepared-voice"
 import { paths } from "@/routes/paths"
@@ -182,7 +183,7 @@ export default function DemoPage() {
           mood={stage === "receipt" && !gaveUp ? "happy" : isTalking ? "hurt" : "warm"}
           title={t("proofRepair")}
           text={t("proofSample")}
-          privacy={isTalking ? t("writePrivacy") : undefined}
+          privacy={isTalking || stage === "receipt" ? t("writePrivacy") : undefined}
         >
           <div className="flex w-full items-center gap-3 text-sm font-medium">
             {t("stepOf", { step: stages.indexOf(stage) + 1, total: stages.length })}
@@ -391,6 +392,7 @@ export default function DemoPage() {
                 </PillLink>
               </div>
               <UnderTheHood steps={[SAMPLE, RULES]} />
+              <LiveRound />
             </>
           )}
         </ToolCard>

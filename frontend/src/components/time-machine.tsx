@@ -13,7 +13,6 @@ import { formatRupees } from "@/lib/format-rupees"
 import { newId } from "@/lib/new-id"
 import { toolErrorKey } from "@/lib/tool-error"
 import { cn } from "@/lib/utils"
-import type { PlayedTurn } from "@/pages/play/hooks/use-game"
 import type { Replay, ReplayOutcome } from "@/types/game"
 
 const MAX_WORDS = 60
@@ -36,7 +35,13 @@ function Outcome({ title, before, outcome }: { title: string; before: number; ou
 }
 
 /** One moment of the call, played again with another sentence. The score is already final. */
-export function TimeMachine({ level, turns }: { level: string; turns: PlayedTurn[] }) {
+export function TimeMachine({
+  level,
+  turns,
+}: {
+  level: string
+  turns: { said: string; checkpoint?: string }[]
+}) {
   const { t } = useLanguage()
   // The server keeps the last three moments
   const moments = turns.filter(({ checkpoint }) => checkpoint).slice(-3)

@@ -18,6 +18,7 @@ import { LevelGrid } from "@/components/level-grid"
 import { MessageWriter } from "@/components/message-writer"
 import { PillButton } from "@/components/pill-button"
 import { PillLink } from "@/components/pill-link"
+import { TimeMachine } from "@/components/time-machine"
 import { useAuth } from "@/hooks/use-auth"
 import { useCountUp } from "@/hooks/use-count-up"
 import { useLanguage, type TextKey } from "@/hooks/use-language"
@@ -32,10 +33,10 @@ import { ComicStrip } from "@/pages/play/components/comic-strip"
 import { DuelResult } from "@/pages/play/components/duel-result"
 import { RealLifeCard } from "@/pages/play/components/real-life-card"
 import { ResultMoves } from "@/pages/play/components/result-moves"
+import { SameCall } from "@/pages/play/components/same-call"
 import { SavePrompt } from "@/pages/play/components/save-prompt"
 import { ScamLesson } from "@/pages/play/components/scam-lesson"
 import { StyleReport } from "@/pages/play/components/style-report"
-import { TimeMachine } from "@/pages/play/components/time-machine"
 import { Thoughts } from "@/pages/play/components/thoughts"
 import { useGame } from "@/pages/play/hooks/use-game"
 import { paths } from "@/routes/paths"
@@ -246,6 +247,9 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
 
         <div className="flex min-w-0 flex-col gap-8">
           {result.lesson && <ScamLesson lesson={result.lesson} signs={result.signs ?? []} />}
+          {briefing.kind === "negotiation" && !duel && !room && (
+            <SameCall level={briefing.id} result={result} />
+          )}
           <ResultMoves result={result} />
           {!isScam && <CoachReport level={briefing.id} result={result} />}
           {!duel && <TimeMachine level={briefing.id} turns={turns} />}

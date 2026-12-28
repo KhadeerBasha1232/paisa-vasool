@@ -15,6 +15,7 @@ import { formatRupees } from "@/lib/format-rupees"
 import { MoneyJar } from "@/pages/progress/components/money-jar"
 import { OutcomeList } from "@/pages/progress/components/outcome-list"
 import { PaisaStoryBanner } from "@/pages/progress/components/paisa-story-banner"
+import { WeeklyReport } from "@/pages/progress/components/weekly-report"
 import { paths } from "@/routes/paths"
 
 /** The money jar, the badges and everything won so far. */
@@ -32,6 +33,7 @@ export default function ProgressPage() {
       </header>
 
       <MoneyJar />
+      <WeeklyReport />
       <OutcomeList />
 
       {account ? (

@@ -33,6 +33,15 @@ export function monthAfter(start: string, steps: number) {
   return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}`
 }
 
+/** What is paid this month: the lower price while it lasts, then the later one if it is known */
+export function priceNow(normal: number, change?: PriceChange, now = new Date()) {
+  if (!change) return normal
+  const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`
+  if (month < change.start) return normal
+  if (month < monthAfter(change.start, change.months)) return change.price
+  return change.later ?? normal
+}
+
 /** What was saved in one month, never below zero */
 export function savedIn(normal: number, paid: number) {
   return toRupees(Math.max(0, toPaise(normal) - toPaise(paid)))

@@ -28,6 +28,7 @@ const areas: Area[] = [
       { name: "levelsTitle", to: paths.levels },
       { name: "timeTitle", to: paths.briefing("landlord") },
       { name: "coachMe", to: paths.levels },
+      { name: "roundAgainTitle", to: paths.levels },
       { name: "theySpeak", to: paths.briefing("landlord") },
       { name: "trapTitle", to: paths.emiPractice },
       { name: "escTitle", to: paths.escape },
@@ -56,6 +57,7 @@ const areas: Area[] = [
       { name: "evTitle", to: paths.evidence },
       { name: "proofTitle", to: paths.proof },
       { name: "proofTry", to: paths.demo },
+      { name: "roundLiveTitle", to: paths.demo },
       { name: "hoodTitle", to: paths.demo },
       { name: "tileQuotes", to: paths.quotes },
       { name: "tileEmi", to: paths.emi },
@@ -77,6 +79,7 @@ const areas: Area[] = [
     title: "navProgress",
     features: [
       { name: "jarTitle", to: paths.progress },
+      { name: "weekTitle", to: paths.progress },
       { name: "habitTitle", to: paths.habit },
       { name: "wrapTitle", to: paths.paisaStory },
       { name: "tileSavings", to: paths.savings },

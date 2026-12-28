@@ -16,6 +16,8 @@ import type {
   Offer,
   QuickAnswer,
   QuickRound,
+  SpokenSummaryAnswer,
+  SummaryFigures,
   ScamCheck,
   Translation,
   TranslationReview,
@@ -105,6 +107,10 @@ export const toolsApi = {
   /** The names in the player's language. Null where one couldn't be kept exact. */
   namesIn: (names: string[], language: LanguageCode) =>
     api.post<(string | null)[]>(endpoints.namesIn, { body: { names, language } }),
+
+  /** Our own sentences with these figures in them, read aloud */
+  speakSummary: (about: SummaryFigures, language: LanguageCode) =>
+    api.post<SpokenSummaryAnswer>(endpoints.summary, { body: { about, language } }),
 
   readOffer: (picture: Blob) => api.post<Offer>(endpoints.offer, { body: form({ picture }) }),
 

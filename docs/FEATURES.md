@@ -1,0 +1,56 @@
+# Everything in Paisa Vasool
+
+The short version is in the [README](../README.md). This page lists every feature and what it does.
+
+## Practise
+
+| Feature | What it does |
+| --- | --- |
+| 17 characters | Negotiations, a boss fight, a swapped-sides level, five practice scam calls and your own situation |
+| First Year in the City | A year of money moments on one wallet. Your calls decide how it ends |
+| [One-minute gym](https://paisa-vasool-sarvam.vercel.app/quick) | Six lines, ten seconds each, with a skill map that grows |
+| Coach | Shows your turning point and how you spoke, and lets you say a missed line again |
+| Go back to one moment | After a negotiation, pick one of your last three turns and say something else. Both results are shown side by side. It runs on a copy, so your score stays the same |
+| This call, before and after | Play the same call twice and see your first try beside this one: the money, the score and your best line |
+| Coach me | A hint that says how they are avoiding an answer, gives you a line to say and lets you practise it in private first. It uses no turn |
+| Two languages in one call | Speak Telugu while the landlord answers in Hindi, or the other way round. Hints stay in your language |
+| [The smaller EMI](https://paisa-vasool-sarvam.vercel.app/protect/emi/practice) | A salesperson drops ₹2,900 a month to ₹2,400. Ask for how many months and you find it costs ₹8,400 more. Saying no is a win |
+| [Leave or stay?](https://paisa-vasool-sarvam.vercel.app/protect/escape) | You want to cancel a ₹499 plan and they offer ₹299. Ask what happens after three months, about a lock-in and about fees, then see what each choice costs over a year. Cancelling is a win |
+| [On your own](https://paisa-vasool-sarvam.vercel.app/passport) | Shows which skills you used in a new situation without help. Only the first answer to each situation counts, and anything done after a hint is marked as helped |
+| Party room | One big screen, up to eight phones, everyone against the same character |
+| Make a challenge | Build a stubborn character for a friend and share the link |
+| [31-day challenge](https://paisa-vasool-sarvam.vercel.app/31-days) | One small money task a day |
+
+## My Case
+
+Tell it about a real money problem once. It writes a plan from your own facts, lets you rehearse the call, gives you a cue card for the real one, and records what you saved. You check and correct the form before anything is planned. A case that began with a bill keeps it, so you can compare the new bill when it arrives. A case can also close with nothing saved.
+
+If talking didn't settle it, **What can I do next?** puts your facts and dates in order, lists the proof to collect and writes a complaint from your own words, which you can edit and translate. It never files anything for you.
+
+Every real saving has its own line in the money jar, marked as your own word or as two bills you checked. Correcting a case changes its line instead of adding another. Practice money and samples never go in.
+
+**Your money week** adds up the last seven days and the next seven: savings, money that came back, promises due or late, and monthly costs. It can be read aloud. Only the totals are sent for that, never names.
+
+**Research my case** sends a Sarvam agent to official Indian websites and returns a short brief: what the rule says, what to do, what to keep ready and the pages it used. Each step links to the page it came from. Advice with no page behind it is listed separately and says so.
+
+## Protect
+
+| Tool | What it does |
+| --- | --- |
+| Scam check | Finds warning signs in a message or screenshot, then offers a made-up practice call with the same trick, for you or someone at home. Only the kind of trick picks the call |
+| Live scam call | A made-up scammer rings and you just talk, with no button to hold. English for now |
+| Pause before you pay | Four questions before you send money. Works without AI |
+| [Proof of Savings](https://paisa-vasool-sarvam.vercel.app/protect/proof) | Upload or type two bills. Check each row next to the photo, then say whether the work was the same. If some of it was dropped, only the difference on the same work counts, and if you're not sure nothing goes in the jar. Renamed items are suggested, even across languages, and joined only when you agree. Share the receipt as a picture with only the totals and the change. The comparison cannot authenticate either bill. |
+| Bill check | Cover private details on your own device, then the bill is read and each row is marked on the photo. Correct a row by typing or saying "the labour is 350, not 850". Plain code adds it up again, and you choose which findings to ask about. Those go into a case |
+| [What did you agree to?](https://paisa-vasool-sarvam.vercel.app/protect/evidence) | Puts the quote, what changed later and the final bill side by side. It reads a chat, voice note or screenshot and shows the words each amount came from. An extra amount counts only when you say you agreed to it, and the rest is called unexplained, never wrong |
+| Offer letter | Splits yearly pay into what is fixed, what depends on targets and what comes once |
+| Compare quotes | Reads two or three quotes, with installation, delivery, tax and warranty. You choose what matters most: full cost, warranty or delivery. A quote with something missing shows "at least", can't be called cheapest and gives you the question to ask. Item names can be shown in your language beside the originals. A spoken summary says which quote fits and what to ask first |
+| EMI and loan check | Say an offer or fill it in. Plain code shows the total, the extra and the real yearly interest, then you can rehearse asking for less. A fee you weren't told about stays unknown, not ₹0. Filling it in works without AI |
+| Know your rights | 13 short cards, each with the official page it came from |
+| Family scam drill | Sends someone you love a practice scam call in their language |
+| Excuse buster | Gives a calm answer to an excuse, and a question to ask next |
+| Write my message | Turns what you say into a polite message, in their language if you like. The translation is compared with your words: who pays whom, the amount, the date, conditions and any "no". If they may differ, you check it before you can copy it |
+| Promise tracker | Who owes whom, how much and by when. A message, voice note or screenshot can fill it in. A vague date stays empty, a promise never lowers what is owed, and part payments can be added and undone. Money that comes back is shown apart from savings |
+| Savings finder | What each monthly cost takes in a year. If you get a lower price, each month counts only after you check what you really paid |
+
+You can also tap the mic on any page and say what you need. **Ask Paisa** opens the right place.

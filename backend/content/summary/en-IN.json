@@ -1,0 +1,24 @@
+{
+  "lines": {
+    "week": "Here is your money week.",
+    "saved": "You saved {amount} by speaking up.",
+    "nothing_saved": "No new savings this week. One short practice call is a good start.",
+    "recovered": "{amount} of your own money came back.",
+    "due_in": "People have promised you {amount} in the next seven days.",
+    "late": "{amount} is late. Send a polite reminder today.",
+    "due_out": "You need to pay {amount} in the next seven days.",
+    "monthly": "Your monthly costs come to {amount}.",
+    "no_best": "It's too early to choose a quote.",
+    "best_low": "Quote {place} has the lowest full cost, {value}.",
+    "best_long": "Quote {place} has the longest warranty. Months: {value}.",
+    "best_fast": "Quote {place} comes the soonest. Days: {value}.",
+    "ask": "For quote {place}, first ask about: {parts}.",
+    "gap": "The gap between the lowest and the highest is {amount}.",
+    "match": "You can ask the others to match {amount}.",
+    "installation": "installation",
+    "delivery": "delivery",
+    "tax": "tax",
+    "warranty": "the warranty",
+    "days": "the delivery date"
+  }
+}

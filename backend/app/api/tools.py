@@ -12,10 +12,19 @@ from app import steps, together, usage
 from app.api.games import CurrentPlayer
 from app.api.uploads import read_audio, read_picture
 from app.db import DatabaseUnavailable
-from app.game import bill_check, bill_rows, content, scam_signs
+from app.game import bill_check, bill_rows, content, scam_signs, summary
 from app.game.sessions import GuestLimitReached, LimitReached, Player
 from app.game.text import hide_long_numbers
-from app.sarvam import bills, client, commitments, matching, messages, own_voice, scam_check
+from app.sarvam import (
+    bills,
+    client,
+    commitments,
+    matching,
+    messages,
+    own_voice,
+    scam_check,
+    voices,
+)
 from app.sarvam.client import SarvamError
 from app.tool_limits import Tool, tool_limits
 
@@ -116,6 +125,28 @@ async def check_translation(body: TranslationPair, player: CurrentPlayer) -> dic
     """Compares the two messages again after the player corrected the translation."""
     await count_use("message", player)
     return await commitments.review(body.original, body.translated)
+
+
+class SummaryRequest(BaseModel):
+    """Only amounts and counts. No names, so nothing says whose money it is."""
+
+    language: Language
+    about: summary.WeekFigures | summary.QuoteFigures = Field(discriminator="kind")
+
+
+@router.post("/summary")
+async def speak_summary(body: SummaryRequest, player: CurrentPlayer) -> dict[str, Any]:
+    """Reads our own sentences aloud with the player's figures in them. No model writes any."""
+    text = summary.write(body.about, body.language)
+    await count_use("summary", player)
+    with steps.collect() as used:
+        steps.note("rules")
+        try:
+            sound = await voices.speak(text, voice="coach", language=body.language, mood="calm")
+        except SarvamError:
+            # The words are enough
+            sound = b""
+    return {"text": text, "audio": base64.b64encode(sound).decode() or None, "steps": used}
 
 
 @router.post("/bill")

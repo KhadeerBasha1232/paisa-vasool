@@ -31,6 +31,7 @@ export const endpoints = {
   matchNames: "/tools/match-names",
   namesIn: "/tools/names-in",
   offer: "/tools/offer",
+  summary: "/tools/summary",
   rightsFind: "/rights/find",
   repairDemo: "/repair-demo",
   excuse: "/excuse",

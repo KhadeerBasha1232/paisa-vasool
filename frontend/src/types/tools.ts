@@ -181,3 +181,36 @@ export interface QuickAnswer {
   /** Only for an exercise */
   better?: string
 }
+
+/** What a spoken summary is made from. Only figures, so no name ever leaves the device. */
+export interface WeekFigures {
+  kind: "week"
+  saved: number
+  recovered: number
+  due_in: number
+  due_out: number
+  late: number
+  monthly: number
+}
+
+export interface QuoteFigures {
+  kind: "quotes"
+  priority: "low" | "long" | "fast"
+  /** Counted from 1, or null while nothing can be called the best */
+  best: number | null
+  cost: number | null
+  warranty_months: number | null
+  days: number | null
+  gap: number | null
+  lowest: number | null
+  ask: { place: number; parts: (QuotePart | "warranty" | "days")[] }[]
+}
+
+export type SummaryFigures = WeekFigures | QuoteFigures
+
+export interface SpokenSummaryAnswer {
+  text: string
+  /** Base64 MP3, or null for the words only */
+  audio: string | null
+  steps: WorkStep[]
+}

@@ -3,6 +3,7 @@ import { RiArrowRightLine } from "@remixicon/react"
 
 import { ChoiceRow } from "@/components/choice-row"
 import { PillButton } from "@/components/pill-button"
+import { SpokenSummary } from "@/components/spoken-summary"
 import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { useLanguage } from "@/hooks/use-language"
@@ -142,6 +143,26 @@ export default function QuotesPage() {
                 onChange={(same) => change({ ...quote, same })}
               />
             ))}
+            {priority && (
+              <SpokenSummary
+                about={{
+                  kind: "quotes",
+                  priority,
+                  best: best === null ? null : best + 1,
+                  cost: best === null ? null : costs[best].amount,
+                  warranty_months: best === null ? null : quotes[best].terms.warranty_months,
+                  days: best === null ? null : quotes[best].days,
+                  gap: isFair ? highest - lowest : null,
+                  lowest: isFair ? lowest : null,
+                  ask: quotes
+                    .map((quote, place) => ({
+                      place: place + 1,
+                      parts: missingIn(quote, priority),
+                    }))
+                    .filter(({ parts }) => parts.length > 0),
+                }}
+              />
+            )}
             {items.length > 0 && <QuoteItems items={items} nameOf={nameOf} />}
             {isFair && highest > lowest && (
               <>
