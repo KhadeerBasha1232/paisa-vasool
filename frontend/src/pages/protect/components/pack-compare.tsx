@@ -9,6 +9,7 @@ import { useLanguage, type TextKey } from "@/hooks/use-language"
 import { formatExact } from "@/lib/format-rupees"
 import { comparePacks, shownPer, units, type Pack, type Unit } from "@/lib/shop-price"
 import { cn } from "@/lib/utils"
+import { JustEnough } from "@/pages/protect/components/checks/just-enough"
 
 const MAX_PACKS = 4
 const names: Record<Unit, TextKey> = {
@@ -111,6 +112,7 @@ export function PackCompare() {
           ))}
         </ol>
       )}
+      <JustEnough packs={packs} onPacks={setPacks} />
     </div>
   )
 }

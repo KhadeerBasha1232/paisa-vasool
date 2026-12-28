@@ -58,3 +58,24 @@ export function nextStage(
   if (move === "two") return { stage: "count", showCards: true }
   return { stage: "reply", showCards: false }
 }
+
+/** The highest new charge that still leaves what the player wants to keep. Below zero, no charge does. */
+export const feeCeiling = (goal: number) => LABOUR - goal
+
+/** A friend's "we saved this much", with what was really taken off and added */
+export interface Bluff {
+  removed: number
+  added: number
+}
+
+/** Seeing the new charge and doing the sum are two skills, so each is judged on its own. */
+export function judgeBluff(
+  { removed, added }: Bluff,
+  answer: { agrees: boolean; sawAdded: boolean; amount: number | null }
+) {
+  const isTrue = added === 0
+  return {
+    spotted: answer.agrees === isTrue && (isTrue || answer.sawAdded),
+    counted: answer.agrees ? isTrue : answer.amount === removed - added,
+  }
+}

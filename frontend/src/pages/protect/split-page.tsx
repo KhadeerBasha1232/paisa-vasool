@@ -17,6 +17,7 @@ import { toPaise, toRupees } from "@/lib/paise"
 import { dayFromNow, promises } from "@/lib/promises"
 import { whatsAppLink } from "@/lib/share"
 import { equalShares } from "@/lib/split-bill"
+import { DishShares } from "@/pages/protect/components/checks/dish-shares"
 import { paths } from "@/routes/paths"
 
 const MAX_PEOPLE = 11
@@ -181,6 +182,16 @@ export default function SplitPage() {
           )}
         </div>
       </ToolCard>
+      <DishShares
+        onUse={(bill, others) =>
+          change(() => {
+            setTotal(bill)
+            setWay("own")
+            setPeople(others.length ? others.map((one) => ({ id: newId(), ...one })) : [person()])
+            window.scrollTo({ top: 0, behavior: "smooth" })
+          })
+        }
+      />
     </ToolPage>
   )
 }

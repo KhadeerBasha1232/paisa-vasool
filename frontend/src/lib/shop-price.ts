@@ -14,6 +14,13 @@ const sizes: Record<Unit, { family: Family; times: number }> = {
 }
 export const shownPer: Record<Family, number> = { g: 100, ml: 100, piece: 1 }
 
+/** A size in grams, millilitres or pieces, so that two packs can be put together */
+export function inSmallest(size: number, unit: Unit) {
+  const { family, times } = sizes[unit]
+  // Without rounding, 0.3 kg would be a hair more than 300 g
+  return { family, size: Math.round(size * times * 1000) / 1000 }
+}
+
 export interface Pack {
   price: number | null
   size: number | null

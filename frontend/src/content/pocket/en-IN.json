@@ -38,5 +38,21 @@
   "think": {
     "text": "I'll think about it and come back.",
     "audio_url": "/api/lines/pocket/en-IN/think?v=ae8b61e9b518"
+  },
+  "each_or_all": {
+    "text": "Is that price for each person or for all of us together?",
+    "audio_url": "/api/lines/pocket/en-IN/each_or_all?v=85d0c2a275bf"
+  },
+  "reweigh": {
+    "text": "Please weigh it without the container.",
+    "audio_url": "/api/lines/pocket/en-IN/reweigh?v=602000316f08"
+  },
+  "same_warranty": {
+    "text": "Can you keep the same warranty at this price?",
+    "audio_url": "/api/lines/pocket/en-IN/same_warranty?v=41bf3cf0527d"
+  },
+  "install_charge": {
+    "text": "What is the full installation charge?",
+    "audio_url": "/api/lines/pocket/en-IN/install_charge?v=47c50aa1bd69"
   }
 }

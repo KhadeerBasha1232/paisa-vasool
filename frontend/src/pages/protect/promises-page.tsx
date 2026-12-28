@@ -2,6 +2,7 @@ import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { useLanguage } from "@/hooks/use-language"
 import { usePromises } from "@/lib/promises"
+import { DepositTally } from "@/pages/protect/components/checks/deposit-tally"
 import { PromiseCard } from "@/pages/protect/components/promise-card"
 import { PromiseForm } from "@/pages/protect/components/promise-form"
 
@@ -28,6 +29,7 @@ export default function PromisesPage() {
           ))}
         </ul>
       )}
+      <DepositTally />
     </ToolPage>
   )
 }

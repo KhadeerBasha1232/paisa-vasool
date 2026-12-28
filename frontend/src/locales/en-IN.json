@@ -1500,6 +1500,8 @@
   "micSends": "Stop talking and it sends itself.",
   "tapTalk": "Tap to talk",
   "chargeHands": "Your phone hears when you stop and sends the clip. It measures loudness itself, and nothing is sent before you finish. You can always tap to send sooner.",
+  "chkTitle": "Small money checks",
+  "chargeChecks": "Code does every sum. A model only suggests what a spoken price was for, and you confirm it. Examples, guesses and comparisons never go in your jar.",
   "bargAgreed": "We agreed on a price",
   "bargFinal": "What price did you agree on?",
   "bargPaid": "Did you really buy it at this price? Then keep the difference in your jar.",

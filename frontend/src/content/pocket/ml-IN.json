@@ -38,5 +38,21 @@
   "think": {
     "text": "ആലോചിച്ചിട്ട് വീണ്ടും വരാം.",
     "audio_url": "/api/lines/pocket/ml-IN/think?v=33107eeec3b6"
+  },
+  "each_or_all": {
+    "text": "ഈ വില ഒരാൾക്കാണോ അതോ ഞങ്ങൾക്കെല്ലാവർക്കും കൂടിയാണോ?",
+    "audio_url": "/api/lines/pocket/ml-IN/each_or_all?v=5cc965427514"
+  },
+  "reweigh": {
+    "text": "പാത്രം ഇല്ലാതെ തൂക്കിത്തരൂ.",
+    "audio_url": "/api/lines/pocket/ml-IN/reweigh?v=b8936e9be399"
+  },
+  "same_warranty": {
+    "text": "ഈ വിലയ്ക്ക് വാറന്റി പഴയതുപോലെ തന്നെ തരാമോ?",
+    "audio_url": "/api/lines/pocket/ml-IN/same_warranty?v=c14f7f720983"
+  },
+  "install_charge": {
+    "text": "ഇത് സ്ഥാപിക്കാൻ ആകെ എത്ര ചെലവാകും?",
+    "audio_url": "/api/lines/pocket/ml-IN/install_charge?v=a280cf5e17a2"
   }
 }

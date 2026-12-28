@@ -38,5 +38,21 @@
   "think": {
     "text": "ఆలోచించి మళ్ళీ వస్తాను.",
     "audio_url": "/api/lines/pocket/te-IN/think?v=8e54a9dc3485"
+  },
+  "each_or_all": {
+    "text": "ఈ ధర ఒక్కరికా లేక మా అందరికీ కలిపా?",
+    "audio_url": "/api/lines/pocket/te-IN/each_or_all?v=b1b83d4bb282"
+  },
+  "reweigh": {
+    "text": "డబ్బా లేకుండా తూకం వేసి ఇవ్వండి.",
+    "audio_url": "/api/lines/pocket/te-IN/reweigh?v=42a5e2039d03"
+  },
+  "same_warranty": {
+    "text": "ఈ ధరకు వారంటీ ముందులాగే ఇస్తారా?",
+    "audio_url": "/api/lines/pocket/te-IN/same_warranty?v=ac52468e8e98"
+  },
+  "install_charge": {
+    "text": "దీన్ని బిగించడానికి మొత్తం ఖర్చు ఎంత?",
+    "audio_url": "/api/lines/pocket/te-IN/install_charge?v=18ed65fec2e7"
   }
 }

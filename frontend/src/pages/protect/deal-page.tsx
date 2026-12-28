@@ -20,6 +20,8 @@ import { toPaise, toRupees } from "@/lib/paise"
 import { dayFromNow, promises } from "@/lib/promises"
 import { downloadFile, shareText } from "@/lib/share"
 import { showDay } from "@/lib/show-day"
+import { ChangeCheck } from "@/pages/protect/components/checks/change-check"
+import { ReadBack } from "@/pages/protect/components/checks/read-back"
 
 interface Row {
   label: TextKey
@@ -169,6 +171,15 @@ export default function DealPage() {
         )}
       </ToolCard>
 
+      <ReadBack
+        onUse={({ total, paid: advance, day: finish }) => {
+          setPrice(total)
+          setPaid(advance)
+          setDay(finish)
+          setSaved(false)
+        }}
+      />
+
       {ready && (
         <section className="flex animate-rise-in flex-col gap-4 rounded-xl border bg-card p-5 sm:p-6">
           <h2 ref={title} className="heading text-3xl">
@@ -206,6 +217,7 @@ export default function DealPage() {
           </div>
         </section>
       )}
+      <ChangeCheck language={theirs} />
     </ToolPage>
   )
 }

@@ -38,5 +38,21 @@
   "think": {
     "text": "ଭାବିକି ପୁଣି ଆସିବି।",
     "audio_url": "/api/lines/pocket/od-IN/think?v=cde3637f55b6"
+  },
+  "each_or_all": {
+    "text": "ଏହି ଦାମ୍ ଜଣକ ପାଇଁ ନା ଆମ ସମସ୍ତଙ୍କ ପାଇଁ ମିଶାଇ?",
+    "audio_url": "/api/lines/pocket/od-IN/each_or_all?v=cc63c50794ab"
+  },
+  "reweigh": {
+    "text": "ଡବା ବିନା ଓଜନ କରି ଦିଅନ୍ତୁ।",
+    "audio_url": "/api/lines/pocket/od-IN/reweigh?v=72c7ba98e1e8"
+  },
+  "same_warranty": {
+    "text": "ଏହି ଦାମରେ ୱାରେଣ୍ଟି ଆଗ ପରି ରଖିବେ କି?",
+    "audio_url": "/api/lines/pocket/od-IN/same_warranty?v=28da9b28218e"
+  },
+  "install_charge": {
+    "text": "ଏହାକୁ ଲଗାଇବାର ମୋଟ ଖର୍ଚ୍ଚ କେତେ?",
+    "audio_url": "/api/lines/pocket/od-IN/install_charge?v=1b707ca518af"
   }
 }

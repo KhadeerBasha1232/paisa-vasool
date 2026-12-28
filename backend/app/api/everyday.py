@@ -12,7 +12,7 @@ from app.api.tools import Language, count_use, tool_failed
 from app.api.uploads import read_picture
 from app.game.bargain import next_step
 from app.game.text import hide_long_numbers
-from app.sarvam import bargain, emi, messages, small_print, spending, voices
+from app.sarvam import bargain, emi, messages, offers, small_print, spending, voices
 from app.sarvam.client import SarvamError
 
 router = APIRouter(tags=["everyday"])
@@ -31,11 +31,25 @@ async def _spoken(text: str, language: str) -> str | None:
     return base64.b64encode(sound).decode()
 
 
+async def _fare(said: str) -> dict[str, Any] | None:
+    """Who a price was for, or None. The buyer can always say it themselves."""
+    try:
+        return await offers.group_fare(said)
+    except SarvamError:
+        return None
+
+
 @router.post("/talk")
 async def talk(
-    words: SaidWords, player: CurrentPlayer, target: Annotated[Language, Form()]
+    words: SaidWords,
+    player: CurrentPlayer,
+    target: Annotated[Language, Form()],
+    group: Annotated[bool, Form()] = False,
 ) -> dict[str, Any]:
-    """Says one person's words in the other person's language. A changed amount is never spoken."""
+    """Says one person's words in the other person's language. A changed amount is never spoken.
+
+    With `group`, the price may be for each person or for everyone. It stays silent until that is clear.
+    """
     if words.language == target:
         raise HTTPException(422, "Please choose another language.")
     await count_use("talk", player)
@@ -49,15 +63,33 @@ async def talk(
             raise tool_failed(error) from error
         steps.note("rules")
         sound = None
-        if same_numbers and len(text) <= MAX_VOICED:
+        fare = None
+        if group:
+            fare = await _fare(said)
+        elif same_numbers and len(text) <= MAX_VOICED:
             sound = await _spoken(text, target)
     return {
         "said": said,
         "text": text,
         "same_numbers": same_numbers,
         "audio": sound,
+        "fare": fare,
         "steps": used,
     }
+
+
+@router.post("/talk/offers")
+async def read_offers(words: SaidWords, player: CurrentPlayer) -> dict[str, Any]:
+    """Two prices in one sentence, each with its condition. The buyer checks them first."""
+    await count_use("talk", player)
+    with steps.collect() as used:
+        try:
+            said = (await words.read(emi.hide_private_numbers))[:MAX_SPOKEN]
+            found = await offers.two_offers(said)
+        except SarvamError as error:
+            raise tool_failed(error) from error
+        steps.note("rules")
+    return {"said": said, **found, "steps": used}
 
 
 @router.post("/talk/next")

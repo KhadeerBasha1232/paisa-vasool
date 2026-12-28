@@ -20,6 +20,7 @@ import type {
   SpentItem,
   SpokenSummaryAnswer,
   SpokenTurn,
+  TwoOffers,
   BargainStep,
   SummaryFigures,
   ScamCheck,
@@ -155,9 +156,18 @@ export const toolsApi = {
       body: form({ ...words(offer), language }),
     }),
 
-  /** What one person said, in the other person's language and aloud */
-  talk: (said: string | Blob, language: LanguageCode, target: LanguageCode) =>
-    api.post<SpokenTurn>(endpoints.talk, { body: form({ ...words(said), language, target }) }),
+  /**
+   * What one person said, in the other person's language and aloud. For a group it stays silent
+   * and says who the price seems to be for.
+   */
+  talk: (said: string | Blob, language: LanguageCode, target: LanguageCode, isGroup = false) =>
+    api.post<SpokenTurn>(endpoints.talk, {
+      body: form({ ...words(said), language, target, ...(isGroup && { group: "true" }) }),
+    }),
+
+  /** The price to collect something and the price delivered, from one sentence */
+  readOffers: (said: string | Blob, language: LanguageCode) =>
+    api.post<TwoOffers>(endpoints.readOffers, { body: form({ ...words(said), language }) }),
 
   /** The next offer and a line for it, never above the limit */
   nextOffer: (

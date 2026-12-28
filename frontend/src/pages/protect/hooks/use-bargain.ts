@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { toast } from "sonner"
 
 import { useLanguage } from "@/hooks/use-language"
@@ -25,22 +25,35 @@ export function useBargain(theirs: LanguageCode) {
   /** Their words, when no price was heard in them and the player has to type it */
   const [unclear, setUnclear] = useState<string | null>(null)
 
+  /** An answer that arrives after something changed belongs to the old bargain */
+  const round = useRef(0)
+
   /** Works out the next offer after the other person has spoken. */
   async function answer(theirWords: string, asked?: number) {
     if (!limit || settled) return
+    const mine = ++round.current
     setBusy(true)
     setStep(null)
     try {
       const next = await toolsApi.nextOffer(theirWords, language, theirs, { limit, offered, asked, before })
+      if (mine !== round.current) return
       setStep(next)
       setUnclear(null)
       setFirst((price) => price ?? next.asked)
     } catch (error) {
+      if (mine !== round.current) return
       if (error instanceof ApiError && error.status === 422) setUnclear(theirWords)
       else toast.error(t(toolErrorKey(error)))
     } finally {
-      setBusy(false)
+      if (mine === round.current) setBusy(false)
     }
+  }
+
+  const drop = () => {
+    round.current++
+    setBusy(false)
+    setStep(null)
+    setUnclear(null)
   }
 
   return {
@@ -48,7 +61,7 @@ export function useBargain(theirs: LanguageCode) {
     /** An offer made for the old limit could be above the new one */
     setLimit(next: number | null) {
       setLimit(next)
-      setStep(null)
+      drop()
     },
     step,
     busy,
@@ -71,18 +84,14 @@ export function useBargain(theirs: LanguageCode) {
       setStep(null)
     },
     /** The player said something else, so the suggestion no longer fits */
-    skip() {
-      setStep(null)
-      setUnclear(null)
-    },
+    skip: drop,
     restart() {
       setId(newId())
       setOffered(null)
       setBefore("")
       setFirst(null)
-      setStep(null)
       setSettled(null)
-      setUnclear(null)
+      drop()
     },
   }
 }

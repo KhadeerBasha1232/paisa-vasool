@@ -10,6 +10,7 @@ import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { Label } from "@/components/ui/label"
 import { useLanguage } from "@/hooks/use-language"
+import { coverChange, type Cover } from "@/lib/account-checks"
 import { comparableSaving, type SameNames, type Scope } from "@/lib/bill-comparison"
 import { isComplete } from "@/lib/bill-review"
 import { cases, useCases } from "@/lib/cases"
@@ -17,6 +18,7 @@ import { newId } from "@/lib/new-id"
 import { toPaise, toRupees } from "@/lib/paise"
 import { AddToJar } from "@/pages/protect/components/add-to-jar"
 import { BillUpload } from "@/pages/protect/components/bill-upload"
+import { CoverCheck } from "@/pages/protect/components/checks/cover-check"
 import { NameMatcher } from "@/pages/protect/components/name-matcher"
 import { SavingsReceipt } from "@/pages/protect/components/savings-receipt"
 import { paths } from "@/routes/paths"
@@ -39,7 +41,11 @@ export default function ProofPage({ initial = null }: { initial?: CheckedBill | 
   const ready = first && last && isComplete(first) && isComplete(last)
   const raw =
     first && last ? toRupees(toPaise(first.total ?? 0) - toPaise(last.total ?? 0)) : 0
-  const saved = comparableSaving(raw, scope, dropped)
+  const [cover, setCover] = useState<Cover>({ before: null, after: null, same: null })
+  const hasCover = Object.values(cover).some((value) => value !== null)
+  // Cheaper work with a shorter warranty isn't the same work, so it waits outside the jar
+  const isHeld = hasCover && !["same", "more"].includes(coverChange(cover).state)
+  const saved = isHeld ? null : comparableSaving(raw, scope, dropped)
 
   /** A changed bill needs a new yes, and what was said about the work may no longer fit */
   const change = (set: (bill: CheckedBill | null) => void) => (bill: CheckedBill | null) => {
@@ -116,6 +122,11 @@ export default function ProofPage({ initial = null }: { initial?: CheckedBill | 
           </>
         )}
       </ToolCard>
+      <CoverCheck
+        cover={cover}
+        onChange={setCover}
+        prices={confirmed && ready ? [first.total ?? 0, last.total ?? 0] : null}
+      />
     </ToolPage>
   )
 }

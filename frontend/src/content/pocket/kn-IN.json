@@ -38,5 +38,21 @@
   "think": {
     "text": "ಯೋಚಿಸಿ ಮತ್ತೆ ಬರುತ್ತೇನೆ.",
     "audio_url": "/api/lines/pocket/kn-IN/think?v=b75cfd0d5c9a"
+  },
+  "each_or_all": {
+    "text": "ಈ ಬೆಲೆ ಒಬ್ಬರಿಗಾ ಅಥವಾ ನಮ್ಮೆಲ್ಲರಿಗೂ ಸೇರಿನಾ?",
+    "audio_url": "/api/lines/pocket/kn-IN/each_or_all?v=0df5fdfc73da"
+  },
+  "reweigh": {
+    "text": "ಡಬ್ಬಿ ಇಲ್ಲದೆ ತೂಕ ಮಾಡಿ ಕೊಡಿ.",
+    "audio_url": "/api/lines/pocket/kn-IN/reweigh?v=2796d693a836"
+  },
+  "same_warranty": {
+    "text": "ಈ ಬೆಲೆಗೆ ವಾರಂಟಿ ಮೊದಲಿನಷ್ಟೇ ಕೊಡುತ್ತೀರಾ?",
+    "audio_url": "/api/lines/pocket/kn-IN/same_warranty?v=65eda21b54cd"
+  },
+  "install_charge": {
+    "text": "ಇದನ್ನು ಅಳವಡಿಸಲು ಒಟ್ಟು ಎಷ್ಟು ಖರ್ಚು?",
+    "audio_url": "/api/lines/pocket/kn-IN/install_charge?v=966eb25e9aae"
   }
 }

@@ -9,10 +9,12 @@ import { useLanguage } from "@/hooks/use-language"
 export interface PriceLimitProps {
   limit: number | null
   onChange: (limit: number | null) => void
+  /** Used instead of "the most you will pay", such as for a group */
+  label?: string
 }
 
 /** The player's highest price. Both people look at this phone, so it hides once it is set. */
-export function PriceLimit({ limit, onChange }: PriceLimitProps) {
+export function PriceLimit({ limit, onChange, label }: PriceLimitProps) {
   const { t } = useLanguage()
   const id = useId()
   const [draft, setDraft] = useState<number | null>(null)
@@ -46,7 +48,7 @@ export function PriceLimit({ limit, onChange }: PriceLimitProps) {
         <h2 className="text-lg font-semibold">{t("bargTitle")}</h2>
         <p className="leading-relaxed text-muted-foreground">{t("bargText")}</p>
       </div>
-      <Label htmlFor={id}>{t("bargLimit")}</Label>
+      <Label htmlFor={id}>{label ?? t("bargLimit")}</Label>
       <RupeeInput id={id} value={draft} onChange={setDraft} />
       <PillButton type="submit" tone="light" disabled={!draft} className="h-auto min-h-11 py-2">
         <RiEyeOffLine /> {t("bargStart")}

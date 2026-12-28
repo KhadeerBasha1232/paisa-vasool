@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   RiArrowRightLine,
   RiErrorWarningLine,
@@ -15,19 +15,24 @@ import { SpeakOrType } from "@/components/speak-or-type"
 import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { UnderTheHood } from "@/components/under-the-hood"
+import { useCheckTexts } from "@/hooks/use-check-texts"
 import { useContentIn } from "@/hooks/use-content"
 import { useLanguage } from "@/hooks/use-language"
 import { usePlayLine } from "@/hooks/use-play-line"
 import { toolsApi } from "@/lib/api/tools-api"
 import { audioPlayer } from "@/lib/audio-player"
+import { formatExact } from "@/lib/format-rupees"
 import { languages, pageLanguage } from "@/lib/languages"
 import { useOtherLanguage } from "@/lib/other-language"
 import { toolErrorKey } from "@/lib/tool-error"
 import { cn } from "@/lib/utils"
 import { BargainResult } from "@/pages/protect/components/bargain-result"
+import { GroupFare } from "@/pages/protect/components/checks/group-fare"
+import { TwoOffers } from "@/pages/protect/components/checks/two-offers"
 import { NextOffer } from "@/pages/protect/components/next-offer"
 import { PriceLimit } from "@/pages/protect/components/price-limit"
 import { useBargain } from "@/pages/protect/hooks/use-bargain"
+import { useGroupFare } from "@/pages/protect/hooks/use-group-fare"
 import { paths } from "@/routes/paths"
 import type { PreparedLine, SpokenTurn } from "@/types/tools"
 
@@ -39,7 +44,11 @@ export default function TalkPage() {
   const [theirs, setTheirs] = useOtherLanguage(language)
   const lines = useContentIn<Record<string, PreparedLine>>("pocket", theirs)
   const say = usePlayLine()
+  const c = useCheckTexts()
   const bargain = useBargain(theirs)
+  const group = useGroupFare()
+  /** Goes up when the language or the group changes, so a late reply is left out */
+  const talk = useRef(0)
   const [side, setSide] = useState<Side>("me")
   const [busy, setBusy] = useState(false)
   const [turns, setTurns] = useState<(SpokenTurn & { side: Side })[]>([])
@@ -48,19 +57,35 @@ export default function TalkPage() {
 
   const play = (audio: string) => void audioPlayer.playBase64(audio).catch(() => {})
 
+  /** Another group or language is another talk, with nothing carried over */
+  const startOver = () => {
+    talk.current++
+    audioPlayer.stop()
+    setTurns([])
+    setSide("me")
+    group.clear()
+    bargain.restart()
+  }
+
   /** Says one person's words to the other. */
   async function send(said: string | Blob, by: Side) {
     if (!said) return
+    const mine = talk.current
+    const asksGroup = by === "them" && group.people !== null
     audioPlayer.unlock()
     setBusy(true)
     const [from, to] = by === "me" ? [language, theirs] : [theirs, language]
     try {
-      const turn = await toolsApi.talk(said, from, to)
+      const turn = await toolsApi.talk(said, from, to, asksGroup)
+      if (mine !== talk.current) return
       setTurns((all) => [...all, { ...turn, side: by }])
       setSide(by === "me" ? "them" : "me")
       if (turn.audio) play(turn.audio)
       if (by === "me") bargain.skip()
-      else void bargain.answer(turn.said)
+      else if (asksGroup) {
+        bargain.skip()
+        group.hear(turn)
+      } else void bargain.answer(turn.said)
     } catch (error) {
       toast.error(t(toolErrorKey(error, "notHeard")))
     } finally {
@@ -83,11 +108,36 @@ export default function TalkPage() {
           except={language}
           onChange={(next) => {
             setTheirs(next)
-            setTurns([])
-            bargain.restart()
+            startOver()
           }}
         />
-        <PriceLimit limit={bargain.limit} onChange={bargain.setLimit} />
+        <GroupFare
+          group={group}
+          language={theirs}
+          onPeople={startOver}
+          canAsk={Boolean(bargain.limit && !bargain.step && !bargain.busy && !bargain.settled)}
+          onConfirm={(total) => {
+            // Offers are made in whole rupees, so an amount with paise is only shown
+            if (!Number.isInteger(total)) return
+            const words = c("groupWords", { total: formatExact(total), count: group.people ?? 0 })
+            void bargain.answer(words, total)
+          }}
+        />
+        <PriceLimit
+          limit={bargain.limit}
+          onChange={bargain.setLimit}
+          label={group.people ? c("groupLimit") : undefined}
+        />
+        {!group.people && (
+          <TwoOffers
+            language={theirs}
+            onBargain={
+              bargain.limit
+                ? (words, price) => void bargain.answer(words, price)
+                : undefined
+            }
+          />
+        )}
         {lines && (
           <div className="flex w-full flex-col items-start gap-3 rounded-xl bg-secondary/60 p-4">
             <p className="font-medium">{t("talkAsk")}</p>
@@ -161,11 +211,7 @@ export default function TalkPage() {
             first={bargain.first}
             settled={bargain.settled}
             onSettle={bargain.settle}
-            onRestart={() => {
-              setTurns([])
-              setSide("me")
-              bargain.restart()
-            }}
+            onRestart={startOver}
           />
         )}
 

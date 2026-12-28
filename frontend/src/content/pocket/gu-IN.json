@@ -38,5 +38,21 @@
   "think": {
     "text": "વિચારીને કહીશ, આભાર.",
     "audio_url": "/api/lines/pocket/gu-IN/think?v=2d818afff535"
+  },
+  "each_or_all": {
+    "text": "આ ભાવ એક વ્યક્તિનો છે કે અમારા બધાનો મળીને?",
+    "audio_url": "/api/lines/pocket/gu-IN/each_or_all?v=35a4c7aadba3"
+  },
+  "reweigh": {
+    "text": "ડબ્બા વગર વજન કરી આપો.",
+    "audio_url": "/api/lines/pocket/gu-IN/reweigh?v=1ed89e43fc42"
+  },
+  "same_warranty": {
+    "text": "આ ભાવે વોરંટી પહેલાં જેટલી જ રાખશો?",
+    "audio_url": "/api/lines/pocket/gu-IN/same_warranty?v=b020fa078d18"
+  },
+  "install_charge": {
+    "text": "આ લગાડવાનો પૂરો ખર્ચ કેટલો છે?",
+    "audio_url": "/api/lines/pocket/gu-IN/install_charge?v=d2a0a5453ce6"
   }
 }

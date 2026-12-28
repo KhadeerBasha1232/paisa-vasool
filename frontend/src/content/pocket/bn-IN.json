@@ -38,5 +38,21 @@
   "think": {
     "text": "একটু ভেবে আবার আসব।",
     "audio_url": "/api/lines/pocket/bn-IN/think?v=7f47a7da11e2"
+  },
+  "each_or_all": {
+    "text": "এই দামটা একজনের, না আমাদের সবার মিলিয়ে?",
+    "audio_url": "/api/lines/pocket/bn-IN/each_or_all?v=cc40faa22171"
+  },
+  "reweigh": {
+    "text": "পাত্র ছাড়া ওজন করে দিন।",
+    "audio_url": "/api/lines/pocket/bn-IN/reweigh?v=d6fa9ba87e56"
+  },
+  "same_warranty": {
+    "text": "এই দামে ওয়ারেন্টি আগের মতোই রাখবেন?",
+    "audio_url": "/api/lines/pocket/bn-IN/same_warranty?v=8eb77eac7ceb"
+  },
+  "install_charge": {
+    "text": "এটা লাগানোর মোট খরচ কত?",
+    "audio_url": "/api/lines/pocket/bn-IN/install_charge?v=364ab2bc741d"
   }
 }

@@ -38,5 +38,21 @@
   "think": {
     "text": "யோசித்துவிட்டு மீண்டும் வருகிறேன்.",
     "audio_url": "/api/lines/pocket/ta-IN/think?v=649b562cc33e"
+  },
+  "each_or_all": {
+    "text": "இந்த விலை ஒருவருக்கா அல்லது எங்கள் எல்லோருக்கும் சேர்த்தா?",
+    "audio_url": "/api/lines/pocket/ta-IN/each_or_all?v=4a898e98bad6"
+  },
+  "reweigh": {
+    "text": "டப்பா இல்லாமல் எடை போட்டுக் கொடுங்கள்.",
+    "audio_url": "/api/lines/pocket/ta-IN/reweigh?v=452cfb94e343"
+  },
+  "same_warranty": {
+    "text": "இந்த விலைக்கு வாரண்டியை முன்பு போலவே தருவீர்களா?",
+    "audio_url": "/api/lines/pocket/ta-IN/same_warranty?v=b704eca0b6a2"
+  },
+  "install_charge": {
+    "text": "இதைப் பொருத்த மொத்தச் செலவு எவ்வளவு?",
+    "audio_url": "/api/lines/pocket/ta-IN/install_charge?v=1be8dcd4ece9"
   }
 }

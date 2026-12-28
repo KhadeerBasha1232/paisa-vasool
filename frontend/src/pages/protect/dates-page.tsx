@@ -13,6 +13,7 @@ import { dateKinds, keyDates, reminderDay, useKeyDates, type DateKind } from "@/
 import { dayFromNow, daysLate } from "@/lib/promises"
 import { showDay } from "@/lib/show-day"
 import { cn } from "@/lib/utils"
+import { ReturnCheck } from "@/pages/protect/components/checks/return-check"
 
 const names: Record<DateKind, TextKey> = {
   return: "datesReturn",
@@ -129,6 +130,7 @@ export default function DatesPage() {
           })}
         </ul>
       )}
+      <ReturnCheck />
     </ToolPage>
   )
 }

@@ -1,11 +1,12 @@
 import { useState } from "react"
-import { RiArrowRightLine } from "@remixicon/react"
+import { RiArrowRightLine, RiFlaskLine } from "@remixicon/react"
 
 import { ChoiceRow } from "@/components/choice-row"
 import { PillButton } from "@/components/pill-button"
 import { SpokenSummary } from "@/components/spoken-summary"
 import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
+import { useCheckTexts } from "@/hooks/use-check-texts"
 import { useLanguage } from "@/hooks/use-language"
 import { useStartCase } from "@/hooks/use-start-case"
 import { toolsApi } from "@/lib/api/tools-api"
@@ -22,15 +23,19 @@ import {
   type QuoteCard,
 } from "@/lib/quote-choice"
 import { BillReader } from "@/pages/protect/components/bill-reader"
+import { FeeFlip } from "@/pages/protect/components/checks/fee-flip"
+import { HomeCheck } from "@/pages/protect/components/checks/home-check"
 import { NameMatcher } from "@/pages/protect/components/name-matcher"
 import { partNames, QuoteForm } from "@/pages/protect/components/quote-form"
 import { QuoteItems } from "@/pages/protect/components/quote-items"
+import type { QuoteTerms } from "@/types/tools"
 
 const MAX_QUOTES = 3
 
 /** Puts two or three quotes side by side. What matters most is the player's choice. */
 export default function QuotesPage() {
   const { t } = useLanguage()
+  const c = useCheckTexts()
   const startCase = useStartCase()
   const [quotes, setQuotes] = useState<QuoteCard[]>([])
   const [priority, setPriority] = useState<Priority | null>(null)
@@ -41,6 +46,20 @@ export default function QuotesPage() {
     quotes.map(({ bill }) => bill),
     quotes.map(({ same }) => same)
   )
+  /** ₹4,700 without a word about installation, beside ₹5,000 with everything */
+  const example = () => {
+    const quote = (letter: string, total: number, terms: Partial<QuoteTerms>) => {
+      const seller = c("flipShop", { letter })
+      const empty = { items: [], charges: [], discount: 0, findings: [] }
+      const card = newQuote(newId(), { ...empty, seller, total })
+      return {
+        ...card,
+        terms: { ...card.terms, delivery: "included", tax: "included", ...terms } as QuoteTerms,
+      }
+    }
+    setPriority("low")
+    setQuotes([quote("A", 4700, {}), quote("B", 5000, { installation: "included" })])
+  }
   const change = (next: QuoteCard) =>
     setQuotes(quotes.map((quote) => (quote.id === next.id ? next : quote)))
 
@@ -78,6 +97,11 @@ export default function QuotesPage() {
             read={toolsApi.checkQuote}
             onRead={(bill) => setQuotes([...quotes, newQuote(newId(), bill)])}
           />
+        )}
+        {quotes.length === 0 && (
+          <PillButton tone="light" onClick={example}>
+            <RiFlaskLine /> {t("tryExample")}
+          </PillButton>
         )}
         {quotes.length > 0 && (
           <ul className="flex w-full flex-col gap-3">
@@ -124,9 +148,14 @@ export default function QuotesPage() {
                 </ul>
               </section>
             )}
+            {priority === "low" && <FeeFlip quotes={quotes} nameOf={nameOf} />}
             {priority && (
               <p role="status" className="heading text-2xl leading-tight">
-                {best === null ? t("qNoBest") : t("qBest", { name: nameOf(best) })}
+                {best !== null
+                  ? t("qBest", { name: nameOf(best) })
+                  : priority === "low" && isFair && lowest === highest
+                    ? c("sameCost")
+                    : t("qNoBest")}
               </p>
             )}
             {isFair && (
@@ -189,6 +218,7 @@ export default function QuotesPage() {
           </div>
         )}
       </ToolCard>
+      <HomeCheck />
     </ToolPage>
   )
 }

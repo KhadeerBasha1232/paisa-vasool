@@ -9,6 +9,10 @@
     "charge": "What is this charge for? Nobody told me about it before.",
     "writing": "Please write the price and the date down for me.",
     "meter": "Please go by the meter.",
-    "think": "I'll think about it and come back."
+    "think": "I'll think about it and come back.",
+    "each_or_all": "Is that price for each person or for all of us together?",
+    "reweigh": "Please weigh it without the container.",
+    "same_warranty": "Can you keep the same warranty at this price?",
+    "install_charge": "What is the full installation charge?"
   }
 }

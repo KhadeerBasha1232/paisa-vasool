@@ -38,5 +38,21 @@
   "think": {
     "text": "विचार करून सांगेन, धन्यवाद.",
     "audio_url": "/api/lines/pocket/mr-IN/think?v=dd5a1f1b8272"
+  },
+  "each_or_all": {
+    "text": "हा भाव एका माणसाचा आहे की आम्हा सगळ्यांचा मिळून?",
+    "audio_url": "/api/lines/pocket/mr-IN/each_or_all?v=0705185b79d5"
+  },
+  "reweigh": {
+    "text": "डब्याशिवाय वजन करून द्या.",
+    "audio_url": "/api/lines/pocket/mr-IN/reweigh?v=f05b27bbabbe"
+  },
+  "same_warranty": {
+    "text": "या किमतीत वॉरंटी आधीइतकीच ठेवाल का?",
+    "audio_url": "/api/lines/pocket/mr-IN/same_warranty?v=afde785a1342"
+  },
+  "install_charge": {
+    "text": "हे बसवण्याचा पूर्ण खर्च किती आहे?",
+    "audio_url": "/api/lines/pocket/mr-IN/install_charge?v=0365e7659fac"
   }
 }

@@ -18,6 +18,7 @@ import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { Label } from "@/components/ui/label"
 import { UnderTheHood } from "@/components/under-the-hood"
+import { useCheckTexts } from "@/hooks/use-check-texts"
 import { useContent } from "@/hooks/use-content"
 import { useLanguage } from "@/hooks/use-language"
 import { useVoiceLevel } from "@/hooks/use-voice-level"
@@ -37,6 +38,8 @@ import {
   type Repair,
 } from "@/lib/repair-demo"
 import { toolErrorKey } from "@/lib/tool-error"
+import { BluffCheck } from "@/pages/protect/components/checks/bluff-check"
+import { FeeCeiling } from "@/pages/protect/components/checks/fee-ceiling"
 import { FindingCard } from "@/pages/protect/components/finding-card"
 import { LiveRound } from "@/pages/protect/components/live-round"
 import { SavingsReceipt } from "@/pages/protect/components/savings-receipt"
@@ -56,6 +59,7 @@ const RULES: WorkStep = { service: "rules", ms: null, ok: true }
 
 export default function DemoPage() {
   const { t, language } = useLanguage()
+  const c = useCheckTexts()
   const lines = useContent<Lines>("repair-demo")
   const { say, hush, heard } = usePreparedVoice()
   const face = useVoiceLevel<HTMLDivElement>()
@@ -360,6 +364,7 @@ export default function DemoPage() {
                 {lines?.[line].text}
               </p>
               {jobCards}
+              {repair === "one_job" && !gaveUp && <BluffCheck fee={DEFAULT_FEE} />}
               <PillButton
                 className={button}
                 onClick={() => {
@@ -386,7 +391,7 @@ export default function DemoPage() {
                     {t("demoFee")} · {t("demoTryFee")}
                   </Label>
                   <RupeeInput id="demo-fee" value={fee} onChange={setFee} />
-                  <p role="status" className="leading-relaxed">
+                  <p role="status" className="leading-relaxed" hidden={fee === null}>
                     {t(net < 0 ? "demoMore" : "demoNet", {
                       removed: formatRupees(LABOUR),
                       added: formatRupees(fee ?? 0),
@@ -408,7 +413,14 @@ export default function DemoPage() {
                   {jobCards}
                 </>
               )}
-              <SavingsReceipt first={first} last={last} sample />
+              {!gaveUp && repair === "one_job" && <FeeCeiling fee={fee} />}
+              {fee === null && !gaveUp && repair === "one_job" ? (
+                <p role="status" className="w-full rounded-xl bg-secondary p-4">
+                  {c("ceilBlank")}
+                </p>
+              ) : (
+                <SavingsReceipt first={first} last={last} sample />
+              )}
               <div className="flex flex-wrap gap-3">
                 <PillButton
                   className={button}

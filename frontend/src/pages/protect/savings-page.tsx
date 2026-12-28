@@ -13,6 +13,9 @@ import { useStartCase } from "@/hooks/use-start-case"
 import { formatRupees } from "@/lib/format-rupees"
 import { monthlyCosts, useMonthlyCosts } from "@/lib/monthly-costs"
 import { cn } from "@/lib/utils"
+import { RechargeCheck } from "@/pages/protect/components/checks/recharge-check"
+import { SwitchCheck } from "@/pages/protect/components/checks/switch-check"
+import { TiffinCalendar } from "@/pages/protect/components/checks/tiffin-calendar"
 import { LowerPrice } from "@/pages/protect/components/lower-price"
 import { paths } from "@/routes/paths"
 
@@ -138,6 +141,9 @@ export default function SavingsPage() {
           </ul>
         </>
       )}
+      <TiffinCalendar />
+      <RechargeCheck />
+      <SwitchCheck />
     </ToolPage>
   )
 }

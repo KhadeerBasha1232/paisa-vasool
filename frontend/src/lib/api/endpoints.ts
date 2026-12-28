@@ -38,6 +38,7 @@ export const endpoints = {
   emi: "/emi",
   talk: "/talk",
   nextOffer: "/talk/next",
+  readOffers: "/talk/offers",
   spent: "/spent",
   smallPrint: "/small-print",
   emiTrap: "/emi-trap",

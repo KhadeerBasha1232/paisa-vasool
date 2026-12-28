@@ -69,3 +69,30 @@ Every real saving has its own line in the money jar, marked as your own word or 
 | [My data](https://paisa-vasool-sarvam.vercel.app/my-data) | Saves everything this browser holds as one file, brings it back on another phone, or deletes it all |
 
 You can also tap the mic on any page and say what you need. **Ask Paisa** opens the right place.
+
+### Small money checks
+
+Each one opens on the page where you need it and has an example to try. Code does every sum on your device. Only the first two can use a model, and you confirm what it found. Examples, guesses and comparisons never go in the money jar.
+
+| Check | What it does |
+| --- | --- |
+| [Each or everyone?](https://paisa-vasool-sarvam.vercel.app/protect/talk?try=group) | A shared ride at “₹300” can mean ₹300 or ₹1,200 for four. 105B points at the words that say which, code multiplies, and nothing is offered until you confirm |
+| [Two prices in one breath](https://paisa-vasool-sarvam.vercel.app/protect/talk?try=offers) | “₹650 if you collect, ₹720 delivered.” Add what your trip costs, which the seller never sees, and compare |
+| [One rupee flips it](https://paisa-vasool-sarvam.vercel.app/protect/quotes) | Two quotes, one missing charge. See the exact charge at which the cheaper shop changes. Tap Try an example |
+| [Rent and the way to work](https://paisa-vasool-sarvam.vercel.app/protect/quotes?try=home) | Two homes with their travel costs, and the number of office days at which the cheaper one changes |
+| [Do we agree?](https://paisa-vasool-sarvam.vercel.app/protect/deal?try=agree) | Both people fill in the deal separately, then see only what doesn't match |
+| [Cash and UPI together](https://paisa-vasool-sarvam.vercel.app/protect/deal?try=change) | The right change when you pay in two ways. A pending payment is never counted as paid |
+| [Catch the bluff](https://paisa-vasool-sarvam.vercel.app/demo) | In the 60-second demo, a friend believes the big number on the new bill. Find the line that changes it |
+| [My fee ceiling](https://paisa-vasool-sarvam.vercel.app/demo) | In the demo's receipt, pick what you want to save and see the highest new fee you can accept |
+| [Where did the warranty go?](https://paisa-vasool-sarvam.vercel.app/protect/proof?try=warranty) | A lower price with a shorter warranty is shown as both, and stays out of the jar |
+| [Check a shop account](https://paisa-vasool-sarvam.vercel.app/protect/evidence?try=account) | What you bought, paid and returned, against the shop's total |
+| [Tiffin calendar](https://paisa-vasool-sarvam.vercel.app/protect/savings?try=tiffin) | Mark the days it didn't come and get a message asking for that money |
+| [Recharge calendar](https://paisa-vasool-sarvam.vercel.app/protect/savings?try=recharge) | Two recharges over the same days, counting only whole recharges |
+| [When does switching win?](https://paisa-vasool-sarvam.vercel.app/protect/savings?try=switch) | Month by month, when a new plan gets ahead and when it falls behind again |
+| [Where is my deposit?](https://paisa-vasool-sarvam.vercel.app/protect/promises?try=deposit) | Water cans, bottles or cylinders you gave back, and the deposit you are still owed |
+| [Who ordered what?](https://paisa-vasool-sarvam.vercel.app/protect/split?try=dishes) | Each dish only between the people who had it, then straight into the bill split |
+| [What will I get back?](https://paisa-vasool-sarvam.vercel.app/protect/dates?try=return) | A return after the coupon and the return fee are counted |
+| [Buy just enough](https://paisa-vasool-sarvam.vercel.app/protect/price?try=enough) | The cheapest way to buy the amount you need, even when the big pack has the better rate |
+| [Weigh the box](https://paisa-vasool-sarvam.vercel.app/protect/price?try=weigh) | Sweets priced without the weight of the box |
+| [Free delivery test](https://paisa-vasool-sarvam.vercel.app/protect/price?try=delivery) | Whether adding one more thing costs more than the delivery fee |
+| [Your plan went up](https://paisa-vasool-sarvam.vercel.app/protect/repeats) | Shown when a monthly charge rises and stays higher |

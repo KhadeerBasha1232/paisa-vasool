@@ -26,6 +26,7 @@ const choices: { name: TextKey; text: TextKey }[] = [
   { name: "spentTitle", text: "chargeSpent" },
   { name: "repTitle", text: "chargeRepeats" },
   { name: "waitTitle", text: "chargeWait" },
+  { name: "chkTitle", text: "chargeChecks" },
 ]
 
 /** The parts that never happen on their own. */

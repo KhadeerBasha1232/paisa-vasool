@@ -15,6 +15,7 @@ import { newId } from "@/lib/new-id"
 import { BillReader } from "@/pages/protect/components/bill-reader"
 import { BillReview } from "@/pages/protect/components/bill-review"
 import { ChangeList } from "@/pages/protect/components/change-list"
+import { ShopAccount } from "@/pages/protect/components/checks/shop-account"
 import { EvidenceReader } from "@/pages/protect/components/evidence-reader"
 import type { WorkStep } from "@/types/steps"
 import type { CheckedBill, Claim } from "@/types/tools"
@@ -208,6 +209,7 @@ export default function EvidencePage() {
         )}
         {steps.length > 0 && <UnderTheHood steps={steps} />}
       </ToolCard>
+      <ShopAccount />
     </ToolPage>
   )
 }

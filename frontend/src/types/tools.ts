@@ -228,6 +228,26 @@ export interface SpokenTurn {
   /** False when an amount changed, and then there is no sound */
   same_numbers: boolean
   audio: string | null
+  /** Who a price was for, when a group is buying. Only a suggestion until the player agrees. */
+  fare?: GroupFareFound | null
+  steps: WorkStep[]
+}
+
+export interface GroupFareFound {
+  amount: number | null
+  basis: "each" | "total" | null
+  /** The words that said so */
+  words: string
+  /** Something else has to be paid on top */
+  extra: boolean
+}
+
+/** Two prices in one sentence. Null where one couldn't be matched to what was said. */
+export interface TwoOffers {
+  said: string
+  collect: number | null
+  delivered: number | null
+  extra: boolean
   steps: WorkStep[]
 }
 

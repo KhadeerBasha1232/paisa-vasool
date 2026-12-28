@@ -38,5 +38,21 @@
   "think": {
     "text": "ਸੋਚ ਕੇ ਫਿਰ ਆਵਾਂਗੇ।",
     "audio_url": "/api/lines/pocket/pa-IN/think?v=93e9fcde9bf4"
+  },
+  "each_or_all": {
+    "text": "ਇਹ ਮੁੱਲ ਇੱਕ ਜਣੇ ਦਾ ਹੈ ਜਾਂ ਸਾਡੇ ਸਾਰਿਆਂ ਦਾ ਮਿਲਾ ਕੇ?",
+    "audio_url": "/api/lines/pocket/pa-IN/each_or_all?v=78a283c7468a"
+  },
+  "reweigh": {
+    "text": "ਡੱਬੇ ਤੋਂ ਬਿਨਾਂ ਤੋਲ ਦਿਓ।",
+    "audio_url": "/api/lines/pocket/pa-IN/reweigh?v=b9bb2dbd08e6"
+  },
+  "same_warranty": {
+    "text": "ਇਸ ਮੁੱਲ 'ਤੇ ਵਾਰੰਟੀ ਪਹਿਲਾਂ ਜਿੰਨੀ ਹੀ ਰੱਖੋਗੇ?",
+    "audio_url": "/api/lines/pocket/pa-IN/same_warranty?v=310b022596fc"
+  },
+  "install_charge": {
+    "text": "ਇਸ ਨੂੰ ਲਗਾਉਣ ਦਾ ਪੂਰਾ ਖਰਚਾ ਕਿੰਨਾ ਹੈ?",
+    "audio_url": "/api/lines/pocket/pa-IN/install_charge?v=4caf5983ee69"
   }
 }

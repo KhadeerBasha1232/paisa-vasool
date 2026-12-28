@@ -7,19 +7,28 @@ import { ToolCard } from "@/components/tool-card"
 import { ToolPage } from "@/components/tool-page"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { useCheckTexts } from "@/hooks/use-check-texts"
 import { useLanguage } from "@/hooks/use-language"
 import { formatExact, formatRupees } from "@/lib/format-rupees"
 import { monthlyCosts, useMonthlyCosts } from "@/lib/monthly-costs"
+import { toPaise, toRupees } from "@/lib/paise"
 import { findRepeats, sampleMessages, type RepeatCharge } from "@/lib/repeat-charges"
+import { CheckResult } from "@/pages/protect/components/checks/check-result"
 import { paths } from "@/routes/paths"
 
 /** Finds forgotten subscriptions in bank messages. The messages never leave the device. */
 export default function RepeatsPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const c = useCheckTexts()
   const costs = useMonthlyCosts()
   const [text, setText] = useState("")
   const [found, setFound] = useState<RepeatCharge[] | null>(null)
   const isSample = text === sampleMessages
+  const monthName = (month: string) =>
+    new Date(`${month}-01T00:00`).toLocaleDateString(language.replace("od-", "or-"), {
+      month: "long",
+      year: "numeric",
+    })
   const total = found?.reduce((sum, { amount }) => sum + amount, 0) ?? 0
 
   return (
@@ -74,7 +83,7 @@ export default function RepeatsPage() {
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">{t("repNote")}</p>
               <ul className="flex flex-col gap-3">
-                {found.map(({ name, amount, months, automatic }) => {
+                {found.map(({ name, amount, months, automatic, rise }) => {
                   const added = costs.some((cost) => cost.name.toLowerCase() === name.toLowerCase())
                   return (
                     <li
@@ -96,6 +105,22 @@ export default function RepeatsPage() {
                         >
                           {added ? <RiCheckLine /> : <RiAddLine />} {t("repAdd")}
                         </PillButton>
+                      )}
+                      {rise && (
+                        <CheckResult title={c("riseTitle")} tone="ask">
+                          <p>
+                            {c("riseText", {
+                              from: formatExact(rise.from),
+                              to: formatExact(rise.to),
+                              month: monthName(rise.months[2]),
+                            })}{" "}
+                            {c("riseYear", {
+                              amount: formatExact(
+                                toRupees((toPaise(rise.to) - toPaise(rise.from)) * 12)
+                              ),
+                            })}
+                          </p>
+                        </CheckResult>
                       )}
                     </li>
                   )

@@ -38,5 +38,21 @@
   "think": {
     "text": "सोचकर बताते हैं, शुक्रिया।",
     "audio_url": "/api/lines/pocket/hi-IN/think?v=58b12ee4ec3e"
+  },
+  "each_or_all": {
+    "text": "यह दाम एक व्यक्ति का है या हम सबका मिलाकर?",
+    "audio_url": "/api/lines/pocket/hi-IN/each_or_all?v=3dfbc8ab5e72"
+  },
+  "reweigh": {
+    "text": "डिब्बे के बिना तौल दीजिए।",
+    "audio_url": "/api/lines/pocket/hi-IN/reweigh?v=d13ee8056651"
+  },
+  "same_warranty": {
+    "text": "इस दाम पर वारंटी पहले जितनी ही रखेंगे?",
+    "audio_url": "/api/lines/pocket/hi-IN/same_warranty?v=855d5238a620"
+  },
+  "install_charge": {
+    "text": "इसे लगाने का पूरा खर्च कितना है?",
+    "audio_url": "/api/lines/pocket/hi-IN/install_charge?v=294e6d7e5820"
   }
 }

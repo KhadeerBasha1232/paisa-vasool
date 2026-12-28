@@ -197,7 +197,8 @@ Built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui, FastAPI, and Mon
 | `GET /api/tools/voice` | Returns the permission line to read aloud |
 | `POST /api/tools/voice` | Speaks one of our lines in the player's voice |
 | `POST /api/talk/next` | The next offer in a real bargain and a line for it. Code picks the amount, never above the limit |
-| `POST /api/talk` | Says one person's words in the other person's language. A line with a changed number has no sound |
+| `POST /api/talk` | Says one person's words in the other person's language. A line with a changed number has no sound. With `group`, it also says whether a price seems to be for each person or for everyone, and makes no sound |
+| `POST /api/talk/offers` | Reads a collect price and a delivered price from one sentence |
 | `POST /api/spent` | Reads what was bought and for how much |
 | `POST /api/small-print` | Finds the costly lines in an agreement or a photo of one |
 
