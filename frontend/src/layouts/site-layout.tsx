@@ -1,15 +1,18 @@
-import { Suspense } from "react"
+import { Suspense, useRef } from "react"
 import { Outlet, ScrollRestoration, useLocation } from "react-router"
 
 import { BottomBar } from "@/components/bottom-bar"
 import { SiteHeader } from "@/components/site-header"
 import { useJudgeLink } from "@/hooks/use-judge-link"
+import { usePageTitle } from "@/hooks/use-page-title"
 import { cn } from "@/lib/utils"
 
 /** Header and sunrise shared by every screen except the call itself. */
 export default function SiteLayout() {
   const { pathname } = useLocation()
+  const content = useRef<HTMLDivElement>(null)
   useJudgeLink()
+  usePageTitle(content)
   // A briefing has its own button at the bottom of the screen
   const hasBar = !pathname.startsWith("/play/")
   return (
@@ -22,7 +25,7 @@ export default function SiteLayout() {
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] sunrise lg:h-[44rem]" />
       <SiteHeader />
       {/* A new key on each page replays the entrance */}
-      <div key={pathname} className="flex flex-1 animate-page flex-col">
+      <div key={pathname} ref={content} className="flex flex-1 animate-page flex-col">
         <Suspense>
           <Outlet />
         </Suspense>
