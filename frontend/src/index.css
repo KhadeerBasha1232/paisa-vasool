@@ -138,6 +138,9 @@
   font-weight: 340;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  /* One long Tamil or Malayalam word can be wider than a phone */
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 @keyframes rise {
