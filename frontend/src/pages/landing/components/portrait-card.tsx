@@ -22,7 +22,7 @@ export function PortraitCard({ level, isToday = false }: PortraitCardProps) {
   const isScam = level.kind === "scam"
   const tag = isScam ? t("practiceCall") : isToday ? t("dailyTitle") : null
   const portrait =
-    "absolute -bottom-3 left-1/2 size-60 -translate-x-1/2 transition-transform duration-500 group-hover:scale-105 sm:size-68"
+    "absolute -bottom-3 left-1/2 aspect-square h-9/10 max-h-60 -translate-x-1/2 transition-transform duration-500 group-hover:scale-105 sm:max-h-68"
 
   return (
     <Link
@@ -45,11 +45,14 @@ export function PortraitCard({ level, isToday = false }: PortraitCardProps) {
       )}
       <span className="heading text-2xl leading-tight sm:text-3xl">{level.name}</span>
       <span className="mt-1.5 leading-snug opacity-85">{level.teaser}</span>
-      {isScam ? (
-        <UnknownAvatar className={cn(portrait, "p-8")} />
-      ) : (
-        <CharacterAvatar character={level.id} mood="annoyed" bare className={portrait} />
-      )}
+      {/* Takes the room left under the words, so long ones never run behind the picture */}
+      <span className="relative -mx-5 -mb-5 min-h-0 flex-1">
+        {isScam ? (
+          <UnknownAvatar className={cn(portrait, "p-8")} />
+        ) : (
+          <CharacterAvatar character={level.id} mood="annoyed" bare className={portrait} />
+        )}
+      </span>
       <span className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-lg bg-card/90 px-3 py-2 text-sm font-semibold text-foreground tabular-nums backdrop-blur-sm">
         {t("stake", { amount: formatRupees(level.stake) })}
         <RiArrowRightLine className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
