@@ -48,9 +48,9 @@ export function DuelSetup({ duel, onChange }: DuelSetupProps) {
 
   return (
     <form onSubmit={submit} className="rounded-lg border bg-card p-4">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <RiGroupLine className="size-5 shrink-0 text-saffron" />
-        <span className="min-w-0 flex-1">
+        <span className="min-w-24 flex-1">
           <span className="block font-medium">{t("duelTitle")}</span>
           <span className="block text-sm leading-snug text-muted-foreground">{t("duelText")}</span>
         </span>
