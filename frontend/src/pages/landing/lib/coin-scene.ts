@@ -16,29 +16,61 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js"
 import { coinFace, designs } from "@/pages/landing/lib/coin-face"
 import { coinShape } from "@/pages/landing/lib/coin-shape"
 
-interface Place {
+interface Spot {
   /** A point on the card: 0 is its left or top edge, 1 its right or bottom edge */
   x: number
   y: number
-  /** Pixels from that point, and the coin's radius. All shrink when there is little space */
+  /** Pixels from that point, and the coin's radius */
   right: number
   down: number
   radius: number
+}
+
+interface Place {
   coin: keyof typeof designs
+  /** Beside the card. Shrinks a little when there is less room */
+  wide: Spot
+  /** On a phone, above or below the card and fully on screen. Coins without one are left out */
+  phone?: Spot
 }
 
 /** Coins touch the card's edges but stay off its words. */
 const PLACES: Place[] = [
-  { x: 0, y: 0, right: -24, down: 6, radius: 44, coin: "ten" },
-  { x: 0.5, y: 0, right: 0, down: -26, radius: 28, coin: "two" },
-  { x: 1, y: 0, right: 16, down: -6, radius: 48, coin: "twenty" },
-  { x: 1, y: 0.47, right: 38, down: 0, radius: 32, coin: "five" },
-  { x: 1, y: 1, right: 22, down: 14, radius: 44, coin: "ten" },
-  { x: 0.4, y: 1, right: 0, down: 28, radius: 30, coin: "two" },
-  { x: 0, y: 0.8, right: -30, down: 0, radius: 38, coin: "twenty" },
+  {
+    coin: "ten",
+    wide: { x: 0, y: 0, right: -24, down: 6, radius: 44 },
+    phone: { x: 0, y: 0, right: 26, down: -24, radius: 38 },
+  },
+  {
+    coin: "two",
+    wide: { x: 0.5, y: 0, right: 0, down: -26, radius: 28 },
+    phone: { x: 0.5, y: 0, right: -4, down: -34, radius: 27 },
+  },
+  {
+    coin: "twenty",
+    wide: { x: 1, y: 0, right: 16, down: -6, radius: 48 },
+    phone: { x: 1, y: 0, right: -28, down: -26, radius: 42 },
+  },
+  {
+    coin: "five",
+    wide: { x: 1, y: 0.47, right: 38, down: 0, radius: 32 },
+    phone: { x: 0.5, y: 1, right: -2, down: 36, radius: 30 },
+  },
+  {
+    coin: "ten",
+    wide: { x: 1, y: 1, right: 22, down: 14, radius: 44 },
+    phone: { x: 1, y: 1, right: -28, down: 30, radius: 40 },
+  },
+  { coin: "two", wide: { x: 0.4, y: 1, right: 0, down: 28, radius: 30 } },
+  {
+    coin: "twenty",
+    wide: { x: 0, y: 0.8, right: -30, down: 0, radius: 38 },
+    phone: { x: 0, y: 1, right: 28, down: 28, radius: 38 },
+  },
 ]
-/** The room beside the card that the numbers above are made for */
+/** The room beside the card that the wide layout is made for, and the least it can use */
 const FULL_SPACE = 72
+const LEAST_SPACE = 48
 
 /** A soft round shadow that hangs just behind each coin. */
 function shadowTexture() {
@@ -114,17 +146,22 @@ export function startCoins(canvas: HTMLCanvasElement, still: boolean) {
     camera.updateProjectionMatrix()
     const { left, right } = card.getBoundingClientRect()
     const space = Math.min(left, document.documentElement.clientWidth - right)
-    const fit = Math.min(1, Math.max(0.45, space / FULL_SPACE))
+    const isPhone = space < LEAST_SPACE
+    const fit = isPhone ? 1 : Math.min(1, space / FULL_SPACE)
     coins.forEach(({ mesh, shade, place }) => {
-      mesh.position.x = (place.x - 0.5) * card.clientWidth + place.right * fit
-      mesh.position.y = (0.5 - place.y) * card.clientHeight - place.down * fit
-      mesh.scale.setScalar(place.radius * fit)
+      const spot = isPhone ? place.phone : place.wide
+      mesh.visible = shade.visible = spot !== undefined
+      if (!spot) return
+      const radius = spot.radius * fit
+      mesh.position.x = (spot.x - 0.5) * card.clientWidth + spot.right * fit
+      mesh.position.y = (0.5 - spot.y) * card.clientHeight - spot.down * fit
+      mesh.scale.setScalar(radius)
       shade.position.set(
-        mesh.position.x + place.radius * fit * 0.1,
-        mesh.position.y - place.radius * fit * 0.2,
-        -place.radius * fit * 1.1
+        mesh.position.x + radius * 0.1,
+        mesh.position.y - radius * 0.2,
+        -radius * 1.1
       )
-      shade.scale.setScalar(place.radius * fit)
+      shade.scale.setScalar(radius)
     })
     pose(0)
     if (still) renderer.render(scene, camera)

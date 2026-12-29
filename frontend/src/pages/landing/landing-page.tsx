@@ -61,7 +61,7 @@ export default function LandingPage() {
             </div>
             <p className="hidden text-sm text-muted-foreground lg:block">{t("noAccount")}</p>
           </div>
-          <div className="pt-2 pb-4 sm:pt-10 sm:pb-12 lg:py-16 short:py-10">
+          <div className="pt-16 pb-12 sm:pt-10 sm:pb-12 lg:py-16 short:py-10">
             {/* The coins measure this box, so it has to be exactly as big as the card */}
             <div className="relative mx-auto w-full max-w-md">
               <Tilt>
@@ -86,7 +86,7 @@ export default function LandingPage() {
         </section>
 
         <section className="flex flex-col gap-6 sm:gap-10">
-          <h2 className="reveal text-center heading text-3xl sm:text-5xl">{t("howTitle")}</h2>
+          <h2 className="reveal heading text-center text-3xl sm:text-5xl">{t("howTitle")}</h2>
           <ol className="grid grid-cols-1 gap-4 sm:gap-8 md:grid-cols-3">
             {steps.map(({ icon: Icon, title, text }, index) => (
               <li
@@ -113,7 +113,7 @@ export default function LandingPage() {
         </section>
 
         <section className="flex flex-col gap-6 sm:gap-8">
-          <h2 className="reveal text-center heading text-3xl sm:text-5xl">{t("homeReal")}</h2>
+          <h2 className="reveal heading text-center text-3xl sm:text-5xl">{t("homeReal")}</h2>
           <RealLifeCards />
           <PillLink to={paths.protect} tone="light" className="mx-auto">
             {t("protectTitle")} <RiArrowRightLine />
