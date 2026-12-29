@@ -32,7 +32,7 @@ export function SayLine({ line, language: theirs }: SayLineProps) {
       <PillButton
         type="button"
         tone="light"
-        className="h-10 text-sm"
+        className="min-h-10 text-sm"
         onClick={() => say(other.audio_url)}
       >
         <RiVolumeUpLine /> {t("coachHear")}

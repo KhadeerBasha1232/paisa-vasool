@@ -132,9 +132,7 @@ export default function TalkPage() {
           <TwoOffers
             language={theirs}
             onBargain={
-              bargain.limit
-                ? (words, price) => void bargain.answer(words, price)
-                : undefined
+              bargain.limit ? (words, price) => void bargain.answer(words, price) : undefined
             }
           />
         )}
@@ -146,7 +144,7 @@ export default function TalkPage() {
             </p>
             <PillButton
               tone="light"
-              className="h-10 text-sm"
+              className="min-h-10 text-sm"
               onClick={() => say(lines.consent.audio_url)}
             >
               <RiVolumeUpLine /> {t("coachHear")}
@@ -199,7 +197,10 @@ export default function TalkPage() {
           onSay={(step) => {
             audioPlayer.unlock()
             const { line: said, theirs: text, audio, steps } = step
-            setTurns((all) => [...all, { said, text, audio, steps, same_numbers: true, side: "me" }])
+            setTurns((all) => [
+              ...all,
+              { said, text, audio, steps, same_numbers: true, side: "me" },
+            ])
             setSide("them")
             if (audio) play(audio)
             bargain.used()
@@ -225,7 +226,7 @@ export default function TalkPage() {
           onChange={setSide}
         />
         <SpeakOrType
- handsFree
+          handsFree
           key={`${turns.length}-${side}`}
           label={t(side === "me" ? "talkSayMe" : "talkSayThem")}
           placeholder={side === "me" ? t("talkExample") : (lines?.how_much.text ?? "")}

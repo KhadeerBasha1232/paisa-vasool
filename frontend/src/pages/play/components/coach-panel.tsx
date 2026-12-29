@@ -56,7 +56,9 @@ export function CoachPanel({ hint, onClose }: CoachPanelProps) {
     >
       <div className="flex items-start gap-2" role="status">
         <div className="min-w-0 flex-1">
-          {hint.barrier && <p className="mb-1.5 text-sm">{t(`coach_${hint.barrier}` as TextKey)}</p>}
+          {hint.barrier && (
+            <p className="mb-1.5 text-sm">{t(`coach_${hint.barrier}` as TextKey)}</p>
+          )}
           <p>
             <span className="text-sm font-semibold text-[#b84a00]">{t("tryThis")}: </span>“
             {hint.text}”
@@ -75,7 +77,7 @@ export function CoachPanel({ hint, onClose }: CoachPanelProps) {
       <div className="mt-2 flex flex-wrap gap-2">
         <PillButton
           tone="light"
-          className="h-9 px-3 text-sm"
+          className="min-h-9 px-3 text-sm"
           disabled={busy}
           onClick={() => void hear()}
         >
@@ -83,7 +85,7 @@ export function CoachPanel({ hint, onClose }: CoachPanelProps) {
         </PillButton>
         <PillButton
           tone="light"
-          className="h-9 px-3 text-sm"
+          className="min-h-9 px-3 text-sm"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >

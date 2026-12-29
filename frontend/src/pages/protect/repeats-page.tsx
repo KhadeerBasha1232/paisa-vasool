@@ -93,13 +93,14 @@ export default function RepeatsPage() {
                       <div className="min-w-40 flex-1">
                         <p className="text-lg font-semibold break-words">{name}</p>
                         <p className="text-muted-foreground">
-                          {formatExact(amount)} · {t(automatic ? "repAuto" : "repSeen", { count: months })}
+                          {formatExact(amount)} ·{" "}
+                          {t(automatic ? "repAuto" : "repSeen", { count: months })}
                         </p>
                       </div>
                       {!isSample && (
                         <PillButton
                           tone="light"
-                          className="h-10 text-sm"
+                          className="min-h-10 text-sm"
                           disabled={added}
                           onClick={() => monthlyCosts.add(name, amount)}
                         >

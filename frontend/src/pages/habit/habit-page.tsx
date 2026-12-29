@@ -36,7 +36,7 @@ export default function HabitPage() {
       </header>
 
       {!progress ? (
-        <PillButton className="mx-auto h-14 px-8 text-lg" onClick={habit.start}>
+        <PillButton className="mx-auto min-h-14 px-8 text-lg" onClick={habit.start}>
           {t("habitStart")} <RiArrowRightLine />
         </PillButton>
       ) : (

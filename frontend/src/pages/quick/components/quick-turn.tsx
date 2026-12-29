@@ -124,7 +124,7 @@ export function QuickTurn({ roundId, line, onDone }: QuickTurnProps) {
           <div className="flex flex-col items-center gap-3">
             <PillButton
               tone={recording ? "danger" : "dark"}
-              className="h-14 px-8 text-lg"
+              className="min-h-14 px-8 text-lg"
               onClick={toggle}
             >
               {recording ? <RiStopFill /> : <RiMicFill />}
@@ -157,7 +157,7 @@ export function QuickTurn({ roundId, line, onDone }: QuickTurnProps) {
               “{line.better}”
             </p>
           )}
-          <PillButton className="h-13 text-lg" autoFocus onClick={() => onDone(skill)}>
+          <PillButton className="min-h-13 text-lg" autoFocus onClick={() => onDone(skill)}>
             {t("quickNext")} <RiArrowRightLine />
           </PillButton>
         </div>

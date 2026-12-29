@@ -99,13 +99,15 @@ export default function DatesPage() {
                   <p className="text-lg leading-snug font-semibold break-words">{date.name}</p>
                   <p>
                     {showDay(date.day, language)} ·{" "}
-                    <span className={cn(!over && "font-medium text-[#b84a00]")}>{left(date.day)}</span>
+                    <span className={cn(!over && "font-medium text-[#b84a00]")}>
+                      {left(date.day)}
+                    </span>
                   </p>
                 </div>
                 {!over && (
                   <PillButton
                     tone="light"
-                    className="h-10 text-sm"
+                    className="min-h-10 text-sm"
                     onClick={() =>
                       saveReminder(
                         reminderDay(date, today),

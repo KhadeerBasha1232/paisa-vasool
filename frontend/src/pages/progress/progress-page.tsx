@@ -57,7 +57,7 @@ export default function ProgressPage() {
         {!account && !loading && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
             <p className="font-medium">{t("badgesGuest")}</p>
-            <PillLink to={paths.signup} className="h-10 text-sm">
+            <PillLink to={paths.signup} className="min-h-10 text-sm">
               {t("signup")}
             </PillLink>
           </div>
@@ -65,7 +65,7 @@ export default function ProgressPage() {
         <BadgeShelf earned={account?.badges ?? []} />
       </section>
 
-      <PillLink to={paths.levels} className="mx-auto h-14 px-8 text-lg">
+      <PillLink to={paths.levels} className="mx-auto min-h-14 px-8 text-lg">
         {t("playFree")} <RiArrowRightLine />
       </PillLink>
     </main>

@@ -42,7 +42,12 @@ export function MoneyJar() {
     if (!added) return
     audioPlayer.unlock()
     audioPlayer.coins()
-    const entry = { id: `added:${newId()}`, label: "", evidence: "self", paise: toPaise(added) } as const
+    const entry = {
+      id: `added:${newId()}`,
+      label: "",
+      evidence: "self",
+      paise: toPaise(added),
+    } as const
     if (!outcomes.put(entry)) toast.warning(t("storageFailed"))
     setAdded(null)
   }
@@ -65,7 +70,9 @@ export function MoneyJar() {
                 <RiPencilLine className="size-4.5" />
               </button>
             </p>
-            <p className="heading text-5xl tabular-nums">{formatExact(shown === Math.round(real) ? real : shown)}</p>
+            <p className="heading text-5xl tabular-nums">
+              {formatExact(shown === Math.round(real) ? real : shown)}
+            </p>
             <p className="mt-1 text-muted-foreground">
               {real >= goal.amount
                 ? t("jarFull")
@@ -78,7 +85,7 @@ export function MoneyJar() {
               <div className="min-w-0 flex-1">
                 <ExactInput id="jar-add" value={added} onChange={setAdded} />
               </div>
-              <PillButton type="submit" className="h-11 shrink-0 px-5" disabled={!added}>
+              <PillButton type="submit" className="min-h-11 shrink-0 px-5" disabled={!added}>
                 <RiAddLine /> {t("add")}
               </PillButton>
             </div>

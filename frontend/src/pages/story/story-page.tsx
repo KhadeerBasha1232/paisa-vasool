@@ -44,9 +44,7 @@ export default function StoryPage() {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 pt-4 pb-16 lg:px-8 lg:pt-10">
       <header className="flex animate-rise-in flex-col items-center gap-3 text-center">
         <h1 className="heading text-4xl sm:text-5xl">{t("storyTitle")}</h1>
-        {!log && (
-          <p className="max-w-xl text-lg leading-relaxed text-balance">{t("storyIntro")}</p>
-        )}
+        {!log && <p className="max-w-xl text-lg leading-relaxed text-balance">{t("storyIntro")}</p>}
       </header>
 
       {!log && (
@@ -54,7 +52,7 @@ export default function StoryPage() {
           className="group flex flex-col items-center overflow-hidden rounded-xl border pt-7 text-center"
           style={{ background: backgrounds.broker }}
         >
-          <PillButton className="h-14 px-8 text-lg" onClick={story.start}>
+          <PillButton className="min-h-14 px-8 text-lg" onClick={story.start}>
             {t("storyStart")} <RiArrowRightLine />
           </PillButton>
           <p className="mt-3 max-w-md px-5 text-sm leading-relaxed">{t("storyFree")}</p>

@@ -34,7 +34,7 @@ export function CaseBriefing({ item, busy, noCallsLeft, onStart }: CaseBriefingP
       </dl>
       {facts.length > 0 && <FactList facts={facts.map((text) => ({ icon: "chat", text }))} />}
       <PillButton
-        className="h-13 w-full text-lg"
+        className="min-h-13 w-full text-lg"
         disabled={busy || noCallsLeft}
         onClick={() =>
           onStart({

@@ -66,7 +66,7 @@ export function TranslateMessage({ text, source }: TranslateMessageProps) {
             ))}
         </select>
         <PillButton
-          className="h-10 text-sm"
+          className="min-h-10 text-sm"
           disabled={!target || !original || busy}
           onClick={() => void translate()}
         >

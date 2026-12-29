@@ -55,12 +55,15 @@ export default function PausePage() {
             </p>
             <h2 className="text-2xl leading-snug">{t(questions[answers.length])}</h2>
             <div className="grid grid-cols-2 gap-3">
-              <PillButton className="h-14 text-lg" onClick={() => setAnswers([...answers, true])}>
+              <PillButton
+                className="min-h-14 text-lg"
+                onClick={() => setAnswers([...answers, true])}
+              >
                 {t("yes")}
               </PillButton>
               <PillButton
                 tone="light"
-                className="h-14 text-lg"
+                className="min-h-14 text-lg"
                 onClick={() => setAnswers([...answers, false])}
               >
                 {t("no")}

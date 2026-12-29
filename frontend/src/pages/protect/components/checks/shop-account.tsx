@@ -61,7 +61,10 @@ export function ShopAccount() {
       </div>
       <ul className="flex w-full flex-col gap-3">
         {lines.map((line) => (
-          <li key={line.id} className="grid grid-cols-2 gap-2 rounded-xl border p-3 sm:grid-cols-[1fr_1.4fr_1fr_auto]">
+          <li
+            key={line.id}
+            className="grid grid-cols-2 gap-2 rounded-xl border p-3 sm:grid-cols-[1fr_1.4fr_1fr_auto]"
+          >
             <select
               aria-label={c("accountKind")}
               value={line.kind}
@@ -116,7 +119,7 @@ export function ShopAccount() {
         <CheckResult title={c("accountTwice")} tone="ask">
           <PillButton
             tone="light"
-            className="h-10 self-start text-sm"
+            className="min-h-10 self-start text-sm"
             onClick={() => setBothRight(true)}
           >
             {c("accountBoth")}

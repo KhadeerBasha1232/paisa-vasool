@@ -85,7 +85,7 @@ export function PlanStep({ item, plan }: PlanStepProps) {
       <p className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
         <RiHandCoinLine className="mt-0.5 size-4.5 shrink-0" /> {t("planNote")}
       </p>
-      <PillLink to={paths.case(item.id, "rehearse")} className="h-13 text-lg">
+      <PillLink to={paths.case(item.id, "rehearse")} className="min-h-13 text-lg">
         {t("caseStepRehearse")} <RiArrowRightLine />
       </PillLink>
     </div>

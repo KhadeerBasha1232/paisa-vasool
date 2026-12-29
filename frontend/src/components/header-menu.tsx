@@ -44,7 +44,8 @@ export function HeaderMenu({ id, open, links, onLogOut }: HeaderMenuProps) {
       id={id}
       className={cn(
         "order-last grid w-full transition-all duration-300 ease-out lg:absolute lg:end-0 lg:top-full lg:mt-2 lg:w-72 lg:rounded-xl lg:border lg:bg-white lg:px-2 lg:shadow-sm lg:transition-opacity lg:duration-150",
-        open ? "visible grid-rows-[1fr] opacity-100 lg:py-2"
+        open
+          ? "visible grid-rows-[1fr] opacity-100 lg:py-2"
           : "invisible grid-rows-[0fr] opacity-0 lg:grid-rows-[1fr] lg:py-2"
       )}
     >
@@ -56,7 +57,7 @@ export function HeaderMenu({ id, open, links, onLogOut }: HeaderMenuProps) {
               to={to}
               className={({ isActive }) =>
                 cn(
-                  "flex h-12 items-center gap-3 rounded-lg px-3 text-base lg:h-11 font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10 active:bg-primary/10",
+                  "flex h-12 items-center gap-3 rounded-lg px-3 text-base font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10 active:bg-primary/10 lg:h-11",
                   isActive && "bg-primary/5",
                   main && "lg:hidden"
                 )
@@ -70,7 +71,7 @@ export function HeaderMenu({ id, open, links, onLogOut }: HeaderMenuProps) {
             type="button"
             aria-pressed={large}
             onClick={() => setLargeText(!large)}
-            className="flex h-12 items-center gap-3 rounded-lg px-3 text-base lg:h-11 font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10"
+            className="flex h-12 items-center gap-3 rounded-lg px-3 text-base font-medium transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/10 lg:h-11"
           >
             <RiFontSize className="size-5 shrink-0 text-saffron" />
             <span className="flex-1 text-start">{t("largeText")}</span>
@@ -109,10 +110,10 @@ export function HeaderMenu({ id, open, links, onLogOut }: HeaderMenuProps) {
         ) : (
           !loading && (
             <AccountRow>
-              <PillLink to={paths.login} tone="light" className="h-11 flex-1 px-3">
+              <PillLink to={paths.login} tone="light" className="min-h-11 flex-1 px-3">
                 {t("login")}
               </PillLink>
-              <PillLink to={paths.signup} className="h-11 flex-1 px-3">
+              <PillLink to={paths.signup} className="min-h-11 flex-1 px-3">
                 {t("signup")}
               </PillLink>
             </AccountRow>

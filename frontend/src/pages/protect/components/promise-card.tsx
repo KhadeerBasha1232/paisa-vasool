@@ -63,7 +63,7 @@ export function PromiseCard({ promise }: { promise: MoneyPromise }) {
           {!toMe && <p className="text-sm text-muted-foreground">{t("proByMe")}</p>}
         </div>
         <p className="shrink-0 text-end">
-          <span className="heading block text-2xl tabular-nums">{formatExact(left)}</span>
+          <span className="block heading text-2xl tabular-nums">{formatExact(left)}</span>
           {paid > 0 && left > 0 && (
             <span className="text-sm text-muted-foreground">{t("proLeft")}</span>
           )}
@@ -160,23 +160,19 @@ export function PromiseCard({ promise }: { promise: MoneyPromise }) {
                 href={whatsAppLink(message)}
                 target="_blank"
                 rel="noreferrer"
-                className={pillClass("dark", "h-11 px-5")}
+                className={pillClass("dark", "min-h-11 px-5")}
               >
                 <RiWhatsappLine /> {t("promiseRemind")}
               </a>
             )}
             {!paying && (
-              <PillButton tone="light" className="h-11 px-5" onClick={() => setPaying(true)}>
+              <PillButton tone="light" className="min-h-11 px-5" onClick={() => setPaying(true)}>
                 <RiAddLine /> {t("proAddPay")}
               </PillButton>
             )}
           </div>
           {paying && (
-            <PaymentForm
-              key={payments.length}
-              promise={promise}
-              onDone={() => setPaying(false)}
-            />
+            <PaymentForm key={payments.length} promise={promise} onDone={() => setPaying(false)} />
           )}
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {due && (

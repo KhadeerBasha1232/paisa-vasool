@@ -97,7 +97,7 @@ export function DoStep({ item }: { item: ReadyCase }) {
         <p className="text-sm text-muted-foreground">{t("remindText")}</p>
       </section>
 
-      <PillLink to={paths.case(item.id, "done")} className="h-13 text-lg">
+      <PillLink to={paths.case(item.id, "done")} className="min-h-13 text-lg">
         {t("doneTitle")} <RiArrowRightLine />
       </PillLink>
     </div>

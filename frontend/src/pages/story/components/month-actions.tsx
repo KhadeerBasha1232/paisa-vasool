@@ -43,7 +43,7 @@ export function MonthActions({ month, text, briefing }: MonthActionsProps) {
   const percent = best[month.level]
   return (
     <div className="flex flex-col gap-3">
-      <PillLink to={paths.storyCall(month.level)} className="h-13 text-lg">
+      <PillLink to={paths.storyCall(month.level)} className="min-h-13 text-lg">
         <RiPhoneFill /> {t(isScam ? "storyPickUp" : "storyCall")}
       </PillLink>
       {briefing && !isScam && percent > 0 && (

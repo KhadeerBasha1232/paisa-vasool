@@ -62,7 +62,7 @@ export function PaymentForm({ promise, onDone }: PaymentFormProps) {
           className="min-w-0 flex-1 basis-40"
         />
         {!doubt && (
-          <PillButton type="submit" className="h-11 text-sm" disabled={!amount}>
+          <PillButton type="submit" className="min-h-11 text-sm" disabled={!amount}>
             <RiCheckLine /> {t("proAddPay")}
           </PillButton>
         )}

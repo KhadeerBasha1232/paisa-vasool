@@ -58,7 +58,7 @@ export default function CatchPricePage() {
               {place + 1} / {round.length}
             </p>
             <PillButton
-              className="h-14 px-8 text-lg"
+              className="min-h-14 px-8 text-lg"
               onClick={() => play(lines[question.key].audio_url)}
             >
               <RiVolumeUpLine /> {t("earPlay")}

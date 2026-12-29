@@ -66,7 +66,7 @@ function PriceForm({ cost, onDone }: { cost: MonthlyCost; onDone: () => void }) 
           <ExactInput id={`${id}-fee`} value={fee} onChange={setFee} />
         </div>
       </div>
-      <PillButton type="submit" className="h-11 text-sm" disabled={!isLower}>
+      <PillButton type="submit" className="min-h-11 text-sm" disabled={!isLower}>
         {t("chgSave")}
       </PillButton>
     </form>
@@ -130,7 +130,7 @@ export function LowerPrice({ cost }: { cost: MonthlyCost }) {
             </Label>
             <ExactInput id={id} value={paid} onChange={setPaid} />
           </div>
-          <PillButton type="submit" className="h-11 text-sm" disabled={paid === null}>
+          <PillButton type="submit" className="min-h-11 text-sm" disabled={paid === null}>
             {t("chgCheck")}
           </PillButton>
         </form>

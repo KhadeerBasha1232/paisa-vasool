@@ -51,10 +51,10 @@ export function StoryEnding({ wallet, text }: StoryEndingProps) {
       {asking && (
         <div role="alertdialog" className="flex flex-wrap items-center justify-center gap-3">
           <p>{t("storyAgainText")}</p>
-          <PillButton tone="danger" className="h-10 text-sm" autoFocus onClick={story.start}>
+          <PillButton tone="danger" className="min-h-10 text-sm" autoFocus onClick={story.start}>
             {t("storyStart")}
           </PillButton>
-          <PillButton tone="light" className="h-10 text-sm" onClick={() => setAsking(false)}>
+          <PillButton tone="light" className="min-h-10 text-sm" onClick={() => setAsking(false)}>
             {t("cancel")}
           </PillButton>
         </div>

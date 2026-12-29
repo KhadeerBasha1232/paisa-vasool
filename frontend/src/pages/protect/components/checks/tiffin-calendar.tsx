@@ -143,7 +143,7 @@ export function TiffinCalendar() {
               <p className="border-s-2 border-gain ps-3">{message}</p>
               <PillButton
                 tone="light"
-                className="h-10 self-start text-sm"
+                className="min-h-10 self-start text-sm"
                 onClick={() => void copy(message)}
               >
                 <RiFileCopyLine /> {t("copy")}

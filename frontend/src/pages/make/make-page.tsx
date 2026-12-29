@@ -147,7 +147,7 @@ function MakeForm() {
         <PillButton
           type="submit"
           disabled={!topic.trim() || offer === null || target === null}
-          className="h-13 text-lg"
+          className="min-h-13 text-lg"
         >
           {t("makeLink")} <RiArrowRightLine />
         </PillButton>

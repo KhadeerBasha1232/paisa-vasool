@@ -72,7 +72,7 @@ export default function PaisaStoryPage() {
       </header>
 
       {calls.length === 0 ? (
-        <PillLink to={paths.levels} className="h-14 px-8 text-lg">
+        <PillLink to={paths.levels} className="min-h-14 px-8 text-lg">
           {t("playFree")} <RiArrowRightLine />
         </PillLink>
       ) : (
@@ -113,7 +113,7 @@ export default function PaisaStoryPage() {
                     className="absolute bottom-6 size-56 object-contain"
                   />
                 )}
-                <p className="absolute inset-x-0 bottom-0 bg-primary py-1.5 heading text-primary-foreground">
+                <p className="absolute inset-x-0 bottom-0 heading bg-primary py-1.5 text-primary-foreground">
                   Paisa Vasool
                 </p>
               </li>
@@ -130,7 +130,10 @@ export default function PaisaStoryPage() {
                 className="grid size-8 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <span
-                  className={cn("size-2.5 rounded-full bg-primary/20", index === place && "bg-saffron")}
+                  className={cn(
+                    "size-2.5 rounded-full bg-primary/20",
+                    index === place && "bg-saffron"
+                  )}
                 />
               </button>
             ))}

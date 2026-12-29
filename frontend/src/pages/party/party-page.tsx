@@ -73,9 +73,8 @@ export default function PartyPage() {
           ))}
         </ul>
         <p className="text-sm leading-relaxed text-muted-foreground">{t("partyRule")}</p>
-        <PillButton className="h-14 text-lg" disabled={busy} onClick={() => void open()}>
-          {busy && <RiLoader4Line className="animate-spin" />} {t("partyOpen")}{" "}
-          <RiArrowRightLine />
+        <PillButton className="min-h-14 text-lg" disabled={busy} onClick={() => void open()}>
+          {busy && <RiLoader4Line className="animate-spin" />} {t("partyOpen")} <RiArrowRightLine />
         </PillButton>
         <p className="text-sm text-muted-foreground">{t("partyPrivacy")}</p>
       </section>

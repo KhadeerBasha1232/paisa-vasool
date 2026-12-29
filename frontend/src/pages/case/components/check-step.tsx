@@ -159,7 +159,7 @@ export function CheckStep({ item }: { item: MoneyCase }) {
           {t("caseAmountError")}
         </p>
       )}
-      <PillButton type="submit" disabled={busy} className="h-13 text-lg">
+      <PillButton type="submit" disabled={busy} className="min-h-13 text-lg">
         {busy ? (
           <>
             <RiLoader4Line className="animate-spin" /> {t("casePlanning")}

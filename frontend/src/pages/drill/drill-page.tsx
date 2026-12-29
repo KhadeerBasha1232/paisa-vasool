@@ -27,7 +27,7 @@ function Welcome({ item }: { item: ReceivedDrill }) {
       <p className="flex gap-3 rounded-xl bg-[#fff8f0] p-4 text-lg leading-relaxed">
         <RiAlertLine className="mt-1 size-6 shrink-0 text-saffron" /> {t("drillNever")}
       </p>
-      <PillLink to={paths.drillCall(item.call)} className="h-16 text-xl">
+      <PillLink to={paths.drillCall(item.call)} className="min-h-16 text-xl">
         <RiPhoneFill /> {t("drillStart")}
       </PillLink>
     </>
@@ -81,7 +81,7 @@ function Finished({
         <RiWhatsappLine /> {item.from ? t("drillTell", { name: item.from }) : t("drillTellAny")}
       </a>
       <p className="text-center text-muted-foreground">{t("drillYours")}</p>
-      <PillButton tone="light" className="h-13 text-lg" onClick={drill.again}>
+      <PillButton tone="light" className="min-h-13 text-lg" onClick={drill.again}>
         {t("drillAgain")}
       </PillButton>
     </>

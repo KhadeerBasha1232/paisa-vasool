@@ -123,7 +123,7 @@ export function TranslatedMessage({ original, target, translation }: TranslatedM
       <div className="flex flex-wrap gap-2">
         {!review && (
           <PillButton
-            className="h-10 text-sm"
+            className="min-h-10 text-sm"
             disabled={busy || !text.trim()}
             onClick={() => void check()}
           >
@@ -133,7 +133,7 @@ export function TranslatedMessage({ original, target, translation }: TranslatedM
         )}
         <PillButton
           tone="light"
-          className="h-10 text-sm"
+          className="min-h-10 text-sm"
           disabled={!canSend}
           onClick={() => void copy(text)}
         >
@@ -144,7 +144,7 @@ export function TranslatedMessage({ original, target, translation }: TranslatedM
             href={whatsAppLink(text)}
             target="_blank"
             rel="noreferrer"
-            className={pillClass("dark", "h-10 text-sm")}
+            className={pillClass("dark", "min-h-10 text-sm")}
           >
             <RiWhatsappLine /> {t("sendWhatsApp")}
           </a>

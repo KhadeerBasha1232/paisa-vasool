@@ -45,7 +45,7 @@ export function RealLifeCard({ level, result }: RealLifeCardProps) {
           </li>
         ))}
       </ul>
-      <PillButton tone="light" className="h-10 text-sm" onClick={() => void copy()}>
+      <PillButton tone="light" className="min-h-10 text-sm" onClick={() => void copy()}>
         <RiFileCopyLine /> {t("copyLines")}
       </PillButton>
       {/* Only our own written lines may be spoken in a cloned voice */}

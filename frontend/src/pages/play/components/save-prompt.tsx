@@ -18,7 +18,7 @@ export function SavePrompt({ className }: SavePromptProps) {
       )}
     >
       <p className="font-medium">{t("savePrompt")}</p>
-      <PillLink to={paths.signup} className="h-11">
+      <PillLink to={paths.signup} className="min-h-11">
         {t("signup")}
       </PillLink>
     </div>

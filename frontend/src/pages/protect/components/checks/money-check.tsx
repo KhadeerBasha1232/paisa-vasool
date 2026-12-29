@@ -42,7 +42,7 @@ export function MoneyCheck({ name, title, text, onExample, children }: MoneyChec
       </summary>
       <div className="flex flex-col items-start gap-4 border-t p-4 sm:p-5">
         {onExample && (
-          <PillButton type="button" tone="light" className="h-10 text-sm" onClick={onExample}>
+          <PillButton type="button" tone="light" className="min-h-10 text-sm" onClick={onExample}>
             <RiFlaskLine /> {t("tryExample")}
           </PillButton>
         )}

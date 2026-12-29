@@ -25,7 +25,13 @@ export interface GroupFareProps {
 }
 
 /** Asks what a price is for before anyone bargains on it. */
-export function GroupFare({ group, language: theirs, onPeople, onConfirm, canAsk }: GroupFareProps) {
+export function GroupFare({
+  group,
+  language: theirs,
+  onPeople,
+  onConfirm,
+  canAsk,
+}: GroupFareProps) {
   const { t } = useLanguage()
   const c = useCheckTexts()
   const { people, review, total } = group
@@ -68,7 +74,12 @@ export function GroupFare({ group, language: theirs, onPeople, onConfirm, canAsk
         <>
           <p className="leading-relaxed">{c("groupOn", { count: people })}</p>
           {!review && (
-            <PillButton type="button" tone="light" className="h-10 text-sm" onClick={() => group.open()}>
+            <PillButton
+              type="button"
+              tone="light"
+              className="min-h-10 text-sm"
+              onClick={() => group.open()}
+            >
               {c("groupType")}
             </PillButton>
           )}
@@ -110,7 +121,7 @@ export function GroupFare({ group, language: theirs, onPeople, onConfirm, canAsk
               <PillButton
                 type="button"
                 tone="light"
-                className="h-10 text-sm"
+                className="min-h-10 text-sm"
                 onClick={() => group.change({ extra: false })}
               >
                 {c("groupNoExtra")}
@@ -146,7 +157,7 @@ export function GroupFare({ group, language: theirs, onPeople, onConfirm, canAsk
             <PillButton
               type="button"
               tone="light"
-              className="h-10 self-start text-sm"
+              className="min-h-10 self-start text-sm"
               onClick={() => onConfirm(total)}
             >
               {t("bargFind")}

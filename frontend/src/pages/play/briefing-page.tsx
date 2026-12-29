@@ -72,14 +72,18 @@ function Negotiation({ briefing }: { briefing: Briefing }) {
           <div className="fixed inset-x-0 bottom-0 z-10 border-t bg-background/95 px-5 py-2.5 backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
             <div className="mx-auto flex max-w-xl flex-col gap-1.5 lg:mx-0 lg:max-w-md lg:gap-2">
               <PillButton
-                className="h-12 w-full text-lg lg:h-14"
+                className="min-h-12 w-full text-lg lg:min-h-14"
                 disabled={connecting || (!room && limits?.calls_left === 0)}
-                onClick={() => void start({ hard, theirs: theirs && theirs !== language ? theirs : undefined })}
+                onClick={() =>
+                  void start({ hard, theirs: theirs && theirs !== language ? theirs : undefined })
+                }
               >
                 <RiPhoneFill className={connecting ? "animate-ring" : undefined} />
                 {connecting ? t("connecting") : t("startCall")}
               </PillButton>
-              {limits && !room && <CallsLeft limits={limits} className="text-center lg:text-start" />}
+              {limits && !room && (
+                <CallsLeft limits={limits} className="text-center lg:text-start" />
+              )}
               <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
                 {t("privacy")}
               </p>

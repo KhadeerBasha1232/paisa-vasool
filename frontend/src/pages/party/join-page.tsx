@@ -60,7 +60,7 @@ export default function JoinPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-5 pt-6 pb-16">
-      <h1 className="text-center heading text-4xl">{t("partyJoin")}</h1>
+      <h1 className="heading text-center text-4xl">{t("partyJoin")}</h1>
       {joined ? (
         <section
           role="status"
@@ -105,7 +105,7 @@ export default function JoinPage() {
           </div>
           <PillButton
             type="submit"
-            className="h-14 text-lg"
+            className="min-h-14 text-lg"
             disabled={busy || code.length !== 6 || !name.trim()}
           >
             {busy && <RiLoader4Line className="animate-spin" />} {t("partyEnter")}{" "}

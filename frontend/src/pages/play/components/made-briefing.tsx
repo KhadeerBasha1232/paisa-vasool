@@ -29,7 +29,7 @@ export function MadeBriefing({ challenge, busy, noCallsLeft, onStart }: MadeBrie
         </div>
       </dl>
       <PillButton
-        className="h-13 w-full text-lg"
+        className="min-h-13 w-full text-lg"
         disabled={busy || noCallsLeft}
         onClick={() => onStart(challenge)}
       >

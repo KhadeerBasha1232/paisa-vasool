@@ -68,7 +68,7 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
 
   if (!open) {
     return (
-      <PillButton tone="light" className="h-10 text-sm" onClick={() => setOpen(true)}>
+      <PillButton tone="light" className="min-h-10 text-sm" onClick={() => setOpen(true)}>
         <RiUserVoiceLine /> {t("ownVoiceTitle")}
       </PillButton>
     )
@@ -89,7 +89,7 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
       </header>
       {permission?.language === language && (
         <>
-          <blockquote className="w-full rounded-lg bg-secondary p-4 heading text-xl leading-relaxed">
+          <blockquote className="w-full heading rounded-lg bg-secondary p-4 text-xl leading-relaxed">
             {permission.text}
           </blockquote>
           <div className="flex flex-wrap gap-2">
@@ -99,7 +99,11 @@ export function OwnVoice({ level, move }: OwnVoiceProps) {
               className="h-10 text-sm"
             />
             {voice && !busy && (
-              <PillButton tone="light" className="h-10 text-sm" onClick={() => void play(voice)}>
+              <PillButton
+                tone="light"
+                className="min-h-10 text-sm"
+                onClick={() => void play(voice)}
+              >
                 <RiPlayFill /> {t("ownVoicePlay")}
                 {playing && <SoundWave active className="h-4 text-saffron" />}
               </PillButton>

@@ -36,7 +36,7 @@ export function HangUpButton({ disabled, confirm, onHangUp }: HangUpButtonProps)
     <div ref={box} className="relative shrink-0">
       <PillButton
         tone="danger"
-        className="h-10 px-4 text-sm"
+        className="min-h-10 px-4 text-sm"
         disabled={disabled}
         aria-expanded={confirm ? asking : undefined}
         onClick={() => (confirm ? setAsking(!asking) : onHangUp())}
@@ -52,7 +52,7 @@ export function HangUpButton({ disabled, confirm, onHangUp }: HangUpButtonProps)
           <p className="font-semibold">{t("hangUpAsk")}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t("hangUpLose")}</p>
           <div className="mt-3 flex flex-col gap-2">
-            <PillButton className="h-10 text-sm" autoFocus onClick={() => setAsking(false)}>
+            <PillButton className="min-h-10 text-sm" autoFocus onClick={() => setAsking(false)}>
               {t("keepTalking")}
             </PillButton>
             <button

@@ -19,7 +19,7 @@ export function Closing() {
       <Ornament className="text-white" />
       <h2 className="heading text-3xl sm:text-5xl">{t("languagesTitle")}</h2>
       <LanguagePicker />
-      <PillLink to={paths.levels} className="h-14 px-8 text-lg">
+      <PillLink to={paths.levels} className="min-h-14 px-8 text-lg">
         {t("playFree")} <RiArrowRightLine />
       </PillLink>
       <ul className="mt-4 grid w-full max-w-4xl grid-cols-1 gap-5 text-start sm:mt-10 md:grid-cols-2 md:gap-10">

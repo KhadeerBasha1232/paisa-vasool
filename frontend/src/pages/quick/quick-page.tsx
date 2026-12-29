@@ -96,7 +96,7 @@ export default function QuickPage() {
             />
           )}
           <PillButton
-            className="mx-auto h-14 px-8 text-lg"
+            className="mx-auto min-h-14 px-8 text-lg"
             disabled={busy}
             onClick={() => void start()}
           >

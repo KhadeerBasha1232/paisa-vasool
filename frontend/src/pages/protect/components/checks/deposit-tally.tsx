@@ -121,7 +121,7 @@ export function DepositTally() {
           <PillButton
             type="button"
             tone="light"
-            className="h-10 text-sm"
+            className="min-h-10 text-sm"
             onClick={() => (isSample ? setSample(false) : keep(depositLog.undo()))}
           >
             <RiArrowGoBackLine /> {isSample ? t("remove") : c("depositUndo")}

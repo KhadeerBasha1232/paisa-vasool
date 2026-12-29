@@ -154,7 +154,7 @@ export default function HowItWorksPage() {
       <section className="reveal flex flex-col items-center gap-6 text-center">
         <Ornament className="text-saffron" />
         <h2 className="heading text-4xl sm:text-5xl">{t("ctaTitle")}</h2>
-        <PillLink to={paths.levels} className="h-14 px-8 text-lg">
+        <PillLink to={paths.levels} className="min-h-14 px-8 text-lg">
           {t("playFree")} <RiArrowRightLine />
         </PillLink>
       </section>

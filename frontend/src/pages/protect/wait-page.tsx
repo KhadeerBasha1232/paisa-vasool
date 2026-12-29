@@ -121,7 +121,7 @@ export default function WaitPage() {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <PillButton
-                      className="h-10 text-sm"
+                      className="min-h-10 text-sm"
                       onClick={() => waitList.decide(item.id, "skipped")}
                     >
                       {t("waitSkip")}
@@ -129,17 +129,15 @@ export default function WaitPage() {
                     {item.decideOn > today ? (
                       <PillButton
                         tone="light"
-                        className="h-10 text-sm"
-                        onClick={() =>
-                          saveReminder(item.decideOn, item.name, t("waitNow"))
-                        }
+                        className="min-h-10 text-sm"
+                        onClick={() => saveReminder(item.decideOn, item.name, t("waitNow"))}
                       >
                         <RiCalendarEventLine /> {t("remindMe")}
                       </PillButton>
                     ) : (
                       <PillButton
                         tone="light"
-                        className="h-10 text-sm"
+                        className="min-h-10 text-sm"
                         onClick={() => waitList.decide(item.id, "bought")}
                       >
                         {t("waitBuy")}

@@ -64,7 +64,7 @@ export function OwnSituationForm({ busy, noCallsLeft, onStart }: OwnSituationFor
           {t("ownError")}
         </p>
       )}
-      <PillButton type="submit" className="h-13 w-full text-lg" disabled={busy || noCallsLeft}>
+      <PillButton type="submit" className="min-h-13 w-full text-lg" disabled={busy || noCallsLeft}>
         <RiPhoneFill className={busy ? "animate-ring" : undefined} />
         {busy ? t("connecting") : t("startCall")}
       </PillButton>

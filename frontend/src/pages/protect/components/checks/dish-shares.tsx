@@ -80,7 +80,7 @@ export function DishShares({ onUse }: DishSharesProps) {
           <PillButton
             type="button"
             tone="light"
-            className="h-10 text-sm"
+            className="min-h-10 text-sm"
             onClick={() => setNames([...names, ""])}
           >
             <RiAddLine /> {t("splitAdd")}
@@ -178,7 +178,9 @@ export function DishShares({ onUse }: DishSharesProps) {
       )}
       {isMatch && (
         <CheckResult
-          title={everyone.map((name, place) => `${name}: ${formatExact(shares[place])}`).join(" · ")}
+          title={everyone
+            .map((name, place) => `${name}: ${formatExact(shares[place])}`)
+            .join(" · ")}
           tone="good"
         >
           <PillButton

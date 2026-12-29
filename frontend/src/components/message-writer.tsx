@@ -70,7 +70,7 @@ export function MessageWriter({ under }: { under?: boolean }) {
             onChange={(event) => setText(event.target.value)}
             className="min-h-28 text-base leading-relaxed"
           />
-          <PillButton tone="light" className="h-10 text-sm" onClick={() => void copy(text)}>
+          <PillButton tone="light" className="min-h-10 text-sm" onClick={() => void copy(text)}>
             <RiFileCopyLine /> {t("copy")}
           </PillButton>
 

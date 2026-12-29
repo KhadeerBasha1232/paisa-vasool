@@ -197,17 +197,17 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
           )}
 
           {room && (
-            <PillLink to={paths.partyRoom(room.code)} className="h-13 text-lg">
+            <PillLink to={paths.partyRoom(room.code)} className="min-h-13 text-lg">
               {t("partySee")} <RiArrowRightLine />
             </PillLink>
           )}
           {inStory && (
-            <PillLink to={paths.story} className="h-13 text-lg">
+            <PillLink to={paths.story} className="min-h-13 text-lg">
               {t("storyContinue")} <RiArrowRightLine />
             </PillLink>
           )}
           {moneyCase && (
-            <PillLink to={paths.case(moneyCase.id, "do")} className="h-13 text-lg">
+            <PillLink to={paths.case(moneyCase.id, "do")} className="min-h-13 text-lg">
               {t("backToCase")} <RiArrowRightLine />
             </PillLink>
           )}
@@ -264,7 +264,7 @@ function Result({ briefing, result }: { briefing: Briefing; result: GameResult }
       </div>
 
       <section className="flex flex-col gap-6">
-        <h2 className="text-center heading text-3xl">{t("moreLevels")}</h2>
+        <h2 className="heading text-center text-3xl">{t("moreLevels")}</h2>
         <LevelGrid except={briefing.id} limit={3} />
       </section>
     </main>

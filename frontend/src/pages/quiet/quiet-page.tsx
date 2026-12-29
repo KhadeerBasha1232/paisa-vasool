@@ -40,7 +40,13 @@ export default function QuietPage() {
           <CharacterAvatar
             character="broker"
             mood={
-              phase === "won" ? "hurt" : phase === "spoke" ? "happy" : step >= 2 ? "annoyed" : "warm"
+              phase === "won"
+                ? "hurt"
+                : phase === "spoke"
+                  ? "happy"
+                  : step >= 2
+                    ? "annoyed"
+                    : "warm"
             }
             alive
             className="size-full"
@@ -60,7 +66,7 @@ export default function QuietPage() {
       {!playing && (
         <>
           <PillButton
-            className="h-14 px-8 text-lg"
+            className="min-h-14 px-8 text-lg"
             disabled={!ready || phase === "starting"}
             onClick={start}
           >
@@ -71,8 +77,10 @@ export default function QuietPage() {
       )}
       {phase === "name_price" && (
         <>
-          <p className="text-lg leading-relaxed">{t("quietSay", { amount: formatRupees(target) })}</p>
-          <PillButton className="h-14 px-8 text-lg" autoFocus onClick={goQuiet}>
+          <p className="text-lg leading-relaxed">
+            {t("quietSay", { amount: formatRupees(target) })}
+          </p>
+          <PillButton className="min-h-14 px-8 text-lg" autoFocus onClick={goQuiet}>
             {t("quietSaid")} <RiArrowRightLine />
           </PillButton>
         </>

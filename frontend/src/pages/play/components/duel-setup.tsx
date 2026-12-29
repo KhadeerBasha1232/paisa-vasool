@@ -58,7 +58,7 @@ export function DuelSetup({ duel, onChange }: DuelSetupProps) {
           <PillButton
             type="button"
             tone="light"
-            className="h-9 px-4 text-sm"
+            className="min-h-9 px-4 text-sm"
             onClick={() => setEditing(true)}
           >
             {t("duelStart")}
@@ -82,7 +82,7 @@ export function DuelSetup({ duel, onChange }: DuelSetupProps) {
               }
             />
           ))}
-          <PillButton type="submit" className="col-span-2 h-11">
+          <PillButton type="submit" className="col-span-2 min-h-11">
             {t("duelStart")}
           </PillButton>
         </div>

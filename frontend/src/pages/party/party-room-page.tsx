@@ -100,7 +100,7 @@ export default function PartyRoomPage() {
           )}
           {host && (
             <PillButton
-              className="h-14 px-8 text-lg"
+              className="min-h-14 px-8 text-lg"
               disabled={starting || room.players.length === 0}
               onClick={() => void start()}
             >
@@ -132,7 +132,7 @@ export default function PartyRoomPage() {
             )}
           </header>
           <LiveBoard players={room.players} />
-          <PillLink to={paths.party} className="h-13 text-lg">
+          <PillLink to={paths.party} className="min-h-13 text-lg">
             {t("partyAgain")}
           </PillLink>
         </>
