@@ -162,3 +162,7 @@ You need [Node.js](https://nodejs.org) 24, [Python](https://www.python.org) 3.12
 4. Open http://localhost:5173.
 
 Run `npm run test` for the tests and `npm run check` for types and code style. [The reference page](docs/REFERENCE.md) has every command, how to deploy, the levels and rules, daily limits, a code guide and the API.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The fonts keep their own open licences.
