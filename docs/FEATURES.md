@@ -70,6 +70,15 @@ Every real saving has its own line in the money jar, marked as your own word or 
 
 You can also tap the mic on any page and say what you need. **Ask Paisa** opens the right place.
 
+### Easy to read and reach
+
+| Part | What it does |
+| --- | --- |
+| Larger text | A switch in the menu makes everything bigger. Buttons and headings grow with the words, also in Tamil and Malayalam |
+| Keyboard | Press Tab on any page and the first stop skips the menu |
+| Tab names | Each browser tab is named after its page, in your language. Names from your own cases are never used |
+| Less motion | Animations calm down when your device asks for less motion |
+
 ### Small money checks
 
 Each one opens on the page where you need it and has an example to try. Code does every sum on your device. Only the first two can use a model, and you confirm what it found. Examples, guesses and comparisons never go in the money jar.
